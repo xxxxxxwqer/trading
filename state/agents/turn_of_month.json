@@ -5,17 +5,89 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10000.0,
-  "equity": 10000.0,
+  "cash": 6097.37,
+  "equity": 9997.26,
   "peak_equity": 10000.0,
-  "max_drawdown_pct": 0.0,
-  "current_drawdown_pct": 0.0,
-  "current_trading_date_et": "2026-11-27",
+  "max_drawdown_pct": -0.03,
+  "current_drawdown_pct": -0.03,
+  "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10000.0,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.03,
+  "positions": {
+    "QQQ": {
+      "ticker": "QQQ",
+      "shares": 2.9788,
+      "avg_entry_price": 655.0683,
+      "current_price": 654.61,
+      "stop_loss": 625.1526,
+      "take_profit": null,
+      "opened_at": "2026-11-30T14:30:33Z",
+      "entry_reasoning": "ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1949.95
+    },
+    "SPY": {
+      "ticker": "SPY",
+      "shares": 2.6709,
+      "avg_entry_price": 730.5811,
+      "current_price": 730.07,
+      "stop_loss": 697.2169,
+      "take_profit": null,
+      "opened_at": "2026-11-30T14:30:33Z",
+      "entry_reasoning": "ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1949.94
+    }
+  },
   "pending_orders": [],
-  "trades": [],
+  "trades": [
+    {
+      "trade_id": "trd_84dcffed5f59",
+      "agent_id": "turn_of_month",
+      "side": "BUY",
+      "ticker": "QQQ",
+      "shares": 2.9788,
+      "decision_timestamp": "2026-11-30T14:30:25Z",
+      "fill_timestamp": "2026-11-30T14:30:33Z",
+      "reference_price": 654.61,
+      "fill_price": 655.0683,
+      "spread_cost_dollars": 0.3899,
+      "slippage_cost_dollars": 0.9753,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1951.32,
+      "stop_loss": 625.1526,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_ad918a6dd5b5",
+      "agent_id": "turn_of_month",
+      "side": "BUY",
+      "ticker": "SPY",
+      "shares": 2.6709,
+      "decision_timestamp": "2026-11-30T14:30:25Z",
+      "fill_timestamp": "2026-11-30T14:30:33Z",
+      "reference_price": 730.07,
+      "fill_price": 730.5811,
+      "spread_cost_dollars": 0.39,
+      "slippage_cost_dollars": 0.9751,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1951.31,
+      "stop_loss": 697.2169,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%",
+      "confidence": 0.75
+    }
+  ],
   "rejections": [],
   "equity_curve": [
     {
@@ -260,6 +332,15 @@
       "positions_value": 0,
       "drawdown_pct": 0.0,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-11-30T14:30:33Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 9997.26,
+      "cash": 6097.37,
+      "positions_value": 3899.89,
+      "drawdown_pct": -0.03,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -286,7 +367,22 @@
       "rejections_count": 0,
       "summary_text": "Day 2 (2026-11-27): Equity moved from $10,000.00 to $10,000.00 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-11-30",
+      "trading_day_number": 3,
+      "start_equity": 10000.0,
+      "end_equity": 9997.26,
+      "daily_pnl": -2.74,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $9,997.26 ($-2.74, -0.03%). Executed 2 trade(s) \u2014 Buys: QQQ ($1,951), SPY ($1,951); Sells: none.",
+      "highlights": [
+        "BUY 2.9788 QQQ @ $655.07 ($1951.32, stop $625.15) \u2014 ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%",
+        "BUY 2.6709 SPY @ $730.58 ($1951.31, stop $697.22) \u2014 ENTRY_TURN_OF_MONTH: target_weight=19.5%, stop=-4.5%"
+      ]
     }
   ],
-  "last_updated": "2026-11-27T18:04:37Z"
+  "last_updated": "2026-11-30T14:30:33Z"
 }

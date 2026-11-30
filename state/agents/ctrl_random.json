@@ -6,12 +6,12 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 2012.46,
-  "equity": 10034.01,
-  "peak_equity": 10036.71,
+  "equity": 10067.74,
+  "peak_equity": 10067.74,
   "max_drawdown_pct": -0.23,
-  "current_drawdown_pct": -0.03,
-  "current_trading_date_et": "2026-11-27",
-  "day_start_equity": 10000.0,
+  "current_drawdown_pct": 0.0,
+  "current_trading_date_et": "2026-11-30",
+  "day_start_equity": 10034.01,
   "daily_pnl_pct": 0.34,
   "positions": {
     "ADBE": {
@@ -31,40 +31,40 @@
       "ticker": "AMZN",
       "shares": 7.8778,
       "avg_entry_price": 254.5481,
-      "current_price": 254.21,
+      "current_price": 256.71,
       "stop_loss": 248.66,
       "take_profit": 265.79,
       "opened_at": "2026-11-27T16:04:41Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (261fb1d4) rolled 0.533 to randomly buy AMZN at $254.37 with a 2.25% stop ($248.66) and 2R target ($265.79).",
-      "unrealized_pnl": -2.66,
-      "unrealized_pnl_pct": -0.13,
-      "market_value": 2002.62
+      "unrealized_pnl": 17.03,
+      "unrealized_pnl_pct": 0.85,
+      "market_value": 2022.31
     },
     "DIA": {
       "ticker": "DIA",
       "shares": 3.9576,
       "avg_entry_price": 506.8246,
-      "current_price": 507.5,
+      "current_price": 508.1,
       "stop_loss": 497.91,
       "take_profit": 523.02,
       "opened_at": "2026-11-27T16:31:14Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a421e3c0) rolled 0.484 to randomly buy DIA at $506.28 with a 1.65% stop ($497.91) and 2R target ($523.02).",
-      "unrealized_pnl": 2.67,
-      "unrealized_pnl_pct": 0.13,
-      "market_value": 2008.48
+      "unrealized_pnl": 5.05,
+      "unrealized_pnl_pct": 0.25,
+      "market_value": 2010.86
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 650.805,
+      "current_price": 654.61,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 10.61,
-      "unrealized_pnl_pct": 0.53,
-      "market_value": 1994.0
+      "unrealized_pnl": 22.27,
+      "unrealized_pnl_pct": 1.12,
+      "market_value": 2005.66
     }
   },
   "pending_orders": [],
@@ -446,6 +446,15 @@
       "positions_value": 8021.55,
       "drawdown_pct": -0.03,
       "daily_return_pct": 0.34
+    },
+    {
+      "timestamp": "2026-11-30T14:30:33Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10067.74,
+      "cash": 2012.46,
+      "positions_value": 8055.28,
+      "drawdown_pct": 0.0,
+      "daily_return_pct": 0.34
     }
   ],
   "daily_journal": [
@@ -479,7 +488,19 @@
         "BUY 3.0639 QQQ @ $647.34 ($1983.39, stop $633.89) \u2014 Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
         "SELL 12.1819 XLI @ $165.20 [AGENT_SIGNAL: +$8.33 (+0.42%)] \u2014 Null-hypothesis random control: deterministic cycle seed (0032f23e) rolled 0.212 (< 0.25) to randomly exit held position XLI."
       ]
+    },
+    {
+      "trading_date_et": "2026-11-30",
+      "trading_day_number": 3,
+      "start_equity": 10034.01,
+      "end_equity": 10067.74,
+      "daily_pnl": 33.73,
+      "daily_pnl_pct": 0.34,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,067.74 (+$33.73, +0.34%). No new trades executed; held existing position(s): ADBE (8.59 sh, +0.75%), AMZN (7.88 sh, +0.85%), DIA (3.96 sh, +0.25%), QQQ (3.06 sh, +1.12%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-11-27T18:04:37Z"
+  "last_updated": "2026-11-30T14:30:33Z"
 }
