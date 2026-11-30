@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8126.71,
-  "equity": 10033.5,
+  "cash": 6218.92,
+  "equity": 10031.92,
   "peak_equity": 10034.6,
   "max_drawdown_pct": -0.18,
-  "current_drawdown_pct": -0.01,
+  "current_drawdown_pct": -0.03,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10000.0,
-  "daily_pnl_pct": 0.34,
+  "daily_pnl_pct": 0.32,
   "positions": {
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.309,
       "avg_entry_price": 575.9379,
-      "current_price": 576.245,
+      "current_price": 576.17,
       "stop_loss": 566.8626,
       "take_profit": 578.6869,
       "opened_at": "2026-11-30T16:03:03Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.01\u03c3 below VWAP $578.69",
-      "unrealized_pnl": 1.01,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1906.79
+      "unrealized_pnl": 0.77,
+      "unrealized_pnl_pct": 0.04,
+      "market_value": 1906.55
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "shares": 3.9045,
+      "avg_entry_price": 488.6119,
+      "current_price": 488.27,
+      "stop_loss": 480.9459,
+      "take_profit": 492.1208,
+      "opened_at": "2026-11-30T18:32:28Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $492.12",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1906.45
     }
   },
   "pending_orders": [],
@@ -227,6 +240,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_VWAP_REVERT: price $129.74 reverted to session VWAP $129.53",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_c733dc5e0524",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "MSFT",
+      "shares": 3.9045,
+      "decision_timestamp": "2026-11-30T18:32:14Z",
+      "fill_timestamp": "2026-11-30T18:32:28Z",
+      "reference_price": 488.27,
+      "fill_price": 488.6119,
+      "spread_cost_dollars": 0.3815,
+      "slippage_cost_dollars": 0.9535,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1907.79,
+      "stop_loss": 480.9459,
+      "take_profit": 492.1208,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $492.12",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -691,13 +726,22 @@
       "daily_return_pct": 0.34
     },
     {
-      "timestamp": "2026-11-30T18:22:09Z",
+      "timestamp": "2026-11-30T18:27:13Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10033.5,
+      "equity": 10034.15,
       "cash": 8126.71,
-      "positions_value": 1906.79,
-      "drawdown_pct": -0.01,
+      "positions_value": 1907.44,
+      "drawdown_pct": -0.0,
       "daily_return_pct": 0.34
+    },
+    {
+      "timestamp": "2026-11-30T18:32:28Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10031.92,
+      "cash": 6218.92,
+      "positions_value": 3813.0,
+      "drawdown_pct": -0.03,
+      "daily_return_pct": 0.32
     }
   ],
   "daily_journal": [
@@ -729,18 +773,19 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10000.0,
-      "end_equity": 10033.5,
-      "daily_pnl": 33.5,
-      "daily_pnl_pct": 0.34,
-      "trades_count": 9,
+      "end_equity": 10031.92,
+      "daily_pnl": 31.92,
+      "daily_pnl_pct": 0.32,
+      "trades_count": 10,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $10,033.50 (+$33.50, +0.34%). Executed 9 trade(s) \u2014 Buys: QCOM ($1,901), NKE ($1,901), WMT ($1,901), LLY ($1,907), BRK.B ($1,906); Sells: QCOM (TAKE_PROFIT, +$9.93), NKE (TAKE_PROFIT, +$13.37), LLY (AGENT_SIGNAL, +$1.10), WMT (AGENT_SIGNAL, +$8.09).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $10,031.92 (+$31.92, +0.32%). Executed 10 trade(s) \u2014 Buys: QCOM ($1,901), NKE ($1,901), WMT ($1,901), LLY ($1,907), BRK.B ($1,906), MSFT ($1,908); Sells: QCOM (TAKE_PROFIT, +$9.93), NKE (TAKE_PROFIT, +$13.37), LLY (AGENT_SIGNAL, +$1.10), WMT (AGENT_SIGNAL, +$8.09).",
       "highlights": [
         "BUY 10.7853 QCOM @ $176.29 ($1901.32, stop $173.52) \u2014 ENTRY_VWAP_REV: z=-2.29\u03c3 below VWAP $177.33",
         "BUY 52.7192 NKE @ $36.07 ($1901.33, stop $35.50) \u2014 ENTRY_VWAP_REV: z=-2.18\u03c3 below VWAP $36.34",
         "BUY 14.7275 WMT @ $129.10 ($1901.32, stop $127.07) \u2014 ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $130.15",
         "BUY 1.3763 LLY @ $1385.70 ($1907.14, stop $1362.84) \u2014 ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $1392.38",
         "BUY 3.3090 BRK.B @ $575.94 ($1905.78, stop $566.86) \u2014 ENTRY_VWAP_REV: z=-2.01\u03c3 below VWAP $578.69",
+        "BUY 3.9045 MSFT @ $488.61 ($1907.79, stop $480.95) \u2014 ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $492.12",
         "SELL 10.7853 QCOM @ $177.21 [TAKE_PROFIT: +$9.93 (+0.52%)] \u2014 Take-profit triggered at $177.33 (intrabar high $177.57 >= target $177.33)",
         "SELL 52.7192 NKE @ $36.32 [TAKE_PROFIT: +$13.37 (+0.70%)] \u2014 Take-profit triggered at $36.34 (intrabar high $36.34 >= target $36.34)",
         "SELL 1.3763 LLY @ $1386.50 [AGENT_SIGNAL: +$1.10 (+0.06%)] \u2014 EXIT_VWAP_REVERT: price $1387.47 reverted to session VWAP $1387.28",
@@ -748,5 +793,5 @@
       ]
     }
   ],
-  "last_updated": "2026-11-30T18:22:09Z"
+  "last_updated": "2026-11-30T18:32:28Z"
 }

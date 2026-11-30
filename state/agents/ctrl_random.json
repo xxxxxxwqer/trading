@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1985.19,
-  "equity": 10031.22,
+  "cash": 0.01,
+  "equity": 10015.56,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -0.74,
-  "current_drawdown_pct": -0.36,
+  "current_drawdown_pct": -0.52,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": -0.03,
+  "daily_pnl_pct": -0.18,
   "positions": {
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 661.15,
+      "current_price": 659.71,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 42.31,
-      "unrealized_pnl_pct": 2.13,
-      "market_value": 2025.7
+      "unrealized_pnl": 37.9,
+      "unrealized_pnl_pct": 1.91,
+      "market_value": 2021.29
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 110.68,
+      "current_price": 110.37,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": 5.14,
-      "unrealized_pnl_pct": 0.26,
-      "market_value": 2011.28
+      "unrealized_pnl": -0.5,
+      "unrealized_pnl_pct": -0.02,
+      "market_value": 2005.64
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.339,
       "avg_entry_price": 273.5667,
-      "current_price": 272.55,
+      "current_price": 272.225,
       "stop_loss": 265.2,
       "take_profit": 289.35,
       "opened_at": "2026-11-30T16:03:03Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
-      "unrealized_pnl": -7.47,
-      "unrealized_pnl_pct": -0.37,
-      "market_value": 2000.24
+      "unrealized_pnl": -9.85,
+      "unrealized_pnl_pct": -0.49,
+      "market_value": 1997.86
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 46.1583,
       "avg_entry_price": 43.4054,
-      "current_price": 43.52,
+      "current_price": 43.48,
       "stop_loss": 42.14,
       "take_profit": 45.84,
       "opened_at": "2026-11-30T17:30:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (87d3e9c4) rolled 0.563 to randomly buy XLU at $43.38 with a 2.85% stop ($42.14) and 2R target ($45.84).",
-      "unrealized_pnl": 5.29,
-      "unrealized_pnl_pct": 0.26,
-      "market_value": 2008.81
+      "unrealized_pnl": 3.44,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 2006.96
+    },
+    "XLK": {
+      "ticker": "XLK",
+      "shares": 12.1896,
+      "avg_entry_price": 162.8589,
+      "current_price": 162.745,
+      "stop_loss": 158.46,
+      "take_profit": 171.31,
+      "opened_at": "2026-11-30T18:32:28Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1983.8
     }
   },
   "pending_orders": [],
@@ -331,6 +344,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (87d3e9c4) rolled 0.563 to randomly buy XLU at $43.38 with a 2.85% stop ($42.14) and 2R target ($45.84).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_4552300600c8",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "XLK",
+      "shares": 12.1896,
+      "decision_timestamp": "2026-11-30T18:32:14Z",
+      "fill_timestamp": "2026-11-30T18:32:28Z",
+      "reference_price": 162.745,
+      "fill_price": 162.8589,
+      "spread_cost_dollars": 0.3962,
+      "slippage_cost_dollars": 0.9922,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1985.18,
+      "stop_loss": 158.46,
+      "take_profit": 171.31,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
       "confidence": 0.5
     }
   ],
@@ -796,13 +831,22 @@
       "daily_return_pct": -0.15
     },
     {
-      "timestamp": "2026-11-30T18:22:09Z",
+      "timestamp": "2026-11-30T18:27:13Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10031.22,
+      "equity": 10025.95,
       "cash": 1985.19,
-      "positions_value": 8046.03,
-      "drawdown_pct": -0.36,
-      "daily_return_pct": -0.03
+      "positions_value": 8040.76,
+      "drawdown_pct": -0.42,
+      "daily_return_pct": -0.08
+    },
+    {
+      "timestamp": "2026-11-30T18:32:28Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10015.56,
+      "cash": 0.01,
+      "positions_value": 10015.55,
+      "drawdown_pct": -0.52,
+      "daily_return_pct": -0.18
     }
   ],
   "daily_journal": [
@@ -841,21 +885,22 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 10031.22,
-      "daily_pnl": -2.79,
-      "daily_pnl_pct": -0.03,
-      "trades_count": 6,
+      "end_equity": 10015.56,
+      "daily_pnl": -18.45,
+      "daily_pnl_pct": -0.18,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,031.22 ($-2.79, -0.03%). Executed 6 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008), XLU ($2,004); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32), AMZN (AGENT_SIGNAL, +$15.69).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,015.56 ($-18.45, -0.18%). Executed 7 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008), XLU ($2,004), XLK ($1,985); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32), AMZN (AGENT_SIGNAL, +$15.69).",
       "highlights": [
         "BUY 18.1720 ORCL @ $110.40 ($2006.14, stop $107.54) \u2014 Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
         "BUY 7.3390 JNJ @ $273.57 ($2007.71, stop $265.20) \u2014 Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
         "BUY 46.1583 XLU @ $43.41 ($2003.52, stop $42.14) \u2014 Null-hypothesis random control: deterministic cycle seed (87d3e9c4) rolled 0.563 to randomly buy XLU at $43.38 with a 2.85% stop ($42.14) and 2R target ($45.84).",
+        "BUY 12.1896 XLK @ $162.86 ($1985.18, stop $158.46) \u2014 Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
         "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)",
         "SELL 3.9576 DIA @ $506.90 [AGENT_SIGNAL: +$0.32 (+0.02%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA.",
         "SELL 7.8778 AMZN @ $256.54 [AGENT_SIGNAL: +$15.69 (+0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2edaac0b) rolled 0.093 (< 0.25) to randomly exit held position AMZN."
       ]
     }
   ],
-  "last_updated": "2026-11-30T18:22:09Z"
+  "last_updated": "2026-11-30T18:32:28Z"
 }
