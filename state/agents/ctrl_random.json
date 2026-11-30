@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2012.46,
-  "equity": 10037.7,
+  "cash": 3975.46,
+  "equity": 10031.96,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -0.3,
-  "current_drawdown_pct": -0.3,
+  "max_drawdown_pct": -0.36,
+  "current_drawdown_pct": -0.36,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": 0.04,
+  "daily_pnl_pct": -0.02,
   "positions": {
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 8.5927,
-      "avg_entry_price": 232.918,
-      "current_price": 231.0,
-      "stop_loss": 228.61,
-      "take_profit": 241.04,
-      "opened_at": "2026-11-27T14:30:47Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (19b3db5a) rolled 0.299 to randomly buy ADBE at $232.75 with a 1.78% stop ($228.61) and 2R target ($241.04).",
-      "unrealized_pnl": -16.48,
-      "unrealized_pnl_pct": -0.82,
-      "market_value": 1984.91
-    },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.8778,
       "avg_entry_price": 254.5481,
-      "current_price": 255.99,
+      "current_price": 257.67,
       "stop_loss": 248.66,
       "take_profit": 265.79,
       "opened_at": "2026-11-27T16:04:41Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (261fb1d4) rolled 0.533 to randomly buy AMZN at $254.37 with a 2.25% stop ($248.66) and 2R target ($265.79).",
-      "unrealized_pnl": 11.36,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 2016.64
+      "unrealized_pnl": 24.59,
+      "unrealized_pnl_pct": 1.23,
+      "market_value": 2029.87
     },
     "DIA": {
       "ticker": "DIA",
       "shares": 3.9576,
       "avg_entry_price": 506.8246,
-      "current_price": 508.66,
+      "current_price": 508.805,
       "stop_loss": 497.91,
       "take_profit": 523.02,
       "opened_at": "2026-11-27T16:31:14Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a421e3c0) rolled 0.484 to randomly buy DIA at $506.28 with a 1.65% stop ($497.91) and 2R target ($523.02).",
-      "unrealized_pnl": 7.26,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 2013.07
+      "unrealized_pnl": 7.84,
+      "unrealized_pnl_pct": 0.39,
+      "market_value": 2013.65
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 656.23,
+      "current_price": 657.0,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 27.23,
-      "unrealized_pnl_pct": 1.37,
-      "market_value": 2010.62
+      "unrealized_pnl": 29.59,
+      "unrealized_pnl_pct": 1.49,
+      "market_value": 2012.98
     }
   },
   "pending_orders": [],
@@ -200,6 +187,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (0032f23e) rolled 0.212 (< 0.25) to randomly exit held position XLI.",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_b2d18b799493",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 8.5927,
+      "decision_timestamp": "2026-11-30T14:41:01Z",
+      "fill_timestamp": "2026-11-30T14:41:02Z",
+      "reference_price": 228.61,
+      "fill_price": 228.45,
+      "spread_cost_dollars": 0.3927,
+      "slippage_cost_dollars": 0.9821,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1963.0,
+      "stop_loss": 228.61,
+      "take_profit": 241.04,
+      "realized_pnl": -38.39,
+      "realized_pnl_pct": -1.92,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -464,6 +473,15 @@
       "positions_value": 8025.24,
       "drawdown_pct": -0.3,
       "daily_return_pct": 0.04
+    },
+    {
+      "timestamp": "2026-11-30T14:41:02Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10031.96,
+      "cash": 3975.46,
+      "positions_value": 6056.5,
+      "drawdown_pct": -0.36,
+      "daily_return_pct": -0.02
     }
   ],
   "daily_journal": [
@@ -502,14 +520,16 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 10037.7,
-      "daily_pnl": 3.69,
-      "daily_pnl_pct": 0.04,
-      "trades_count": 0,
+      "end_equity": 10031.96,
+      "daily_pnl": -2.05,
+      "daily_pnl_pct": -0.02,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,037.70 (+$3.69, +0.04%). No new trades executed; held existing position(s): ADBE (8.59 sh, -0.82%), AMZN (7.88 sh, +0.57%), DIA (3.96 sh, +0.36%), QQQ (3.06 sh, +1.37%).",
-      "highlights": []
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,031.96 ($-2.05, -0.02%). Executed 1 trade(s) \u2014 Buys: none; Sells: ADBE (STOP_LOSS, $-38.39).",
+      "highlights": [
+        "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)"
+      ]
     }
   ],
-  "last_updated": "2026-11-30T14:35:59Z"
+  "last_updated": "2026-11-30T14:41:02Z"
 }
