@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.01,
-  "equity": 10022.0,
+  "cash": 2003.62,
+  "equity": 10023.52,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -0.74,
-  "current_drawdown_pct": -0.45,
+  "current_drawdown_pct": -0.44,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": -0.12,
+  "daily_pnl_pct": -0.1,
   "positions": {
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 659.21,
+      "current_price": 659.33,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 36.36,
-      "unrealized_pnl_pct": 1.83,
-      "market_value": 2019.75
+      "unrealized_pnl": 36.73,
+      "unrealized_pnl_pct": 1.85,
+      "market_value": 2020.12
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 110.73,
+      "current_price": 110.775,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": 6.05,
-      "unrealized_pnl_pct": 0.3,
-      "market_value": 2012.19
-    },
-    "JNJ": {
-      "ticker": "JNJ",
-      "shares": 7.339,
-      "avg_entry_price": 273.5667,
-      "current_price": 273.13,
-      "stop_loss": 265.2,
-      "take_profit": 289.35,
-      "opened_at": "2026-11-30T16:03:03Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
-      "unrealized_pnl": -3.21,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 2004.5
+      "unrealized_pnl": 6.86,
+      "unrealized_pnl_pct": 0.34,
+      "market_value": 2013.0
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 46.1583,
       "avg_entry_price": 43.4054,
-      "current_price": 43.445,
+      "current_price": 43.465,
       "stop_loss": 42.14,
       "take_profit": 45.84,
       "opened_at": "2026-11-30T17:30:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (87d3e9c4) rolled 0.563 to randomly buy XLU at $43.38 with a 2.85% stop ($42.14) and 2R target ($45.84).",
-      "unrealized_pnl": 1.83,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 2005.35
+      "unrealized_pnl": 2.75,
+      "unrealized_pnl_pct": 0.14,
+      "market_value": 2006.27
     },
     "XLK": {
       "ticker": "XLK",
       "shares": 12.1896,
       "avg_entry_price": 162.8589,
-      "current_price": 162.45,
+      "current_price": 162.475,
       "stop_loss": 158.46,
       "take_profit": 171.31,
       "opened_at": "2026-11-30T18:32:28Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
-      "unrealized_pnl": -4.98,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1980.2
+      "unrealized_pnl": -4.67,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1980.51
     }
   },
   "pending_orders": [],
@@ -366,6 +353,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_1cafcbf8c026",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "JNJ",
+      "shares": 7.339,
+      "decision_timestamp": "2026-11-30T19:33:59Z",
+      "fill_timestamp": "2026-11-30T19:34:12Z",
+      "reference_price": 273.2,
+      "fill_price": 273.0088,
+      "spread_cost_dollars": 0.4007,
+      "slippage_cost_dollars": 1.0025,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2003.61,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -4.1,
+      "realized_pnl_pct": -0.2,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (b34a255f) rolled 0.016 (< 0.25) to randomly exit held position JNJ.",
       "confidence": 0.5
     }
   ],
@@ -885,13 +894,22 @@
       "daily_return_pct": -0.07
     },
     {
-      "timestamp": "2026-11-30T19:23:53Z",
+      "timestamp": "2026-11-30T19:28:58Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10022.0,
+      "equity": 10021.61,
       "cash": 0.01,
-      "positions_value": 10021.99,
-      "drawdown_pct": -0.45,
+      "positions_value": 10021.6,
+      "drawdown_pct": -0.46,
       "daily_return_pct": -0.12
+    },
+    {
+      "timestamp": "2026-11-30T19:34:12Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10023.52,
+      "cash": 2003.62,
+      "positions_value": 8019.9,
+      "drawdown_pct": -0.44,
+      "daily_return_pct": -0.1
     }
   ],
   "daily_journal": [
@@ -930,12 +948,12 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 10022.0,
-      "daily_pnl": -12.01,
-      "daily_pnl_pct": -0.12,
-      "trades_count": 7,
+      "end_equity": 10023.52,
+      "daily_pnl": -10.49,
+      "daily_pnl_pct": -0.1,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,022.00 ($-12.01, -0.12%). Executed 7 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008), XLU ($2,004), XLK ($1,985); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32), AMZN (AGENT_SIGNAL, +$15.69).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,023.52 ($-10.49, -0.10%). Executed 8 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008), XLU ($2,004), XLK ($1,985); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32), AMZN (AGENT_SIGNAL, +$15.69), JNJ (AGENT_SIGNAL, $-4.10).",
       "highlights": [
         "BUY 18.1720 ORCL @ $110.40 ($2006.14, stop $107.54) \u2014 Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
         "BUY 7.3390 JNJ @ $273.57 ($2007.71, stop $265.20) \u2014 Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
@@ -943,9 +961,10 @@
         "BUY 12.1896 XLK @ $162.86 ($1985.18, stop $158.46) \u2014 Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
         "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)",
         "SELL 3.9576 DIA @ $506.90 [AGENT_SIGNAL: +$0.32 (+0.02%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA.",
-        "SELL 7.8778 AMZN @ $256.54 [AGENT_SIGNAL: +$15.69 (+0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2edaac0b) rolled 0.093 (< 0.25) to randomly exit held position AMZN."
+        "SELL 7.8778 AMZN @ $256.54 [AGENT_SIGNAL: +$15.69 (+0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2edaac0b) rolled 0.093 (< 0.25) to randomly exit held position AMZN.",
+        "SELL 7.3390 JNJ @ $273.01 [AGENT_SIGNAL: $-4.10 (-0.20%)] \u2014 Null-hypothesis random control: deterministic cycle seed (b34a255f) rolled 0.016 (< 0.25) to randomly exit held position JNJ."
       ]
     }
   ],
-  "last_updated": "2026-11-30T19:23:53Z"
+  "last_updated": "2026-11-30T19:34:12Z"
 }
