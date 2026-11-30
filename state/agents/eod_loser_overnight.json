@@ -5,17 +5,89 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10000.0,
-  "equity": 10000.0,
+  "cash": 6197.34,
+  "equity": 9997.34,
   "peak_equity": 10000.0,
-  "max_drawdown_pct": 0.0,
-  "current_drawdown_pct": 0.0,
+  "max_drawdown_pct": -0.03,
+  "current_drawdown_pct": -0.03,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10000.0,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.03,
+  "positions": {
+    "NKE": {
+      "ticker": "NKE",
+      "shares": 52.2767,
+      "avg_entry_price": 36.3705,
+      "current_price": 36.345,
+      "stop_loss": 34.8912,
+      "take_profit": 37.7988,
+      "opened_at": "2026-11-30T20:30:37Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1900.0
+    },
+    "QCOM": {
+      "ticker": "QCOM",
+      "shares": 10.9095,
+      "avg_entry_price": 174.2819,
+      "current_price": 174.16,
+      "stop_loss": 167.1936,
+      "take_profit": 181.1264,
+      "opened_at": "2026-11-30T20:30:37Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1900.0
+    }
+  },
   "pending_orders": [],
-  "trades": [],
+  "trades": [
+    {
+      "trade_id": "trd_dd99b13c2ae5",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "NKE",
+      "shares": 52.2767,
+      "decision_timestamp": "2026-11-30T20:30:23Z",
+      "fill_timestamp": "2026-11-30T20:30:37Z",
+      "reference_price": 36.345,
+      "fill_price": 36.3705,
+      "spread_cost_dollars": 0.3816,
+      "slippage_cost_dollars": 0.9514,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.33,
+      "stop_loss": 34.8912,
+      "take_profit": 37.7988,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_8eac1e596cf7",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "QCOM",
+      "shares": 10.9095,
+      "decision_timestamp": "2026-11-30T20:30:23Z",
+      "fill_timestamp": "2026-11-30T20:30:37Z",
+      "reference_price": 174.16,
+      "fill_price": 174.2819,
+      "spread_cost_dollars": 0.3797,
+      "slippage_cost_dollars": 0.9502,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.33,
+      "stop_loss": 167.1936,
+      "take_profit": 181.1264,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
+    }
+  ],
   "rejections": [],
   "equity_curve": [
     {
@@ -593,6 +665,15 @@
       "positions_value": 0,
       "drawdown_pct": 0.0,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-11-30T20:30:37Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 9997.34,
+      "cash": 6197.34,
+      "positions_value": 3800.0,
+      "drawdown_pct": -0.03,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -624,14 +705,17 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10000.0,
-      "end_equity": 10000.0,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9997.34,
+      "daily_pnl": -2.66,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $10,000.00 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $9,997.34 ($-2.66, -0.03%). Executed 2 trade(s) \u2014 Buys: NKE ($1,901), QCOM ($1,901); Sells: none.",
+      "highlights": [
+        "BUY 52.2767 NKE @ $36.37 ($1901.33, stop $34.89) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+        "BUY 10.9095 QCOM @ $174.28 ($1901.33, stop $167.19) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%"
+      ]
     }
   ],
-  "last_updated": "2026-11-30T20:25:20Z"
+  "last_updated": "2026-11-30T20:30:37Z"
 }

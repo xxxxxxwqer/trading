@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8002.15,
-  "equity": 9992.07,
+  "cash": 9980.91,
+  "equity": 9980.91,
   "peak_equity": 10008.93,
-  "max_drawdown_pct": -0.25,
-  "current_drawdown_pct": -0.17,
+  "max_drawdown_pct": -0.28,
+  "current_drawdown_pct": -0.28,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10004.44,
-  "daily_pnl_pct": -0.12,
-  "positions": {
-    "INTC": {
-      "ticker": "INTC",
-      "shares": 33.7218,
-      "avg_entry_price": 59.3766,
-      "current_price": 59.01,
-      "stop_loss": 58.4,
-      "take_profit": 61.21,
-      "opened_at": "2026-11-30T17:30:26Z",
-      "entry_reasoning": "Buying INTC on 30-min Opening Range Breakout: price $59.34 cleared ORH $58.55 (ORL $58.25) on 1.59x relative volume. Stop placed at opening range midpoint ($58.40) with 2R intraday target at $61.21.",
-      "unrealized_pnl": -12.37,
-      "unrealized_pnl_pct": -0.62,
-      "market_value": 1989.92
-    }
-  },
+  "daily_pnl_pct": -0.24,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -95,6 +81,28 @@
       "exit_reason": "",
       "reasoning": "Buying INTC on 30-min Opening Range Breakout: price $59.34 cleared ORH $58.55 (ORL $58.25) on 1.59x relative volume. Stop placed at opening range midpoint ($58.40) with 2R intraday target at $61.21.",
       "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_041f57409571",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "INTC",
+      "shares": 33.7218,
+      "decision_timestamp": "2026-11-30T20:30:23Z",
+      "fill_timestamp": "2026-11-30T20:30:37Z",
+      "reference_price": 58.72,
+      "fill_price": 58.6789,
+      "spread_cost_dollars": 0.3945,
+      "slippage_cost_dollars": 0.9914,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1978.76,
+      "stop_loss": 58.4,
+      "take_profit": 61.21,
+      "realized_pnl": -23.53,
+      "realized_pnl_pct": -1.18,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for INTC (33.7218 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -674,6 +682,15 @@
       "positions_value": 1989.92,
       "drawdown_pct": -0.17,
       "daily_return_pct": -0.12
+    },
+    {
+      "timestamp": "2026-11-30T20:30:37Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 9980.91,
+      "cash": 9980.91,
+      "positions_value": 0,
+      "drawdown_pct": -0.28,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -708,16 +725,17 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10004.44,
-      "end_equity": 9992.07,
-      "daily_pnl": -12.37,
-      "daily_pnl_pct": -0.12,
-      "trades_count": 1,
+      "end_equity": 9980.91,
+      "daily_pnl": -23.53,
+      "daily_pnl_pct": -0.24,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,004.44 to $9,992.07 ($-12.37, -0.12%). Executed 1 trade(s) \u2014 Buys: INTC ($2,002); Sells: none.",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,004.44 to $9,980.91 ($-23.53, -0.24%). Executed 2 trade(s) \u2014 Buys: INTC ($2,002); Sells: INTC (EOD_FLAT, $-23.53).",
       "highlights": [
-        "BUY 33.7218 INTC @ $59.38 ($2002.29, stop $58.40) \u2014 Buying INTC on 30-min Opening Range Breakout: price $59.34 cleared ORH $58.55 (ORL $58.25) on 1.59x relative volume. Stop placed at opening range midpoint ($58.40) with 2R intraday target at $61.21."
+        "BUY 33.7218 INTC @ $59.38 ($2002.29, stop $58.40) \u2014 Buying INTC on 30-min Opening Range Breakout: price $59.34 cleared ORH $58.55 (ORL $58.25) on 1.59x relative volume. Stop placed at opening range midpoint ($58.40) with 2R intraday target at $61.21.",
+        "SELL 33.7218 INTC @ $58.68 [EOD_FLAT: $-23.53 (-1.18%)] \u2014 End-of-day mandatory flatten for INTC (33.7218 shares)"
       ]
     }
   ],
-  "last_updated": "2026-11-30T20:25:20Z"
+  "last_updated": "2026-11-30T20:30:37Z"
 }
