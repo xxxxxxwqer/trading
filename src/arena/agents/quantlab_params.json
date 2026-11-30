@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "created_date": "2026-11-30",
+  "description": "Frozen pre-registered parameters for deterministic Quant-Lab Arena agents (#36 and #37). Zero LLM calls at runtime; 100% D-1 causal.",
+  "common_news_veto_keywords": [
+    "sec probe",
+    "sec investigation",
+    "fraud",
+    "bankruptcy",
+    "chapter 11",
+    "indicted",
+    "class action",
+    "subpoena",
+    "accounting irregularities",
+    "guidance cut",
+    "slashes outlook",
+    "profit warning",
+    "recall",
+    "fda rejects",
+    "complete response letter"
+  ],
+  "quantlab_vol_parity": {
+    "rebalance_interval_days": 5,
+    "ewma_com_days": 60.0,
+    "ewma_min_periods": 20,
+    "ann_factor": 261.0,
+    "lookback_mom_days": 60,
+    "min_change_band": 0.05,
+    "max_weight_per_ticker": 0.195,
+    "max_gross_exposure": 0.975,
+    "stress_rv20_threshold": 0.28,
+    "stress_rv_ratio_threshold": 1.50,
+    "stress_equity_scale": 0.50,
+    "stop_pct": 0.048,
+    "buckets": {
+      "broad_equity": ["SPY", "QQQ", "DIA", "IWM"],
+      "bonds": ["TLT"],
+      "gold": ["GLD"],
+      "defensive_sector": ["XLV", "XLP", "XLU", "XLRE"],
+      "cyclical_sector": ["XLK", "XLF", "XLI", "XLE", "XLY", "XLC", "XLB", "SMH"]
+    }
+  },
+  "quantlab_regime_hybrid": {
+    "rebalance_interval_days": 10,
+    "ewma_com_days": 60.0,
+    "ewma_min_periods": 20,
+    "ann_factor": 261.0,
+    "lookback_mom_days": 60,
+    "sma_trend_days": 50,
+    "top_n": 5,
+    "max_per_sector": 1,
+    "min_change_band": 0.05,
+    "max_weight_per_ticker": 0.195,
+    "calm_gross_cap": 0.975,
+    "mid_gross_cap": 0.80,
+    "stress_rv20_threshold": 0.28,
+    "stress_rv_ratio_threshold": 1.50,
+    "stress_defensive_tickers": ["TLT", "GLD", "XLP", "XLU", "XLV"],
+    "stress_top_n": 4,
+    "stress_weight_per_ticker": 0.15,
+    "stop_pct": 0.048
+  }
+}

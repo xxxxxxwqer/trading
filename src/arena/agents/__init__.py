@@ -48,6 +48,10 @@ from .microstructure_agents import (
     SqueezeBreakoutAgent,
     VWAPReversionAgent,
 )
+from .quantlab_agents import (
+    QuantLabRegimeHybridAgent,
+    QuantLabVolParityAgent,
+)
 
 try:
     from .llm_agents import LLMAgent
@@ -86,6 +90,8 @@ CODED_AND_CONTROL_AGENT_CLASSES: Dict[str, Type[BaseAgent]] = {
     "risk_appetite_ratio": RiskAppetiteRatioAgent,
     "vwap_reversion": VWAPReversionAgent,
     "squeeze_breakout": SqueezeBreakoutAgent,
+    "quantlab_vol_parity": QuantLabVolParityAgent,
+    "quantlab_regime_hybrid": QuantLabRegimeHybridAgent,
 }
 
 

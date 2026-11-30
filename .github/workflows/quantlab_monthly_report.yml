@@ -1,0 +1,108 @@
+name: Quant-Lab — Monthly Research, Cost & KRW After-Tax Report
+
+on:
+  # Runs on days 1-3 Mon-Fri at 13:00 UTC (22:00 KST); job guard ensures execution only on the 1st business day of the month.
+  schedule:
+    - cron: "0 13 1-3 * 1-5"
+
+  # Manual 1-click run anytime from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      capital_krw:
+        description: "Assumed starting capital in KRW for fee & tax simulation"
+        required: false
+        default: "50000000"
+        type: string
+      run_tests_only:
+        description: "Set true to only run pytest without updating monthly report"
+        required: false
+        default: "false"
+        type: boolean
+
+concurrency:
+  group: quantlab-monthly-report
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  quantlab-monthly:
+    name: Pytest Verification & Monthly KRW Research Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check First Business Day Guard (for scheduled runs)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            DAY=$(date -u +%d)
+            DOW=$(date -u +%u)
+            # Day 1 Mon-Fri, or Day 2 Mon (if 1st was Sun), or Day 3 Mon (if 1st was Sat)
+            if [ "$DAY" = "01" ] || { [ "$DAY" = "02" ] && [ "$DOW" = "1" ]; } || { [ "$DAY" = "03" ] && [ "$DOW" = "1" ]; }; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "Skipping scheduled run: not the 1st business day of the month (day=$DAY, dow=$DOW)."
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Repository
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set Up Python 3.11
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install quant-lab Dependencies
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./quant-lab[dev,yahoo]"
+
+      - name: Run quant-lab Full Test Suite (pytest -q)
+        if: steps.guard.outputs.run == 'true'
+        working-directory: quant-lab
+        run: |
+          PYTHONPATH=src pytest -q
+
+      - name: Generate Monthly Deterministic Korean Research & KRW After-Tax Report
+        if: steps.guard.outputs.run == 'true' && inputs.run_tests_only != true
+        working-directory: quant-lab
+        run: |
+          CAP="${{ inputs.capital_krw || '50000000' }}"
+          PYTHONPATH=src python -m quantlab monthly-report \
+            --config configs/yahoo_daily_tsmom_15.json \
+            --capital-krw "$CAP" \
+            --out-dir reports/monthly
+
+      - name: Commit & Push Monthly Report Only (Never Touches Arena State)
+        if: steps.guard.outputs.run == 'true' && inputs.run_tests_only != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add quant-lab/reports/monthly/
+          if git diff --staged --quiet; then
+            echo "No changes in quant-lab/reports/monthly/."
+            exit 0
+          fi
+          YM=$(date -u +"%Y-%m")
+          git commit -m "chore(quant-lab): update monthly KRW research report [${YM}]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed quant-lab monthly report on attempt ${attempt}."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 4))
+          done
+          exit 1

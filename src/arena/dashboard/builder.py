@@ -78,6 +78,8 @@ AGENT_COLORS: Dict[str, str] = {
     "risk_appetite_ratio": "#67e8f9",
     "vwap_reversion": "#fde047",
     "squeeze_breakout": "#86efac",
+    "quantlab_vol_parity": "#14b8a6",
+    "quantlab_regime_hybrid": "#f97316",
 }
 
 

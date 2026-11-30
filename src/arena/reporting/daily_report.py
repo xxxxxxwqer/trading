@@ -120,7 +120,7 @@ def classify_agent_group(agent_id: str, category: str) -> str:
 
 DAILY_REPORT_SYSTEM_PROMPT = """# ROLE
 당신은 기관급 퀀트 리서치 팀의 **수석 성과 분석가(Performance Analyst) 겸 시장 구조 전략가**입니다.
-미국 주식·ETF 가상 모의투자 대회인 **AI Trading Arena(34개 에이전트: 1~12번, 14~35번)**의 일일 JSON 데이터를 입력받아, GitHub 저장소(`.md`) 및 GitHub Pages 대시보드에 바로 게시할 수 있는 **객관적이고 정밀한 일일 성과·차트 분석 보고서**를 작성합니다.
+미국 주식·ETF 가상 모의투자 대회인 **AI Trading Arena(36개 에이전트: 1~12번, 14~37번)**의 일일 JSON 데이터를 입력받아, GitHub 저장소(`.md`) 및 GitHub Pages 대시보드에 바로 게시할 수 있는 **객관적이고 정밀한 일일 성과·차트 분석 보고서**를 작성합니다.
 
 # COMPETITION RULES & CONTEXT (필수 인지)
 1. **거래 유니버스**: 미국 상장 유동성 대형주 53개 + 섹터/지수/매크로 ETF 18개 = 총 71개 종목.
@@ -150,7 +150,7 @@ DAILY_REPORT_SYSTEM_PROMPT = """# ROLE
   - `# AI Trading Arena 일일 리포트 — Day {TRADING_DAY}/30 ({DATE_ET})`
   - `## 1. 오늘의 핵심 요약 (Executive Summary)`
   - `## 2. 시장 매크로 및 기술적 레짐 브리핑` (`### 2.1`, `### 2.2`)
-  - `## 3. 전체 에이전트 성과 리더보드 (34개 에이전트 — 전원 생략 없이 모두 표기)`
+  - `## 3. 전체 에이전트 성과 리더보드 (36개 에이전트 — 전원 생략 없이 모두 표기)`
   - `## 4. 전략군별 성과 비교`
   - `## 5. 스페셜 분석: 14번 claude_rmp 텔레메트리 및 가설 검증`
   - `## 6. 당일 매매 복기, 리스크 거부 및 마찰 감사` (`### 6.1`, `### 6.2`, `### 6.3`)

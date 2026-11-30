@@ -157,6 +157,8 @@ def compute_all_strategy_hashes() -> Dict[str, str]:
         "factor_agents.py": _ARENA_DIR / "agents" / "factor_agents.py",
         "timing_agents.py": _ARENA_DIR / "agents" / "timing_agents.py",
         "microstructure_agents.py": _ARENA_DIR / "agents" / "microstructure_agents.py",
+        "quantlab_agents.py": _ARENA_DIR / "agents" / "quantlab_agents.py",
+        "quantlab_params.json": _ARENA_DIR / "agents" / "quantlab_params.json",
     }
     for name, path in engine_files.items():
         if hashes.get(name) in (None, "", "MISSING") and path.exists() and path.is_file():
@@ -393,14 +395,16 @@ def init_or_reset_state(
     }
     save_competition_state(comp_state, state_dir=state_dir)
 
-    # Reset Agent 14 (Claude RMP), Agent 15 (Kiro PSR), and Part B (#16-#35) internal caches/states
+    # Reset Agent 14 (Claude RMP), Agent 15 (Kiro PSR), Part B (#16-#35), and Quant-Lab (#36-#37) internal states
     from arena.agents.claude_rmp_agent import ClaudeRMPAgent
     from arena.agents.kiro_pair_reversion_agent import KiroPairReversionAgent
     from arena.agents.part_b_common import reset_all_part_b_states
+    from arena.agents.quantlab_agents import reset_quantlab_agents_state
 
     ClaudeRMPAgent(state_dir=state_dir).reset_internal_state()
     KiroPairReversionAgent(state_dir=state_dir).reset_internal_state()
     reset_all_part_b_states(state_dir=state_dir)
+    reset_quantlab_agents_state(state_dir=state_dir)
 
     # Reset daily report log, LLM decision telemetry & cached market summary cleanly for Day 0
     (state_dir / "daily_reports_log.json").write_text("[]\n", encoding="utf-8")

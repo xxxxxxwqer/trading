@@ -194,3 +194,26 @@ def test_intraday_strategies_fail_korean_account_feasibility_g2(tmp_path):
         assert r["account"]["verdict"] == "NOT_FEASIBLE"
     im = by_label["intraday_momentum[SPY]"]
     assert im["account"]["sharpe_by_account"]["kr_event"] < im["account"]["sharpe_by_account"]["us"]
+
+
+# ---------------------------------------------------------------- Monthly Korean Reporter (deterministic)
+def test_monthly_reporter_generates_deterministic_korean_report(tmp_path):
+    from quantlab.agent.monthly_reporter import generate_monthly_report
+
+    cfg = ResearchConfig(
+        source="synthetic",
+        source_kwargs={"trend_strength": 0.08, "seed": 5},
+        symbols=["EQ_US", "BOND_7Y", "GOLD", "COMMOD"],
+        start="2015-01-02",
+        end="2020-12-31",
+        interval="1day",
+        capital_krw=50_000_000.0,
+        tax_account="us_direct",
+    )
+    paths = generate_monthly_report(cfg, out_dir=tmp_path)
+    assert paths["latest"].exists() and paths["dated"].exists()
+    md = paths["latest"].read_text(encoding="utf-8")
+    assert "Quant-Lab 월간 자동 리서치" in md
+    assert "5% 무거래 구간" in md
+    assert "미국 직접투자 (250만 공제·22%)" in md
+    assert "국내 상장 해외ETF (15.4%·공제없음)" in md

@@ -1,9 +1,9 @@
 {
   "paper_trading_warning": "PAPER TRADING - NOT REAL MONEY (100% Virtual $10,000 Starting Cash)",
   "alpaca_paper_endpoint": "https://paper-api.alpaca.markets",
-  "generated_at_utc": "2026-11-27T18:04:37Z",
-  "generated_at_kst": "2026-11-28 03:04:37 KST",
-  "generated_at_et": "2026-11-27 13:04:37 EST",
+  "generated_at_utc": "2026-11-30T09:50:59Z",
+  "generated_at_kst": "2026-11-30 18:50:59 KST",
+  "generated_at_et": "2026-11-30 04:50:59 EST",
   "competition_status_badge": "LIVE - Day 2 of 30",
   "trading_days_completed": 2,
   "competition_trading_days": 30,
@@ -33,7 +33,9 @@
       "timing_agents.py": "25a5d9e6760ee373ec42e1c26327c890b56b39e926cf3cad4d822ebcbbd01879",
       "microstructure_agents.py": "df04fdeb3238f98311a88e8dc19f8ffeba9c87706a3a5d4a46ba20c285f2f2f9",
       "risk_manager.py": "5c0039cf492408d6e8ed9d734ed8921003713150faddef21e15679439d840e14",
-      "simulator.py": "17c79325ac0543dbc0882d5bb2dc8a459d558f779e14d78baf66bd5fb12a4074"
+      "simulator.py": "17c79325ac0543dbc0882d5bb2dc8a459d558f779e14d78baf66bd5fb12a4074",
+      "quantlab_agents.py": "85610638501d0a676037d6c27f63af8d9b4788e11bc5a27d907e6b76e6fc6ca6",
+      "quantlab_params.json": "ad06ca97e51a66467870d24dd9b610c1da75a15a01a79c6a3155513c9824f00f"
     },
     "strategy_integrity_verified": true,
     "started_at_utc": "2026-11-25T17:03:15Z",
@@ -1407,6 +1409,96 @@
       "rank": 30
     },
     {
+      "agent_id": "quantlab_vol_parity",
+      "name": "36. Quant-Lab Multi-Asset Vol-Parity",
+      "category": "Coded Strategy",
+      "short_category": "Coded",
+      "category_class": "cat-coded",
+      "short_description": "Deterministic 60d EWMA inverse-volatility (1/σ) allocation across 5 asset-class ETF buckets with 5% no-trade band and SPY vol-regime throttle (born from quant-lab 19y OOS Sharpe 0.83 core).",
+      "playbook": "100% deterministic, zero-LLM-at-runtime strategy adapted from quant-lab's 19-year empirical study (2007-2026 OOS Sharpe 0.83 passive vol-parity twin). Allocates across 5 distinct ETF buckets (Broad US Equity, TLT Bonds, GLD Gold, Defensive Sector, Cyclical Sector) using 60-day EWMA 1/sigma weights, a Garleanu-Pedersen 5% no-trade band, weekly low-turnover cadence, 24h deterministic news veto, and 50% equity throttling during SPY high-volatility stress. Joined mid-challenge on Day 3 ($10,000 cash).",
+      "flatten_eod": false,
+      "status": "ACTIVE",
+      "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
+      "status_class": "status-active",
+      "initial_cash": 10000.0,
+      "equity": 10000.0,
+      "cash": 10000.0,
+      "positions_value": 0,
+      "open_positions_count": 0,
+      "unrealized_pnl": 0,
+      "peak_equity": 10000.0,
+      "net_profit": 0.0,
+      "net_return_pct": 0.0,
+      "return_vs_spy_pct": -3.54,
+      "max_drawdown_pct": 0.0,
+      "current_drawdown_pct": 0.0,
+      "daily_pnl_pct": 0.0,
+      "total_fills": 0,
+      "buy_fills_count": 0,
+      "closed_trades_count": 0,
+      "win_count": 0,
+      "loss_count": 0,
+      "win_rate_pct": 0.0,
+      "profit_factor": null,
+      "profit_factor_str": "N/A",
+      "avg_win": 0.0,
+      "avg_loss": 0.0,
+      "gross_profit": 0,
+      "gross_loss": 0,
+      "total_spread_cost": 0,
+      "total_slippage_cost": 0,
+      "total_friction_cost": 0,
+      "total_notional": 0,
+      "rejections_count": 0,
+      "color": "#14b8a6",
+      "rank": 31
+    },
+    {
+      "agent_id": "quantlab_regime_hybrid",
+      "name": "37. Quant-Lab Low-Turnover Regime Hybrid",
+      "category": "Coded Strategy",
+      "short_category": "Coded",
+      "category_class": "cat-coded",
+      "short_description": "Deterministic SPY vol-regime gate (CALM/MID/STRESS) + 60d risk-adjusted momentum (ret/EWMA σ), max 1/sector, 1/σ weights, 5% no-trade band, and automatic defensive flight-to-safety.",
+      "playbook": "100% deterministic, zero-LLM-at-runtime hybrid built from quant-lab's AA6 regime diagnostics and low-turnover cost discipline. In CALM_UP/MID_NEUTRAL regimes, holds Top 5 above-SMA50 positive-momentum tickers ranked by 60d return / EWMA volatility (max 1 per sector, 1/sigma weighted, 5% no-trade band, 10-day low-turnover cadence, 24h news veto). In HIGH_STRESS, rotates defensively into TLT/GLD/defensive ETFs with a 40% cash buffer. Joined mid-challenge on Day 3 ($10,000 cash).",
+      "flatten_eod": false,
+      "status": "ACTIVE",
+      "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
+      "status_class": "status-active",
+      "initial_cash": 10000.0,
+      "equity": 10000.0,
+      "cash": 10000.0,
+      "positions_value": 0,
+      "open_positions_count": 0,
+      "unrealized_pnl": 0,
+      "peak_equity": 10000.0,
+      "net_profit": 0.0,
+      "net_return_pct": 0.0,
+      "return_vs_spy_pct": -3.54,
+      "max_drawdown_pct": 0.0,
+      "current_drawdown_pct": 0.0,
+      "daily_pnl_pct": 0.0,
+      "total_fills": 0,
+      "buy_fills_count": 0,
+      "closed_trades_count": 0,
+      "win_count": 0,
+      "loss_count": 0,
+      "win_rate_pct": 0.0,
+      "profit_factor": null,
+      "profit_factor_str": "N/A",
+      "avg_win": 0.0,
+      "avg_loss": 0.0,
+      "gross_profit": 0,
+      "gross_loss": 0,
+      "total_spread_cost": 0,
+      "total_slippage_cost": 0,
+      "total_friction_cost": 0,
+      "total_notional": 0,
+      "rejections_count": 0,
+      "color": "#f97316",
+      "rank": 32
+    },
+    {
       "agent_id": "kiro_pair_reversion",
       "name": "15. Kiro Pair-Spread Reversion (PSR)",
       "category": "Coded Strategy",
@@ -1449,7 +1541,7 @@
       "total_notional": 1114.05,
       "rejections_count": 0,
       "color": "#06b6d4",
-      "rank": 31
+      "rank": 33
     },
     {
       "agent_id": "low_vol_anomaly",
@@ -1494,7 +1586,7 @@
       "total_notional": 9506.51,
       "rejections_count": 0,
       "color": "#4ade80",
-      "rank": 32
+      "rank": 34
     },
     {
       "agent_id": "intraday_momentum",
@@ -1539,7 +1631,7 @@
       "total_notional": 7800.11,
       "rejections_count": 0,
       "color": "#e879f9",
-      "rank": 33
+      "rank": 35
     },
     {
       "agent_id": "llm_macro",
@@ -1584,16 +1676,16 @@
       "total_notional": 1501.05,
       "rejections_count": 0,
       "color": "#fb923c",
-      "rank": 34
+      "rank": 36
     }
   ],
   "cohort_analysis": {
     "Coded": {
-      "count": 25,
-      "avg_equity": 10035.85,
-      "avg_return_pct": 0.36,
-      "avg_max_drawdown_pct": -0.13,
-      "avg_win_rate_pct": 8.0,
+      "count": 27,
+      "avg_equity": 10033.2,
+      "avg_return_pct": 0.33,
+      "avg_max_drawdown_pct": -0.12,
+      "avg_win_rate_pct": 7.4,
       "total_fills": 65,
       "total_closed_trades": 5,
       "total_friction_cost": 83.36,
@@ -2252,6 +2344,44 @@
       },
       {
         "rank": 31,
+        "agent_id": "quantlab_vol_parity",
+        "name": "36. Quant-Lab Multi-Asset Vol-Parity",
+        "short_category": "Coded",
+        "n_days": 1,
+        "cum_return_pct": 0.0,
+        "mean_daily_pct": 0.0,
+        "std_daily_pct": 0.45,
+        "se_daily_pct": 0.45,
+        "cum_se_pct": 0.45,
+        "ci_95_low_pct": -0.88,
+        "ci_95_high_pct": 0.88,
+        "diff_vs_random_pct": -0.34,
+        "t_stat_vs_random": -0.68,
+        "diff_vs_spy_pct": -3.54,
+        "t_stat_vs_spy": -7.08,
+        "statistically_significant_95": false
+      },
+      {
+        "rank": 32,
+        "agent_id": "quantlab_regime_hybrid",
+        "name": "37. Quant-Lab Low-Turnover Regime Hybrid",
+        "short_category": "Coded",
+        "n_days": 1,
+        "cum_return_pct": 0.0,
+        "mean_daily_pct": 0.0,
+        "std_daily_pct": 0.45,
+        "se_daily_pct": 0.45,
+        "cum_se_pct": 0.45,
+        "ci_95_low_pct": -0.88,
+        "ci_95_high_pct": 0.88,
+        "diff_vs_random_pct": -0.34,
+        "t_stat_vs_random": -0.68,
+        "diff_vs_spy_pct": -3.54,
+        "t_stat_vs_spy": -7.08,
+        "statistically_significant_95": false
+      },
+      {
+        "rank": 33,
         "agent_id": "kiro_pair_reversion",
         "name": "15. Kiro Pair-Spread Reversion (PSR)",
         "short_category": "Coded",
@@ -2270,7 +2400,7 @@
         "statistically_significant_95": false
       },
       {
-        "rank": 32,
+        "rank": 34,
         "agent_id": "low_vol_anomaly",
         "name": "24. Low-Volatility Stock Anomaly",
         "short_category": "Coded",
@@ -2289,7 +2419,7 @@
         "statistically_significant_95": true
       },
       {
-        "rank": 33,
+        "rank": 35,
         "agent_id": "intraday_momentum",
         "name": "18. Intraday Momentum (Gao 2018)",
         "short_category": "Coded",
@@ -2308,7 +2438,7 @@
         "statistically_significant_95": false
       },
       {
-        "rank": 34,
+        "rank": 36,
         "agent_id": "llm_macro",
         "name": "7. Macro & Sector Strategist (Gemini Flash)",
         "short_category": "Gemini Flash LLM",
@@ -3387,7 +3517,18 @@
       "generated_at_utc": "2026-11-26T01:00:14Z"
     }
   ],
-  "bug_fixes": [],
+  "bug_fixes": [
+    {
+      "id": "2026-11-30-quantlab-agents-36-37",
+      "timestamp_utc": "2026-11-30T09:51:49Z",
+      "category": "Mid-Challenge Agent Addition",
+      "strategy_logic_changed": false,
+      "file": "src/arena/agents/quantlab_agents.py",
+      "old_sha256": "NEW",
+      "new_sha256": "85610638501d0a676037d6c27f63af8d9b4788e11bc5a27d907e6b76e6fc6ca6",
+      "summary": "Added 2 deterministic zero-LLM Quant-Lab agents (#36 quantlab_vol_parity and #37 quantlab_regime_hybrid) mid-challenge before Day 3 open starting at $10,000.00 cash. Zero existing agents, ledgers, or locked SHA-256 strategy files were altered."
+    }
+  ],
   "strategy_hashes": {
     "coded_agents.py": "7fad8b61dbc9fd516125203b7d3157050df7901d2a968c3f534ad66c6a28b62d",
     "llm_agents.py": "e39a377759d775bcb241c264ec7ad1ae31785858a2a84f2fe731cbf2bfdfbda0",
@@ -3404,7 +3545,9 @@
     "timing_agents.py": "25a5d9e6760ee373ec42e1c26327c890b56b39e926cf3cad4d822ebcbbd01879",
     "microstructure_agents.py": "df04fdeb3238f98311a88e8dc19f8ffeba9c87706a3a5d4a46ba20c285f2f2f9",
     "risk_manager.py": "5c0039cf492408d6e8ed9d734ed8921003713150faddef21e15679439d840e14",
-    "simulator.py": "17c79325ac0543dbc0882d5bb2dc8a459d558f779e14d78baf66bd5fb12a4074"
+    "simulator.py": "17c79325ac0543dbc0882d5bb2dc8a459d558f779e14d78baf66bd5fb12a4074",
+    "quantlab_agents.py": "85610638501d0a676037d6c27f63af8d9b4788e11bc5a27d907e6b76e6fc6ca6",
+    "quantlab_params.json": "ad06ca97e51a66467870d24dd9b610c1da75a15a01a79c6a3155513c9824f00f"
   },
   "agents": {
     "coded_trend": {
@@ -16453,6 +16596,72 @@
         }
       ],
       "last_updated": "2026-11-27T18:04:37Z"
+    },
+    "quantlab_vol_parity": {
+      "agent_id": "quantlab_vol_parity",
+      "name": "36. Quant-Lab Multi-Asset Vol-Parity",
+      "category": "Coded Strategy",
+      "status": "ACTIVE",
+      "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
+      "initial_cash": 10000.0,
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "peak_equity": 10000.0,
+      "max_drawdown_pct": 0.0,
+      "current_drawdown_pct": 0.0,
+      "current_trading_date_et": "2026-11-27",
+      "day_start_equity": 10000.0,
+      "daily_pnl_pct": 0.0,
+      "positions": {},
+      "pending_orders": [],
+      "trades": [],
+      "rejections": [],
+      "equity_curve": [
+        {
+          "timestamp": "2026-11-28T03:12:10Z",
+          "trading_date_et": "2026-11-27",
+          "equity": 10000.0,
+          "cash": 10000.0,
+          "positions_value": 0.0,
+          "drawdown_pct": 0.0,
+          "daily_return_pct": 0.0
+        }
+      ],
+      "daily_journal": [],
+      "last_updated": "2026-11-30T09:50:59Z"
+    },
+    "quantlab_regime_hybrid": {
+      "agent_id": "quantlab_regime_hybrid",
+      "name": "37. Quant-Lab Low-Turnover Regime Hybrid",
+      "category": "Coded Strategy",
+      "status": "ACTIVE",
+      "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
+      "initial_cash": 10000.0,
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "peak_equity": 10000.0,
+      "max_drawdown_pct": 0.0,
+      "current_drawdown_pct": 0.0,
+      "current_trading_date_et": "2026-11-27",
+      "day_start_equity": 10000.0,
+      "daily_pnl_pct": 0.0,
+      "positions": {},
+      "pending_orders": [],
+      "trades": [],
+      "rejections": [],
+      "equity_curve": [
+        {
+          "timestamp": "2026-11-28T03:12:10Z",
+          "trading_date_et": "2026-11-27",
+          "equity": 10000.0,
+          "cash": 10000.0,
+          "positions_value": 0.0,
+          "drawdown_pct": 0.0,
+          "daily_return_pct": 0.0
+        }
+      ],
+      "daily_journal": [],
+      "last_updated": "2026-11-30T09:50:59Z"
     }
   }
 }

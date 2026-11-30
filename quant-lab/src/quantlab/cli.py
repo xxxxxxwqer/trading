@@ -29,6 +29,11 @@ def main(argv=None):
     r.add_argument("--capital-krw", type=float, help="starting capital in KRW for annual tax table (default 50,000,000)")
     r.add_argument("--llm", action="store_true", help="add Korean commentary written by Claude")
     sub.add_parser("list", help="list available strategies")
+    m = sub.add_parser("monthly-report", help="generate deterministic monthly Korean weight/cost/KRW after-tax report")
+    m.add_argument("--config", default="configs/yahoo_daily_tsmom_15.json", help="JSON ResearchConfig file")
+    m.add_argument("--capital-krw", type=float, help="starting KRW capital for fee & tax simulation")
+    m.add_argument("--tax-account", choices=["us_direct", "kr_listed_etf"])
+    m.add_argument("--out-dir", default="reports/monthly", help="output directory for monthly markdown reports")
     a = p.parse_args(argv)
 
     if a.cmd == "list":
@@ -36,6 +41,18 @@ def main(argv=None):
         for k, cls in REGISTRY.items():
             s = cls()
             print(f"{k:24s} {s.reference}")
+        return
+
+    if a.cmd == "monthly-report":
+        from .agent.monthly_reporter import generate_monthly_report
+        cfg = ResearchConfig.from_json(a.config)
+        if a.capital_krw is not None:
+            cfg.capital_krw = a.capital_krw
+        if a.tax_account is not None:
+            cfg.tax_account = a.tax_account
+        warnings.simplefilter("ignore", category=FutureWarning)
+        paths = generate_monthly_report(cfg, out_dir=a.out_dir)
+        print(json.dumps({k: str(v) for k, v in paths.items()}, indent=2))
         return
 
     cfg = ResearchConfig.from_json(a.config) if a.config else ResearchConfig()

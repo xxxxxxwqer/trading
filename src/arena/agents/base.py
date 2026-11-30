@@ -78,6 +78,8 @@ def compute_strategy_hashes() -> Dict[str, str]:
         "factor_agents.py": agents_dir / "factor_agents.py",
         "timing_agents.py": agents_dir / "timing_agents.py",
         "microstructure_agents.py": agents_dir / "microstructure_agents.py",
+        "quantlab_agents.py": agents_dir / "quantlab_agents.py",
+        "quantlab_params.json": agents_dir / "quantlab_params.json",
         "risk_manager.py": arena_dir / "engine" / "risk_manager.py",
         "simulator.py": arena_dir / "engine" / "simulator.py",
     }

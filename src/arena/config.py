@@ -406,6 +406,33 @@ AGENT_SPECS: List[AgentSpec] = [
         short_description="Identifies stocks with D-1 daily BB width in the bottom 20% of their 60-day range and buys intraday 30m upper-band breakouts.",
         playbook="Daily D-1 Bollinger Band width compression filter (<=20th percentile of 60d); enters intraday upper BB breakouts with vol ratio >= 1.2x, ATR stop, +6% TP, 5-day max hold.",
     ),
+    # --- Quant-Lab Empirical Low-Turnover Agents (#36-#37; Joined Day 3, Zero LLM at Runtime) ---
+    AgentSpec(
+        agent_id="quantlab_vol_parity",
+        name="36. Quant-Lab Multi-Asset Vol-Parity",
+        category="Coded Strategy",
+        short_description="Deterministic 60d EWMA inverse-volatility (1/σ) allocation across 5 asset-class ETF buckets with 5% no-trade band and SPY vol-regime throttle (born from quant-lab 19y OOS Sharpe 0.83 core).",
+        playbook=(
+            "100% deterministic, zero-LLM-at-runtime strategy adapted from quant-lab's 19-year empirical study "
+            "(2007-2026 OOS Sharpe 0.83 passive vol-parity twin). Allocates across 5 distinct ETF buckets "
+            "(Broad US Equity, TLT Bonds, GLD Gold, Defensive Sector, Cyclical Sector) using 60-day EWMA 1/sigma "
+            "weights, a Garleanu-Pedersen 5% no-trade band, weekly low-turnover cadence, 24h deterministic news veto, "
+            "and 50% equity throttling during SPY high-volatility stress. Joined mid-challenge on Day 3 ($10,000 cash)."
+        ),
+    ),
+    AgentSpec(
+        agent_id="quantlab_regime_hybrid",
+        name="37. Quant-Lab Low-Turnover Regime Hybrid",
+        category="Coded Strategy",
+        short_description="Deterministic SPY vol-regime gate (CALM/MID/STRESS) + 60d risk-adjusted momentum (ret/EWMA σ), max 1/sector, 1/σ weights, 5% no-trade band, and automatic defensive flight-to-safety.",
+        playbook=(
+            "100% deterministic, zero-LLM-at-runtime hybrid built from quant-lab's AA6 regime diagnostics and "
+            "low-turnover cost discipline. In CALM_UP/MID_NEUTRAL regimes, holds Top 5 above-SMA50 positive-momentum "
+            "tickers ranked by 60d return / EWMA volatility (max 1 per sector, 1/sigma weighted, 5% no-trade band, "
+            "10-day low-turnover cadence, 24h news veto). In HIGH_STRESS, rotates defensively into TLT/GLD/defensive "
+            "ETFs with a 40% cash buffer. Joined mid-challenge on Day 3 ($10,000 cash)."
+        ),
+    ),
 ]
 
 AGENT_SPECS_BY_ID: Dict[str, AgentSpec] = {spec.agent_id: spec for spec in AGENT_SPECS}
