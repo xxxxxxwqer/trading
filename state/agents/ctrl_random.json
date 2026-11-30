@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1967.74,
-  "equity": 9997.29,
+  "cash": 3988.71,
+  "equity": 10007.37,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -0.74,
-  "current_drawdown_pct": -0.7,
+  "current_drawdown_pct": -0.6,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": -0.37,
+  "daily_pnl_pct": -0.27,
   "positions": {
-    "AMZN": {
-      "ticker": "AMZN",
-      "shares": 7.8778,
-      "avg_entry_price": 254.5481,
-      "current_price": 255.965,
-      "stop_loss": 248.66,
-      "take_profit": 265.79,
-      "opened_at": "2026-11-27T16:04:41Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (261fb1d4) rolled 0.533 to randomly buy AMZN at $254.37 with a 2.25% stop ($248.66) and 2R target ($265.79).",
-      "unrealized_pnl": 11.16,
-      "unrealized_pnl_pct": 0.56,
-      "market_value": 2016.44
-    },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 655.91,
+      "current_price": 657.13,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 26.25,
-      "unrealized_pnl_pct": 1.32,
-      "market_value": 2009.64
+      "unrealized_pnl": 29.99,
+      "unrealized_pnl_pct": 1.51,
+      "market_value": 2013.38
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 110.53,
+      "current_price": 110.805,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": 2.41,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 2008.55
+      "unrealized_pnl": 7.41,
+      "unrealized_pnl_pct": 0.37,
+      "market_value": 2013.55
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.339,
       "avg_entry_price": 273.5667,
-      "current_price": 271.825,
+      "current_price": 271.39,
       "stop_loss": 265.2,
       "take_profit": 289.35,
       "opened_at": "2026-11-30T16:03:03Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
-      "unrealized_pnl": -12.79,
-      "unrealized_pnl_pct": -0.64,
-      "market_value": 1994.92
+      "unrealized_pnl": -15.98,
+      "unrealized_pnl_pct": -0.8,
+      "market_value": 1991.73
     }
   },
   "pending_orders": [],
@@ -287,6 +274,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_c165ce29830b",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "AMZN",
+      "shares": 7.8778,
+      "decision_timestamp": "2026-11-30T17:04:16Z",
+      "fill_timestamp": "2026-11-30T17:04:23Z",
+      "reference_price": 256.72,
+      "fill_price": 256.5404,
+      "spread_cost_dollars": 0.4041,
+      "slippage_cost_dollars": 1.0107,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2020.97,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 15.69,
+      "realized_pnl_pct": 0.78,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (2edaac0b) rolled 0.093 (< 0.25) to randomly exit held position AMZN.",
       "confidence": 0.5
     }
   ],
@@ -671,13 +680,22 @@
       "daily_return_pct": -0.39
     },
     {
-      "timestamp": "2026-11-30T16:54:13Z",
+      "timestamp": "2026-11-30T16:59:16Z",
       "trading_date_et": "2026-11-30",
-      "equity": 9997.29,
+      "equity": 10011.84,
       "cash": 1967.74,
-      "positions_value": 8029.55,
-      "drawdown_pct": -0.7,
-      "daily_return_pct": -0.37
+      "positions_value": 8044.1,
+      "drawdown_pct": -0.56,
+      "daily_return_pct": -0.22
+    },
+    {
+      "timestamp": "2026-11-30T17:04:23Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10007.37,
+      "cash": 3988.71,
+      "positions_value": 6018.66,
+      "drawdown_pct": -0.6,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -716,19 +734,20 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 9997.29,
-      "daily_pnl": -36.72,
-      "daily_pnl_pct": -0.37,
-      "trades_count": 4,
+      "end_equity": 10007.37,
+      "daily_pnl": -26.64,
+      "daily_pnl_pct": -0.27,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $9,997.29 ($-36.72, -0.37%). Executed 4 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,007.37 ($-26.64, -0.27%). Executed 5 trade(s) \u2014 Buys: ORCL ($2,006), JNJ ($2,008); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32), AMZN (AGENT_SIGNAL, +$15.69).",
       "highlights": [
         "BUY 18.1720 ORCL @ $110.40 ($2006.14, stop $107.54) \u2014 Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
         "BUY 7.3390 JNJ @ $273.57 ($2007.71, stop $265.20) \u2014 Null-hypothesis random control: deterministic cycle seed (7e14de24) rolled 0.299 to randomly buy JNJ at $273.25 with a 2.95% stop ($265.20) and 2R target ($289.35).",
         "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)",
-        "SELL 3.9576 DIA @ $506.90 [AGENT_SIGNAL: +$0.32 (+0.02%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA."
+        "SELL 3.9576 DIA @ $506.90 [AGENT_SIGNAL: +$0.32 (+0.02%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA.",
+        "SELL 7.8778 AMZN @ $256.54 [AGENT_SIGNAL: +$15.69 (+0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2edaac0b) rolled 0.093 (< 0.25) to randomly exit held position AMZN."
       ]
     }
   ],
-  "last_updated": "2026-11-30T16:54:13Z"
+  "last_updated": "2026-11-30T17:04:23Z"
 }
