@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3975.46,
-  "equity": 10031.96,
+  "equity": 10039.45,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -0.36,
-  "current_drawdown_pct": -0.36,
+  "max_drawdown_pct": -0.39,
+  "current_drawdown_pct": -0.28,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": -0.02,
+  "daily_pnl_pct": 0.05,
   "positions": {
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.8778,
       "avg_entry_price": 254.5481,
-      "current_price": 257.67,
+      "current_price": 258.12,
       "stop_loss": 248.66,
       "take_profit": 265.79,
       "opened_at": "2026-11-27T16:04:41Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (261fb1d4) rolled 0.533 to randomly buy AMZN at $254.37 with a 2.25% stop ($248.66) and 2R target ($265.79).",
-      "unrealized_pnl": 24.59,
-      "unrealized_pnl_pct": 1.23,
-      "market_value": 2029.87
+      "unrealized_pnl": 28.14,
+      "unrealized_pnl_pct": 1.4,
+      "market_value": 2033.42
     },
     "DIA": {
       "ticker": "DIA",
       "shares": 3.9576,
       "avg_entry_price": 506.8246,
-      "current_price": 508.805,
+      "current_price": 509.15,
       "stop_loss": 497.91,
       "take_profit": 523.02,
       "opened_at": "2026-11-27T16:31:14Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a421e3c0) rolled 0.484 to randomly buy DIA at $506.28 with a 1.65% stop ($497.91) and 2R target ($523.02).",
-      "unrealized_pnl": 7.84,
-      "unrealized_pnl_pct": 0.39,
-      "market_value": 2013.65
+      "unrealized_pnl": 9.2,
+      "unrealized_pnl_pct": 0.46,
+      "market_value": 2015.01
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 657.0,
+      "current_price": 657.84,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 29.59,
-      "unrealized_pnl_pct": 1.49,
-      "market_value": 2012.98
+      "unrealized_pnl": 32.17,
+      "unrealized_pnl_pct": 1.62,
+      "market_value": 2015.56
     }
   },
   "pending_orders": [],
@@ -475,13 +475,22 @@
       "daily_return_pct": 0.04
     },
     {
-      "timestamp": "2026-11-30T14:41:02Z",
+      "timestamp": "2026-11-30T14:46:05Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10031.96,
+      "equity": 10028.55,
       "cash": 3975.46,
-      "positions_value": 6056.5,
-      "drawdown_pct": -0.36,
-      "daily_return_pct": -0.02
+      "positions_value": 6053.09,
+      "drawdown_pct": -0.39,
+      "daily_return_pct": -0.05
+    },
+    {
+      "timestamp": "2026-11-30T14:51:06Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10039.45,
+      "cash": 3975.46,
+      "positions_value": 6063.99,
+      "drawdown_pct": -0.28,
+      "daily_return_pct": 0.05
     }
   ],
   "daily_journal": [
@@ -520,16 +529,16 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 10031.96,
-      "daily_pnl": -2.05,
-      "daily_pnl_pct": -0.02,
+      "end_equity": 10039.45,
+      "daily_pnl": 5.44,
+      "daily_pnl_pct": 0.05,
       "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,031.96 ($-2.05, -0.02%). Executed 1 trade(s) \u2014 Buys: none; Sells: ADBE (STOP_LOSS, $-38.39).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,039.45 (+$5.44, +0.05%). Executed 1 trade(s) \u2014 Buys: none; Sells: ADBE (STOP_LOSS, $-38.39).",
       "highlights": [
         "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)"
       ]
     }
   ],
-  "last_updated": "2026-11-30T14:41:02Z"
+  "last_updated": "2026-11-30T14:51:06Z"
 }
