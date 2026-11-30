@@ -6,13 +6,13 @@
   "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
   "initial_cash": 10000.0,
   "cash": 3241.32,
-  "equity": 9983.69,
+  "equity": 9987.44,
   "peak_equity": 10000.0,
   "max_drawdown_pct": -0.36,
-  "current_drawdown_pct": -0.16,
+  "current_drawdown_pct": -0.13,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10000.0,
-  "daily_pnl_pct": -0.16,
+  "daily_pnl_pct": -0.13,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -31,14 +31,14 @@
       "ticker": "XLU",
       "shares": 44.6019,
       "avg_entry_price": 43.7506,
-      "current_price": 43.475,
+      "current_price": 43.52,
       "stop_loss": 41.6214,
       "take_profit": null,
       "opened_at": "2026-11-30T14:30:33Z",
       "entry_reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=19.5% (cur=0.0%), stop=-4.8%",
-      "unrealized_pnl": -12.29,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1939.07
+      "unrealized_pnl": -10.29,
+      "unrealized_pnl_pct": -0.53,
+      "market_value": 1941.07
     },
     "GLD": {
       "ticker": "GLD",
@@ -57,27 +57,27 @@
       "ticker": "DIA",
       "shares": 1.8559,
       "avg_entry_price": 508.4557,
-      "current_price": 508.86,
+      "current_price": 509.48,
       "stop_loss": 483.7112,
       "take_profit": null,
       "opened_at": "2026-11-30T14:30:33Z",
       "entry_reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=9.4% (cur=0.0%), stop=-4.8%",
-      "unrealized_pnl": 0.75,
-      "unrealized_pnl_pct": 0.08,
-      "market_value": 944.39
+      "unrealized_pnl": 1.9,
+      "unrealized_pnl_pct": 0.2,
+      "market_value": 945.54
     },
     "XLY": {
       "ticker": "XLY",
       "shares": 5.7557,
       "avg_entry_price": 119.964,
-      "current_price": 120.43,
+      "current_price": 120.535,
       "stop_loss": 114.1258,
       "take_profit": null,
       "opened_at": "2026-11-30T14:30:33Z",
       "entry_reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=6.9% (cur=0.0%), stop=-4.8%",
-      "unrealized_pnl": 2.68,
-      "unrealized_pnl_pct": 0.39,
-      "market_value": 693.16
+      "unrealized_pnl": 3.28,
+      "unrealized_pnl_pct": 0.48,
+      "market_value": 693.76
     }
   },
   "pending_orders": [],
@@ -412,13 +412,22 @@
       "daily_return_pct": -0.19
     },
     {
-      "timestamp": "2026-11-30T18:12:02Z",
+      "timestamp": "2026-11-30T18:17:06Z",
       "trading_date_et": "2026-11-30",
-      "equity": 9983.69,
+      "equity": 9984.72,
       "cash": 3241.32,
-      "positions_value": 6742.37,
-      "drawdown_pct": -0.16,
-      "daily_return_pct": -0.16
+      "positions_value": 6743.4,
+      "drawdown_pct": -0.15,
+      "daily_return_pct": -0.15
+    },
+    {
+      "timestamp": "2026-11-30T18:22:09Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 9987.44,
+      "cash": 3241.32,
+      "positions_value": 6746.12,
+      "drawdown_pct": -0.13,
+      "daily_return_pct": -0.13
     }
   ],
   "daily_journal": [
@@ -426,12 +435,12 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10000.0,
-      "end_equity": 9983.69,
-      "daily_pnl": -16.31,
-      "daily_pnl_pct": -0.16,
+      "end_equity": 9987.44,
+      "daily_pnl": -12.56,
+      "daily_pnl_pct": -0.13,
       "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $9,983.69 ($-16.31, -0.16%). Executed 5 trade(s) \u2014 Buys: TLT ($1,951), XLU ($1,951), GLD ($1,222), DIA ($944), XLY ($690); Sells: none.",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,000.00 to $9,987.44 ($-12.56, -0.13%). Executed 5 trade(s) \u2014 Buys: TLT ($1,951), XLU ($1,951), GLD ($1,222), DIA ($944), XLY ($690); Sells: none.",
       "highlights": [
         "BUY 23.9498 TLT @ $81.48 ($1951.36, stop $77.51) \u2014 ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=19.5% (cur=0.0%), stop=-4.8%",
         "BUY 44.6019 XLU @ $43.75 ($1951.36, stop $41.62) \u2014 ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=19.5% (cur=0.0%), stop=-4.8%",
@@ -441,5 +450,5 @@
       ]
     }
   ],
-  "last_updated": "2026-11-30T18:12:02Z"
+  "last_updated": "2026-11-30T18:22:09Z"
 }
