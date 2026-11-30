@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1969.32,
-  "equity": 10028.08,
+  "cash": 3975.45,
+  "equity": 9996.04,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -0.53,
-  "current_drawdown_pct": -0.39,
+  "max_drawdown_pct": -0.71,
+  "current_drawdown_pct": -0.71,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10034.01,
-  "daily_pnl_pct": -0.06,
+  "daily_pnl_pct": -0.38,
   "positions": {
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.8778,
       "avg_entry_price": 254.5481,
-      "current_price": 257.275,
+      "current_price": 257.6,
       "stop_loss": 248.66,
       "take_profit": 265.79,
       "opened_at": "2026-11-27T16:04:41Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (261fb1d4) rolled 0.533 to randomly buy AMZN at $254.37 with a 2.25% stop ($248.66) and 2R target ($265.79).",
-      "unrealized_pnl": 21.48,
-      "unrealized_pnl_pct": 1.07,
-      "market_value": 2026.76
-    },
-    "DIA": {
-      "ticker": "DIA",
-      "shares": 3.9576,
-      "avg_entry_price": 506.8246,
-      "current_price": 508.65,
-      "stop_loss": 497.91,
-      "take_profit": 523.02,
-      "opened_at": "2026-11-27T16:31:14Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a421e3c0) rolled 0.484 to randomly buy DIA at $506.28 with a 1.65% stop ($497.91) and 2R target ($523.02).",
-      "unrealized_pnl": 7.22,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 2013.03
+      "unrealized_pnl": 24.04,
+      "unrealized_pnl_pct": 1.2,
+      "market_value": 2029.32
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 656.31,
+      "current_price": 654.12,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 27.48,
-      "unrealized_pnl_pct": 1.39,
-      "market_value": 2010.87
+      "unrealized_pnl": 20.77,
+      "unrealized_pnl_pct": 1.05,
+      "market_value": 2004.16
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 110.505,
+      "current_price": 109.35,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": 1.96,
-      "unrealized_pnl_pct": 0.1,
-      "market_value": 2008.1
+      "unrealized_pnl": -19.03,
+      "unrealized_pnl_pct": -0.95,
+      "market_value": 1987.11
     }
   },
   "pending_orders": [],
@@ -243,6 +230,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_ec99f190400d",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "DIA",
+      "shares": 3.9576,
+      "decision_timestamp": "2026-11-30T15:32:11Z",
+      "fill_timestamp": "2026-11-30T15:32:18Z",
+      "reference_price": 507.26,
+      "fill_price": 506.9049,
+      "spread_cost_dollars": 0.4017,
+      "slippage_cost_dollars": 1.0036,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2006.13,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 0.32,
+      "realized_pnl_pct": 0.02,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA.",
       "confidence": 0.5
     }
   ],
@@ -546,13 +555,22 @@
       "daily_return_pct": -0.13
     },
     {
-      "timestamp": "2026-11-30T15:22:07Z",
+      "timestamp": "2026-11-30T15:27:10Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10028.08,
+      "equity": 9999.57,
       "cash": 1969.32,
-      "positions_value": 8058.76,
-      "drawdown_pct": -0.39,
-      "daily_return_pct": -0.06
+      "positions_value": 8030.25,
+      "drawdown_pct": -0.68,
+      "daily_return_pct": -0.34
+    },
+    {
+      "timestamp": "2026-11-30T15:32:18Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 9996.04,
+      "cash": 3975.45,
+      "positions_value": 6020.59,
+      "drawdown_pct": -0.71,
+      "daily_return_pct": -0.38
     }
   ],
   "daily_journal": [
@@ -591,17 +609,18 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10034.01,
-      "end_equity": 10028.08,
-      "daily_pnl": -5.93,
-      "daily_pnl_pct": -0.06,
-      "trades_count": 2,
+      "end_equity": 9996.04,
+      "daily_pnl": -37.97,
+      "daily_pnl_pct": -0.38,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $10,028.08 ($-5.93, -0.06%). Executed 2 trade(s) \u2014 Buys: ORCL ($2,006); Sells: ADBE (STOP_LOSS, $-38.39).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,034.01 to $9,996.04 ($-37.97, -0.38%). Executed 3 trade(s) \u2014 Buys: ORCL ($2,006); Sells: ADBE (STOP_LOSS, $-38.39), DIA (AGENT_SIGNAL, +$0.32).",
       "highlights": [
         "BUY 18.1720 ORCL @ $110.40 ($2006.14, stop $107.54) \u2014 Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-        "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)"
+        "SELL 8.5927 ADBE @ $228.45 [STOP_LOSS: $-38.39 (-1.92%)] \u2014 Stop-loss triggered at $228.61 (intrabar low $227.34 <= stop $228.61)",
+        "SELL 3.9576 DIA @ $506.90 [AGENT_SIGNAL: +$0.32 (+0.02%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65807688) rolled 0.111 (< 0.25) to randomly exit held position DIA."
       ]
     }
   ],
-  "last_updated": "2026-11-30T15:22:07Z"
+  "last_updated": "2026-11-30T15:32:18Z"
 }
