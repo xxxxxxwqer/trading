@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2031.84,
-  "equity": 10091.94,
+  "cash": 4056.86,
+  "equity": 10093.83,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -1.32,
-  "current_drawdown_pct": -0.86,
+  "current_drawdown_pct": -0.84,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10160.07,
-  "daily_pnl_pct": -0.67,
+  "daily_pnl_pct": -0.65,
   "positions": {
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 24.8505,
-      "avg_entry_price": 81.7872,
-      "current_price": 81.525,
-      "stop_loss": 80.26,
-      "take_profit": 83.77,
-      "opened_at": "2026-11-27T15:02:10Z",
-      "entry_reasoning": "Buying oversold dip in TLT: RSI(14) is 12.6 with price $81.73 near lower Bollinger Band ($81.76) while holding structural support above 94% of 30-SMA ($82.12). Stop at $80.26, mean-reversion target at $83.77.",
-      "unrealized_pnl": -6.51,
-      "unrealized_pnl_pct": -0.32,
-      "market_value": 2025.94
-    },
     "KO": {
       "ticker": "KO",
       "shares": 20.8899,
       "avg_entry_price": 97.3231,
-      "current_price": 96.54,
+      "current_price": 96.47,
       "stop_loss": 95.5,
       "take_profit": 99.69,
       "opened_at": "2026-11-27T15:33:41Z",
       "entry_reasoning": "Buying oversold dip in KO: RSI(14) is 34.4 with price $97.25 near lower Bollinger Band ($96.83) while holding structural support above 94% of 30-SMA ($97.90). Stop at $95.50, mean-reversion target at $99.69.",
-      "unrealized_pnl": -16.36,
-      "unrealized_pnl_pct": -0.8,
-      "market_value": 2016.71
+      "unrealized_pnl": -17.82,
+      "unrealized_pnl_pct": -0.88,
+      "market_value": 2015.25
     },
     "MCD": {
       "ticker": "MCD",
       "shares": 7.1984,
       "avg_entry_price": 282.0724,
-      "current_price": 279.3,
+      "current_price": 279.31,
       "stop_loss": 276.8,
       "take_profit": 288.92,
       "opened_at": "2026-11-27T16:31:14Z",
       "entry_reasoning": "Buying oversold dip in MCD: RSI(14) is 28.4 with price $281.88 near lower Bollinger Band ($279.56) while holding structural support above 94% of 30-SMA ($282.26). Stop at $276.80, mean-reversion target at $288.92.",
-      "unrealized_pnl": -19.96,
+      "unrealized_pnl": -19.88,
       "unrealized_pnl_pct": -0.98,
-      "market_value": 2010.51
+      "market_value": 2010.59
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.9261,
       "avg_entry_price": 290.233,
-      "current_price": 289.765,
+      "current_price": 290.37,
       "stop_loss": 284.81,
       "take_profit": 297.28,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Buying oversold dip in ABBV: RSI(14) is 23.0 with price $290.03 near lower Bollinger Band ($289.01) while holding structural support above 94% of 30-SMA ($295.88). Stop at $284.81, mean-reversion target at $297.28.",
-      "unrealized_pnl": -3.24,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 2006.94
+      "unrealized_pnl": 0.95,
+      "unrealized_pnl_pct": 0.05,
+      "market_value": 2011.13
     }
   },
   "pending_orders": [],
@@ -331,6 +318,28 @@
       "realized_pnl_pct": -0.08,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on PG mean-reversion bounce: price ($172.91) reached the 20-period Bollinger midline ($172.91).",
+      "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_d757c4d14bf9",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 24.8505,
+      "decision_timestamp": "2026-11-30T19:03:17Z",
+      "fill_timestamp": "2026-11-30T19:03:30Z",
+      "reference_price": 81.545,
+      "fill_price": 81.4879,
+      "spread_cost_dollars": 0.4051,
+      "slippage_cost_dollars": 1.0139,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2025.02,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -7.43,
+      "realized_pnl_pct": -0.37,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on TLT mean-reversion bounce: RSI(14) rebounded to 59.5 (>= 58) and price ($81.55) reached the 20-period Bollinger midline ($81.35).",
       "confidence": 0.84
     }
   ],
@@ -823,13 +832,22 @@
       "daily_return_pct": -0.71
     },
     {
-      "timestamp": "2026-11-30T18:53:12Z",
+      "timestamp": "2026-11-30T18:58:16Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10091.94,
+      "equity": 10091.72,
       "cash": 2031.84,
-      "positions_value": 8060.1,
+      "positions_value": 8059.88,
       "drawdown_pct": -0.86,
       "daily_return_pct": -0.67
+    },
+    {
+      "timestamp": "2026-11-30T19:03:30Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10093.83,
+      "cash": 4056.86,
+      "positions_value": 6036.97,
+      "drawdown_pct": -0.84,
+      "daily_return_pct": -0.65
     }
   ],
   "daily_journal": [
@@ -871,19 +889,20 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10160.07,
-      "end_equity": 10091.94,
-      "daily_pnl": -68.13,
-      "daily_pnl_pct": -0.67,
-      "trades_count": 4,
+      "end_equity": 10093.83,
+      "daily_pnl": -66.24,
+      "daily_pnl_pct": -0.65,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,160.07 to $10,091.94 ($-68.13, -0.67%). Executed 4 trade(s) \u2014 Buys: PG ($2,033), ABBV ($2,010); Sells: ABBV (STOP_LOSS, $-41.93), PG (AGENT_SIGNAL, $-1.61).",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,160.07 to $10,093.83 ($-66.24, -0.65%). Executed 5 trade(s) \u2014 Buys: PG ($2,033), ABBV ($2,010); Sells: ABBV (STOP_LOSS, $-41.93), PG (AGENT_SIGNAL, $-1.61), TLT (AGENT_SIGNAL, $-7.43).",
       "highlights": [
         "BUY 11.7586 PG @ $172.93 ($2033.43, stop $169.70) \u2014 Buying oversold dip in PG: RSI(14) is 31.9 with price $172.81 near lower Bollinger Band ($172.17) while holding structural support above 94% of 30-SMA ($173.06). Stop at $169.70, mean-reversion target at $177.13.",
         "BUY 6.9261 ABBV @ $290.23 ($2010.18, stop $284.81) \u2014 Buying oversold dip in ABBV: RSI(14) is 23.0 with price $290.03 near lower Bollinger Band ($289.01) while holding structural support above 94% of 30-SMA ($295.88). Stop at $284.81, mean-reversion target at $297.28.",
         "SELL 6.8679 ABBV @ $288.59 [STOP_LOSS: $-41.93 (-2.07%)] \u2014 Stop-loss triggered at $289.19 (intrabar low $289.00 <= stop $289.19)",
-        "SELL 11.7586 PG @ $172.79 [AGENT_SIGNAL: $-1.61 (-0.08%)] \u2014 Taking profit on PG mean-reversion bounce: price ($172.91) reached the 20-period Bollinger midline ($172.91)."
+        "SELL 11.7586 PG @ $172.79 [AGENT_SIGNAL: $-1.61 (-0.08%)] \u2014 Taking profit on PG mean-reversion bounce: price ($172.91) reached the 20-period Bollinger midline ($172.91).",
+        "SELL 24.8505 TLT @ $81.49 [AGENT_SIGNAL: $-7.43 (-0.37%)] \u2014 Taking profit on TLT mean-reversion bounce: RSI(14) rebounded to 59.5 (>= 58) and price ($81.55) reached the 20-period Bollinger midline ($81.35)."
       ]
     }
   ],
-  "last_updated": "2026-11-30T18:53:12Z"
+  "last_updated": "2026-11-30T19:03:30Z"
 }

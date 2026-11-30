@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5486.43,
-  "equity": 10075.49,
+  "cash": 3975.13,
+  "equity": 10065.24,
   "peak_equity": 10077.66,
   "max_drawdown_pct": -0.3,
-  "current_drawdown_pct": -0.02,
+  "current_drawdown_pct": -0.12,
   "current_trading_date_et": "2026-11-30",
   "day_start_equity": 10028.74,
-  "daily_pnl_pct": 0.47,
+  "daily_pnl_pct": 0.36,
   "positions": {
     "PLTR": {
       "ticker": "PLTR",
@@ -31,27 +31,40 @@
       "ticker": "AVGO",
       "shares": 4.6401,
       "avg_entry_price": 324.4269,
-      "current_price": 328.74,
+      "current_price": 328.21,
       "stop_loss": 312.0,
       "take_profit": 345.0,
       "opened_at": "2026-11-30T14:30:33Z",
       "entry_reasoning": "Broadcom was just added to Morgan Stanley's High-Conviction Buy List, supported by strong momentum (6.56% 5D) and high relative strength.",
-      "unrealized_pnl": 20.02,
-      "unrealized_pnl_pct": 1.33,
-      "market_value": 1525.39
+      "unrealized_pnl": 17.56,
+      "unrealized_pnl_pct": 1.17,
+      "market_value": 1522.93
     },
     "TSLA": {
       "ticker": "TSLA",
       "shares": 3.7002,
       "avg_entry_price": 407.315,
-      "current_price": 414.49,
+      "current_price": 412.67,
       "stop_loss": 395.0,
       "take_profit": 435.0,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "CLSA raised Tesla's price target to $520, providing a fresh positive catalyst that supports the stock's strong 1D (+2.33%) and 5D (+12.19%) momentum.",
-      "unrealized_pnl": 26.55,
-      "unrealized_pnl_pct": 1.76,
-      "market_value": 1533.7
+      "unrealized_pnl": 19.81,
+      "unrealized_pnl_pct": 1.31,
+      "market_value": 1526.96
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 10.0222,
+      "avg_entry_price": 150.7955,
+      "current_price": 150.69,
+      "stop_loss": 147.5,
+      "take_profit": 158.0,
+      "opened_at": "2026-11-30T19:03:30Z",
+      "entry_reasoning": "NVIDIA benefits from fresh positive catalyst news regarding a massive AI infrastructure buildout in Israel and expanded collaboration with Serve Robotics, confirming momentum in a strong market regime.",
+      "unrealized_pnl": -1.05,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1510.25
     }
   },
   "pending_orders": [],
@@ -120,6 +133,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "CLSA raised Tesla's price target to $520, providing a fresh positive catalyst that supports the stock's strong 1D (+2.33%) and 5D (+12.19%) momentum.",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_1b61accf380a",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 10.0222,
+      "decision_timestamp": "2026-11-30T19:03:17Z",
+      "fill_timestamp": "2026-11-30T19:03:30Z",
+      "reference_price": 150.69,
+      "fill_price": 150.7955,
+      "spread_cost_dollars": 0.3017,
+      "slippage_cost_dollars": 0.7557,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1511.3,
+      "stop_loss": 147.5,
+      "take_profit": 158.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "NVIDIA benefits from fresh positive catalyst news regarding a massive AI infrastructure buildout in Israel and expanded collaboration with Serve Robotics, confirming momentum in a strong market regime.",
       "confidence": 0.82
     }
   ],
@@ -612,13 +647,22 @@
       "daily_return_pct": 0.44
     },
     {
-      "timestamp": "2026-11-30T18:53:12Z",
+      "timestamp": "2026-11-30T18:58:16Z",
       "trading_date_et": "2026-11-30",
-      "equity": 10075.49,
+      "equity": 10068.34,
       "cash": 5486.43,
-      "positions_value": 4589.06,
-      "drawdown_pct": -0.02,
-      "daily_return_pct": 0.47
+      "positions_value": 4581.91,
+      "drawdown_pct": -0.09,
+      "daily_return_pct": 0.39
+    },
+    {
+      "timestamp": "2026-11-30T19:03:30Z",
+      "trading_date_et": "2026-11-30",
+      "equity": 10065.24,
+      "cash": 3975.13,
+      "positions_value": 6090.11,
+      "drawdown_pct": -0.12,
+      "daily_return_pct": 0.36
     }
   ],
   "daily_journal": [
@@ -652,17 +696,18 @@
       "trading_date_et": "2026-11-30",
       "trading_day_number": 3,
       "start_equity": 10028.74,
-      "end_equity": 10075.49,
-      "daily_pnl": 46.75,
-      "daily_pnl_pct": 0.47,
-      "trades_count": 2,
+      "end_equity": 10065.24,
+      "daily_pnl": 36.5,
+      "daily_pnl_pct": 0.36,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,028.74 to $10,075.49 (+$46.75, +0.47%). Executed 2 trade(s) \u2014 Buys: AVGO ($1,505), TSLA ($1,507); Sells: none.",
+      "summary_text": "Day 3 (2026-11-30): Equity moved from $10,028.74 to $10,065.24 (+$36.50, +0.36%). Executed 3 trade(s) \u2014 Buys: AVGO ($1,505), TSLA ($1,507), NVDA ($1,511); Sells: none.",
       "highlights": [
         "BUY 4.6401 AVGO @ $324.43 ($1505.37, stop $312.00) \u2014 Broadcom was just added to Morgan Stanley's High-Conviction Buy List, supported by strong momentum (6.56% 5D) and high relative strength.",
-        "BUY 3.7002 TSLA @ $407.31 ($1507.15, stop $395.00) \u2014 CLSA raised Tesla's price target to $520, providing a fresh positive catalyst that supports the stock's strong 1D (+2.33%) and 5D (+12.19%) momentum."
+        "BUY 3.7002 TSLA @ $407.31 ($1507.15, stop $395.00) \u2014 CLSA raised Tesla's price target to $520, providing a fresh positive catalyst that supports the stock's strong 1D (+2.33%) and 5D (+12.19%) momentum.",
+        "BUY 10.0222 NVDA @ $150.80 ($1511.30, stop $147.50) \u2014 NVIDIA benefits from fresh positive catalyst news regarding a massive AI infrastructure buildout in Israel and expanded collaboration with Serve Robotics, confirming momentum in a strong market regime."
       ]
     }
   ],
-  "last_updated": "2026-11-30T18:53:12Z"
+  "last_updated": "2026-11-30T19:03:30Z"
 }
