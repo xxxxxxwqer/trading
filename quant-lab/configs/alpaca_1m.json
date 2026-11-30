@@ -1,0 +1,13 @@
+{
+  "source": "alpaca",
+  "source_kwargs": {"feed": "iex"},
+  "symbols": ["SPY"],
+  "pair": ["XLE", "XOP"],
+  "start": "2019-01-02",
+  "end": "2026-10-30",
+  "interval": "1min",
+  "strategies": ["intraday_momentum", "noise_area", "pairs_kalman"],
+  "train_days": 250,
+  "test_days": 60,
+  "out_dir": "reports/alpaca_1m"
+}

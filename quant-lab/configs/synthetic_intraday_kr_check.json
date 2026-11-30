@@ -1,0 +1,30 @@
+{
+  "source": "synthetic",
+  "source_kwargs": {
+    "momentum_beta": 0.4,
+    "seed": 7
+  },
+  "symbols": [
+    "SPY"
+  ],
+  "pair": [
+    "PAIR_B",
+    "PAIR_A"
+  ],
+  "start": "2021-01-04",
+  "end": "2023-12-29",
+  "interval": "1min",
+  "strategies": [
+    "intraday_momentum",
+    "intraday_momentum_hmm",
+    "noise_area",
+    "orb",
+    "pairs_kalman"
+  ],
+  "train_days": 120,
+  "test_days": 40,
+  "primary_account": "kr_event",
+  "tax_account": "us_direct",
+  "capital_krw": 50000000,
+  "out_dir": "reports/synthetic_intraday_kr_check"
+}

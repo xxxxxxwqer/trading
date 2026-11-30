@@ -1,0 +1,11 @@
+{
+  "source": "synthetic",
+  "source_kwargs": {"momentum_beta": 0.0, "seed": 11},
+  "symbols": ["SPY"],
+  "start": "2021-01-04",
+  "end": "2023-12-29",
+  "strategies": ["intraday_momentum", "noise_area", "orb"],
+  "train_days": 120,
+  "test_days": 40,
+  "out_dir": "reports/synthetic_null"
+}

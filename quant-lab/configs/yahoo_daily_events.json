@@ -1,0 +1,19 @@
+{
+  "source": "yahoo",
+  "symbols": [
+    "SPY"
+  ],
+  "start": "2000-01-03",
+  "end": "2026-10-30",
+  "interval": "1day",
+  "strategies": [
+    "turn_of_month",
+    "fomc_drift"
+  ],
+  "train_days": 504,
+  "test_days": 126,
+  "primary_account": "kr_event",
+  "tax_account": "us_direct",
+  "capital_krw": 50000000,
+  "out_dir": "reports/yahoo_daily_events"
+}

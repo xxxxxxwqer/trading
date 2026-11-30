@@ -1,0 +1,24 @@
+{
+  "source": "synthetic",
+  "source_kwargs": {
+    "trend_strength": 0.0,
+    "seed": 13
+  },
+  "symbols": [
+    "EQ_US",
+    "EQ_INTL",
+    "BOND_7Y",
+    "BOND_20Y",
+    "GOLD",
+    "COMMOD"
+  ],
+  "start": "2000-01-03",
+  "end": "2025-12-31",
+  "interval": "1day",
+  "strategies": [
+    "tsmom"
+  ],
+  "train_days": 504,
+  "test_days": 126,
+  "out_dir": "reports/synthetic_daily_null"
+}
