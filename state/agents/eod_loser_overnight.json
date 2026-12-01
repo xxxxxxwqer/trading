@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9898.5,
-  "equity": 9898.5,
+  "cash": 6134.52,
+  "equity": 9895.87,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -1.27,
-  "current_drawdown_pct": -1.13,
+  "current_drawdown_pct": -1.15,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9955.03,
-  "daily_pnl_pct": -0.57,
-  "positions": {},
+  "daily_pnl_pct": -0.59,
+  "positions": {
+    "ISRG": {
+      "ticker": "ISRG",
+      "shares": 4.5237,
+      "avg_entry_price": 416.021,
+      "current_price": 415.73,
+      "stop_loss": 399.1008,
+      "take_profit": 432.3592,
+      "opened_at": "2026-12-01T20:31:07Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1880.64
+    },
+    "NKE": {
+      "ticker": "NKE",
+      "shares": 53.3006,
+      "avg_entry_price": 35.3097,
+      "current_price": 35.285,
+      "stop_loss": 33.8736,
+      "take_profit": 36.6964,
+      "opened_at": "2026-12-01T20:31:07Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1880.71
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -103,6 +130,50 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_da0511c6ef9c",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "ISRG",
+      "shares": 4.5237,
+      "decision_timestamp": "2026-12-01T20:31:03Z",
+      "fill_timestamp": "2026-12-01T20:31:07Z",
+      "reference_price": 415.73,
+      "fill_price": 416.021,
+      "spread_cost_dollars": 0.3759,
+      "slippage_cost_dollars": 0.9405,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1881.95,
+      "stop_loss": 399.1008,
+      "take_profit": 432.3592,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_17f309b51f22",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "NKE",
+      "shares": 53.3006,
+      "decision_timestamp": "2026-12-01T20:31:03Z",
+      "fill_timestamp": "2026-12-01T20:31:07Z",
+      "reference_price": 35.285,
+      "fill_price": 35.3097,
+      "spread_cost_dollars": 0.3784,
+      "slippage_cost_dollars": 0.9381,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1882.03,
+      "stop_loss": 33.8736,
+      "take_profit": 36.6964,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -1044,13 +1115,22 @@
       "daily_return_pct": -0.57
     },
     {
-      "timestamp": "2026-12-01T20:20:59Z",
+      "timestamp": "2026-12-01T20:26:03Z",
       "trading_date_et": "2026-12-01",
       "equity": 9898.5,
       "cash": 9898.5,
       "positions_value": 0,
       "drawdown_pct": -1.13,
       "daily_return_pct": -0.57
+    },
+    {
+      "timestamp": "2026-12-01T20:31:07Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9895.87,
+      "cash": 6134.52,
+      "positions_value": 3761.35,
+      "drawdown_pct": -1.15,
+      "daily_return_pct": -0.59
     }
   ],
   "daily_journal": [
@@ -1097,17 +1177,19 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9955.03,
-      "end_equity": 9898.5,
-      "daily_pnl": -56.53,
-      "daily_pnl_pct": -0.57,
-      "trades_count": 2,
+      "end_equity": 9895.87,
+      "daily_pnl": -59.16,
+      "daily_pnl_pct": -0.59,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,955.03 to $9,898.50 ($-56.53, -0.57%). Executed 2 trade(s) \u2014 Buys: none; Sells: NKE (AGENT_SIGNAL, $-42.37), QCOM (AGENT_SIGNAL, $-59.13).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,955.03 to $9,895.87 ($-59.16, -0.59%). Executed 4 trade(s) \u2014 Buys: ISRG ($1,882), NKE ($1,882); Sells: NKE (AGENT_SIGNAL, $-42.37), QCOM (AGENT_SIGNAL, $-59.13).",
       "highlights": [
+        "BUY 4.5237 ISRG @ $416.02 ($1881.95, stop $399.10) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+        "BUY 53.3006 NKE @ $35.31 ($1882.03, stop $33.87) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "SELL 52.2767 NKE @ $35.56 [AGENT_SIGNAL: $-42.37 (-2.23%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
         "SELL 10.9095 QCOM @ $168.86 [AGENT_SIGNAL: $-59.13 (-3.11%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
     }
   ],
-  "last_updated": "2026-12-01T20:20:59Z"
+  "last_updated": "2026-12-01T20:31:07Z"
 }
