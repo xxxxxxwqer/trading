@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5979.97,
-  "equity": 10016.54,
-  "peak_equity": 10016.54,
+  "cash": 3974.25,
+  "equity": 10015.66,
+  "peak_equity": 10021.64,
   "max_drawdown_pct": -0.33,
-  "current_drawdown_pct": 0.0,
+  "current_drawdown_pct": -0.06,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9980.91,
-  "daily_pnl_pct": 0.36,
+  "daily_pnl_pct": 0.35,
   "positions": {
     "MU": {
       "ticker": "MU",
       "shares": 2.7802,
       "avg_entry_price": 718.4927,
-      "current_price": 732.64,
+      "current_price": 732.9,
       "stop_loss": 706.84,
       "take_profit": 740.27,
       "opened_at": "2026-12-01T17:01:03Z",
       "entry_reasoning": "Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27.",
-      "unrealized_pnl": 39.34,
-      "unrealized_pnl_pct": 1.97,
-      "market_value": 2036.89
+      "unrealized_pnl": 40.06,
+      "unrealized_pnl_pct": 2.01,
+      "market_value": 2037.61
     },
     "HD": {
       "ticker": "HD",
       "shares": 5.5953,
       "avg_entry_price": 358.0489,
-      "current_price": 357.385,
+      "current_price": 357.35,
       "stop_loss": 353.97,
       "take_profit": 365.16,
       "opened_at": "2026-12-01T19:30:09Z",
       "entry_reasoning": "Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16.",
-      "unrealized_pnl": -3.71,
-      "unrealized_pnl_pct": -0.19,
-      "market_value": 1999.68
+      "unrealized_pnl": -3.91,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1999.48
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "shares": 2.9929,
+      "avg_entry_price": 670.1588,
+      "current_price": 669.69,
+      "stop_loss": 661.62,
+      "take_profit": 685.83,
+      "opened_at": "2026-12-01T20:00:41Z",
+      "entry_reasoning": "Buying QQQ on 30-min Opening Range Breakout: price $669.69 cleared ORH $661.62 (ORL $661.62) on 1.10x relative volume. Stop placed at opening range midpoint ($661.62) with 2R intraday target at $685.83.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2004.32
     }
   },
   "pending_orders": [],
@@ -174,6 +187,28 @@
       "exit_reason": "",
       "reasoning": "Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16.",
       "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_5f873ba416ec",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "QQQ",
+      "shares": 2.9929,
+      "decision_timestamp": "2026-12-01T20:00:36Z",
+      "fill_timestamp": "2026-12-01T20:00:41Z",
+      "reference_price": 669.69,
+      "fill_price": 670.1588,
+      "spread_cost_dollars": 0.4007,
+      "slippage_cost_dollars": 1.0023,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2005.72,
+      "stop_loss": 661.62,
+      "take_profit": 685.83,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying QQQ on 30-min Opening Range Breakout: price $669.69 cleared ORH $661.62 (ORL $661.62) on 1.10x relative volume. Stop placed at opening range midpoint ($661.62) with 2R intraday target at $685.83.",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -1088,13 +1123,22 @@
       "daily_return_pct": 0.32
     },
     {
-      "timestamp": "2026-12-01T19:50:32Z",
+      "timestamp": "2026-12-01T19:55:36Z",
       "trading_date_et": "2026-12-01",
-      "equity": 10016.54,
+      "equity": 10021.64,
       "cash": 5979.97,
-      "positions_value": 4036.57,
+      "positions_value": 4041.67,
       "drawdown_pct": 0.0,
-      "daily_return_pct": 0.36
+      "daily_return_pct": 0.41
+    },
+    {
+      "timestamp": "2026-12-01T20:00:41Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10015.66,
+      "cash": 3974.25,
+      "positions_value": 6041.41,
+      "drawdown_pct": -0.06,
+      "daily_return_pct": 0.35
     }
   ],
   "daily_journal": [
@@ -1144,17 +1188,18 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9980.91,
-      "end_equity": 10016.54,
-      "daily_pnl": 35.63,
-      "daily_pnl_pct": 0.36,
-      "trades_count": 2,
+      "end_equity": 10015.66,
+      "daily_pnl": 34.75,
+      "daily_pnl_pct": 0.35,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,980.91 to $10,016.54 (+$35.63, +0.36%). Executed 2 trade(s) \u2014 Buys: MU ($1,998), HD ($2,003); Sells: none.",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,980.91 to $10,015.66 (+$34.75, +0.35%). Executed 3 trade(s) \u2014 Buys: MU ($1,998), HD ($2,003), QQQ ($2,006); Sells: none.",
       "highlights": [
         "BUY 2.7802 MU @ $718.49 ($1997.55, stop $706.84) \u2014 Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27.",
-        "BUY 5.5953 HD @ $358.05 ($2003.39, stop $353.97) \u2014 Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16."
+        "BUY 5.5953 HD @ $358.05 ($2003.39, stop $353.97) \u2014 Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16.",
+        "BUY 2.9929 QQQ @ $670.16 ($2005.72, stop $661.62) \u2014 Buying QQQ on 30-min Opening Range Breakout: price $669.69 cleared ORH $661.62 (ORL $661.62) on 1.10x relative volume. Stop placed at opening range midpoint ($661.62) with 2R intraday target at $685.83."
       ]
     }
   ],
-  "last_updated": "2026-12-01T19:50:32Z"
+  "last_updated": "2026-12-01T20:00:41Z"
 }
