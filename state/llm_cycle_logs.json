@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-11-25T17:03:15Z",
-    "trading_date_et": "2026-11-25",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Current market regime is strongly risk-off with SPY and QQQ in sharp pullbacks and oversold conditions, failing to meet the CMT requirement of stable uptrend structure and clear 2:1 reward-to-risk setups for long-only positions."
-  },
-  {
-    "timestamp_utc": "2026-11-25T17:03:15Z",
-    "trading_date_et": "2026-11-25",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market is in a sharp risk-off pullback with SPY down -2.04% and weak volume confirmation on available headlines, so staying in cash is the prudent catalyst-trader approach until clearer momentum emerges."
-  },
-  {
-    "timestamp_utc": "2026-11-25T17:03:15Z",
-    "trading_date_et": "2026-11-25",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-11-25T17:03:15Z",
-    "trading_date_et": "2026-11-25",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-11-27T14:30:30Z",
     "trading_date_et": "2026-11-27",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As a cautious, risk-first trader with capital preservation as priority #1, I maintain 100% cash while waiting for an A+ pullback setup with low volatility and clear support, as current leading stocks show elevated RSI levels."
+  },
+  {
+    "timestamp_utc": "2026-12-01T19:04:31Z",
+    "trading_date_et": "2026-12-01",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current holdings and market universe show many extended vertical moves and overbought RSI conditions without a confirmed 2:1 risk-reward entry at key support levels, so remaining patient with current AVGO position."
+  },
+  {
+    "timestamp_utc": "2026-12-01T19:04:31Z",
+    "trading_date_et": "2026-12-01",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "AMD",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "AMD secured a major catalyst with Waymo selecting its chips to power their autonomous ride-hailing fleet, supported by strong 1D momentum (+8.09%) and high relative strength."
+  },
+  {
+    "timestamp_utc": "2026-12-01T19:04:31Z",
+    "trading_date_et": "2026-12-01",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The portfolio is at maximum capacity with 5 open positions performing well in a strong RISK-ON regime, so holding existing positions is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-01T19:04:31Z",
+    "trading_date_et": "2026-12-01",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "As an ultra-cautious, risk-first trader, current market conditions show many leading stocks with extended short-term momentum and high RSI levels (e.g. AMD, AVGO), failing to meet our strict low-volatility and pullback entry criteria with a solid 2.5:1 reward-to-risk ratio. Preserving capital in cas"
   }
 ]
