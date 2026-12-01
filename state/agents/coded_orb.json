@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7983.36,
-  "equity": 10008.85,
-  "peak_equity": 10008.93,
+  "cash": 5979.97,
+  "equity": 10010.07,
+  "peak_equity": 10010.07,
   "max_drawdown_pct": -0.33,
-  "current_drawdown_pct": -0.0,
+  "current_drawdown_pct": 0.0,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9980.91,
-  "daily_pnl_pct": 0.28,
+  "daily_pnl_pct": 0.29,
   "positions": {
     "MU": {
       "ticker": "MU",
       "shares": 2.7802,
       "avg_entry_price": 718.4927,
-      "current_price": 728.54,
+      "current_price": 729.68,
       "stop_loss": 706.84,
       "take_profit": 740.27,
       "opened_at": "2026-12-01T17:01:03Z",
       "entry_reasoning": "Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27.",
-      "unrealized_pnl": 27.94,
-      "unrealized_pnl_pct": 1.4,
-      "market_value": 2025.49
+      "unrealized_pnl": 31.11,
+      "unrealized_pnl_pct": 1.56,
+      "market_value": 2028.66
+    },
+    "HD": {
+      "ticker": "HD",
+      "shares": 5.5953,
+      "avg_entry_price": 358.0489,
+      "current_price": 357.7,
+      "stop_loss": 353.97,
+      "take_profit": 365.16,
+      "opened_at": "2026-12-01T19:30:09Z",
+      "entry_reasoning": "Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16.",
+      "unrealized_pnl": -1.95,
+      "unrealized_pnl_pct": -0.1,
+      "market_value": 2001.44
     }
   },
   "pending_orders": [],
@@ -138,6 +151,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27.",
+      "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_de2919540016",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "HD",
+      "shares": 5.5953,
+      "decision_timestamp": "2026-12-01T19:30:05Z",
+      "fill_timestamp": "2026-12-01T19:30:09Z",
+      "reference_price": 357.755,
+      "fill_price": 358.0489,
+      "spread_cost_dollars": 0.6435,
+      "slippage_cost_dollars": 1.001,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2003.39,
+      "stop_loss": 353.97,
+      "take_profit": 365.16,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16.",
       "confidence": 0.77
     }
   ],
@@ -1033,6 +1068,15 @@
       "positions_value": 2025.49,
       "drawdown_pct": -0.0,
       "daily_return_pct": 0.28
+    },
+    {
+      "timestamp": "2026-12-01T19:30:09Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10010.07,
+      "cash": 5979.97,
+      "positions_value": 4030.1,
+      "drawdown_pct": 0.0,
+      "daily_return_pct": 0.29
     }
   ],
   "daily_journal": [
@@ -1082,16 +1126,17 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9980.91,
-      "end_equity": 10008.85,
-      "daily_pnl": 27.94,
-      "daily_pnl_pct": 0.28,
-      "trades_count": 1,
+      "end_equity": 10010.07,
+      "daily_pnl": 29.16,
+      "daily_pnl_pct": 0.29,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,980.91 to $10,008.85 (+$27.94, +0.28%). Executed 1 trade(s) \u2014 Buys: MU ($1,998); Sells: none.",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,980.91 to $10,010.07 (+$29.16, +0.29%). Executed 2 trade(s) \u2014 Buys: MU ($1,998), HD ($2,003); Sells: none.",
       "highlights": [
-        "BUY 2.7802 MU @ $718.49 ($1997.55, stop $706.84) \u2014 Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27."
+        "BUY 2.7802 MU @ $718.49 ($1997.55, stop $706.84) \u2014 Buying MU on 30-min Opening Range Breakout: price $717.99 cleared ORH $709.76 (ORL $703.91) on 1.25x relative volume. Stop placed at opening range midpoint ($706.84) with 2R intraday target at $740.27.",
+        "BUY 5.5953 HD @ $358.05 ($2003.39, stop $353.97) \u2014 Buying HD on 30-min Opening Range Breakout: price $357.70 cleared ORH $356.06 (ORL $351.88) on 1.30x relative volume. Stop placed at opening range midpoint ($353.97) with 2R intraday target at $365.16."
       ]
     }
   ],
-  "last_updated": "2026-12-01T19:25:01Z"
+  "last_updated": "2026-12-01T19:30:09Z"
 }
