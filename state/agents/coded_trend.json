@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3971.59,
-  "equity": 9990.58,
+  "equity": 10003.56,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -0.7,
-  "current_drawdown_pct": -0.45,
+  "current_drawdown_pct": -0.32,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9988.44,
-  "daily_pnl_pct": 0.02,
+  "daily_pnl_pct": 0.15,
   "positions": {
     "SPY": {
       "ticker": "SPY",
       "shares": 2.725,
       "avg_entry_price": 733.9635,
-      "current_price": 738.92,
+      "current_price": 739.04,
       "stop_loss": 722.45,
       "take_profit": 755.45,
       "opened_at": "2026-11-30T20:30:37Z",
       "entry_reasoning": "Buying SPY on momentum breakout: price $733.45 is at/near 20-bar high ($735.25) with 10-SMA ($732.82) > 30-SMA ($727.33), RSI(14) at 68.6, and volume ratio 1.84x. Stop set at $722.45 and target at $755.45.",
-      "unrealized_pnl": 13.51,
-      "unrealized_pnl_pct": 0.68,
-      "market_value": 2013.56
+      "unrealized_pnl": 13.83,
+      "unrealized_pnl_pct": 0.69,
+      "market_value": 2013.88
     },
     "INTC": {
       "ticker": "INTC",
       "shares": 32.1578,
       "avg_entry_price": 62.1935,
-      "current_price": 62.4,
+      "current_price": 62.61,
       "stop_loss": 60.69,
       "take_profit": 64.59,
       "opened_at": "2026-12-01T17:01:03Z",
       "entry_reasoning": "Buying INTC on momentum breakout: price $62.11 is at/near 20-bar high ($61.97) with 10-SMA ($60.48) > 30-SMA ($58.91), RSI(14) at 73.9, and volume ratio 1.16x. Stop set at $60.69 and target at $64.59.",
-      "unrealized_pnl": 6.64,
-      "unrealized_pnl_pct": 0.33,
-      "market_value": 2006.65
+      "unrealized_pnl": 13.39,
+      "unrealized_pnl_pct": 0.67,
+      "market_value": 2013.4
     },
     "PLTR": {
       "ticker": "PLTR",
       "shares": 11.0451,
       "avg_entry_price": 181.1505,
-      "current_price": 180.965,
+      "current_price": 181.5,
       "stop_loss": 176.94,
       "take_profit": 188.0,
       "opened_at": "2026-12-01T19:30:09Z",
       "entry_reasoning": "Buying PLTR on momentum breakout: price $180.97 is at/near 20-bar high ($180.75) with 10-SMA ($179.46) > 30-SMA ($173.99), RSI(14) at 74.2, and volume ratio 1.52x. Stop set at $176.94 and target at $188.00.",
-      "unrealized_pnl": -2.05,
-      "unrealized_pnl_pct": -0.1,
-      "market_value": 1998.78
+      "unrealized_pnl": 3.86,
+      "unrealized_pnl_pct": 0.19,
+      "market_value": 2004.69
     }
   },
   "pending_orders": [],
@@ -1193,13 +1193,22 @@
       "daily_return_pct": 0.06
     },
     {
-      "timestamp": "2026-12-01T19:30:09Z",
+      "timestamp": "2026-12-01T19:35:25Z",
       "trading_date_et": "2026-12-01",
-      "equity": 9990.58,
+      "equity": 9998.92,
       "cash": 3971.59,
-      "positions_value": 6018.99,
-      "drawdown_pct": -0.45,
-      "daily_return_pct": 0.02
+      "positions_value": 6027.33,
+      "drawdown_pct": -0.37,
+      "daily_return_pct": 0.1
+    },
+    {
+      "timestamp": "2026-12-01T19:40:27Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10003.56,
+      "cash": 3971.59,
+      "positions_value": 6031.97,
+      "drawdown_pct": -0.32,
+      "daily_return_pct": 0.15
     }
   ],
   "daily_journal": [
@@ -1252,12 +1261,12 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9988.44,
-      "end_equity": 9990.58,
-      "daily_pnl": 2.14,
-      "daily_pnl_pct": 0.02,
+      "end_equity": 10003.56,
+      "daily_pnl": 15.12,
+      "daily_pnl_pct": 0.15,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,988.44 to $9,990.58 (+$2.14, +0.02%). Executed 4 trade(s) \u2014 Buys: UNH ($1,999), INTC ($2,000), PLTR ($2,001); Sells: UNH (AGENT_SIGNAL, $-20.96).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,988.44 to $10,003.56 (+$15.12, +0.15%). Executed 4 trade(s) \u2014 Buys: UNH ($1,999), INTC ($2,000), PLTR ($2,001); Sells: UNH (AGENT_SIGNAL, $-20.96).",
       "highlights": [
         "BUY 5.6271 UNH @ $355.26 ($1999.08, stop $349.68) \u2014 Buying UNH on momentum breakout: price $355.01 is at/near 20-bar high ($354.83) with 10-SMA ($352.57) > 30-SMA ($350.25), RSI(14) at 61.8, and volume ratio 4.86x. Stop set at $349.68 and target at $365.66.",
         "BUY 32.1578 INTC @ $62.19 ($2000.01, stop $60.69) \u2014 Buying INTC on momentum breakout: price $62.11 is at/near 20-bar high ($61.97) with 10-SMA ($60.48) > 30-SMA ($58.91), RSI(14) at 73.9, and volume ratio 1.16x. Stop set at $60.69 and target at $64.59.",
@@ -1266,5 +1275,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-01T19:30:09Z"
+  "last_updated": "2026-12-01T19:40:27Z"
 }
