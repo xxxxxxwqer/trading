@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 6072.92,
-  "equity": 10029.41,
+  "equity": 10032.0,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -0.38,
+  "current_drawdown_pct": -0.35,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9991.11,
-  "daily_pnl_pct": 0.38,
+  "daily_pnl_pct": 0.41,
   "positions": {
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 109.145,
+      "current_price": 109.15,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": -22.76,
+      "unrealized_pnl": -22.67,
       "unrealized_pnl_pct": -1.13,
-      "market_value": 1983.38
+      "market_value": 1983.47
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 45.4739,
       "avg_entry_price": 44.0608,
-      "current_price": 43.39,
+      "current_price": 43.445,
       "stop_loss": 42.84,
       "take_profit": 46.41,
       "opened_at": "2026-11-30T20:30:37Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (595aabb1) rolled 0.581 to randomly buy XLRE at $44.03 with a 2.71% stop ($42.84) and 2R target ($46.41).",
-      "unrealized_pnl": -30.51,
-      "unrealized_pnl_pct": -1.52,
-      "market_value": 1973.11
+      "unrealized_pnl": -28.01,
+      "unrealized_pnl_pct": -1.4,
+      "market_value": 1975.61
     }
   },
   "pending_orders": [],
@@ -1460,13 +1460,22 @@
       "daily_return_pct": 0.38
     },
     {
-      "timestamp": "2026-12-01T20:10:55Z",
+      "timestamp": "2026-12-01T20:15:58Z",
       "trading_date_et": "2026-12-01",
-      "equity": 10029.41,
+      "equity": 10033.14,
       "cash": 6072.92,
-      "positions_value": 3956.49,
-      "drawdown_pct": -0.38,
-      "daily_return_pct": 0.38
+      "positions_value": 3960.22,
+      "drawdown_pct": -0.34,
+      "daily_return_pct": 0.42
+    },
+    {
+      "timestamp": "2026-12-01T20:20:59Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10032.0,
+      "cash": 6072.92,
+      "positions_value": 3959.08,
+      "drawdown_pct": -0.35,
+      "daily_return_pct": 0.41
     }
   ],
   "daily_journal": [
@@ -1527,12 +1536,12 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9991.11,
-      "end_equity": 10029.41,
-      "daily_pnl": 38.3,
-      "daily_pnl_pct": 0.38,
+      "end_equity": 10032.0,
+      "daily_pnl": 40.89,
+      "daily_pnl_pct": 0.41,
       "trades_count": 5,
       "rejections_count": 5,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,991.11 to $10,029.41 (+$38.30, +0.38%). Executed 5 trade(s) \u2014 Buys: NVDA ($2,008); Sells: QQQ (AGENT_SIGNAL, +$59.32), XLK (AGENT_SIGNAL, +$29.32), NVDA (AGENT_SIGNAL, $-2.30), XLU (AGENT_SIGNAL, +$14.49). Risk Manager blocked 5 order(s) (GS: Max open positions (5) reached; ADBE: Max open positions (5) reached).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,991.11 to $10,032.00 (+$40.89, +0.41%). Executed 5 trade(s) \u2014 Buys: NVDA ($2,008); Sells: QQQ (AGENT_SIGNAL, +$59.32), XLK (AGENT_SIGNAL, +$29.32), NVDA (AGENT_SIGNAL, $-2.30), XLU (AGENT_SIGNAL, +$14.49). Risk Manager blocked 5 order(s) (GS: Max open positions (5) reached; ADBE: Max open positions (5) reached).",
       "highlights": [
         "BUY 12.7891 NVDA @ $157.00 ($2007.95, stop $154.24) \u2014 Null-hypothesis random control: deterministic cycle seed (77d82aec) rolled 0.538 to randomly buy NVDA at $156.90 with a 1.69% stop ($154.24) and 2R target ($162.21).",
         "SELL 3.0639 QQQ @ $666.70 [AGENT_SIGNAL: +$59.32 (+2.99%)] \u2014 Null-hypothesis random control: deterministic cycle seed (9ab97a64) rolled 0.059 (< 0.25) to randomly exit held position QQQ.",
@@ -1547,5 +1556,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-01T20:10:55Z"
+  "last_updated": "2026-12-01T20:20:59Z"
 }
