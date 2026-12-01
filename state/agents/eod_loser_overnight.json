@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 6134.52,
-  "equity": 9902.49,
+  "equity": 9899.32,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -1.27,
-  "current_drawdown_pct": -1.09,
+  "current_drawdown_pct": -1.12,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9955.03,
-  "daily_pnl_pct": -0.53,
+  "daily_pnl_pct": -0.56,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.5237,
       "avg_entry_price": 416.021,
-      "current_price": 417.31,
+      "current_price": 416.14,
       "stop_loss": 399.1008,
       "take_profit": 432.3592,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 5.84,
-      "unrealized_pnl_pct": 0.31,
-      "market_value": 1887.79
+      "unrealized_pnl": 0.54,
+      "unrealized_pnl_pct": 0.03,
+      "market_value": 1882.49
     },
     "NKE": {
       "ticker": "NKE",
       "shares": 53.3006,
       "avg_entry_price": 35.3097,
-      "current_price": 35.275,
+      "current_price": 35.315,
       "stop_loss": 33.8736,
       "take_profit": 36.6964,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -1.85,
-      "unrealized_pnl_pct": -0.1,
-      "market_value": 1880.18
+      "unrealized_pnl": 0.28,
+      "unrealized_pnl_pct": 0.02,
+      "market_value": 1882.31
     }
   },
   "pending_orders": [],
@@ -1140,6 +1140,15 @@
       "positions_value": 3767.97,
       "drawdown_pct": -1.09,
       "daily_return_pct": -0.53
+    },
+    {
+      "timestamp": "2026-12-01T20:56:42Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9899.32,
+      "cash": 6134.52,
+      "positions_value": 3764.8,
+      "drawdown_pct": -1.12,
+      "daily_return_pct": -0.56
     }
   ],
   "daily_journal": [
@@ -1186,12 +1195,12 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9955.03,
-      "end_equity": 9902.49,
-      "daily_pnl": -52.54,
-      "daily_pnl_pct": -0.53,
+      "end_equity": 9899.32,
+      "daily_pnl": -55.71,
+      "daily_pnl_pct": -0.56,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,955.03 to $9,902.49 ($-52.54, -0.53%). Executed 4 trade(s) \u2014 Buys: ISRG ($1,882), NKE ($1,882); Sells: NKE (AGENT_SIGNAL, $-42.37), QCOM (AGENT_SIGNAL, $-59.13).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,955.03 to $9,899.32 ($-55.71, -0.56%). Executed 4 trade(s) \u2014 Buys: ISRG ($1,882), NKE ($1,882); Sells: NKE (AGENT_SIGNAL, $-42.37), QCOM (AGENT_SIGNAL, $-59.13).",
       "highlights": [
         "BUY 4.5237 ISRG @ $416.02 ($1881.95, stop $399.10) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "BUY 53.3006 NKE @ $35.31 ($1882.03, stop $33.87) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
@@ -1200,5 +1209,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-01T20:46:38Z"
+  "last_updated": "2026-12-01T20:56:42Z"
 }

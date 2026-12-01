@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 6117.85,
-  "equity": 10034.84,
+  "equity": 10028.71,
   "peak_equity": 10036.57,
   "max_drawdown_pct": -0.19,
-  "current_drawdown_pct": -0.02,
+  "current_drawdown_pct": -0.08,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 10017.68,
-  "daily_pnl_pct": 0.17,
+  "daily_pnl_pct": 0.11,
   "positions": {
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.92,
       "avg_entry_price": 670.5191,
-      "current_price": 670.81,
+      "current_price": 669.615,
       "stop_loss": 649.9485,
       "take_profit": null,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
-      "unrealized_pnl": 0.85,
-      "unrealized_pnl_pct": 0.04,
-      "market_value": 1958.77
+      "unrealized_pnl": -2.64,
+      "unrealized_pnl_pct": -0.13,
+      "market_value": 1955.28
     },
     "SPY": {
       "ticker": "SPY",
       "shares": 2.6469,
       "avg_entry_price": 739.6674,
-      "current_price": 739.815,
+      "current_price": 738.82,
       "stop_loss": 716.9755,
       "take_profit": null,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
-      "unrealized_pnl": 0.39,
-      "unrealized_pnl_pct": 0.02,
-      "market_value": 1958.22
+      "unrealized_pnl": -2.25,
+      "unrealized_pnl_pct": -0.11,
+      "market_value": 1955.58
     }
   },
   "pending_orders": [],
@@ -1228,6 +1228,15 @@
       "positions_value": 3916.99,
       "drawdown_pct": -0.02,
       "daily_return_pct": 0.17
+    },
+    {
+      "timestamp": "2026-12-01T20:56:42Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10028.71,
+      "cash": 6117.85,
+      "positions_value": 3910.86,
+      "drawdown_pct": -0.08,
+      "daily_return_pct": 0.11
     }
   ],
   "daily_journal": [
@@ -1279,12 +1288,12 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 10017.68,
-      "end_equity": 10034.84,
-      "daily_pnl": 17.16,
-      "daily_pnl_pct": 0.17,
+      "end_equity": 10028.71,
+      "daily_pnl": 11.03,
+      "daily_pnl_pct": 0.11,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,017.68 to $10,034.84 (+$17.16, +0.17%). Executed 4 trade(s) \u2014 Buys: QQQ ($1,958), SPY ($1,958); Sells: QQQ (AGENT_SIGNAL, +$6.58), SPY (AGENT_SIGNAL, +$0.97).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,017.68 to $10,028.71 (+$11.03, +0.11%). Executed 4 trade(s) \u2014 Buys: QQQ ($1,958), SPY ($1,958); Sells: QQQ (AGENT_SIGNAL, +$6.58), SPY (AGENT_SIGNAL, +$0.97).",
       "highlights": [
         "BUY 2.9200 QQQ @ $670.52 ($1957.92, stop $649.95) \u2014 ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
         "BUY 2.6469 SPY @ $739.67 ($1957.83, stop $716.98) \u2014 ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
@@ -1293,5 +1302,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-01T20:46:38Z"
+  "last_updated": "2026-12-01T20:56:42Z"
 }
