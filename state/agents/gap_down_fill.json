@@ -5,17 +5,54 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10000.0,
-  "equity": 10000.0,
+  "cash": 8098.67,
+  "equity": 9998.67,
   "peak_equity": 10000.0,
-  "max_drawdown_pct": 0.0,
-  "current_drawdown_pct": 0.0,
+  "max_drawdown_pct": -0.01,
+  "current_drawdown_pct": -0.01,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 10000.0,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "PANW": {
+      "ticker": "PANW",
+      "shares": 4.7723,
+      "avg_entry_price": 398.4087,
+      "current_price": 398.13,
+      "stop_loss": 384.667,
+      "take_profit": 403.76,
+      "opened_at": "2026-12-01T15:01:44Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.76%, target prev_close=$403.76",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1900.0
+    }
+  },
   "pending_orders": [],
-  "trades": [],
+  "trades": [
+    {
+      "trade_id": "trd_12a3a5b82321",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "PANW",
+      "shares": 4.7723,
+      "decision_timestamp": "2026-12-01T15:01:32Z",
+      "fill_timestamp": "2026-12-01T15:01:44Z",
+      "reference_price": 398.13,
+      "fill_price": 398.4087,
+      "spread_cost_dollars": 0.3799,
+      "slippage_cost_dollars": 0.9502,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.33,
+      "stop_loss": 384.667,
+      "take_profit": 403.76,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.76%, target prev_close=$403.76",
+      "confidence": 0.72
+    }
+  ],
   "rejections": [],
   "equity_curve": [
     {
@@ -665,6 +702,15 @@
       "positions_value": 0,
       "drawdown_pct": 0.0,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-01T15:01:44Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9998.67,
+      "cash": 8098.67,
+      "positions_value": 1900.0,
+      "drawdown_pct": -0.01,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -708,14 +754,16 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 10000.0,
-      "end_equity": 10000.0,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9998.67,
+      "daily_pnl": -1.33,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,000.00 to $10,000.00 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,000.00 to $9,998.67 ($-1.33, -0.01%). Executed 1 trade(s) \u2014 Buys: PANW ($1,901); Sells: none.",
+      "highlights": [
+        "BUY 4.7723 PANW @ $398.41 ($1901.33, stop $384.67) \u2014 ENTRY_GAP_FILL: gap bounce=0.76%, target prev_close=$403.76"
+      ]
     }
   ],
-  "last_updated": "2026-12-01T14:56:28Z"
+  "last_updated": "2026-12-01T15:01:44Z"
 }
