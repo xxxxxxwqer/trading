@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 493.39,
-  "equity": 9852.85,
+  "cash": 2297.12,
+  "equity": 9858.25,
   "peak_equity": 10019.39,
   "max_drawdown_pct": -1.68,
-  "current_drawdown_pct": -1.66,
+  "current_drawdown_pct": -1.61,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9952.72,
-  "daily_pnl_pct": -1.0,
+  "daily_pnl_pct": -0.95,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4035,
       "avg_entry_price": 296.9177,
-      "current_price": 286.47,
+      "current_price": 287.0,
       "stop_loss": 281.8745,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -66.9,
-      "unrealized_pnl_pct": -3.52,
-      "market_value": 1834.41
+      "unrealized_pnl": -63.51,
+      "unrealized_pnl_pct": -3.34,
+      "market_value": 1837.8
     },
     "DIS": {
       "ticker": "DIS",
       "shares": 15.4083,
       "avg_entry_price": 123.3964,
-      "current_price": 131.04,
+      "current_price": 131.17,
       "stop_loss": 117.1445,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 117.77,
-      "unrealized_pnl_pct": 6.19,
-      "market_value": 2019.1
-    },
-    "MCD": {
-      "ticker": "MCD",
-      "shares": 6.6546,
-      "avg_entry_price": 285.7149,
-      "current_price": 271.57,
-      "stop_loss": 271.2392,
-      "take_profit": null,
-      "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -94.13,
-      "unrealized_pnl_pct": -4.95,
-      "market_value": 1807.19
+      "unrealized_pnl": 119.78,
+      "unrealized_pnl_pct": 6.3,
+      "market_value": 2021.11
     },
     "PG": {
       "ticker": "PG",
       "shares": 10.9365,
       "avg_entry_price": 173.8516,
-      "current_price": 171.08,
+      "current_price": 171.265,
       "stop_loss": 165.0435,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -30.31,
-      "unrealized_pnl_pct": -1.59,
-      "market_value": 1871.02
+      "unrealized_pnl": -28.29,
+      "unrealized_pnl_pct": -1.49,
+      "market_value": 1873.04
     },
     "WMT": {
       "ticker": "WMT",
       "shares": 14.3939,
       "avg_entry_price": 132.0924,
-      "current_price": 126.98,
+      "current_price": 127.08,
       "stop_loss": 125.4,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -73.58,
-      "unrealized_pnl_pct": -3.87,
-      "market_value": 1827.74
+      "unrealized_pnl": -72.14,
+      "unrealized_pnl_pct": -3.79,
+      "market_value": 1829.18
     }
   },
   "pending_orders": [],
@@ -191,6 +178,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_4e53a5c8c82b",
+      "agent_id": "high52_anchor",
+      "side": "SELL",
+      "ticker": "MCD",
+      "shares": 6.6546,
+      "decision_timestamp": "2026-12-01T18:02:47Z",
+      "fill_timestamp": "2026-12-01T18:02:59Z",
+      "reference_price": 271.2392,
+      "fill_price": 271.0494,
+      "spread_cost_dollars": 0.3607,
+      "slippage_cost_dollars": 0.9024,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1803.73,
+      "stop_loss": 271.2392,
+      "take_profit": null,
+      "realized_pnl": -97.59,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $271.24 (intrabar low $271.17 <= stop $271.24)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -1004,6 +1013,15 @@
       "positions_value": 9359.46,
       "drawdown_pct": -1.66,
       "daily_return_pct": -1.0
+    },
+    {
+      "timestamp": "2026-12-01T18:02:59Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9858.25,
+      "cash": 2297.12,
+      "positions_value": 7561.13,
+      "drawdown_pct": -1.61,
+      "daily_return_pct": -0.95
     }
   ],
   "daily_journal": [
@@ -1053,14 +1071,16 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9952.72,
-      "end_equity": 9852.85,
-      "daily_pnl": -99.87,
-      "daily_pnl_pct": -1.0,
-      "trades_count": 0,
+      "end_equity": 9858.25,
+      "daily_pnl": -94.47,
+      "daily_pnl_pct": -0.95,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,952.72 to $9,852.85 ($-99.87, -1.00%). No new trades executed; held existing position(s): ABBV (6.40 sh, -3.52%), DIS (15.41 sh, +6.19%), MCD (6.65 sh, -4.95%), PG (10.94 sh, -1.59%), WMT (14.39 sh, -3.87%).",
-      "highlights": []
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,952.72 to $9,858.25 ($-94.47, -0.95%). Executed 1 trade(s) \u2014 Buys: none; Sells: MCD (STOP_LOSS, $-97.59).",
+      "highlights": [
+        "SELL 6.6546 MCD @ $271.05 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $271.24 (intrabar low $271.17 <= stop $271.24)"
+      ]
     }
   ],
-  "last_updated": "2026-12-01T17:57:43Z"
+  "last_updated": "2026-12-01T18:02:59Z"
 }
