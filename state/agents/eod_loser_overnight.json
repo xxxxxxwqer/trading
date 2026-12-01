@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 6197.34,
-  "equity": 9955.03,
+  "equity": 9925.24,
   "peak_equity": 10011.23,
-  "max_drawdown_pct": -0.56,
-  "current_drawdown_pct": -0.56,
-  "current_trading_date_et": "2026-11-30",
-  "day_start_equity": 10000.0,
-  "daily_pnl_pct": -0.45,
+  "max_drawdown_pct": -0.86,
+  "current_drawdown_pct": -0.86,
+  "current_trading_date_et": "2026-12-01",
+  "day_start_equity": 9955.03,
+  "daily_pnl_pct": -0.3,
   "positions": {
     "NKE": {
       "ticker": "NKE",
       "shares": 52.2767,
       "avg_entry_price": 36.3705,
-      "current_price": 36.26,
+      "current_price": 35.69,
       "stop_loss": 34.8912,
       "take_profit": 37.7988,
       "opened_at": "2026-11-30T20:30:37Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -5.78,
-      "unrealized_pnl_pct": -0.3,
-      "market_value": 1895.55
+      "unrealized_pnl": -35.57,
+      "unrealized_pnl_pct": -1.87,
+      "market_value": 1865.76
     },
     "QCOM": {
       "ticker": "QCOM",
@@ -701,6 +701,15 @@
       "positions_value": 3757.69,
       "drawdown_pct": -0.56,
       "daily_return_pct": -0.45
+    },
+    {
+      "timestamp": "2026-12-01T14:30:52Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9925.24,
+      "cash": 6197.34,
+      "positions_value": 3727.9,
+      "drawdown_pct": -0.86,
+      "daily_return_pct": -0.3
     }
   ],
   "daily_journal": [
@@ -742,7 +751,19 @@
         "BUY 52.2767 NKE @ $36.37 ($1901.33, stop $34.89) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "BUY 10.9095 QCOM @ $174.28 ($1901.33, stop $167.19) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-01",
+      "trading_day_number": 4,
+      "start_equity": 9955.03,
+      "end_equity": 9925.24,
+      "daily_pnl": -29.79,
+      "daily_pnl_pct": -0.3,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,955.03 to $9,925.24 ($-29.79, -0.30%). No new trades executed; held existing position(s): NKE (52.28 sh, -1.87%), QCOM (10.91 sh, -2.06%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-11-30T21:01:20Z"
+  "last_updated": "2026-12-01T14:30:52Z"
 }

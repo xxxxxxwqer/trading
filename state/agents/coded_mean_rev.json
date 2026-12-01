@@ -5,28 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2043.73,
-  "equity": 10067.56,
+  "cash": 2015.1,
+  "equity": 10012.8,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -1.32,
-  "current_drawdown_pct": -1.1,
-  "current_trading_date_et": "2026-11-30",
-  "day_start_equity": 10160.07,
-  "daily_pnl_pct": -0.91,
+  "max_drawdown_pct": -1.64,
+  "current_drawdown_pct": -1.64,
+  "current_trading_date_et": "2026-12-01",
+  "day_start_equity": 10067.56,
+  "daily_pnl_pct": -0.54,
   "positions": {
-    "KO": {
-      "ticker": "KO",
-      "shares": 20.8899,
-      "avg_entry_price": 97.3231,
-      "current_price": 95.96,
-      "stop_loss": 95.5,
-      "take_profit": 99.69,
-      "opened_at": "2026-11-27T15:33:41Z",
-      "entry_reasoning": "Buying oversold dip in KO: RSI(14) is 34.4 with price $97.25 near lower Bollinger Band ($96.83) while holding structural support above 94% of 30-SMA ($97.90). Stop at $95.50, mean-reversion target at $99.69.",
-      "unrealized_pnl": -28.48,
-      "unrealized_pnl_pct": -1.4,
-      "market_value": 2004.59
-    },
     "MCD": {
       "ticker": "MCD",
       "shares": 7.1984,
@@ -44,27 +31,40 @@
       "ticker": "ADBE",
       "shares": 8.8239,
       "avg_entry_price": 228.79,
-      "current_price": 226.59,
+      "current_price": 226.21,
       "stop_loss": 224.51,
       "take_profit": 234.35,
       "opened_at": "2026-11-30T19:34:12Z",
       "entry_reasoning": "Buying oversold dip in ADBE: RSI(14) is 26.1 with price $228.63 near lower Bollinger Band ($225.78) while holding structural support above 94% of 30-SMA ($232.22). Stop at $224.51, mean-reversion target at $234.35.",
-      "unrealized_pnl": -19.41,
-      "unrealized_pnl_pct": -0.96,
-      "market_value": 1999.41
+      "unrealized_pnl": -22.77,
+      "unrealized_pnl_pct": -1.13,
+      "market_value": 1996.05
     },
     "NKE": {
       "ticker": "NKE",
       "shares": 55.5809,
       "avg_entry_price": 36.2603,
-      "current_price": 36.26,
+      "current_price": 35.69,
       "stop_loss": 35.58,
       "take_profit": 37.14,
       "opened_at": "2026-11-30T20:04:55Z",
       "entry_reasoning": "Buying oversold dip in NKE: RSI(14) is 24.8 with price $36.23 near lower Bollinger Band ($35.74) while holding structural support above 94% of 30-SMA ($36.55). Stop at $35.58, mean-reversion target at $37.14.",
-      "unrealized_pnl": -0.02,
-      "unrealized_pnl_pct": -0.0,
-      "market_value": 2015.36
+      "unrealized_pnl": -31.7,
+      "unrealized_pnl_pct": -1.57,
+      "market_value": 1983.68
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "shares": 10.4159,
+      "avg_entry_price": 193.4454,
+      "current_price": 193.31,
+      "stop_loss": 189.83,
+      "take_profit": 198.14,
+      "opened_at": "2026-12-01T14:30:52Z",
+      "entry_reasoning": "Buying oversold dip in CRM: RSI(14) is 22.6 with price $193.31 near lower Bollinger Band ($193.69) while holding structural support above 94% of 30-SMA ($196.72). Stop at $189.83, mean-reversion target at $198.14.",
+      "unrealized_pnl": -1.41,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2013.5
     }
   },
   "pending_orders": [],
@@ -420,6 +420,50 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on ABBV mean-reversion bounce: price ($292.01) reached the 20-period Bollinger midline ($290.86).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_ae312d49aa4f",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "KO",
+      "shares": 20.8899,
+      "decision_timestamp": "2026-12-01T14:30:39Z",
+      "fill_timestamp": "2026-12-01T14:30:52Z",
+      "reference_price": 95.15,
+      "fill_price": 95.0834,
+      "spread_cost_dollars": 0.3969,
+      "slippage_cost_dollars": 0.9944,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1986.28,
+      "stop_loss": 95.5,
+      "take_profit": 99.69,
+      "realized_pnl": -46.79,
+      "realized_pnl_pct": -2.3,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $95.15 (intrabar low $95.13 <= stop $95.50)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_836b45ede143",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "CRM",
+      "shares": 10.4159,
+      "decision_timestamp": "2026-12-01T14:30:39Z",
+      "fill_timestamp": "2026-12-01T14:30:52Z",
+      "reference_price": 193.31,
+      "fill_price": 193.4454,
+      "spread_cost_dollars": 0.4031,
+      "slippage_cost_dollars": 1.0072,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2014.91,
+      "stop_loss": 189.83,
+      "take_profit": 198.14,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in CRM: RSI(14) is 22.6 with price $193.31 near lower Bollinger Band ($193.69) while holding structural support above 94% of 30-SMA ($196.72). Stop at $189.83, mean-reversion target at $198.14.",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -1035,6 +1079,15 @@
       "positions_value": 8023.83,
       "drawdown_pct": -1.1,
       "daily_return_pct": -0.91
+    },
+    {
+      "timestamp": "2026-12-01T14:30:52Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10012.8,
+      "cash": 2015.1,
+      "positions_value": 7997.7,
+      "drawdown_pct": -1.64,
+      "daily_return_pct": -0.54
     }
   ],
   "daily_journal": [
@@ -1092,7 +1145,22 @@
         "SELL 24.8505 TLT @ $81.49 [AGENT_SIGNAL: $-7.43 (-0.37%)] \u2014 Taking profit on TLT mean-reversion bounce: RSI(14) rebounded to 59.5 (>= 58) and price ($81.55) reached the 20-period Bollinger midline ($81.35).",
         "SELL 6.9261 ABBV @ $291.81 [AGENT_SIGNAL: +$10.89 (+0.54%)] \u2014 Taking profit on ABBV mean-reversion bounce: price ($292.01) reached the 20-period Bollinger midline ($290.86)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-01",
+      "trading_day_number": 4,
+      "start_equity": 10067.56,
+      "end_equity": 10012.8,
+      "daily_pnl": -54.76,
+      "daily_pnl_pct": -0.54,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,067.56 to $10,012.80 ($-54.76, -0.54%). Executed 2 trade(s) \u2014 Buys: CRM ($2,015); Sells: KO (STOP_LOSS, $-46.79).",
+      "highlights": [
+        "BUY 10.4159 CRM @ $193.45 ($2014.91, stop $189.83) \u2014 Buying oversold dip in CRM: RSI(14) is 22.6 with price $193.31 near lower Bollinger Band ($193.69) while holding structural support above 94% of 30-SMA ($196.72). Stop at $189.83, mean-reversion target at $198.14.",
+        "SELL 20.8899 KO @ $95.08 [STOP_LOSS: $-46.79 (-2.30%)] \u2014 Stop-loss triggered at $95.15 (intrabar low $95.13 <= stop $95.50)"
+      ]
     }
   ],
-  "last_updated": "2026-11-30T21:01:20Z"
+  "last_updated": "2026-12-01T14:30:52Z"
 }

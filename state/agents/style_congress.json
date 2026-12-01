@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 93.02,
-  "equity": 10170.81,
+  "cash": 0.0,
+  "equity": 10185.61,
   "peak_equity": 10267.06,
   "max_drawdown_pct": -0.94,
-  "current_drawdown_pct": -0.94,
-  "current_trading_date_et": "2026-11-30",
-  "day_start_equity": 10175.05,
-  "daily_pnl_pct": -0.04,
+  "current_drawdown_pct": -0.79,
+  "current_trading_date_et": "2026-12-01",
+  "day_start_equity": 10170.81,
+  "daily_pnl_pct": 0.15,
   "positions": {
     "V": {
       "ticker": "V",
@@ -53,31 +53,31 @@
       "unrealized_pnl_pct": 1.04,
       "market_value": 2044.49
     },
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 11.069,
-      "avg_entry_price": 176.5382,
-      "current_price": 170.69,
-      "stop_loss": 170.88,
-      "take_profit": 187.84,
-      "opened_at": "2026-11-27T16:04:41Z",
-      "entry_reasoning": "Congress Style buy on QCOM (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $188.7B >= $50.0B floor; 30-day price move -0.9% within learned [-8.0%, +9.6%]. Stop at $170.88, target $187.84 (typical hold ~59d).",
-      "unrealized_pnl": -64.73,
-      "unrealized_pnl_pct": -3.31,
-      "market_value": 1889.37
-    },
     "TSLA": {
       "ticker": "TSLA",
       "shares": 5.0333,
       "avg_entry_price": 407.315,
-      "current_price": 413.46,
+      "current_price": 416.94,
       "stop_loss": 396.59,
       "take_profit": 433.49,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1608.9B >= $50.0B floor; 30-day price move +5.3% within learned [-8.0%, +9.6%]. Stop at $396.59, target $433.49 (typical hold ~59d).",
-      "unrealized_pnl": 30.93,
-      "unrealized_pnl_pct": 1.51,
-      "market_value": 2081.07
+      "unrealized_pnl": 48.44,
+      "unrealized_pnl_pct": 2.36,
+      "market_value": 2098.58
+    },
+    "PFE": {
+      "ticker": "PFE",
+      "shares": 69.4381,
+      "avg_entry_price": 28.53,
+      "current_price": 28.51,
+      "stop_loss": 27.94,
+      "take_profit": 30.36,
+      "opened_at": "2026-12-01T14:30:52Z",
+      "entry_reasoning": "Congress Style buy on PFE (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $162.5B >= $50.0B floor; 30-day price move -3.1% within learned [-8.0%, +9.6%]. Stop at $27.94, target $30.36 (typical hold ~59d).",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1979.68
     }
   },
   "pending_orders": [],
@@ -234,6 +234,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1608.9B >= $50.0B floor; 30-day price move +5.3% within learned [-8.0%, +9.6%]. Stop at $396.59, target $433.49 (typical hold ~59d).",
+      "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_e419596b8b4a",
+      "agent_id": "style_congress",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 11.069,
+      "decision_timestamp": "2026-12-01T14:30:39Z",
+      "fill_timestamp": "2026-12-01T14:30:52Z",
+      "reference_price": 170.69,
+      "fill_price": 170.5706,
+      "spread_cost_dollars": 0.3775,
+      "slippage_cost_dollars": 0.9442,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1888.05,
+      "stop_loss": 170.88,
+      "take_profit": 187.84,
+      "realized_pnl": -66.05,
+      "realized_pnl_pct": -3.38,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $170.69 (intrabar low $170.66 <= stop $170.88)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_6607d175f3af",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "PFE",
+      "shares": 69.4381,
+      "decision_timestamp": "2026-12-01T14:30:39Z",
+      "fill_timestamp": "2026-12-01T14:30:52Z",
+      "reference_price": 28.51,
+      "fill_price": 28.53,
+      "spread_cost_dollars": 0.3958,
+      "slippage_cost_dollars": 0.993,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1981.07,
+      "stop_loss": 27.94,
+      "take_profit": 30.36,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on PFE (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $162.5B >= $50.0B floor; 30-day price move -3.1% within learned [-8.0%, +9.6%]. Stop at $27.94, target $30.36 (typical hold ~59d).",
       "confidence": 0.9
     }
   ],
@@ -850,6 +894,15 @@
       "positions_value": 10077.79,
       "drawdown_pct": -0.94,
       "daily_return_pct": -0.04
+    },
+    {
+      "timestamp": "2026-12-01T14:30:52Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10185.61,
+      "cash": 0.0,
+      "positions_value": 10185.61,
+      "drawdown_pct": -0.79,
+      "daily_return_pct": 0.15
     }
   ],
   "daily_journal": [
@@ -898,7 +951,22 @@
         "BUY 5.0333 TSLA @ $407.31 ($2050.14, stop $396.59) \u2014 Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1608.9B >= $50.0B floor; 30-day price move +5.3% within learned [-8.0%, +9.6%]. Stop at $396.59, target $433.49 (typical hold ~59d).",
         "SELL 5.1500 TSLA @ $416.15 [TAKE_PROFIT: +$128.00 (+6.35%)] \u2014 Take-profit triggered at $416.44 (intrabar high $416.81 >= target $416.44)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-01",
+      "trading_day_number": 4,
+      "start_equity": 10170.81,
+      "end_equity": 10185.61,
+      "daily_pnl": 14.8,
+      "daily_pnl_pct": 0.15,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,170.81 to $10,185.61 (+$14.80, +0.15%). Executed 2 trade(s) \u2014 Buys: PFE ($1,981); Sells: QCOM (STOP_LOSS, $-66.05).",
+      "highlights": [
+        "BUY 69.4381 PFE @ $28.53 ($1981.07, stop $27.94) \u2014 Congress Style buy on PFE (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $162.5B >= $50.0B floor; 30-day price move -3.1% within learned [-8.0%, +9.6%]. Stop at $27.94, target $30.36 (typical hold ~59d).",
+        "SELL 11.0690 QCOM @ $170.57 [STOP_LOSS: $-66.05 (-3.38%)] \u2014 Stop-loss triggered at $170.69 (intrabar low $170.66 <= stop $170.88)"
+      ]
     }
   ],
-  "last_updated": "2026-11-30T21:01:20Z"
+  "last_updated": "2026-12-01T14:30:52Z"
 }

@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 500.82,
-  "equity": 10299.95,
+  "equity": 10324.69,
   "peak_equity": 10374.44,
   "max_drawdown_pct": -0.72,
-  "current_drawdown_pct": -0.72,
-  "current_trading_date_et": "2026-11-30",
-  "day_start_equity": 10143.51,
-  "daily_pnl_pct": 1.54,
+  "current_drawdown_pct": -0.48,
+  "current_trading_date_et": "2026-12-01",
+  "day_start_equity": 10299.95,
+  "daily_pnl_pct": 0.24,
   "positions": {
     "AMD": {
       "ticker": "AMD",
       "shares": 4.6634,
       "avg_entry_price": 407.7053,
-      "current_price": 427.66,
+      "current_price": 439.4,
       "stop_loss": 387.049,
       "take_profit": null,
       "opened_at": "2026-11-27T15:33:41Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 93.06,
-      "unrealized_pnl_pct": 4.89,
-      "market_value": 1994.35
+      "unrealized_pnl": 147.81,
+      "unrealized_pnl_pct": 7.77,
+      "market_value": 2049.1
     },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.5507,
       "avg_entry_price": 251.8061,
-      "current_price": 258.13,
+      "current_price": 254.31,
       "stop_loss": 239.0485,
       "take_profit": null,
       "opened_at": "2026-11-27T15:33:41Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 47.75,
-      "unrealized_pnl_pct": 2.51,
-      "market_value": 1949.06
+      "unrealized_pnl": 18.91,
+      "unrealized_pnl_pct": 0.99,
+      "market_value": 1920.22
     },
     "GS": {
       "ticker": "GS",
@@ -57,14 +57,14 @@
       "ticker": "COST",
       "shares": 1.8073,
       "avg_entry_price": 1085.0122,
-      "current_price": 1079.44,
+      "current_price": 1078.79,
       "stop_loss": 1030.484,
       "take_profit": null,
       "opened_at": "2026-11-30T15:32:18Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -10.07,
-      "unrealized_pnl_pct": -0.51,
-      "market_value": 1950.87
+      "unrealized_pnl": -11.24,
+      "unrealized_pnl_pct": -0.57,
+      "market_value": 1949.7
     },
     "TMO": {
       "ticker": "TMO",
@@ -894,6 +894,15 @@
       "positions_value": 9799.13,
       "drawdown_pct": -0.72,
       "daily_return_pct": 1.54
+    },
+    {
+      "timestamp": "2026-12-01T14:30:52Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10324.69,
+      "cash": 500.82,
+      "positions_value": 9823.87,
+      "drawdown_pct": -0.48,
+      "daily_return_pct": 0.24
     }
   ],
   "daily_journal": [
@@ -943,7 +952,19 @@
         "SELL 5.9220 GE @ $325.74 [AGENT_SIGNAL: +$27.71 (+1.46%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio",
         "SELL 7.0020 GOOGL @ $285.77 [AGENT_SIGNAL: +$99.64 (+5.24%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-01",
+      "trading_day_number": 4,
+      "start_equity": 10299.95,
+      "end_equity": 10324.69,
+      "daily_pnl": 24.74,
+      "daily_pnl_pct": 0.24,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,299.95 to $10,324.69 (+$24.74, +0.24%). No new trades executed; held existing position(s): AMD (4.66 sh, +7.77%), AMZN (7.55 sh, +0.99%), GS (2.35 sh, +2.50%), COST (1.81 sh, -0.57%), TMO (2.85 sh, -0.29%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-11-30T21:01:20Z"
+  "last_updated": "2026-12-01T14:30:52Z"
 }
