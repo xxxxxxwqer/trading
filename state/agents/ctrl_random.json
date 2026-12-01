@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.0,
-  "equity": 9963.53,
+  "equity": 10000.86,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -1.04,
+  "current_drawdown_pct": -0.66,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 9991.11,
-  "daily_pnl_pct": -0.28,
+  "daily_pnl_pct": 0.1,
   "positions": {
     "QQQ": {
       "ticker": "QQQ",
       "shares": 3.0639,
       "avg_entry_price": 647.3429,
-      "current_price": 661.46,
+      "current_price": 663.27,
       "stop_loss": 633.89,
       "take_profit": 672.89,
       "opened_at": "2026-11-27T17:02:22Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bf5995af) rolled 0.676 to randomly buy QQQ at $646.89 with a 2.01% stop ($633.89) and 2R target ($672.89).",
-      "unrealized_pnl": 43.26,
-      "unrealized_pnl_pct": 2.18,
-      "market_value": 2026.65
+      "unrealized_pnl": 48.8,
+      "unrealized_pnl_pct": 2.46,
+      "market_value": 2032.19
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 18.172,
       "avg_entry_price": 110.3973,
-      "current_price": 108.48,
+      "current_price": 109.24,
       "stop_loss": 107.54,
       "take_profit": 115.88,
       "opened_at": "2026-11-30T15:01:18Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16d98c3b) rolled 0.495 to randomly buy ORCL at $110.32 with a 2.52% stop ($107.54) and 2R target ($115.88).",
-      "unrealized_pnl": -34.84,
-      "unrealized_pnl_pct": -1.74,
-      "market_value": 1971.3
+      "unrealized_pnl": -21.03,
+      "unrealized_pnl_pct": -1.05,
+      "market_value": 1985.11
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 46.1583,
       "avg_entry_price": 43.4054,
-      "current_price": 43.45,
+      "current_price": 43.54,
       "stop_loss": 42.14,
       "take_profit": 45.84,
       "opened_at": "2026-11-30T17:30:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (87d3e9c4) rolled 0.563 to randomly buy XLU at $43.38 with a 2.85% stop ($42.14) and 2R target ($45.84).",
-      "unrealized_pnl": 2.06,
-      "unrealized_pnl_pct": 0.1,
-      "market_value": 2005.58
+      "unrealized_pnl": 6.21,
+      "unrealized_pnl_pct": 0.31,
+      "market_value": 2009.73
     },
     "XLK": {
       "ticker": "XLK",
       "shares": 12.1896,
       "avg_entry_price": 162.8589,
-      "current_price": 163.185,
+      "current_price": 163.835,
       "stop_loss": 158.46,
       "take_profit": 171.31,
       "opened_at": "2026-11-30T18:32:28Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (e34645dc) rolled 0.671 to randomly buy XLK at $162.75 with a 2.63% stop ($158.46) and 2R target ($171.31).",
-      "unrealized_pnl": 3.98,
-      "unrealized_pnl_pct": 0.2,
-      "market_value": 1989.16
+      "unrealized_pnl": 11.9,
+      "unrealized_pnl_pct": 0.6,
+      "market_value": 1997.08
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 45.4739,
       "avg_entry_price": 44.0608,
-      "current_price": 43.34,
+      "current_price": 43.47,
       "stop_loss": 42.84,
       "take_profit": 46.41,
       "opened_at": "2026-11-30T20:30:37Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (595aabb1) rolled 0.581 to randomly buy XLRE at $44.03 with a 2.71% stop ($42.84) and 2R target ($46.41).",
-      "unrealized_pnl": -32.78,
-      "unrealized_pnl_pct": -1.64,
-      "market_value": 1970.84
+      "unrealized_pnl": -26.87,
+      "unrealized_pnl_pct": -1.34,
+      "market_value": 1976.75
     }
   },
   "pending_orders": [],
@@ -422,6 +422,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 815.01,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (b1ed26b1) rolled 0.675 to randomly buy GS at $838.50 with a 2.80% stop ($815.01) and 2R target ($885.48)."
+    },
+    {
+      "timestamp": "2026-12-01T15:32:43Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "ADBE",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 217.95,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (dd220d36) rolled 0.599 to randomly buy ADBE at $222.55 with a 2.07% stop ($217.95) and 2R target ($231.75)."
     }
   ],
   "equity_curve": [
@@ -1092,13 +1101,22 @@
       "daily_return_pct": -0.29
     },
     {
-      "timestamp": "2026-12-01T15:22:32Z",
+      "timestamp": "2026-12-01T15:27:42Z",
       "trading_date_et": "2026-12-01",
-      "equity": 9963.53,
+      "equity": 9980.28,
       "cash": 0.0,
-      "positions_value": 9963.53,
-      "drawdown_pct": -1.04,
-      "daily_return_pct": -0.28
+      "positions_value": 9980.28,
+      "drawdown_pct": -0.87,
+      "daily_return_pct": -0.11
+    },
+    {
+      "timestamp": "2026-12-01T15:32:55Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 10000.86,
+      "cash": 0.0,
+      "positions_value": 10000.86,
+      "drawdown_pct": -0.66,
+      "daily_return_pct": 0.1
     }
   ],
   "daily_journal": [
@@ -1159,16 +1177,17 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 9991.11,
-      "end_equity": 9963.53,
-      "daily_pnl": -27.58,
-      "daily_pnl_pct": -0.28,
+      "end_equity": 10000.86,
+      "daily_pnl": 9.75,
+      "daily_pnl_pct": 0.1,
       "trades_count": 0,
-      "rejections_count": 1,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,991.11 to $9,963.53 ($-27.58, -0.28%). No new trades executed; held existing position(s): QQQ (3.06 sh, +2.18%), ORCL (18.17 sh, -1.74%), XLU (46.16 sh, +0.10%), XLK (12.19 sh, +0.20%), XLRE (45.47 sh, -1.64%). Risk Manager blocked 1 order(s) (GS: Max open positions (5) reached).",
+      "rejections_count": 2,
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $9,991.11 to $10,000.86 (+$9.75, +0.10%). No new trades executed; held existing position(s): QQQ (3.06 sh, +2.46%), ORCL (18.17 sh, -1.05%), XLU (46.16 sh, +0.31%), XLK (12.19 sh, +0.60%), XLRE (45.47 sh, -1.34%). Risk Manager blocked 2 order(s) (GS: Max open positions (5) reached; ADBE: Max open positions (5) reached).",
       "highlights": [
-        "REJECTED BUY GS: Max open positions (5) reached"
+        "REJECTED BUY GS: Max open positions (5) reached",
+        "REJECTED BUY ADBE: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-01T15:22:32Z"
+  "last_updated": "2026-12-01T15:32:55Z"
 }

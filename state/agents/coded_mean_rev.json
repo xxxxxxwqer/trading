@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5950.82,
-  "equity": 9952.11,
+  "cash": 3958.67,
+  "equity": 9956.77,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -2.45,
-  "current_drawdown_pct": -2.24,
+  "current_drawdown_pct": -2.19,
   "current_trading_date_et": "2026-12-01",
   "day_start_equity": 10067.56,
-  "daily_pnl_pct": -1.15,
+  "daily_pnl_pct": -1.1,
   "positions": {
     "CRM": {
       "ticker": "CRM",
       "shares": 10.4159,
       "avg_entry_price": 193.4454,
-      "current_price": 193.51,
+      "current_price": 193.28,
       "stop_loss": 189.83,
       "take_profit": 198.14,
       "opened_at": "2026-12-01T14:30:52Z",
       "entry_reasoning": "Buying oversold dip in CRM: RSI(14) is 22.6 with price $193.31 near lower Bollinger Band ($193.69) while holding structural support above 94% of 30-SMA ($196.72). Stop at $189.83, mean-reversion target at $198.14.",
-      "unrealized_pnl": 0.67,
-      "unrealized_pnl_pct": 0.03,
-      "market_value": 2015.58
+      "unrealized_pnl": -1.72,
+      "unrealized_pnl_pct": -0.09,
+      "market_value": 2013.19
     },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.8011,
       "avg_entry_price": 168.9482,
-      "current_price": 168.265,
+      "current_price": 168.98,
       "stop_loss": 165.79,
       "take_profit": 175.82,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
-      "unrealized_pnl": -8.06,
-      "unrealized_pnl_pct": -0.4,
-      "market_value": 1985.71
+      "unrealized_pnl": 0.38,
+      "unrealized_pnl_pct": 0.02,
+      "market_value": 1994.15
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "shares": 4.1635,
+      "avg_entry_price": 478.4797,
+      "current_price": 478.145,
+      "stop_loss": 469.54,
+      "take_profit": 490.1,
+      "opened_at": "2026-12-01T15:32:55Z",
+      "entry_reasoning": "Buying oversold dip in MSFT: RSI(14) is 17.2 with price $478.14 near lower Bollinger Band ($478.86) while holding structural support above 94% of 30-SMA ($489.85). Stop at $469.54, mean-reversion target at $490.10.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1990.76
     }
   },
   "pending_orders": [],
@@ -525,6 +538,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
+      "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_90aa3f1c2372",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "MSFT",
+      "shares": 4.1635,
+      "decision_timestamp": "2026-12-01T15:32:43Z",
+      "fill_timestamp": "2026-12-01T15:32:55Z",
+      "reference_price": 478.145,
+      "fill_price": 478.4797,
+      "spread_cost_dollars": 0.398,
+      "slippage_cost_dollars": 0.9955,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1992.15,
+      "stop_loss": 469.54,
+      "take_profit": 490.1,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in MSFT: RSI(14) is 17.2 with price $478.14 near lower Bollinger Band ($478.86) while holding structural support above 94% of 30-SMA ($489.85). Stop at $469.54, mean-reversion target at $490.10.",
       "confidence": 0.9
     }
   ],
@@ -1197,13 +1232,22 @@
       "daily_return_pct": -1.31
     },
     {
-      "timestamp": "2026-12-01T15:22:32Z",
+      "timestamp": "2026-12-01T15:27:42Z",
       "trading_date_et": "2026-12-01",
-      "equity": 9952.11,
+      "equity": 9953.92,
       "cash": 5950.82,
-      "positions_value": 4001.29,
-      "drawdown_pct": -2.24,
-      "daily_return_pct": -1.15
+      "positions_value": 4003.1,
+      "drawdown_pct": -2.22,
+      "daily_return_pct": -1.13
+    },
+    {
+      "timestamp": "2026-12-01T15:32:55Z",
+      "trading_date_et": "2026-12-01",
+      "equity": 9956.77,
+      "cash": 3958.67,
+      "positions_value": 5998.1,
+      "drawdown_pct": -2.19,
+      "daily_return_pct": -1.1
     }
   ],
   "daily_journal": [
@@ -1266,15 +1310,16 @@
       "trading_date_et": "2026-12-01",
       "trading_day_number": 4,
       "start_equity": 10067.56,
-      "end_equity": 9952.11,
-      "daily_pnl": -115.45,
-      "daily_pnl_pct": -1.15,
-      "trades_count": 6,
+      "end_equity": 9956.77,
+      "daily_pnl": -110.79,
+      "daily_pnl_pct": -1.1,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,067.56 to $9,952.11 ($-115.45, -1.15%). Executed 6 trade(s) \u2014 Buys: CRM ($2,015), QCOM ($1,994); Sells: KO (STOP_LOSS, $-46.79), MCD (STOP_LOSS, $-54.17), ADBE (STOP_LOSS, $-39.15), NKE (STOP_LOSS, $-41.86).",
+      "summary_text": "Day 4 (2026-12-01): Equity moved from $10,067.56 to $9,956.77 ($-110.79, -1.10%). Executed 7 trade(s) \u2014 Buys: CRM ($2,015), QCOM ($1,994), MSFT ($1,992); Sells: KO (STOP_LOSS, $-46.79), MCD (STOP_LOSS, $-54.17), ADBE (STOP_LOSS, $-39.15), NKE (STOP_LOSS, $-41.86).",
       "highlights": [
         "BUY 10.4159 CRM @ $193.45 ($2014.91, stop $189.83) \u2014 Buying oversold dip in CRM: RSI(14) is 22.6 with price $193.31 near lower Bollinger Band ($193.69) while holding structural support above 94% of 30-SMA ($196.72). Stop at $189.83, mean-reversion target at $198.14.",
         "BUY 11.8011 QCOM @ $168.95 ($1993.77, stop $165.79) \u2014 Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
+        "BUY 4.1635 MSFT @ $478.48 ($1992.15, stop $469.54) \u2014 Buying oversold dip in MSFT: RSI(14) is 17.2 with price $478.14 near lower Bollinger Band ($478.86) while holding structural support above 94% of 30-SMA ($489.85). Stop at $469.54, mean-reversion target at $490.10.",
         "SELL 20.8899 KO @ $95.08 [STOP_LOSS: $-46.79 (-2.30%)] \u2014 Stop-loss triggered at $95.15 (intrabar low $95.13 <= stop $95.50)",
         "SELL 7.1984 MCD @ $274.55 [STOP_LOSS: $-54.17 (-2.67%)] \u2014 Stop-loss triggered at $274.74 (intrabar low $274.00 <= stop $276.80)",
         "SELL 8.8239 ADBE @ $224.35 [STOP_LOSS: $-39.15 (-1.94%)] \u2014 Stop-loss triggered at $224.51 (intrabar low $222.94 <= stop $224.51)",
@@ -1282,5 +1327,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-01T15:22:32Z"
+  "last_updated": "2026-12-01T15:32:55Z"
 }
