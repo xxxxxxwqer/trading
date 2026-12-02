@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 4297.48,
-  "equity": 10010.02,
+  "equity": 10000.73,
   "peak_equity": 10047.03,
-  "max_drawdown_pct": -0.39,
-  "current_drawdown_pct": -0.37,
+  "max_drawdown_pct": -0.46,
+  "current_drawdown_pct": -0.46,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.53,
-  "daily_pnl_pct": -0.22,
+  "daily_pnl_pct": -0.32,
   "positions": {
     "BA": {
       "ticker": "BA",
       "shares": 10.9231,
       "avg_entry_price": 174.4971,
-      "current_price": 173.405,
+      "current_price": 173.26,
       "stop_loss": 171.7594,
       "take_profit": 175.8257,
       "opened_at": "2026-12-02T17:02:48Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
-      "unrealized_pnl": -11.93,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1894.12
+      "unrealized_pnl": -13.51,
+      "unrealized_pnl_pct": -0.71,
+      "market_value": 1892.54
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.676,
       "avg_entry_price": 285.9,
-      "current_price": 286.92,
+      "current_price": 286.21,
       "stop_loss": 281.4145,
       "take_profit": 288.9764,
       "opened_at": "2026-12-02T17:34:03Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-3.74\u03c3 below VWAP $288.98",
-      "unrealized_pnl": 6.81,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 1915.48
+      "unrealized_pnl": 2.07,
+      "unrealized_pnl_pct": 0.11,
+      "market_value": 1910.74
     },
     "CAT": {
       "ticker": "CAT",
       "shares": 3.2286,
       "avg_entry_price": 589.3823,
-      "current_price": 589.4,
+      "current_price": 588.48,
       "stop_loss": 580.1354,
       "take_profit": 593.6639,
       "opened_at": "2026-12-02T19:02:25Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
-      "unrealized_pnl": 0.06,
-      "unrealized_pnl_pct": 0.0,
-      "market_value": 1902.94
+      "unrealized_pnl": -2.91,
+      "unrealized_pnl_pct": -0.15,
+      "market_value": 1899.97
     }
   },
   "pending_orders": [],
@@ -1747,13 +1747,22 @@
       "daily_return_pct": -0.25
     },
     {
-      "timestamp": "2026-12-02T19:33:15Z",
+      "timestamp": "2026-12-02T19:38:33Z",
       "trading_date_et": "2026-12-02",
-      "equity": 10010.02,
+      "equity": 10005.38,
       "cash": 4297.48,
-      "positions_value": 5712.54,
-      "drawdown_pct": -0.37,
-      "daily_return_pct": -0.22
+      "positions_value": 5707.9,
+      "drawdown_pct": -0.41,
+      "daily_return_pct": -0.27
+    },
+    {
+      "timestamp": "2026-12-02T19:43:35Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10000.73,
+      "cash": 4297.48,
+      "positions_value": 5703.25,
+      "drawdown_pct": -0.46,
+      "daily_return_pct": -0.32
     }
   ],
   "daily_journal": [
@@ -1822,12 +1831,12 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.53,
-      "end_equity": 10010.02,
-      "daily_pnl": -22.51,
-      "daily_pnl_pct": -0.22,
+      "end_equity": 10000.73,
+      "daily_pnl": -31.8,
+      "daily_pnl_pct": -0.32,
       "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,010.02 ($-22.51, -0.22%). Executed 7 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909), CAT ($1,903); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,000.73 ($-31.80, -0.32%). Executed 7 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909), CAT ($1,903); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89).",
       "highlights": [
         "BUY 2.6119 MU @ $730.29 ($1907.45, stop $718.83) \u2014 ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52",
         "BUY 10.9231 BA @ $174.50 ($1906.05, stop $171.76) \u2014 ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
@@ -1839,5 +1848,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T19:33:15Z"
+  "last_updated": "2026-12-02T19:43:35Z"
 }
