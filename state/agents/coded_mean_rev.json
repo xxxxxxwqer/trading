@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5983.86,
-  "equity": 9982.27,
+  "cash": 3988.29,
+  "equity": 9964.22,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -2.58,
-  "current_drawdown_pct": -1.94,
+  "current_drawdown_pct": -2.12,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9980.82,
-  "daily_pnl_pct": 0.01,
+  "daily_pnl_pct": -0.17,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.8011,
       "avg_entry_price": 168.9482,
-      "current_price": 168.79,
+      "current_price": 167.76,
       "stop_loss": 165.79,
       "take_profit": 175.82,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
-      "unrealized_pnl": -1.86,
-      "unrealized_pnl_pct": -0.09,
-      "market_value": 1991.91
+      "unrealized_pnl": -14.02,
+      "unrealized_pnl_pct": -0.7,
+      "market_value": 1979.75
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 33.2064,
       "avg_entry_price": 59.972,
-      "current_price": 60.425,
+      "current_price": 60.29,
       "stop_loss": 58.85,
       "take_profit": 61.43,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "Buying oversold dip in NFLX: RSI(14) is 21.2 with price $59.93 near lower Bollinger Band ($60.07) while holding structural support above 94% of 30-SMA ($61.11). Stop at $58.85, mean-reversion target at $61.43.",
-      "unrealized_pnl": 15.05,
-      "unrealized_pnl_pct": 0.76,
-      "market_value": 2006.5
+      "unrealized_pnl": 10.56,
+      "unrealized_pnl_pct": 0.53,
+      "market_value": 2002.01
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "shares": 6.8115,
+      "avg_entry_price": 292.97,
+      "current_price": 292.765,
+      "stop_loss": 287.5,
+      "take_profit": 300.08,
+      "opened_at": "2026-12-02T17:02:48Z",
+      "entry_reasoning": "Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1994.17
     }
   },
   "pending_orders": [],
@@ -746,6 +759,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on TLT mean-reversion bounce: price ($79.96) reached the 20-period Bollinger midline ($79.94).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_efbcb55b4c43",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "GOOGL",
+      "shares": 6.8115,
+      "decision_timestamp": "2026-12-02T17:02:33Z",
+      "fill_timestamp": "2026-12-02T17:02:48Z",
+      "reference_price": 292.765,
+      "fill_price": 292.97,
+      "spread_cost_dollars": 0.3992,
+      "slippage_cost_dollars": 0.9972,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1995.57,
+      "stop_loss": 287.5,
+      "take_profit": 300.08,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
+      "confidence": 0.88
     }
   ],
   "rejections": [],
@@ -1867,13 +1902,22 @@
       "daily_return_pct": -0.11
     },
     {
-      "timestamp": "2026-12-02T16:52:25Z",
+      "timestamp": "2026-12-02T16:57:32Z",
       "trading_date_et": "2026-12-02",
-      "equity": 9982.27,
+      "equity": 9970.99,
       "cash": 5983.86,
-      "positions_value": 3998.41,
-      "drawdown_pct": -1.94,
-      "daily_return_pct": 0.01
+      "positions_value": 3987.13,
+      "drawdown_pct": -2.05,
+      "daily_return_pct": -0.1
+    },
+    {
+      "timestamp": "2026-12-02T17:02:48Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9964.22,
+      "cash": 3988.29,
+      "positions_value": 5975.93,
+      "drawdown_pct": -2.12,
+      "daily_return_pct": -0.17
     }
   ],
   "daily_journal": [
@@ -1959,15 +2003,16 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9980.82,
-      "end_equity": 9982.27,
-      "daily_pnl": 1.45,
-      "daily_pnl_pct": 0.01,
-      "trades_count": 6,
+      "end_equity": 9964.22,
+      "daily_pnl": -16.6,
+      "daily_pnl_pct": -0.17,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,982.27 (+$1.45, +0.01%). Executed 6 trade(s) \u2014 Buys: JNJ ($1,998), NFLX ($1,991); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50), JNJ (AGENT_SIGNAL, +$20.59), TLT (AGENT_SIGNAL, $-2.80).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,964.22 ($-16.60, -0.17%). Executed 7 trade(s) \u2014 Buys: JNJ ($1,998), NFLX ($1,991), GOOGL ($1,996); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50), JNJ (AGENT_SIGNAL, +$20.59), TLT (AGENT_SIGNAL, $-2.80).",
       "highlights": [
         "BUY 7.5025 JNJ @ $266.25 ($1997.55, stop $261.28) \u2014 Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
         "BUY 33.2064 NFLX @ $59.97 ($1991.45, stop $58.85) \u2014 Buying oversold dip in NFLX: RSI(14) is 21.2 with price $59.93 near lower Bollinger Band ($60.07) while holding structural support above 94% of 30-SMA ($61.11). Stop at $58.85, mean-reversion target at $61.43.",
+        "BUY 6.8115 GOOGL @ $292.97 ($1995.57, stop $287.50) \u2014 Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
         "SELL 4.1635 MSFT @ $469.21 [STOP_LOSS: $-38.59 (-1.94%)] \u2014 Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)",
         "SELL 45.1629 XLRE @ $43.86 [AGENT_SIGNAL: +$20.50 (+1.05%)] \u2014 Taking profit on XLRE mean-reversion bounce: RSI(14) rebounded to 75.6 (>= 58) and price ($43.90) reached the 20-period Bollinger midline ($43.61).",
         "SELL 7.5025 JNJ @ $269.00 [AGENT_SIGNAL: +$20.59 (+1.03%)] \u2014 Taking profit on JNJ mean-reversion bounce: price ($269.96) reached the 20-period Bollinger midline ($269.51).",
@@ -1975,5 +2020,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T16:52:25Z"
+  "last_updated": "2026-12-02T17:02:48Z"
 }
