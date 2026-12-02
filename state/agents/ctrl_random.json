@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3990.64,
-  "equity": 10008.87,
+  "equity": 10006.66,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -0.58,
+  "current_drawdown_pct": -0.61,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.97,
-  "daily_pnl_pct": -0.24,
+  "daily_pnl_pct": -0.26,
   "positions": {
     "UNP": {
       "ticker": "UNP",
       "shares": 6.6212,
       "avg_entry_price": 303.5424,
-      "current_price": 303.28,
+      "current_price": 302.735,
       "stop_loss": 296.11,
       "take_profit": 317.77,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (3e102f01) rolled 0.273 to randomly buy UNP at $303.33 with a 2.38% stop ($296.11) and 2R target ($317.77).",
-      "unrealized_pnl": -1.73,
-      "unrealized_pnl_pct": -0.09,
-      "market_value": 2008.08
+      "unrealized_pnl": -5.34,
+      "unrealized_pnl_pct": -0.27,
+      "market_value": 2004.47
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 45.1946,
       "avg_entry_price": 44.3411,
-      "current_price": 44.535,
+      "current_price": 44.54,
       "stop_loss": 43.62,
       "take_profit": 45.69,
       "opened_at": "2026-12-02T15:02:34Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (43a06b3f) rolled 0.539 to randomly buy XLU at $44.31 with a 1.56% stop ($43.62) and 2R target ($45.69).",
-      "unrealized_pnl": 8.76,
-      "unrealized_pnl_pct": 0.44,
-      "market_value": 2012.74
+      "unrealized_pnl": 8.99,
+      "unrealized_pnl_pct": 0.45,
+      "market_value": 2012.97
     },
     "WMT": {
       "ticker": "WMT",
       "shares": 15.6121,
       "avg_entry_price": 128.5299,
-      "current_price": 127.94,
+      "current_price": 128.015,
       "stop_loss": 125.74,
       "take_profit": 133.84,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
-      "unrealized_pnl": -9.21,
-      "unrealized_pnl_pct": -0.46,
-      "market_value": 1997.41
+      "unrealized_pnl": -8.04,
+      "unrealized_pnl_pct": -0.4,
+      "market_value": 1998.58
     }
   },
   "pending_orders": [],
@@ -1799,13 +1799,22 @@
       "daily_return_pct": -0.25
     },
     {
-      "timestamp": "2026-12-02T17:23:41Z",
+      "timestamp": "2026-12-02T17:28:47Z",
       "trading_date_et": "2026-12-02",
-      "equity": 10008.87,
+      "equity": 10006.52,
       "cash": 3990.64,
-      "positions_value": 6018.23,
-      "drawdown_pct": -0.58,
-      "daily_return_pct": -0.24
+      "positions_value": 6015.88,
+      "drawdown_pct": -0.61,
+      "daily_return_pct": -0.26
+    },
+    {
+      "timestamp": "2026-12-02T17:34:03Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10006.66,
+      "cash": 3990.64,
+      "positions_value": 6016.02,
+      "drawdown_pct": -0.61,
+      "daily_return_pct": -0.26
     }
   ],
   "daily_journal": [
@@ -1890,12 +1899,12 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.97,
-      "end_equity": 10008.87,
-      "daily_pnl": -24.1,
-      "daily_pnl_pct": -0.24,
+      "end_equity": 10006.66,
+      "daily_pnl": -26.31,
+      "daily_pnl_pct": -0.26,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,008.87 ($-24.10, -0.24%). Executed 4 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007); Sells: ORCL (STOP_LOSS, $-55.65), XLRE (AGENT_SIGNAL, $-15.98).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,006.66 ($-26.31, -0.26%). Executed 4 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007); Sells: ORCL (STOP_LOSS, $-55.65), XLRE (AGENT_SIGNAL, $-15.98).",
       "highlights": [
         "BUY 45.1946 XLU @ $44.34 ($2003.98, stop $43.62) \u2014 Null-hypothesis random control: deterministic cycle seed (43a06b3f) rolled 0.539 to randomly buy XLU at $44.31 with a 1.56% stop ($43.62) and 2R target ($45.69).",
         "BUY 15.6121 WMT @ $128.53 ($2006.62, stop $125.74) \u2014 Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
@@ -1904,5 +1913,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T17:23:41Z"
+  "last_updated": "2026-12-02T17:34:03Z"
 }
