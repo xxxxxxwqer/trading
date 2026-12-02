@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6200.36,
-  "equity": 10008.28,
+  "cash": 4297.48,
+  "equity": 10014.34,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -0.39,
-  "current_drawdown_pct": -0.39,
+  "current_drawdown_pct": -0.33,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.53,
-  "daily_pnl_pct": -0.24,
+  "daily_pnl_pct": -0.18,
   "positions": {
     "BA": {
       "ticker": "BA",
       "shares": 10.9231,
       "avg_entry_price": 174.4971,
-      "current_price": 173.545,
+      "current_price": 173.69,
       "stop_loss": 171.7594,
       "take_profit": 175.8257,
       "opened_at": "2026-12-02T17:02:48Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
-      "unrealized_pnl": -10.4,
-      "unrealized_pnl_pct": -0.55,
-      "market_value": 1895.65
+      "unrealized_pnl": -8.82,
+      "unrealized_pnl_pct": -0.46,
+      "market_value": 1897.23
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.676,
       "avg_entry_price": 285.9,
-      "current_price": 286.44,
+      "current_price": 287.31,
       "stop_loss": 281.4145,
       "take_profit": 288.9764,
       "opened_at": "2026-12-02T17:34:03Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-3.74\u03c3 below VWAP $288.98",
-      "unrealized_pnl": 3.6,
-      "unrealized_pnl_pct": 0.19,
-      "market_value": 1912.27
+      "unrealized_pnl": 9.41,
+      "unrealized_pnl_pct": 0.49,
+      "market_value": 1918.08
+    },
+    "CAT": {
+      "ticker": "CAT",
+      "shares": 3.2286,
+      "avg_entry_price": 589.3823,
+      "current_price": 588.97,
+      "stop_loss": 580.1354,
+      "take_profit": 593.6639,
+      "opened_at": "2026-12-02T19:02:25Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1901.55
     }
   },
   "pending_orders": [],
@@ -438,6 +451,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $141.98 (intrabar low $141.80 <= stop $141.98)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_fe43e330b8d0",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "CAT",
+      "shares": 3.2286,
+      "decision_timestamp": "2026-12-02T19:02:17Z",
+      "fill_timestamp": "2026-12-02T19:02:25Z",
+      "reference_price": 588.97,
+      "fill_price": 589.3823,
+      "spread_cost_dollars": 0.3803,
+      "slippage_cost_dollars": 0.9508,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1902.88,
+      "stop_loss": 580.1354,
+      "take_profit": 593.6639,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -1683,6 +1718,15 @@
       "positions_value": 3807.92,
       "drawdown_pct": -0.39,
       "daily_return_pct": -0.24
+    },
+    {
+      "timestamp": "2026-12-02T19:02:25Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10014.34,
+      "cash": 4297.48,
+      "positions_value": 5716.86,
+      "drawdown_pct": -0.33,
+      "daily_return_pct": -0.18
     }
   ],
   "daily_journal": [
@@ -1751,21 +1795,22 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.53,
-      "end_equity": 10008.28,
-      "daily_pnl": -24.25,
-      "daily_pnl_pct": -0.24,
-      "trades_count": 6,
+      "end_equity": 10014.34,
+      "daily_pnl": -18.19,
+      "daily_pnl_pct": -0.18,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,008.28 ($-24.25, -0.24%). Executed 6 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,014.34 ($-18.19, -0.18%). Executed 7 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909), CAT ($1,903); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89).",
       "highlights": [
         "BUY 2.6119 MU @ $730.29 ($1907.45, stop $718.83) \u2014 ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52",
         "BUY 10.9231 BA @ $174.50 ($1906.05, stop $171.76) \u2014 ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
         "BUY 6.6760 ABBV @ $285.90 ($1908.67, stop $281.41) \u2014 ENTRY_VWAP_REV: z=-3.74\u03c3 below VWAP $288.98",
         "BUY 13.2325 MRK @ $144.25 ($1908.82, stop $141.98) \u2014 ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $144.92",
+        "BUY 3.2286 CAT @ $589.38 ($1902.88, stop $580.14) \u2014 ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
         "SELL 2.6119 MU @ $736.20 [AGENT_SIGNAL: +$15.44 (+0.81%)] \u2014 EXIT_VWAP_REVERT: price $736.34 reverted to session VWAP $735.14",
         "SELL 13.2325 MRK @ $141.77 [STOP_LOSS: $-32.89 (-1.72%)] \u2014 Stop-loss triggered at $141.98 (intrabar low $141.80 <= stop $141.98)"
       ]
     }
   ],
-  "last_updated": "2026-12-02T18:57:14Z"
+  "last_updated": "2026-12-02T19:02:25Z"
 }
