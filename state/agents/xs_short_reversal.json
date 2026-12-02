@@ -6,13 +6,13 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 569.91,
-  "equity": 10352.55,
+  "equity": 10353.13,
   "peak_equity": 10422.86,
   "max_drawdown_pct": -0.76,
   "current_drawdown_pct": -0.67,
-  "current_trading_date_et": "2026-12-01",
-  "day_start_equity": 10299.95,
-  "daily_pnl_pct": 0.51,
+  "current_trading_date_et": "2026-12-02",
+  "day_start_equity": 10352.55,
+  "daily_pnl_pct": 0.01,
   "positions": {
     "COST": {
       "ticker": "COST",
@@ -31,14 +31,14 @@
       "ticker": "BRK.B",
       "shares": 3.4215,
       "avg_entry_price": 576.1731,
-      "current_price": 574.03,
+      "current_price": 571.35,
       "stop_loss": 546.9815,
       "take_profit": null,
       "opened_at": "2026-12-01T15:32:55Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -7.34,
-      "unrealized_pnl_pct": -0.37,
-      "market_value": 1964.04
+      "unrealized_pnl": -16.51,
+      "unrealized_pnl_pct": -0.84,
+      "market_value": 1954.87
     },
     "MCD": {
       "ticker": "MCD",
@@ -57,14 +57,14 @@
       "ticker": "MSFT",
       "shares": 4.12,
       "avg_entry_price": 478.4797,
-      "current_price": 475.285,
+      "current_price": 477.65,
       "stop_loss": 454.2377,
       "take_profit": null,
       "opened_at": "2026-12-01T15:32:55Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -13.17,
-      "unrealized_pnl_pct": -0.67,
-      "market_value": 1958.17
+      "unrealized_pnl": -3.42,
+      "unrealized_pnl_pct": -0.17,
+      "market_value": 1967.92
     },
     "XOM": {
       "ticker": "XOM",
@@ -1439,6 +1439,15 @@
       "positions_value": 9782.64,
       "drawdown_pct": -0.67,
       "daily_return_pct": 0.51
+    },
+    {
+      "timestamp": "2026-12-02T14:30:50Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10353.13,
+      "cash": 569.91,
+      "positions_value": 9783.22,
+      "drawdown_pct": -0.67,
+      "daily_return_pct": 0.01
     }
   ],
   "daily_journal": [
@@ -1509,7 +1518,19 @@
         "SELL 2.3485 GS @ $838.82 [AGENT_SIGNAL: +$68.77 (+3.62%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio",
         "SELL 2.8480 TMO @ $684.84 [AGENT_SIGNAL: $-11.36 (-0.58%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-02",
+      "trading_day_number": 5,
+      "start_equity": 10352.55,
+      "end_equity": 10353.13,
+      "daily_pnl": 0.58,
+      "daily_pnl_pct": 0.01,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,352.55 to $10,353.13 (+$0.58, +0.01%). No new trades executed; held existing position(s): COST (1.81 sh, -0.69%), BRK.B (3.42 sh, -0.84%), MCD (7.19 sh, -0.81%), MSFT (4.12 sh, -0.17%), XOM (12.07 sh, -0.71%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-01T21:01:48Z"
+  "last_updated": "2026-12-02T14:30:50Z"
 }
