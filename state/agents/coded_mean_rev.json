@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3961.84,
-  "equity": 9969.95,
+  "equity": 9957.96,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -2.58,
-  "current_drawdown_pct": -2.06,
+  "current_drawdown_pct": -2.18,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9980.82,
-  "daily_pnl_pct": -0.11,
+  "daily_pnl_pct": -0.23,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.8011,
       "avg_entry_price": 168.9482,
-      "current_price": 168.97,
+      "current_price": 168.1,
       "stop_loss": 165.79,
       "take_profit": 175.82,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
-      "unrealized_pnl": 0.26,
-      "unrealized_pnl_pct": 0.01,
-      "market_value": 1994.03
+      "unrealized_pnl": -10.01,
+      "unrealized_pnl_pct": -0.5,
+      "market_value": 1983.76
     },
     "TLT": {
       "ticker": "TLT",
       "shares": 24.9716,
       "avg_entry_price": 80.016,
-      "current_price": 79.825,
+      "current_price": 79.86,
       "stop_loss": 78.52,
       "take_profit": 81.96,
       "opened_at": "2026-12-01T16:03:44Z",
       "entry_reasoning": "Buying oversold dip in TLT: RSI(14) is 18.8 with price $79.96 near lower Bollinger Band ($79.84) while holding structural support above 94% of 30-SMA ($81.07). Stop at $78.52, mean-reversion target at $81.96.",
-      "unrealized_pnl": -4.77,
-      "unrealized_pnl_pct": -0.24,
-      "market_value": 1993.36
+      "unrealized_pnl": -3.9,
+      "unrealized_pnl_pct": -0.19,
+      "market_value": 1994.23
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.5025,
       "avg_entry_price": 266.2513,
-      "current_price": 269.34,
+      "current_price": 268.995,
       "stop_loss": 261.28,
       "take_profit": 272.72,
       "opened_at": "2026-12-02T14:30:50Z",
       "entry_reasoning": "Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
-      "unrealized_pnl": 23.17,
-      "unrealized_pnl_pct": 1.16,
-      "market_value": 2020.72
+      "unrealized_pnl": 20.58,
+      "unrealized_pnl_pct": 1.03,
+      "market_value": 2018.13
     }
   },
   "pending_orders": [],
@@ -1715,13 +1715,22 @@
       "daily_return_pct": -0.12
     },
     {
-      "timestamp": "2026-12-02T15:02:34Z",
+      "timestamp": "2026-12-02T15:08:12Z",
       "trading_date_et": "2026-12-02",
-      "equity": 9969.95,
+      "equity": 9962.83,
       "cash": 3961.84,
-      "positions_value": 6008.11,
-      "drawdown_pct": -2.06,
-      "daily_return_pct": -0.11
+      "positions_value": 6000.99,
+      "drawdown_pct": -2.13,
+      "daily_return_pct": -0.18
+    },
+    {
+      "timestamp": "2026-12-02T15:13:16Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9957.96,
+      "cash": 3961.84,
+      "positions_value": 5996.12,
+      "drawdown_pct": -2.18,
+      "daily_return_pct": -0.23
     }
   ],
   "daily_journal": [
@@ -1807,12 +1816,12 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9980.82,
-      "end_equity": 9969.95,
-      "daily_pnl": -10.87,
-      "daily_pnl_pct": -0.11,
+      "end_equity": 9957.96,
+      "daily_pnl": -22.86,
+      "daily_pnl_pct": -0.23,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,969.95 ($-10.87, -0.11%). Executed 3 trade(s) \u2014 Buys: JNJ ($1,998); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,957.96 ($-22.86, -0.23%). Executed 3 trade(s) \u2014 Buys: JNJ ($1,998); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50).",
       "highlights": [
         "BUY 7.5025 JNJ @ $266.25 ($1997.55, stop $261.28) \u2014 Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
         "SELL 4.1635 MSFT @ $469.21 [STOP_LOSS: $-38.59 (-1.94%)] \u2014 Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)",
@@ -1820,5 +1829,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T15:02:34Z"
+  "last_updated": "2026-12-02T15:13:16Z"
 }
