@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10032.53,
-  "equity": 10032.53,
+  "cash": 8125.08,
+  "equity": 10031.19,
   "peak_equity": 10035.11,
   "max_drawdown_pct": -0.18,
-  "current_drawdown_pct": -0.03,
+  "current_drawdown_pct": -0.04,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.53,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "MU": {
+      "ticker": "MU",
+      "shares": 2.6119,
+      "avg_entry_price": 730.291,
+      "current_price": 729.78,
+      "stop_loss": 718.8333,
+      "take_profit": 737.5203,
+      "opened_at": "2026-12-02T15:33:49Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1906.11
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -279,6 +293,28 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for MSFT (3.9045 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_c2c55ec1c860",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "MU",
+      "shares": 2.6119,
+      "decision_timestamp": "2026-12-02T15:33:34Z",
+      "fill_timestamp": "2026-12-02T15:33:49Z",
+      "reference_price": 729.78,
+      "fill_price": 730.291,
+      "spread_cost_dollars": 0.3813,
+      "slippage_cost_dollars": 0.9533,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1907.45,
+      "stop_loss": 718.8333,
+      "take_profit": 737.5203,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -1319,13 +1355,22 @@
       "daily_return_pct": 0.0
     },
     {
-      "timestamp": "2026-12-02T15:23:26Z",
+      "timestamp": "2026-12-02T15:28:33Z",
       "trading_date_et": "2026-12-02",
       "equity": 10032.53,
       "cash": 10032.53,
       "positions_value": 0,
       "drawdown_pct": -0.03,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-02T15:33:49Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10031.19,
+      "cash": 8125.08,
+      "positions_value": 1906.11,
+      "drawdown_pct": -0.04,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -1394,14 +1439,16 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.53,
-      "end_equity": 10032.53,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10031.19,
+      "daily_pnl": -1.34,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,032.53 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,031.19 ($-1.34, -0.01%). Executed 1 trade(s) \u2014 Buys: MU ($1,907); Sells: none.",
+      "highlights": [
+        "BUY 2.6119 MU @ $730.29 ($1907.45, stop $718.83) \u2014 ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52"
+      ]
     }
   ],
-  "last_updated": "2026-12-02T15:23:26Z"
+  "last_updated": "2026-12-02T15:33:49Z"
 }
