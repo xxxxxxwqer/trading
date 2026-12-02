@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2009.25,
-  "equity": 9978.87,
+  "cash": 11.84,
+  "equity": 9973.93,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -2.58,
-  "current_drawdown_pct": -1.97,
+  "current_drawdown_pct": -2.02,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9980.82,
-  "daily_pnl_pct": -0.02,
+  "daily_pnl_pct": -0.07,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.8011,
       "avg_entry_price": 168.9482,
-      "current_price": 168.01,
+      "current_price": 167.96,
       "stop_loss": 165.79,
       "take_profit": 175.82,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
-      "unrealized_pnl": -11.07,
-      "unrealized_pnl_pct": -0.56,
-      "market_value": 1982.7
+      "unrealized_pnl": -11.66,
+      "unrealized_pnl_pct": -0.58,
+      "market_value": 1982.11
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 33.2064,
       "avg_entry_price": 59.972,
-      "current_price": 60.17,
+      "current_price": 60.175,
       "stop_loss": 58.85,
       "take_profit": 61.43,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "Buying oversold dip in NFLX: RSI(14) is 21.2 with price $59.93 near lower Bollinger Band ($60.07) while holding structural support above 94% of 30-SMA ($61.11). Stop at $58.85, mean-reversion target at $61.43.",
-      "unrealized_pnl": 6.58,
-      "unrealized_pnl_pct": 0.33,
-      "market_value": 1998.03
+      "unrealized_pnl": 6.75,
+      "unrealized_pnl_pct": 0.34,
+      "market_value": 1998.2
     },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.8115,
       "avg_entry_price": 292.97,
-      "current_price": 292.125,
+      "current_price": 292.06,
       "stop_loss": 287.5,
       "take_profit": 300.08,
       "opened_at": "2026-12-02T17:02:48Z",
       "entry_reasoning": "Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
-      "unrealized_pnl": -5.76,
-      "unrealized_pnl_pct": -0.29,
-      "market_value": 1989.81
+      "unrealized_pnl": -6.2,
+      "unrealized_pnl_pct": -0.31,
+      "market_value": 1989.37
     },
     "NVDA": {
       "ticker": "NVDA",
       "shares": 13.0744,
       "avg_entry_price": 152.4367,
-      "current_price": 152.9,
+      "current_price": 152.695,
       "stop_loss": 149.59,
       "take_profit": 156.14,
       "opened_at": "2026-12-02T18:04:52Z",
       "entry_reasoning": "Buying oversold dip in NVDA: RSI(14) is 31.1 with price $152.33 near lower Bollinger Band ($149.17) while holding structural support above 94% of 30-SMA ($154.98). Stop at $149.59, mean-reversion target at $156.14.",
-      "unrealized_pnl": 6.06,
-      "unrealized_pnl_pct": 0.3,
-      "market_value": 1999.08
+      "unrealized_pnl": 3.38,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 1996.4
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "shares": 10.4089,
+      "avg_entry_price": 191.8943,
+      "current_price": 191.76,
+      "stop_loss": 188.31,
+      "take_profit": 196.55,
+      "opened_at": "2026-12-02T19:33:15Z",
+      "entry_reasoning": "Buying oversold dip in CRM: RSI(14) is 32.4 with price $191.76 near lower Bollinger Band ($191.69) while holding structural support above 94% of 30-SMA ($193.85). Stop at $188.31, mean-reversion target at $196.55.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1996.01
     }
   },
   "pending_orders": [],
@@ -860,6 +873,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on ISRG mean-reversion bounce: price ($418.52) reached the 20-period Bollinger midline ($418.27).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_d1c8af7fbfc4",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "CRM",
+      "shares": 10.4089,
+      "decision_timestamp": "2026-12-02T19:33:07Z",
+      "fill_timestamp": "2026-12-02T19:33:15Z",
+      "reference_price": 191.76,
+      "fill_price": 191.8943,
+      "spread_cost_dollars": 0.3997,
+      "slippage_cost_dollars": 0.9982,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1997.41,
+      "stop_loss": 188.31,
+      "take_profit": 196.55,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in CRM: RSI(14) is 32.4 with price $191.76 near lower Bollinger Band ($191.69) while holding structural support above 94% of 30-SMA ($193.85). Stop at $188.31, mean-reversion target at $196.55.",
+      "confidence": 0.76
     }
   ],
   "rejections": [],
@@ -2116,13 +2151,22 @@
       "daily_return_pct": 0.09
     },
     {
-      "timestamp": "2026-12-02T19:23:02Z",
+      "timestamp": "2026-12-02T19:28:06Z",
       "trading_date_et": "2026-12-02",
-      "equity": 9978.87,
+      "equity": 9980.12,
       "cash": 2009.25,
-      "positions_value": 7969.62,
-      "drawdown_pct": -1.97,
-      "daily_return_pct": -0.02
+      "positions_value": 7970.87,
+      "drawdown_pct": -1.96,
+      "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-02T19:33:15Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9973.93,
+      "cash": 11.84,
+      "positions_value": 9962.09,
+      "drawdown_pct": -2.02,
+      "daily_return_pct": -0.07
     }
   ],
   "daily_journal": [
@@ -2208,18 +2252,19 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9980.82,
-      "end_equity": 9978.87,
-      "daily_pnl": -1.95,
-      "daily_pnl_pct": -0.02,
-      "trades_count": 10,
+      "end_equity": 9973.93,
+      "daily_pnl": -6.89,
+      "daily_pnl_pct": -0.07,
+      "trades_count": 11,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,978.87 ($-1.95, -0.02%). Executed 10 trade(s) \u2014 Buys: JNJ ($1,998), NFLX ($1,991), GOOGL ($1,996), ISRG ($1,995), NVDA ($1,993); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50), JNJ (AGENT_SIGNAL, +$20.59), TLT (AGENT_SIGNAL, $-2.80), ISRG (AGENT_SIGNAL, +$13.98).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,973.93 ($-6.89, -0.07%). Executed 11 trade(s) \u2014 Buys: JNJ ($1,998), NFLX ($1,991), GOOGL ($1,996), ISRG ($1,995), NVDA ($1,993), CRM ($1,997); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50), JNJ (AGENT_SIGNAL, +$20.59), TLT (AGENT_SIGNAL, $-2.80), ISRG (AGENT_SIGNAL, +$13.98).",
       "highlights": [
         "BUY 7.5025 JNJ @ $266.25 ($1997.55, stop $261.28) \u2014 Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
         "BUY 33.2064 NFLX @ $59.97 ($1991.45, stop $58.85) \u2014 Buying oversold dip in NFLX: RSI(14) is 21.2 with price $59.93 near lower Bollinger Band ($60.07) while holding structural support above 94% of 30-SMA ($61.11). Stop at $58.85, mean-reversion target at $61.43.",
         "BUY 6.8115 GOOGL @ $292.97 ($1995.57, stop $287.50) \u2014 Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
         "BUY 4.8042 ISRG @ $415.32 ($1995.27, stop $407.43) \u2014 Buying oversold dip in ISRG: RSI(14) is 28.6 with price $414.90 near lower Bollinger Band ($411.74) while holding structural support above 94% of 30-SMA ($422.54). Stop at $407.43, mean-reversion target at $425.27.",
         "BUY 13.0744 NVDA @ $152.44 ($1993.02, stop $149.59) \u2014 Buying oversold dip in NVDA: RSI(14) is 31.1 with price $152.33 near lower Bollinger Band ($149.17) while holding structural support above 94% of 30-SMA ($154.98). Stop at $149.59, mean-reversion target at $156.14.",
+        "BUY 10.4089 CRM @ $191.89 ($1997.41, stop $188.31) \u2014 Buying oversold dip in CRM: RSI(14) is 32.4 with price $191.76 near lower Bollinger Band ($191.69) while holding structural support above 94% of 30-SMA ($193.85). Stop at $188.31, mean-reversion target at $196.55.",
         "SELL 4.1635 MSFT @ $469.21 [STOP_LOSS: $-38.59 (-1.94%)] \u2014 Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)",
         "SELL 45.1629 XLRE @ $43.86 [AGENT_SIGNAL: +$20.50 (+1.05%)] \u2014 Taking profit on XLRE mean-reversion bounce: RSI(14) rebounded to 75.6 (>= 58) and price ($43.90) reached the 20-period Bollinger midline ($43.61).",
         "SELL 7.5025 JNJ @ $269.00 [AGENT_SIGNAL: +$20.59 (+1.03%)] \u2014 Taking profit on JNJ mean-reversion bounce: price ($269.96) reached the 20-period Bollinger midline ($269.51).",
@@ -2228,5 +2273,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T19:23:02Z"
+  "last_updated": "2026-12-02T19:33:15Z"
 }
