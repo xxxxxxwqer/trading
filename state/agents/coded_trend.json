@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5952.81,
-  "equity": 9949.98,
+  "equity": 9959.02,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -0.95,
-  "current_drawdown_pct": -0.85,
+  "current_drawdown_pct": -0.76,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9990.85,
-  "daily_pnl_pct": -0.41,
+  "daily_pnl_pct": -0.32,
   "positions": {
     "PLTR": {
       "ticker": "PLTR",
       "shares": 11.0451,
       "avg_entry_price": 181.1505,
-      "current_price": 182.215,
+      "current_price": 182.36,
       "stop_loss": 176.94,
       "take_profit": 188.0,
       "opened_at": "2026-12-01T19:30:09Z",
       "entry_reasoning": "Buying PLTR on momentum breakout: price $180.97 is at/near 20-bar high ($180.75) with 10-SMA ($179.46) > 30-SMA ($173.99), RSI(14) at 74.2, and volume ratio 1.52x. Stop set at $176.94 and target at $188.00.",
-      "unrealized_pnl": 11.75,
-      "unrealized_pnl_pct": 0.59,
-      "market_value": 2012.58
+      "unrealized_pnl": 13.35,
+      "unrealized_pnl_pct": 0.67,
+      "market_value": 2014.18
     },
     "MA": {
       "ticker": "MA",
       "shares": 2.9517,
       "avg_entry_price": 674.4318,
-      "current_price": 672.355,
+      "current_price": 674.875,
       "stop_loss": 663.85,
       "take_profit": 694.18,
       "opened_at": "2026-12-02T16:00:20Z",
       "entry_reasoning": "Buying MA on momentum breakout: price $673.96 is at/near 20-bar high ($675.61) with 10-SMA ($666.48) > 30-SMA ($663.75), RSI(14) at 74.3, and volume ratio 1.65x. Stop set at $663.85 and target at $694.18.",
-      "unrealized_pnl": -6.13,
-      "unrealized_pnl_pct": -0.31,
-      "market_value": 1984.59
+      "unrealized_pnl": 1.31,
+      "unrealized_pnl_pct": 0.07,
+      "market_value": 1992.03
     }
   },
   "pending_orders": [],
@@ -1489,13 +1489,22 @@
       "daily_return_pct": -0.39
     },
     {
-      "timestamp": "2026-12-02T17:13:31Z",
+      "timestamp": "2026-12-02T17:18:37Z",
       "trading_date_et": "2026-12-02",
-      "equity": 9949.98,
+      "equity": 9955.46,
       "cash": 5952.81,
-      "positions_value": 3997.17,
-      "drawdown_pct": -0.85,
-      "daily_return_pct": -0.41
+      "positions_value": 4002.65,
+      "drawdown_pct": -0.8,
+      "daily_return_pct": -0.35
+    },
+    {
+      "timestamp": "2026-12-02T17:23:41Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9959.02,
+      "cash": 5952.81,
+      "positions_value": 4006.21,
+      "drawdown_pct": -0.76,
+      "daily_return_pct": -0.32
     }
   ],
   "daily_journal": [
@@ -1565,12 +1574,12 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9990.85,
-      "end_equity": 9949.98,
-      "daily_pnl": -40.87,
-      "daily_pnl_pct": -0.41,
+      "end_equity": 9959.02,
+      "daily_pnl": -31.83,
+      "daily_pnl_pct": -0.32,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,990.85 to $9,949.98 ($-40.87, -0.41%). Executed 3 trade(s) \u2014 Buys: MA ($1,991); Sells: INTC (AGENT_SIGNAL, $-37.18), SPY (AGENT_SIGNAL, +$9.06).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,990.85 to $9,959.02 ($-31.83, -0.32%). Executed 3 trade(s) \u2014 Buys: MA ($1,991); Sells: INTC (AGENT_SIGNAL, $-37.18), SPY (AGENT_SIGNAL, +$9.06).",
       "highlights": [
         "BUY 2.9517 MA @ $674.43 ($1990.72, stop $663.85) \u2014 Buying MA on momentum breakout: price $673.96 is at/near 20-bar high ($675.61) with 10-SMA ($666.48) > 30-SMA ($663.75), RSI(14) at 74.3, and volume ratio 1.65x. Stop set at $663.85 and target at $694.18.",
         "SELL 32.1578 INTC @ $61.04 [AGENT_SIGNAL: $-37.18 (-1.86%)] \u2014 Exiting INTC on trend breakdown: last price ($61.08) fell below 20-SMA ($61.59).",
@@ -1578,5 +1587,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T17:13:31Z"
+  "last_updated": "2026-12-02T17:23:41Z"
 }
