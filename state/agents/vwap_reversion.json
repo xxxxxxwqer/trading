@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4297.48,
-  "equity": 10003.06,
+  "cash": 9995.61,
+  "equity": 9995.61,
   "peak_equity": 10047.03,
-  "max_drawdown_pct": -0.48,
-  "current_drawdown_pct": -0.44,
+  "max_drawdown_pct": -0.51,
+  "current_drawdown_pct": -0.51,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.53,
-  "daily_pnl_pct": -0.29,
-  "positions": {
-    "BA": {
-      "ticker": "BA",
-      "shares": 10.9231,
-      "avg_entry_price": 174.4971,
-      "current_price": 173.3,
-      "stop_loss": 171.7594,
-      "take_profit": 175.8257,
-      "opened_at": "2026-12-02T17:02:48Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
-      "unrealized_pnl": -13.08,
-      "unrealized_pnl_pct": -0.69,
-      "market_value": 1892.97
-    },
-    "ABBV": {
-      "ticker": "ABBV",
-      "shares": 6.676,
-      "avg_entry_price": 285.9,
-      "current_price": 286.51,
-      "stop_loss": 281.4145,
-      "take_profit": 288.9764,
-      "opened_at": "2026-12-02T17:34:03Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.74\u03c3 below VWAP $288.98",
-      "unrealized_pnl": 4.07,
-      "unrealized_pnl_pct": 0.21,
-      "market_value": 1912.74
-    },
-    "CAT": {
-      "ticker": "CAT",
-      "shares": 3.2286,
-      "avg_entry_price": 589.3823,
-      "current_price": 588.45,
-      "stop_loss": 580.1354,
-      "take_profit": 593.6639,
-      "opened_at": "2026-12-02T19:02:25Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
-      "unrealized_pnl": -3.01,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 1899.87
-    }
-  },
+  "daily_pnl_pct": -0.37,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -473,6 +433,72 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_5380620959c5",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "BA",
+      "shares": 10.9231,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 173.315,
+      "fill_price": 173.1937,
+      "spread_cost_dollars": 0.379,
+      "slippage_cost_dollars": 0.9459,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1891.81,
+      "stop_loss": 171.7594,
+      "take_profit": 175.8257,
+      "realized_pnl": -14.24,
+      "realized_pnl_pct": -0.75,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for BA (10.9231 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_0f258a594f58",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "ABBV",
+      "shares": 6.676,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 286.065,
+      "fill_price": 285.8648,
+      "spread_cost_dollars": 0.3819,
+      "slippage_cost_dollars": 0.9547,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1908.43,
+      "stop_loss": 281.4145,
+      "take_profit": 288.9764,
+      "realized_pnl": -0.24,
+      "realized_pnl_pct": -0.01,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for ABBV (6.6760 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_24c4848697ea",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "CAT",
+      "shares": 3.2286,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 588.25,
+      "fill_price": 587.8382,
+      "spread_cost_dollars": 0.38,
+      "slippage_cost_dollars": 0.9495,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1897.89,
+      "stop_loss": 580.1354,
+      "take_profit": 593.6639,
+      "realized_pnl": -4.99,
+      "realized_pnl_pct": -0.26,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for CAT (3.2286 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -1799,6 +1825,15 @@
       "positions_value": 5705.58,
       "drawdown_pct": -0.44,
       "daily_return_pct": -0.29
+    },
+    {
+      "timestamp": "2026-12-02T20:29:30Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9995.61,
+      "cash": 9995.61,
+      "positions_value": 0,
+      "drawdown_pct": -0.51,
+      "daily_return_pct": -0.37
     }
   ],
   "daily_journal": [
@@ -1867,12 +1902,12 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.53,
-      "end_equity": 10003.06,
-      "daily_pnl": -29.47,
-      "daily_pnl_pct": -0.29,
-      "trades_count": 7,
+      "end_equity": 9995.61,
+      "daily_pnl": -36.92,
+      "daily_pnl_pct": -0.37,
+      "trades_count": 10,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $10,003.06 ($-29.47, -0.29%). Executed 7 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909), CAT ($1,903); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.53 to $9,995.61 ($-36.92, -0.37%). Executed 10 trade(s) \u2014 Buys: MU ($1,907), BA ($1,906), ABBV ($1,909), MRK ($1,909), CAT ($1,903); Sells: MU (AGENT_SIGNAL, +$15.44), MRK (STOP_LOSS, $-32.89), BA (EOD_FLAT, $-14.24), ABBV (EOD_FLAT, $-0.24), CAT (EOD_FLAT, $-4.99).",
       "highlights": [
         "BUY 2.6119 MU @ $730.29 ($1907.45, stop $718.83) \u2014 ENTRY_VWAP_REV: z=-2.16\u03c3 below VWAP $737.52",
         "BUY 10.9231 BA @ $174.50 ($1906.05, stop $171.76) \u2014 ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $175.83",
@@ -1880,9 +1915,12 @@
         "BUY 13.2325 MRK @ $144.25 ($1908.82, stop $141.98) \u2014 ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $144.92",
         "BUY 3.2286 CAT @ $589.38 ($1902.88, stop $580.14) \u2014 ENTRY_VWAP_REV: z=-2.60\u03c3 below VWAP $593.66",
         "SELL 2.6119 MU @ $736.20 [AGENT_SIGNAL: +$15.44 (+0.81%)] \u2014 EXIT_VWAP_REVERT: price $736.34 reverted to session VWAP $735.14",
-        "SELL 13.2325 MRK @ $141.77 [STOP_LOSS: $-32.89 (-1.72%)] \u2014 Stop-loss triggered at $141.98 (intrabar low $141.80 <= stop $141.98)"
+        "SELL 13.2325 MRK @ $141.77 [STOP_LOSS: $-32.89 (-1.72%)] \u2014 Stop-loss triggered at $141.98 (intrabar low $141.80 <= stop $141.98)",
+        "SELL 10.9231 BA @ $173.19 [EOD_FLAT: $-14.24 (-0.75%)] \u2014 End-of-day mandatory flatten for BA (10.9231 shares)",
+        "SELL 6.6760 ABBV @ $285.86 [EOD_FLAT: $-0.24 (-0.01%)] \u2014 End-of-day mandatory flatten for ABBV (6.6760 shares)",
+        "SELL 3.2286 CAT @ $587.84 [EOD_FLAT: $-4.99 (-0.26%)] \u2014 End-of-day mandatory flatten for CAT (3.2286 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-02T20:24:20Z"
+  "last_updated": "2026-12-02T20:29:30Z"
 }

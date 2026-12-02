@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9905.65,
-  "equity": 9905.65,
+  "cash": 6138.9,
+  "equity": 9903.02,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -1.27,
-  "current_drawdown_pct": -1.05,
+  "current_drawdown_pct": -1.08,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9902.78,
-  "daily_pnl_pct": 0.03,
-  "positions": {},
+  "daily_pnl_pct": 0.0,
+  "positions": {
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "shares": 6.4489,
+      "avg_entry_price": 292.0443,
+      "current_price": 291.84,
+      "stop_loss": 280.1664,
+      "take_profit": 303.5136,
+      "opened_at": "2026-12-02T20:29:30Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1882.05
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 12.3382,
+      "avg_entry_price": 152.6468,
+      "current_price": 152.54,
+      "stop_loss": 146.4384,
+      "take_profit": 158.6416,
+      "opened_at": "2026-12-02T20:29:30Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1882.07
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -191,6 +218,50 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_17ab1bb63509",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "GOOGL",
+      "shares": 6.4489,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 291.84,
+      "fill_price": 292.0443,
+      "spread_cost_dollars": 0.3766,
+      "slippage_cost_dollars": 0.9409,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1883.36,
+      "stop_loss": 280.1664,
+      "take_profit": 303.5136,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_e304a2b64140",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 12.3382,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 152.54,
+      "fill_price": 152.6468,
+      "spread_cost_dollars": 0.3763,
+      "slippage_cost_dollars": 0.9414,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1883.39,
+      "stop_loss": 146.4384,
+      "take_profit": 158.6416,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -1508,6 +1579,15 @@
       "positions_value": 0,
       "drawdown_pct": -1.05,
       "daily_return_pct": 0.03
+    },
+    {
+      "timestamp": "2026-12-02T20:29:30Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9903.02,
+      "cash": 6138.9,
+      "positions_value": 3764.12,
+      "drawdown_pct": -1.08,
+      "daily_return_pct": 0.0
     }
   ],
   "daily_journal": [
@@ -1571,17 +1651,19 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9902.78,
-      "end_equity": 9905.65,
-      "daily_pnl": 2.87,
-      "daily_pnl_pct": 0.03,
-      "trades_count": 2,
+      "end_equity": 9903.02,
+      "daily_pnl": 0.24,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,902.78 to $9,905.65 (+$2.87, +0.03%). Executed 2 trade(s) \u2014 Buys: none; Sells: ISRG (AGENT_SIGNAL, $-4.33), NKE (AGENT_SIGNAL, +$11.48).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,902.78 to $9,903.02 (+$0.24, +0.00%). Executed 4 trade(s) \u2014 Buys: GOOGL ($1,883), NVDA ($1,883); Sells: ISRG (AGENT_SIGNAL, $-4.33), NKE (AGENT_SIGNAL, +$11.48).",
       "highlights": [
+        "BUY 6.4489 GOOGL @ $292.04 ($1883.36, stop $280.17) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+        "BUY 12.3382 NVDA @ $152.65 ($1883.39, stop $146.44) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "SELL 4.5237 ISRG @ $415.06 [AGENT_SIGNAL: $-4.33 (-0.23%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
         "SELL 53.3006 NKE @ $35.53 [AGENT_SIGNAL: +$11.48 (+0.61%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
     }
   ],
-  "last_updated": "2026-12-02T20:24:20Z"
+  "last_updated": "2026-12-02T20:29:30Z"
 }

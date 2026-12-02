@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8141.21,
-  "equity": 10076.57,
+  "cash": 10075.79,
+  "equity": 10075.79,
   "peak_equity": 10088.06,
   "max_drawdown_pct": -0.35,
-  "current_drawdown_pct": -0.11,
+  "current_drawdown_pct": -0.12,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10024.19,
-  "daily_pnl_pct": 0.52,
-  "positions": {
-    "NVDA": {
-      "ticker": "NVDA",
-      "shares": 12.6913,
-      "avg_entry_price": 150.175,
-      "current_price": 152.495,
-      "stop_loss": 147.819,
-      "take_profit": 156.75,
-      "opened_at": "2026-12-02T15:02:34Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.51%, target prev_close=$156.75",
-      "unrealized_pnl": 29.44,
-      "unrealized_pnl_pct": 1.54,
-      "market_value": 1935.36
-    }
-  },
+  "daily_pnl_pct": 0.51,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -138,6 +124,28 @@
       "realized_pnl_pct": 1.2,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $342.02 (intrabar high $342.17 >= target $342.02)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_81998c70ea33",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "NVDA",
+      "shares": 12.6913,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 152.54,
+      "fill_price": 152.4332,
+      "spread_cost_dollars": 0.3871,
+      "slippage_cost_dollars": 0.9683,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1934.58,
+      "stop_loss": 147.819,
+      "take_profit": 156.75,
+      "realized_pnl": 28.66,
+      "realized_pnl_pct": 1.5,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for NVDA (12.6913 shares)",
       "confidence": 1.0
     }
   ],
@@ -1456,6 +1464,15 @@
       "positions_value": 1935.36,
       "drawdown_pct": -0.11,
       "daily_return_pct": 0.52
+    },
+    {
+      "timestamp": "2026-12-02T20:29:30Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10075.79,
+      "cash": 10075.79,
+      "positions_value": 0,
+      "drawdown_pct": -0.12,
+      "daily_return_pct": 0.51
     }
   ],
   "daily_journal": [
@@ -1514,18 +1531,19 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10024.19,
-      "end_equity": 10076.57,
-      "daily_pnl": 52.38,
-      "daily_pnl_pct": 0.52,
-      "trades_count": 3,
+      "end_equity": 10075.79,
+      "daily_pnl": 51.6,
+      "daily_pnl_pct": 0.51,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,024.19 to $10,076.57 (+$52.38, +0.52%). Executed 3 trade(s) \u2014 Buys: NVDA ($1,906), AVGO ($1,906); Sells: AVGO (TAKE_PROFIT, +$22.94).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,024.19 to $10,075.79 (+$51.60, +0.51%). Executed 4 trade(s) \u2014 Buys: NVDA ($1,906), AVGO ($1,906); Sells: AVGO (TAKE_PROFIT, +$22.94), NVDA (EOD_FLAT, +$28.66).",
       "highlights": [
         "BUY 12.6913 NVDA @ $150.18 ($1905.92, stop $147.82) \u2014 ENTRY_GAP_FILL: gap bounce=0.51%, target prev_close=$156.75",
         "BUY 5.6435 AVGO @ $337.72 ($1905.90, stop $332.42) \u2014 ENTRY_GAP_FILL: gap bounce=0.25%, target prev_close=$342.02",
-        "SELL 5.6435 AVGO @ $341.78 [TAKE_PROFIT: +$22.94 (+1.20%)] \u2014 Take-profit triggered at $342.02 (intrabar high $342.17 >= target $342.02)"
+        "SELL 5.6435 AVGO @ $341.78 [TAKE_PROFIT: +$22.94 (+1.20%)] \u2014 Take-profit triggered at $342.02 (intrabar high $342.17 >= target $342.02)",
+        "SELL 12.6913 NVDA @ $152.43 [EOD_FLAT: +$28.66 (+1.50%)] \u2014 End-of-day mandatory flatten for NVDA (12.6913 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-02T20:24:20Z"
+  "last_updated": "2026-12-02T20:29:30Z"
 }

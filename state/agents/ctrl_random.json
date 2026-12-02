@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3994.29,
-  "equity": 10009.61,
+  "cash": 1990.97,
+  "equity": 10012.81,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -0.58,
+  "current_drawdown_pct": -0.55,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.97,
-  "daily_pnl_pct": -0.23,
+  "daily_pnl_pct": -0.2,
   "positions": {
     "UNP": {
       "ticker": "UNP",
       "shares": 6.6212,
       "avg_entry_price": 303.5424,
-      "current_price": 303.39,
+      "current_price": 303.755,
       "stop_loss": 296.11,
       "take_profit": 317.77,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (3e102f01) rolled 0.273 to randomly buy UNP at $303.33 with a 2.38% stop ($296.11) and 2R target ($317.77).",
-      "unrealized_pnl": -1.0,
-      "unrealized_pnl_pct": -0.05,
-      "market_value": 2008.81
+      "unrealized_pnl": 1.41,
+      "unrealized_pnl_pct": 0.07,
+      "market_value": 2011.22
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 4.3513,
       "avg_entry_price": 459.3864,
-      "current_price": 459.27,
+      "current_price": 459.61,
       "stop_loss": 445.66,
       "take_profit": 485.87,
       "opened_at": "2026-12-02T18:31:09Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5f5127c8) rolled 0.378 to randomly buy SMH at $459.06 with a 2.92% stop ($445.66) and 2R target ($485.87).",
-      "unrealized_pnl": -0.51,
-      "unrealized_pnl_pct": -0.03,
-      "market_value": 1998.42
+      "unrealized_pnl": 0.97,
+      "unrealized_pnl_pct": 0.05,
+      "market_value": 1999.9
     },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.7374,
       "avg_entry_price": 422.5557,
-      "current_price": 423.88,
+      "current_price": 424.03,
       "stop_loss": 410.4,
       "take_profit": 445.98,
       "opened_at": "2026-12-02T20:03:55Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5f416d01) rolled 0.462 to randomly buy ISRG at $422.26 with a 2.81% stop ($410.40) and 2R target ($445.98).",
-      "unrealized_pnl": 6.27,
-      "unrealized_pnl_pct": 0.31,
-      "market_value": 2008.09
+      "unrealized_pnl": 6.98,
+      "unrealized_pnl_pct": 0.35,
+      "market_value": 2008.8
+    },
+    "XLC": {
+      "ticker": "XLC",
+      "shares": 18.1005,
+      "avg_entry_price": 110.6774,
+      "current_price": 110.6,
+      "stop_loss": 108.16,
+      "take_profit": 115.48,
+      "opened_at": "2026-12-02T20:29:30Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2001.92
     }
   },
   "pending_orders": [],
@@ -692,6 +705,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (5f416d01) rolled 0.462 to randomly buy ISRG at $422.26 with a 2.81% stop ($410.40) and 2R target ($445.98).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_fbe0b4a383e4",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "XLC",
+      "shares": 18.1005,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 110.6,
+      "fill_price": 110.6774,
+      "spread_cost_dollars": 0.4,
+      "slippage_cost_dollars": 1.001,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2003.32,
+      "stop_loss": 108.16,
+      "take_profit": 115.48,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
       "confidence": 0.5
     }
   ],
@@ -2056,6 +2091,15 @@
       "positions_value": 6015.32,
       "drawdown_pct": -0.58,
       "daily_return_pct": -0.23
+    },
+    {
+      "timestamp": "2026-12-02T20:29:30Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10012.81,
+      "cash": 1990.97,
+      "positions_value": 8021.84,
+      "drawdown_pct": -0.55,
+      "daily_return_pct": -0.2
     }
   ],
   "daily_journal": [
@@ -2140,17 +2184,18 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.97,
-      "end_equity": 10009.61,
-      "daily_pnl": -23.36,
-      "daily_pnl_pct": -0.23,
-      "trades_count": 8,
+      "end_equity": 10012.81,
+      "daily_pnl": -20.16,
+      "daily_pnl_pct": -0.2,
+      "trades_count": 9,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,009.61 ($-23.36, -0.23%). Executed 8 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007), SMH ($1,999), ISRG ($2,002); Sells: ORCL (STOP_LOSS, $-55.65), XLRE (AGENT_SIGNAL, $-15.98), XLU (AGENT_SIGNAL, +$11.19), WMT (AGENT_SIGNAL, $-17.39).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,012.81 ($-20.16, -0.20%). Executed 9 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007), SMH ($1,999), ISRG ($2,002), XLC ($2,003); Sells: ORCL (STOP_LOSS, $-55.65), XLRE (AGENT_SIGNAL, $-15.98), XLU (AGENT_SIGNAL, +$11.19), WMT (AGENT_SIGNAL, $-17.39).",
       "highlights": [
         "BUY 45.1946 XLU @ $44.34 ($2003.98, stop $43.62) \u2014 Null-hypothesis random control: deterministic cycle seed (43a06b3f) rolled 0.539 to randomly buy XLU at $44.31 with a 1.56% stop ($43.62) and 2R target ($45.69).",
         "BUY 15.6121 WMT @ $128.53 ($2006.62, stop $125.74) \u2014 Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
         "BUY 4.3513 SMH @ $459.39 ($1998.93, stop $445.66) \u2014 Null-hypothesis random control: deterministic cycle seed (5f5127c8) rolled 0.378 to randomly buy SMH at $459.06 with a 2.92% stop ($445.66) and 2R target ($485.87).",
         "BUY 4.7374 ISRG @ $422.56 ($2001.82, stop $410.40) \u2014 Null-hypothesis random control: deterministic cycle seed (5f416d01) rolled 0.462 to randomly buy ISRG at $422.26 with a 2.81% stop ($410.40) and 2R target ($445.98).",
+        "BUY 18.1005 XLC @ $110.68 ($2003.32, stop $108.16) \u2014 Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
         "SELL 18.1720 ORCL @ $107.33 [STOP_LOSS: $-55.65 (-2.77%)] \u2014 Stop-loss triggered at $107.41 (intrabar low $105.88 <= stop $107.54)",
         "SELL 45.4739 XLRE @ $43.71 [AGENT_SIGNAL: $-15.98 (-0.80%)] \u2014 Null-hypothesis random control: deterministic cycle seed (cd6bdbcf) rolled 0.103 (< 0.25) to randomly exit held position XLRE.",
         "SELL 45.1946 XLU @ $44.59 [AGENT_SIGNAL: +$11.19 (+0.56%)] \u2014 Null-hypothesis random control: deterministic cycle seed (8b9aa7e4) rolled 0.212 (< 0.25) to randomly exit held position XLU.",
@@ -2158,5 +2203,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-02T20:24:20Z"
+  "last_updated": "2026-12-02T20:29:30Z"
 }

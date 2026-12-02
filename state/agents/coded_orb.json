@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8011.45,
-  "equity": 10027.4,
+  "cash": 10029.47,
+  "equity": 10029.47,
   "peak_equity": 10032.02,
   "max_drawdown_pct": -0.33,
-  "current_drawdown_pct": -0.05,
+  "current_drawdown_pct": -0.03,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10016.05,
-  "daily_pnl_pct": 0.11,
-  "positions": {
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 10.9945,
-      "avg_entry_price": 182.3275,
-      "current_price": 183.36,
-      "stop_loss": 180.4,
-      "take_profit": 185.8,
-      "opened_at": "2026-12-02T16:00:20Z",
-      "entry_reasoning": "Buying PLTR on 30-min Opening Range Breakout: price $182.20 cleared ORH $180.40 (ORL $180.40) on 1.11x relative volume. Stop placed at opening range midpoint ($180.40) with 2R intraday target at $185.80.",
-      "unrealized_pnl": 11.35,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 2015.95
-    }
-  },
+  "daily_pnl_pct": 0.13,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -271,6 +257,28 @@
       "exit_reason": "",
       "reasoning": "Buying PLTR on 30-min Opening Range Breakout: price $182.20 cleared ORH $180.40 (ORL $180.40) on 1.11x relative volume. Stop placed at opening range midpoint ($180.40) with 2R intraday target at $185.80.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_21baf728c9e8",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 10.9945,
+      "decision_timestamp": "2026-12-02T20:29:23Z",
+      "fill_timestamp": "2026-12-02T20:29:30Z",
+      "reference_price": 183.74,
+      "fill_price": 183.5482,
+      "spread_cost_dollars": 1.0995,
+      "slippage_cost_dollars": 1.0093,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2018.02,
+      "stop_loss": 180.4,
+      "take_profit": 185.8,
+      "realized_pnl": 13.42,
+      "realized_pnl_pct": 0.67,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for PLTR (10.9945 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -1588,6 +1596,15 @@
       "positions_value": 2015.95,
       "drawdown_pct": -0.05,
       "daily_return_pct": 0.11
+    },
+    {
+      "timestamp": "2026-12-02T20:29:30Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10029.47,
+      "cash": 10029.47,
+      "positions_value": 0,
+      "drawdown_pct": -0.03,
+      "daily_return_pct": 0.13
     }
   ],
   "daily_journal": [
@@ -1656,16 +1673,17 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10016.05,
-      "end_equity": 10027.4,
-      "daily_pnl": 11.35,
-      "daily_pnl_pct": 0.11,
-      "trades_count": 1,
+      "end_equity": 10029.47,
+      "daily_pnl": 13.42,
+      "daily_pnl_pct": 0.13,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,016.05 to $10,027.40 (+$11.35, +0.11%). Executed 1 trade(s) \u2014 Buys: PLTR ($2,005); Sells: none.",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,016.05 to $10,029.47 (+$13.42, +0.13%). Executed 2 trade(s) \u2014 Buys: PLTR ($2,005); Sells: PLTR (EOD_FLAT, +$13.42).",
       "highlights": [
-        "BUY 10.9945 PLTR @ $182.33 ($2004.60, stop $180.40) \u2014 Buying PLTR on 30-min Opening Range Breakout: price $182.20 cleared ORH $180.40 (ORL $180.40) on 1.11x relative volume. Stop placed at opening range midpoint ($180.40) with 2R intraday target at $185.80."
+        "BUY 10.9945 PLTR @ $182.33 ($2004.60, stop $180.40) \u2014 Buying PLTR on 30-min Opening Range Breakout: price $182.20 cleared ORH $180.40 (ORL $180.40) on 1.11x relative volume. Stop placed at opening range midpoint ($180.40) with 2R intraday target at $185.80.",
+        "SELL 10.9945 PLTR @ $183.55 [EOD_FLAT: +$13.42 (+0.67%)] \u2014 End-of-day mandatory flatten for PLTR (10.9945 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-02T20:24:20Z"
+  "last_updated": "2026-12-02T20:29:30Z"
 }
