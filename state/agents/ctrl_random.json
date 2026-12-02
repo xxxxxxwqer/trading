@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2003.0,
-  "equity": 10021.27,
+  "cash": 3990.64,
+  "equity": 10011.88,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -0.46,
+  "current_drawdown_pct": -0.55,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10032.97,
-  "daily_pnl_pct": -0.12,
+  "daily_pnl_pct": -0.21,
   "positions": {
-    "XLRE": {
-      "ticker": "XLRE",
-      "shares": 45.4739,
-      "avg_entry_price": 44.0608,
-      "current_price": 43.79,
-      "stop_loss": 42.84,
-      "take_profit": 46.41,
-      "opened_at": "2026-11-30T20:30:37Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (595aabb1) rolled 0.581 to randomly buy XLRE at $44.03 with a 2.71% stop ($42.84) and 2R target ($46.41).",
-      "unrealized_pnl": -12.32,
-      "unrealized_pnl_pct": -0.61,
-      "market_value": 1991.3
-    },
     "UNP": {
       "ticker": "UNP",
       "shares": 6.6212,
       "avg_entry_price": 303.5424,
-      "current_price": 304.0,
+      "current_price": 304.25,
       "stop_loss": 296.11,
       "take_profit": 317.77,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (3e102f01) rolled 0.273 to randomly buy UNP at $303.33 with a 2.38% stop ($296.11) and 2R target ($317.77).",
-      "unrealized_pnl": 3.03,
-      "unrealized_pnl_pct": 0.15,
-      "market_value": 2012.84
+      "unrealized_pnl": 4.69,
+      "unrealized_pnl_pct": 0.23,
+      "market_value": 2014.5
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 45.1946,
       "avg_entry_price": 44.3411,
-      "current_price": 44.54,
+      "current_price": 44.43,
       "stop_loss": 43.62,
       "take_profit": 45.69,
       "opened_at": "2026-12-02T15:02:34Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (43a06b3f) rolled 0.539 to randomly buy XLU at $44.31 with a 1.56% stop ($43.62) and 2R target ($45.69).",
-      "unrealized_pnl": 8.99,
-      "unrealized_pnl_pct": 0.45,
-      "market_value": 2012.97
+      "unrealized_pnl": 4.02,
+      "unrealized_pnl_pct": 0.2,
+      "market_value": 2008.0
     },
     "WMT": {
       "ticker": "WMT",
       "shares": 15.6121,
       "avg_entry_price": 128.5299,
-      "current_price": 128.18,
+      "current_price": 128.025,
       "stop_loss": 125.74,
       "take_profit": 133.84,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
-      "unrealized_pnl": -5.46,
-      "unrealized_pnl_pct": -0.27,
-      "market_value": 2001.16
+      "unrealized_pnl": -7.88,
+      "unrealized_pnl_pct": -0.39,
+      "market_value": 1998.74
     }
   },
   "pending_orders": [],
@@ -595,6 +582,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_75b15edd019f",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLRE",
+      "shares": 45.4739,
+      "decision_timestamp": "2026-12-02T16:00:03Z",
+      "fill_timestamp": "2026-12-02T16:00:20Z",
+      "reference_price": 43.74,
+      "fill_price": 43.7094,
+      "spread_cost_dollars": 0.3956,
+      "slippage_cost_dollars": 0.9959,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1987.64,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -15.98,
+      "realized_pnl_pct": -0.8,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (cd6bdbcf) rolled 0.103 (< 0.25) to randomly exit held position XLRE.",
       "confidence": 0.5
     }
   ],
@@ -1716,6 +1725,15 @@
       "positions_value": 8018.27,
       "drawdown_pct": -0.46,
       "daily_return_pct": -0.12
+    },
+    {
+      "timestamp": "2026-12-02T16:00:20Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10011.88,
+      "cash": 3990.64,
+      "positions_value": 6021.24,
+      "drawdown_pct": -0.55,
+      "daily_return_pct": -0.21
     }
   ],
   "daily_journal": [
@@ -1800,18 +1818,19 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10032.97,
-      "end_equity": 10021.27,
-      "daily_pnl": -11.7,
-      "daily_pnl_pct": -0.12,
-      "trades_count": 3,
+      "end_equity": 10011.88,
+      "daily_pnl": -21.09,
+      "daily_pnl_pct": -0.21,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,021.27 ($-11.70, -0.12%). Executed 3 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007); Sells: ORCL (STOP_LOSS, $-55.65).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,032.97 to $10,011.88 ($-21.09, -0.21%). Executed 4 trade(s) \u2014 Buys: XLU ($2,004), WMT ($2,007); Sells: ORCL (STOP_LOSS, $-55.65), XLRE (AGENT_SIGNAL, $-15.98).",
       "highlights": [
         "BUY 45.1946 XLU @ $44.34 ($2003.98, stop $43.62) \u2014 Null-hypothesis random control: deterministic cycle seed (43a06b3f) rolled 0.539 to randomly buy XLU at $44.31 with a 1.56% stop ($43.62) and 2R target ($45.69).",
         "BUY 15.6121 WMT @ $128.53 ($2006.62, stop $125.74) \u2014 Null-hypothesis random control: deterministic cycle seed (16c3d367) rolled 0.535 to randomly buy WMT at $128.44 with a 2.10% stop ($125.74) and 2R target ($133.84).",
-        "SELL 18.1720 ORCL @ $107.33 [STOP_LOSS: $-55.65 (-2.77%)] \u2014 Stop-loss triggered at $107.41 (intrabar low $105.88 <= stop $107.54)"
+        "SELL 18.1720 ORCL @ $107.33 [STOP_LOSS: $-55.65 (-2.77%)] \u2014 Stop-loss triggered at $107.41 (intrabar low $105.88 <= stop $107.54)",
+        "SELL 45.4739 XLRE @ $43.71 [AGENT_SIGNAL: $-15.98 (-0.80%)] \u2014 Null-hypothesis random control: deterministic cycle seed (cd6bdbcf) rolled 0.103 (< 0.25) to randomly exit held position XLRE."
       ]
     }
   ],
-  "last_updated": "2026-12-02T15:54:59Z"
+  "last_updated": "2026-12-02T16:00:20Z"
 }
