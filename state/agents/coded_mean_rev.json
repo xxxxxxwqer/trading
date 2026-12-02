@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1980.8,
-  "equity": 9971.53,
+  "cash": 3961.84,
+  "equity": 9969.95,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -2.58,
-  "current_drawdown_pct": -2.05,
+  "current_drawdown_pct": -2.06,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 9980.82,
-  "daily_pnl_pct": -0.09,
+  "daily_pnl_pct": -0.11,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.8011,
       "avg_entry_price": 168.9482,
-      "current_price": 169.7,
+      "current_price": 168.97,
       "stop_loss": 165.79,
       "take_profit": 175.82,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Buying oversold dip in QCOM: RSI(14) is 16.9 with price $168.83 near lower Bollinger Band ($170.15) while holding structural support above 94% of 30-SMA ($173.16). Stop at $165.79, mean-reversion target at $175.82.",
-      "unrealized_pnl": 8.88,
-      "unrealized_pnl_pct": 0.44,
-      "market_value": 2002.65
+      "unrealized_pnl": 0.26,
+      "unrealized_pnl_pct": 0.01,
+      "market_value": 1994.03
     },
     "TLT": {
       "ticker": "TLT",
       "shares": 24.9716,
       "avg_entry_price": 80.016,
-      "current_price": 79.81,
+      "current_price": 79.825,
       "stop_loss": 78.52,
       "take_profit": 81.96,
       "opened_at": "2026-12-01T16:03:44Z",
       "entry_reasoning": "Buying oversold dip in TLT: RSI(14) is 18.8 with price $79.96 near lower Bollinger Band ($79.84) while holding structural support above 94% of 30-SMA ($81.07). Stop at $78.52, mean-reversion target at $81.96.",
-      "unrealized_pnl": -5.15,
-      "unrealized_pnl_pct": -0.26,
-      "market_value": 1992.98
-    },
-    "XLRE": {
-      "ticker": "XLRE",
-      "shares": 45.1629,
-      "avg_entry_price": 43.4104,
-      "current_price": 43.77,
-      "stop_loss": 42.6,
-      "take_profit": 44.46,
-      "opened_at": "2026-12-01T16:34:47Z",
-      "entry_reasoning": "Buying oversold dip in XLRE: RSI(14) is 24.1 with price $43.38 near lower Bollinger Band ($43.30) while holding structural support above 94% of 30-SMA ($43.93). Stop at $42.60, mean-reversion target at $44.46.",
-      "unrealized_pnl": 16.24,
-      "unrealized_pnl_pct": 0.83,
-      "market_value": 1976.78
+      "unrealized_pnl": -4.77,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1993.36
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.5025,
       "avg_entry_price": 266.2513,
-      "current_price": 269.02,
+      "current_price": 269.34,
       "stop_loss": 261.28,
       "take_profit": 272.72,
       "opened_at": "2026-12-02T14:30:50Z",
       "entry_reasoning": "Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
-      "unrealized_pnl": 20.77,
-      "unrealized_pnl_pct": 1.04,
-      "market_value": 2018.32
+      "unrealized_pnl": 23.17,
+      "unrealized_pnl_pct": 1.16,
+      "market_value": 2020.72
     }
   },
   "pending_orders": [],
@@ -684,6 +671,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_e7ec78d1987b",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "XLRE",
+      "shares": 45.1629,
+      "decision_timestamp": "2026-12-02T15:02:19Z",
+      "fill_timestamp": "2026-12-02T15:02:34Z",
+      "reference_price": 43.895,
+      "fill_price": 43.8643,
+      "spread_cost_dollars": 0.3974,
+      "slippage_cost_dollars": 0.9891,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1981.04,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 20.5,
+      "realized_pnl_pct": 1.05,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on XLRE mean-reversion bounce: RSI(14) rebounded to 75.6 (>= 58) and price ($43.90) reached the 20-period Bollinger midline ($43.61).",
+      "confidence": 0.84
     }
   ],
   "rejections": [],
@@ -1697,13 +1706,22 @@
       "daily_return_pct": -0.22
     },
     {
-      "timestamp": "2026-12-02T14:52:11Z",
+      "timestamp": "2026-12-02T14:57:18Z",
       "trading_date_et": "2026-12-02",
-      "equity": 9971.53,
+      "equity": 9969.29,
       "cash": 1980.8,
-      "positions_value": 7990.73,
-      "drawdown_pct": -2.05,
-      "daily_return_pct": -0.09
+      "positions_value": 7988.49,
+      "drawdown_pct": -2.07,
+      "daily_return_pct": -0.12
+    },
+    {
+      "timestamp": "2026-12-02T15:02:34Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 9969.95,
+      "cash": 3961.84,
+      "positions_value": 6008.11,
+      "drawdown_pct": -2.06,
+      "daily_return_pct": -0.11
     }
   ],
   "daily_journal": [
@@ -1789,17 +1807,18 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 9980.82,
-      "end_equity": 9971.53,
-      "daily_pnl": -9.29,
-      "daily_pnl_pct": -0.09,
-      "trades_count": 2,
+      "end_equity": 9969.95,
+      "daily_pnl": -10.87,
+      "daily_pnl_pct": -0.11,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,971.53 ($-9.29, -0.09%). Executed 2 trade(s) \u2014 Buys: JNJ ($1,998); Sells: MSFT (STOP_LOSS, $-38.59).",
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $9,980.82 to $9,969.95 ($-10.87, -0.11%). Executed 3 trade(s) \u2014 Buys: JNJ ($1,998); Sells: MSFT (STOP_LOSS, $-38.59), XLRE (AGENT_SIGNAL, +$20.50).",
       "highlights": [
         "BUY 7.5025 JNJ @ $266.25 ($1997.55, stop $261.28) \u2014 Buying oversold dip in JNJ: RSI(14) is 11.1 with price $266.06 near lower Bollinger Band ($265.50) while holding structural support above 94% of 30-SMA ($271.19). Stop at $261.28, mean-reversion target at $272.72.",
-        "SELL 4.1635 MSFT @ $469.21 [STOP_LOSS: $-38.59 (-1.94%)] \u2014 Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)"
+        "SELL 4.1635 MSFT @ $469.21 [STOP_LOSS: $-38.59 (-1.94%)] \u2014 Stop-loss triggered at $469.54 (intrabar low $468.15 <= stop $469.54)",
+        "SELL 45.1629 XLRE @ $43.86 [AGENT_SIGNAL: +$20.50 (+1.05%)] \u2014 Taking profit on XLRE mean-reversion bounce: RSI(14) rebounded to 75.6 (>= 58) and price ($43.90) reached the 20-period Bollinger midline ($43.61)."
       ]
     }
   ],
-  "last_updated": "2026-12-02T14:52:11Z"
+  "last_updated": "2026-12-02T15:02:34Z"
 }

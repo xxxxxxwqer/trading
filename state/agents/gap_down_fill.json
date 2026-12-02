@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10024.19,
-  "equity": 10024.19,
+  "cash": 6212.37,
+  "equity": 10021.52,
   "peak_equity": 10024.19,
   "max_drawdown_pct": -0.13,
-  "current_drawdown_pct": 0.0,
+  "current_drawdown_pct": -0.03,
   "current_trading_date_et": "2026-12-02",
   "day_start_equity": 10024.19,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.03,
+  "positions": {
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 12.6913,
+      "avg_entry_price": 150.175,
+      "current_price": 150.07,
+      "stop_loss": 147.819,
+      "take_profit": 156.75,
+      "opened_at": "2026-12-02T15:02:34Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.51%, target prev_close=$156.75",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1904.58
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "shares": 5.6435,
+      "avg_entry_price": 337.7163,
+      "current_price": 337.48,
+      "stop_loss": 332.4178,
+      "take_profit": 342.02,
+      "opened_at": "2026-12-02T15:02:34Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.25%, target prev_close=$342.02",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1904.57
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -59,6 +86,50 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $403.76 (intrabar high $403.77 >= target $403.76)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_16d8be7086d7",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 12.6913,
+      "decision_timestamp": "2026-12-02T15:02:19Z",
+      "fill_timestamp": "2026-12-02T15:02:34Z",
+      "reference_price": 150.07,
+      "fill_price": 150.175,
+      "spread_cost_dollars": 0.3807,
+      "slippage_cost_dollars": 0.9518,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1905.92,
+      "stop_loss": 147.819,
+      "take_profit": 156.75,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.51%, target prev_close=$156.75",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_38ca50f0a243",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "AVGO",
+      "shares": 5.6435,
+      "decision_timestamp": "2026-12-02T15:02:19Z",
+      "fill_timestamp": "2026-12-02T15:02:34Z",
+      "reference_price": 337.48,
+      "fill_price": 337.7163,
+      "spread_cost_dollars": 0.3809,
+      "slippage_cost_dollars": 0.9526,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1905.9,
+      "stop_loss": 332.4178,
+      "take_profit": 342.02,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.25%, target prev_close=$342.02",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -1070,6 +1141,24 @@
       "positions_value": 0,
       "drawdown_pct": 0.0,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-02T14:57:18Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10024.19,
+      "cash": 10024.19,
+      "positions_value": 0,
+      "drawdown_pct": 0.0,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-02T15:02:34Z",
+      "trading_date_et": "2026-12-02",
+      "equity": 10021.52,
+      "cash": 6212.37,
+      "positions_value": 3809.15,
+      "drawdown_pct": -0.03,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -1128,14 +1217,17 @@
       "trading_date_et": "2026-12-02",
       "trading_day_number": 5,
       "start_equity": 10024.19,
-      "end_equity": 10024.19,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10021.52,
+      "daily_pnl": -2.67,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,024.19 to $10,024.19 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 5 (2026-12-02): Equity moved from $10,024.19 to $10,021.52 ($-2.67, -0.03%). Executed 2 trade(s) \u2014 Buys: NVDA ($1,906), AVGO ($1,906); Sells: none.",
+      "highlights": [
+        "BUY 12.6913 NVDA @ $150.18 ($1905.92, stop $147.82) \u2014 ENTRY_GAP_FILL: gap bounce=0.51%, target prev_close=$156.75",
+        "BUY 5.6435 AVGO @ $337.72 ($1905.90, stop $332.42) \u2014 ENTRY_GAP_FILL: gap bounce=0.25%, target prev_close=$342.02"
+      ]
     }
   ],
-  "last_updated": "2026-12-02T14:52:11Z"
+  "last_updated": "2026-12-02T15:02:34Z"
 }
