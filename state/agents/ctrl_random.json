@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5953.63,
-  "equity": 9900.26,
+  "cash": 3972.78,
+  "equity": 9896.44,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -2.24,
-  "current_drawdown_pct": -1.66,
+  "current_drawdown_pct": -1.7,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9973.55,
-  "daily_pnl_pct": -0.73,
+  "daily_pnl_pct": -0.77,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 18.1005,
       "avg_entry_price": 110.6774,
-      "current_price": 108.78,
+      "current_price": 108.71,
       "stop_loss": 108.16,
       "take_profit": 115.48,
       "opened_at": "2026-12-02T20:29:30Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
-      "unrealized_pnl": -34.35,
-      "unrealized_pnl_pct": -1.71,
-      "market_value": 1968.97
+      "unrealized_pnl": -35.61,
+      "unrealized_pnl_pct": -1.78,
+      "market_value": 1967.71
     },
     "PANW": {
       "ticker": "PANW",
       "shares": 4.1858,
       "avg_entry_price": 473.6714,
-      "current_price": 472.47,
+      "current_price": 472.19,
       "stop_loss": 462.26,
       "take_profit": 495.5,
       "opened_at": "2026-12-03T17:30:31Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a3df1c65) rolled 0.609 to randomly buy PANW at $473.34 with a 2.34% stop ($462.26) and 2R target ($495.50).",
-      "unrealized_pnl": -5.03,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1977.66
+      "unrealized_pnl": -6.2,
+      "unrealized_pnl_pct": -0.31,
+      "market_value": 1976.49
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "shares": 2.9385,
+      "avg_entry_price": 674.1016,
+      "current_price": 673.63,
+      "stop_loss": 661.63,
+      "take_profit": 697.86,
+      "opened_at": "2026-12-03T18:02:02Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (10ec6029) rolled 0.289 to randomly buy QQQ at $673.71 with a 1.79% stop ($661.63) and 2R target ($697.86).",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1979.46
     }
   },
   "pending_orders": [],
@@ -877,6 +890,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (a3df1c65) rolled 0.609 to randomly buy PANW at $473.34 with a 2.34% stop ($462.26) and 2R target ($495.50).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_bdc7888c3516",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "QQQ",
+      "shares": 2.9385,
+      "decision_timestamp": "2026-12-03T18:01:45Z",
+      "fill_timestamp": "2026-12-03T18:02:02Z",
+      "reference_price": 673.63,
+      "fill_price": 674.1016,
+      "spread_cost_dollars": 0.3958,
+      "slippage_cost_dollars": 0.99,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1980.85,
+      "stop_loss": 661.63,
+      "take_profit": 697.86,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (10ec6029) rolled 0.289 to randomly buy QQQ at $673.71 with a 1.79% stop ($661.63) and 2R target ($697.86).",
       "confidence": 0.5
     }
   ],
@@ -2468,13 +2503,22 @@
       "daily_return_pct": -0.79
     },
     {
-      "timestamp": "2026-12-03T17:51:37Z",
+      "timestamp": "2026-12-03T17:56:44Z",
       "trading_date_et": "2026-12-03",
-      "equity": 9900.26,
+      "equity": 9898.42,
       "cash": 5953.63,
-      "positions_value": 3946.63,
-      "drawdown_pct": -1.66,
-      "daily_return_pct": -0.73
+      "positions_value": 3944.79,
+      "drawdown_pct": -1.68,
+      "daily_return_pct": -0.75
+    },
+    {
+      "timestamp": "2026-12-03T18:02:02Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9896.44,
+      "cash": 3972.78,
+      "positions_value": 5923.66,
+      "drawdown_pct": -1.7,
+      "daily_return_pct": -0.77
     }
   ],
   "daily_journal": [
@@ -2581,16 +2625,17 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9973.55,
-      "end_equity": 9900.26,
-      "daily_pnl": -73.29,
-      "daily_pnl_pct": -0.73,
-      "trades_count": 8,
+      "end_equity": 9896.44,
+      "daily_pnl": -77.11,
+      "daily_pnl_pct": -0.77,
+      "trades_count": 9,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,900.26 ($-73.29, -0.73%). Executed 8 trade(s) \u2014 Buys: V ($1,991), GOOGL ($1,974), PANW ($1,983); Sells: ISRG (STOP_LOSS, $-66.64), V (STOP_LOSS, $-42.29), GOOGL (AGENT_SIGNAL, +$0.09), UNP (AGENT_SIGNAL, $-8.03), SMH (AGENT_SIGNAL, +$51.66).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,896.44 ($-77.11, -0.77%). Executed 9 trade(s) \u2014 Buys: V ($1,991), GOOGL ($1,974), PANW ($1,983), QQQ ($1,981); Sells: ISRG (STOP_LOSS, $-66.64), V (STOP_LOSS, $-42.29), GOOGL (AGENT_SIGNAL, +$0.09), UNP (AGENT_SIGNAL, $-8.03), SMH (AGENT_SIGNAL, +$51.66).",
       "highlights": [
         "BUY 4.5937 V @ $433.41 ($1990.95, stop $424.52) \u2014 Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28).",
         "BUY 6.7849 GOOGL @ $290.89 ($1973.68, stop $286.31) \u2014 Null-hypothesis random control: deterministic cycle seed (5db9394d) rolled 0.479 to randomly buy GOOGL at $290.69 with a 1.51% stop ($286.31) and 2R target ($299.45).",
         "BUY 4.1858 PANW @ $473.67 ($1982.69, stop $462.26) \u2014 Null-hypothesis random control: deterministic cycle seed (a3df1c65) rolled 0.609 to randomly buy PANW at $473.34 with a 2.34% stop ($462.26) and 2R target ($495.50).",
+        "BUY 2.9385 QQQ @ $674.10 ($1980.85, stop $661.63) \u2014 Null-hypothesis random control: deterministic cycle seed (10ec6029) rolled 0.289 to randomly buy QQQ at $673.71 with a 1.79% stop ($661.63) and 2R target ($697.86).",
         "SELL 4.7374 ISRG @ $408.49 [STOP_LOSS: $-66.64 (-3.33%)] \u2014 Stop-loss triggered at $408.77 (intrabar low $408.77 <= stop $410.40)",
         "SELL 4.5937 V @ $424.20 [STOP_LOSS: $-42.29 (-2.12%)] \u2014 Stop-loss triggered at $424.50 (intrabar low $424.50 <= stop $424.52)",
         "SELL 6.7849 GOOGL @ $290.91 [AGENT_SIGNAL: +$0.09 (+0.00%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a933966c) rolled 0.194 (< 0.25) to randomly exit held position GOOGL.",
@@ -2599,5 +2644,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T17:51:37Z"
+  "last_updated": "2026-12-03T18:02:02Z"
 }
