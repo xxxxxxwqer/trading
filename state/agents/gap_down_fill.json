@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6257.43,
-  "equity": 10086.64,
+  "cash": 10083.9,
+  "equity": 10083.9,
   "peak_equity": 10090.37,
   "max_drawdown_pct": -0.64,
-  "current_drawdown_pct": -0.04,
+  "current_drawdown_pct": -0.06,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 10075.79,
-  "daily_pnl_pct": 0.11,
-  "positions": {
-    "ISRG": {
-      "ticker": "ISRG",
-      "shares": 4.6035,
-      "avg_entry_price": 416.1412,
-      "current_price": 418.29,
-      "stop_loss": 406.7261,
-      "take_profit": 420.46,
-      "opened_at": "2026-12-03T15:01:58Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.79%, target prev_close=$420.46",
-      "unrealized_pnl": 9.89,
-      "unrealized_pnl_pct": 0.52,
-      "market_value": 1925.6
-    },
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 8.7736,
-      "avg_entry_price": 218.3527,
-      "current_price": 216.97,
-      "stop_loss": 212.3927,
-      "take_profit": 222.8,
-      "opened_at": "2026-12-03T15:01:58Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.06%, target prev_close=$222.80",
-      "unrealized_pnl": -12.13,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1903.61
-    }
-  },
+  "daily_pnl_pct": 0.08,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -261,6 +234,50 @@
       "realized_pnl_pct": 0.68,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $35.46 (intrabar high $35.49 >= target $35.46)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_6b9b58637765",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "ISRG",
+      "shares": 4.6035,
+      "decision_timestamp": "2026-12-03T20:32:01Z",
+      "fill_timestamp": "2026-12-03T20:32:12Z",
+      "reference_price": 418.0,
+      "fill_price": 417.7074,
+      "spread_cost_dollars": 0.3849,
+      "slippage_cost_dollars": 0.9621,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1922.92,
+      "stop_loss": 406.7261,
+      "take_profit": 420.46,
+      "realized_pnl": 7.21,
+      "realized_pnl_pct": 0.38,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for ISRG (4.6035 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_0d92794ce1bf",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 8.7736,
+      "decision_timestamp": "2026-12-03T20:32:01Z",
+      "fill_timestamp": "2026-12-03T20:32:12Z",
+      "reference_price": 217.115,
+      "fill_price": 216.9631,
+      "spread_cost_dollars": 0.3808,
+      "slippage_cost_dollars": 0.9519,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1903.55,
+      "stop_loss": 212.3927,
+      "take_profit": 222.8,
+      "realized_pnl": -12.19,
+      "realized_pnl_pct": -0.64,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for ADBE (8.7736 shares)",
       "confidence": 1.0
     }
   ],
@@ -1941,13 +1958,22 @@
       "daily_return_pct": 0.11
     },
     {
-      "timestamp": "2026-12-03T20:21:54Z",
+      "timestamp": "2026-12-03T20:26:59Z",
       "trading_date_et": "2026-12-03",
-      "equity": 10086.64,
+      "equity": 10083.64,
       "cash": 6257.43,
-      "positions_value": 3829.21,
-      "drawdown_pct": -0.04,
-      "daily_return_pct": 0.11
+      "positions_value": 3826.21,
+      "drawdown_pct": -0.07,
+      "daily_return_pct": 0.08
+    },
+    {
+      "timestamp": "2026-12-03T20:32:12Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 10083.9,
+      "cash": 10083.9,
+      "positions_value": 0,
+      "drawdown_pct": -0.06,
+      "daily_return_pct": 0.08
     }
   ],
   "daily_journal": [
@@ -2023,19 +2049,21 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 10075.79,
-      "end_equity": 10086.64,
-      "daily_pnl": 10.85,
-      "daily_pnl_pct": 0.11,
-      "trades_count": 4,
+      "end_equity": 10083.9,
+      "daily_pnl": 8.11,
+      "daily_pnl_pct": 0.08,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,075.79 to $10,086.64 (+$10.85, +0.11%). Executed 4 trade(s) \u2014 Buys: ISRG ($1,916), NKE ($1,916), ADBE ($1,916); Sells: NKE (TAKE_PROFIT, +$13.09).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,075.79 to $10,083.90 (+$8.11, +0.08%). Executed 6 trade(s) \u2014 Buys: ISRG ($1,916), NKE ($1,916), ADBE ($1,916); Sells: NKE (TAKE_PROFIT, +$13.09), ISRG (EOD_FLAT, +$7.21), ADBE (EOD_FLAT, $-12.19).",
       "highlights": [
         "BUY 4.6035 ISRG @ $416.14 ($1915.71, stop $406.73) \u2014 ENTRY_GAP_FILL: gap bounce=1.79%, target prev_close=$420.46",
         "BUY 54.4327 NKE @ $35.19 ($1915.74, stop $34.50) \u2014 ENTRY_GAP_FILL: gap bounce=1.27%, target prev_close=$35.46",
         "BUY 8.7736 ADBE @ $218.35 ($1915.74, stop $212.39) \u2014 ENTRY_GAP_FILL: gap bounce=1.06%, target prev_close=$222.80",
-        "SELL 54.4327 NKE @ $35.44 [TAKE_PROFIT: +$13.09 (+0.68%)] \u2014 Take-profit triggered at $35.46 (intrabar high $35.49 >= target $35.46)"
+        "SELL 54.4327 NKE @ $35.44 [TAKE_PROFIT: +$13.09 (+0.68%)] \u2014 Take-profit triggered at $35.46 (intrabar high $35.49 >= target $35.46)",
+        "SELL 4.6035 ISRG @ $417.71 [EOD_FLAT: +$7.21 (+0.38%)] \u2014 End-of-day mandatory flatten for ISRG (4.6035 shares)",
+        "SELL 8.7736 ADBE @ $216.96 [EOD_FLAT: $-12.19 (-0.64%)] \u2014 End-of-day mandatory flatten for ADBE (8.7736 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-03T20:21:54Z"
+  "last_updated": "2026-12-03T20:32:12Z"
 }

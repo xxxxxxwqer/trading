@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3954.18,
-  "equity": 9872.29,
+  "cash": 1978.71,
+  "equity": 9869.82,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -2.24,
-  "current_drawdown_pct": -1.94,
+  "current_drawdown_pct": -1.97,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9973.55,
-  "daily_pnl_pct": -1.02,
+  "daily_pnl_pct": -1.04,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 18.1005,
       "avg_entry_price": 110.6774,
-      "current_price": 108.55,
+      "current_price": 108.61,
       "stop_loss": 108.16,
       "take_profit": 115.48,
       "opened_at": "2026-12-02T20:29:30Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
-      "unrealized_pnl": -38.51,
-      "unrealized_pnl_pct": -1.92,
-      "market_value": 1964.81
+      "unrealized_pnl": -37.42,
+      "unrealized_pnl_pct": -1.87,
+      "market_value": 1965.9
     },
     "MU": {
       "ticker": "MU",
       "shares": 2.5944,
       "avg_entry_price": 762.5811,
-      "current_price": 763.495,
+      "current_price": 761.3,
       "stop_loss": 749.69,
       "take_profit": 785.51,
       "opened_at": "2026-12-03T18:33:25Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (cae95ced) rolled 0.420 to randomly buy MU at $761.63 with a 1.57% stop ($749.69) and 2R target ($785.51).",
-      "unrealized_pnl": 2.37,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 1980.81
+      "unrealized_pnl": -3.32,
+      "unrealized_pnl_pct": -0.17,
+      "market_value": 1975.12
     },
     "PLTR": {
       "ticker": "PLTR",
       "shares": 10.7999,
       "avg_entry_price": 182.8279,
-      "current_price": 182.64,
+      "current_price": 182.965,
       "stop_loss": 179.87,
       "take_profit": 188.36,
       "opened_at": "2026-12-03T19:04:36Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4c417824) rolled 0.535 to randomly buy PLTR at $182.70 with a 1.55% stop ($179.87) and 2R target ($188.36).",
-      "unrealized_pnl": -2.03,
-      "unrealized_pnl_pct": -0.1,
-      "market_value": 1972.49
+      "unrealized_pnl": 1.48,
+      "unrealized_pnl_pct": 0.07,
+      "market_value": 1976.0
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "shares": 1.4172,
+      "avg_entry_price": 1393.9252,
+      "current_price": 1392.95,
+      "stop_loss": 1365.0,
+      "take_profit": 1448.85,
+      "opened_at": "2026-12-03T20:32:12Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (21ef33b5) rolled 0.643 to randomly buy LLY at $1392.95 with a 2.01% stop ($1365.00) and 2R target ($1448.85).",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1974.09
     }
   },
   "pending_orders": [],
@@ -1000,6 +1013,28 @@
       "realized_pnl_pct": -0.63,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (58b9b59b) rolled 0.228 (< 0.25) to randomly exit held position QQQ.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_ca40061f8ceb",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "LLY",
+      "shares": 1.4172,
+      "decision_timestamp": "2026-12-03T20:32:01Z",
+      "fill_timestamp": "2026-12-03T20:32:12Z",
+      "reference_price": 1392.95,
+      "fill_price": 1393.9252,
+      "spread_cost_dollars": 0.3948,
+      "slippage_cost_dollars": 0.9872,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1975.47,
+      "stop_loss": 1365.0,
+      "take_profit": 1448.85,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (21ef33b5) rolled 0.643 to randomly buy LLY at $1392.95 with a 2.01% stop ($1365.00) and 2R target ($1448.85).",
       "confidence": 0.5
     }
   ],
@@ -2726,13 +2761,22 @@
       "daily_return_pct": -1.0
     },
     {
-      "timestamp": "2026-12-03T20:21:54Z",
+      "timestamp": "2026-12-03T20:26:59Z",
       "trading_date_et": "2026-12-03",
-      "equity": 9872.29,
+      "equity": 9871.14,
       "cash": 3954.18,
-      "positions_value": 5918.11,
-      "drawdown_pct": -1.94,
-      "daily_return_pct": -1.02
+      "positions_value": 5916.96,
+      "drawdown_pct": -1.95,
+      "daily_return_pct": -1.03
+    },
+    {
+      "timestamp": "2026-12-03T20:32:12Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9869.82,
+      "cash": 1978.71,
+      "positions_value": 7891.11,
+      "drawdown_pct": -1.97,
+      "daily_return_pct": -1.04
     }
   ],
   "daily_journal": [
@@ -2839,12 +2883,12 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9973.55,
-      "end_equity": 9872.29,
-      "daily_pnl": -101.26,
-      "daily_pnl_pct": -1.02,
-      "trades_count": 13,
+      "end_equity": 9869.82,
+      "daily_pnl": -103.73,
+      "daily_pnl_pct": -1.04,
+      "trades_count": 14,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,872.29 ($-101.26, -1.02%). Executed 13 trade(s) \u2014 Buys: V ($1,991), GOOGL ($1,974), PANW ($1,983), QQQ ($1,981), MU ($1,978), PLTR ($1,975); Sells: ISRG (STOP_LOSS, $-66.64), V (STOP_LOSS, $-42.29), GOOGL (AGENT_SIGNAL, +$0.09), UNP (AGENT_SIGNAL, $-8.03), SMH (AGENT_SIGNAL, +$51.66), PANW (AGENT_SIGNAL, $-16.66), QQQ (AGENT_SIGNAL, $-12.52).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,869.82 ($-103.73, -1.04%). Executed 14 trade(s) \u2014 Buys: V ($1,991), GOOGL ($1,974), PANW ($1,983), QQQ ($1,981), MU ($1,978), PLTR ($1,975), LLY ($1,975); Sells: ISRG (STOP_LOSS, $-66.64), V (STOP_LOSS, $-42.29), GOOGL (AGENT_SIGNAL, +$0.09), UNP (AGENT_SIGNAL, $-8.03), SMH (AGENT_SIGNAL, +$51.66), PANW (AGENT_SIGNAL, $-16.66), QQQ (AGENT_SIGNAL, $-12.52).",
       "highlights": [
         "BUY 4.5937 V @ $433.41 ($1990.95, stop $424.52) \u2014 Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28).",
         "BUY 6.7849 GOOGL @ $290.89 ($1973.68, stop $286.31) \u2014 Null-hypothesis random control: deterministic cycle seed (5db9394d) rolled 0.479 to randomly buy GOOGL at $290.69 with a 1.51% stop ($286.31) and 2R target ($299.45).",
@@ -2852,6 +2896,7 @@
         "BUY 2.9385 QQQ @ $674.10 ($1980.85, stop $661.63) \u2014 Null-hypothesis random control: deterministic cycle seed (10ec6029) rolled 0.289 to randomly buy QQQ at $673.71 with a 1.79% stop ($661.63) and 2R target ($697.86).",
         "BUY 2.5944 MU @ $762.58 ($1978.44, stop $749.69) \u2014 Null-hypothesis random control: deterministic cycle seed (cae95ced) rolled 0.420 to randomly buy MU at $761.63 with a 1.57% stop ($749.69) and 2R target ($785.51).",
         "BUY 10.7999 PLTR @ $182.83 ($1974.52, stop $179.87) \u2014 Null-hypothesis random control: deterministic cycle seed (4c417824) rolled 0.535 to randomly buy PLTR at $182.70 with a 1.55% stop ($179.87) and 2R target ($188.36).",
+        "BUY 1.4172 LLY @ $1393.93 ($1975.47, stop $1365.00) \u2014 Null-hypothesis random control: deterministic cycle seed (21ef33b5) rolled 0.643 to randomly buy LLY at $1392.95 with a 2.01% stop ($1365.00) and 2R target ($1448.85).",
         "SELL 4.7374 ISRG @ $408.49 [STOP_LOSS: $-66.64 (-3.33%)] \u2014 Stop-loss triggered at $408.77 (intrabar low $408.77 <= stop $410.40)",
         "SELL 4.5937 V @ $424.20 [STOP_LOSS: $-42.29 (-2.12%)] \u2014 Stop-loss triggered at $424.50 (intrabar low $424.50 <= stop $424.52)",
         "SELL 6.7849 GOOGL @ $290.91 [AGENT_SIGNAL: +$0.09 (+0.00%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a933966c) rolled 0.194 (< 0.25) to randomly exit held position GOOGL.",
@@ -2862,5 +2907,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T20:21:54Z"
+  "last_updated": "2026-12-03T20:32:12Z"
 }
