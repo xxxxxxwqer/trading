@@ -6,13 +6,13 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 525.66,
-  "equity": 10469.83,
+  "equity": 10377.42,
   "peak_equity": 10502.96,
-  "max_drawdown_pct": -0.76,
-  "current_drawdown_pct": -0.32,
-  "current_trading_date_et": "2026-12-02",
-  "day_start_equity": 10352.55,
-  "daily_pnl_pct": 1.13,
+  "max_drawdown_pct": -1.2,
+  "current_drawdown_pct": -1.2,
+  "current_trading_date_et": "2026-12-03",
+  "day_start_equity": 10469.83,
+  "daily_pnl_pct": -0.88,
   "positions": {
     "BRK.B": {
       "ticker": "BRK.B",
@@ -44,27 +44,27 @@
       "ticker": "KO",
       "shares": 20.7818,
       "avg_entry_price": 95.2666,
-      "current_price": 94.6,
+      "current_price": 93.84,
       "stop_loss": 90.44,
       "take_profit": null,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -13.85,
-      "unrealized_pnl_pct": -0.7,
-      "market_value": 1965.96
+      "unrealized_pnl": -29.65,
+      "unrealized_pnl_pct": -1.5,
+      "market_value": 1950.16
     },
     "NVDA": {
       "ticker": "NVDA",
       "shares": 13.1632,
       "avg_entry_price": 150.4053,
-      "current_price": 151.83,
+      "current_price": 146.01,
       "stop_loss": 142.785,
       "take_profit": null,
       "opened_at": "2026-12-02T15:33:49Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 18.75,
-      "unrealized_pnl_pct": 0.95,
-      "market_value": 1998.57
+      "unrealized_pnl": -57.86,
+      "unrealized_pnl_pct": -2.92,
+      "market_value": 1921.96
     },
     "TMO": {
       "ticker": "TMO",
@@ -1940,6 +1940,15 @@
       "positions_value": 9944.17,
       "drawdown_pct": -0.32,
       "daily_return_pct": 1.13
+    },
+    {
+      "timestamp": "2026-12-03T14:30:49Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 10377.42,
+      "cash": 525.66,
+      "positions_value": 9851.76,
+      "drawdown_pct": -1.2,
+      "daily_return_pct": -0.88
     }
   ],
   "daily_journal": [
@@ -2029,7 +2038,19 @@
         "SELL 4.1200 MSFT @ $471.59 [AGENT_SIGNAL: $-28.39 (-1.44%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio",
         "SELL 12.0688 XOM @ $164.52 [AGENT_SIGNAL: +$14.25 (+0.72%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-03",
+      "trading_day_number": 6,
+      "start_equity": 10469.83,
+      "end_equity": 10377.42,
+      "daily_pnl": -92.41,
+      "daily_pnl_pct": -0.88,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,469.83 to $10,377.42 ($-92.41, -0.88%). No new trades executed; held existing position(s): BRK.B (3.42 sh, +0.05%), MCD (7.19 sh, +1.71%), KO (20.78 sh, -1.50%), NVDA (13.16 sh, -2.92%), TMO (2.85 sh, +1.13%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-02T21:00:14Z"
+  "last_updated": "2026-12-03T14:30:49Z"
 }

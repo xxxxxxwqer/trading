@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 493.41,
-  "equity": 9916.27,
+  "cash": 527.53,
+  "equity": 9910.92,
   "peak_equity": 10061.66,
   "max_drawdown_pct": -2.13,
-  "current_drawdown_pct": -1.45,
-  "current_trading_date_et": "2026-12-02",
-  "day_start_equity": 9864.18,
-  "daily_pnl_pct": 0.53,
+  "current_drawdown_pct": -1.5,
+  "current_trading_date_et": "2026-12-03",
+  "day_start_equity": 9916.27,
+  "daily_pnl_pct": -0.05,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
@@ -53,19 +53,6 @@
       "unrealized_pnl_pct": 2.27,
       "market_value": 1944.57
     },
-    "PFE": {
-      "ticker": "PFE",
-      "shares": 67.2328,
-      "avg_entry_price": 28.2798,
-      "current_price": 28.61,
-      "stop_loss": 26.847,
-      "take_profit": null,
-      "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 22.2,
-      "unrealized_pnl_pct": 1.17,
-      "market_value": 1923.53
-    },
     "WMT": {
       "ticker": "WMT",
       "shares": 14.3939,
@@ -78,6 +65,19 @@
       "unrealized_pnl": -78.76,
       "unrealized_pnl_pct": -4.14,
       "market_value": 1822.56
+    },
+    "MCD": {
+      "ticker": "MCD",
+      "shares": 6.7597,
+      "avg_entry_price": 278.9151,
+      "current_price": 278.72,
+      "stop_loss": 264.784,
+      "take_profit": null,
+      "opened_at": "2026-12-03T14:30:49Z",
+      "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1884.06
     }
   },
   "pending_orders": [],
@@ -185,6 +185,50 @@
       "commission_dollars": 0.0,
       "notional_dollars": 1901.32,
       "stop_loss": 125.4,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_95187add2733",
+      "agent_id": "regime_beta_switch",
+      "side": "SELL",
+      "ticker": "PFE",
+      "shares": 67.2328,
+      "decision_timestamp": "2026-12-03T14:30:31Z",
+      "fill_timestamp": "2026-12-03T14:30:49Z",
+      "reference_price": 28.57,
+      "fill_price": 28.55,
+      "spread_cost_dollars": 0.3832,
+      "slippage_cost_dollars": 0.9614,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1919.5,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 18.17,
+      "realized_pnl_pct": 0.96,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_BETA_RISK_OFF: rotated out of target portfolio",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_2872a5c8c1dc",
+      "agent_id": "regime_beta_switch",
+      "side": "BUY",
+      "ticker": "MCD",
+      "shares": 6.7597,
+      "decision_timestamp": "2026-12-03T14:30:31Z",
+      "fill_timestamp": "2026-12-03T14:30:49Z",
+      "reference_price": 278.72,
+      "fill_price": 278.9151,
+      "spread_cost_dollars": 0.3765,
+      "slippage_cost_dollars": 0.9423,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1885.38,
+      "stop_loss": 264.784,
       "take_profit": null,
       "realized_pnl": null,
       "realized_pnl_pct": null,
@@ -1544,6 +1588,15 @@
       "positions_value": 9422.86,
       "drawdown_pct": -1.45,
       "daily_return_pct": 0.53
+    },
+    {
+      "timestamp": "2026-12-03T14:30:49Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9910.92,
+      "cash": 527.53,
+      "positions_value": 9383.39,
+      "drawdown_pct": -1.5,
+      "daily_return_pct": -0.05
     }
   ],
   "daily_journal": [
@@ -1612,7 +1665,22 @@
       "rejections_count": 0,
       "summary_text": "Day 5 (2026-12-02): Equity moved from $9,864.18 to $9,916.27 (+$52.09, +0.53%). No new trades executed; held existing position(s): ABBV (6.40 sh, -3.58%), BRK.B (3.29 sh, -0.13%), LMT (3.21 sh, +2.27%), PFE (67.23 sh, +1.17%), WMT (14.39 sh, -4.14%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-03",
+      "trading_day_number": 6,
+      "start_equity": 9916.27,
+      "end_equity": 9910.92,
+      "daily_pnl": -5.35,
+      "daily_pnl_pct": -0.05,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,916.27 to $9,910.92 ($-5.35, -0.05%). Executed 2 trade(s) \u2014 Buys: MCD ($1,885); Sells: PFE (AGENT_SIGNAL, +$18.17).",
+      "highlights": [
+        "BUY 6.7597 MCD @ $278.92 ($1885.38, stop $264.78) \u2014 ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+        "SELL 67.2328 PFE @ $28.55 [AGENT_SIGNAL: +$18.17 (+0.96%)] \u2014 EXIT_BETA_RISK_OFF: rotated out of target portfolio"
+      ]
     }
   ],
-  "last_updated": "2026-12-02T21:00:14Z"
+  "last_updated": "2026-12-03T14:30:49Z"
 }

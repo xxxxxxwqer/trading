@@ -5,28 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3953.36,
-  "equity": 9954.18,
+  "cash": 7920.7,
+  "equity": 9907.19,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -0.95,
-  "current_drawdown_pct": -0.81,
-  "current_trading_date_et": "2026-12-02",
-  "day_start_equity": 9990.85,
-  "daily_pnl_pct": -0.37,
+  "max_drawdown_pct": -1.28,
+  "current_drawdown_pct": -1.28,
+  "current_trading_date_et": "2026-12-03",
+  "day_start_equity": 9954.18,
+  "daily_pnl_pct": -0.47,
   "positions": {
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 11.0451,
-      "avg_entry_price": 181.1505,
-      "current_price": 183.88,
-      "stop_loss": 176.94,
-      "take_profit": 188.0,
-      "opened_at": "2026-12-01T19:30:09Z",
-      "entry_reasoning": "Buying PLTR on momentum breakout: price $180.97 is at/near 20-bar high ($180.75) with 10-SMA ($179.46) > 30-SMA ($173.99), RSI(14) at 74.2, and volume ratio 1.52x. Stop set at $176.94 and target at $188.00.",
-      "unrealized_pnl": 30.14,
-      "unrealized_pnl_pct": 1.51,
-      "market_value": 2030.97
-    },
     "MA": {
       "ticker": "MA",
       "shares": 2.9517,
@@ -39,19 +26,6 @@
       "unrealized_pnl": -4.23,
       "unrealized_pnl_pct": -0.21,
       "market_value": 1986.49
-    },
-    "TSLA": {
-      "ticker": "TSLA",
-      "shares": 4.6708,
-      "avg_entry_price": 428.0739,
-      "current_price": 424.63,
-      "stop_loss": 420.65,
-      "take_profit": 439.87,
-      "opened_at": "2026-12-02T20:29:30Z",
-      "entry_reasoning": "Buying TSLA on momentum breakout: price $427.06 is at/near 20-bar high ($427.25) with 10-SMA ($424.53) > 30-SMA ($422.63), RSI(14) at 60.5, and volume ratio 1.07x. Stop set at $420.65 and target at $439.87.",
-      "unrealized_pnl": -16.09,
-      "unrealized_pnl_pct": -0.8,
-      "market_value": 1983.36
     }
   },
   "pending_orders": [],
@@ -385,6 +359,50 @@
       "exit_reason": "",
       "reasoning": "Buying TSLA on momentum breakout: price $427.06 is at/near 20-bar high ($427.25) with 10-SMA ($424.53) > 30-SMA ($422.63), RSI(14) at 60.5, and volume ratio 1.07x. Stop set at $420.65 and target at $439.87.",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_8d7c3b4d7e0f",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "TSLA",
+      "shares": 4.6708,
+      "decision_timestamp": "2026-12-03T14:30:31Z",
+      "fill_timestamp": "2026-12-03T14:30:49Z",
+      "reference_price": 420.65,
+      "fill_price": 420.3556,
+      "spread_cost_dollars": 0.3928,
+      "slippage_cost_dollars": 0.9823,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1963.4,
+      "stop_loss": 420.65,
+      "take_profit": 439.87,
+      "realized_pnl": -36.05,
+      "realized_pnl_pct": -1.8,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $420.65 (intrabar low $419.97 <= stop $420.65)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_c975bd4ce2d5",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 11.0451,
+      "decision_timestamp": "2026-12-03T14:30:31Z",
+      "fill_timestamp": "2026-12-03T14:30:49Z",
+      "reference_price": 181.56,
+      "fill_price": 181.4329,
+      "spread_cost_dollars": 0.4009,
+      "slippage_cost_dollars": 1.0029,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2003.94,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 3.11,
+      "realized_pnl_pct": 0.16,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting PLTR on trend breakdown: last price ($181.56) fell below 20-SMA ($182.30).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -1738,6 +1756,15 @@
       "positions_value": 6000.82,
       "drawdown_pct": -0.81,
       "daily_return_pct": -0.37
+    },
+    {
+      "timestamp": "2026-12-03T14:30:49Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9907.19,
+      "cash": 7920.7,
+      "positions_value": 1986.49,
+      "drawdown_pct": -1.28,
+      "daily_return_pct": -0.47
     }
   ],
   "daily_journal": [
@@ -1819,7 +1846,22 @@
         "SELL 32.1578 INTC @ $61.04 [AGENT_SIGNAL: $-37.18 (-1.86%)] \u2014 Exiting INTC on trend breakdown: last price ($61.08) fell below 20-SMA ($61.59).",
         "SELL 2.7250 SPY @ $737.29 [AGENT_SIGNAL: +$9.06 (+0.45%)] \u2014 Exiting SPY on trend breakdown: last price ($737.80) fell below 20-SMA ($738.62)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-03",
+      "trading_day_number": 6,
+      "start_equity": 9954.18,
+      "end_equity": 9907.19,
+      "daily_pnl": -46.99,
+      "daily_pnl_pct": -0.47,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,954.18 to $9,907.19 ($-46.99, -0.47%). Executed 2 trade(s) \u2014 Buys: none; Sells: TSLA (STOP_LOSS, $-36.05), PLTR (AGENT_SIGNAL, +$3.11).",
+      "highlights": [
+        "SELL 4.6708 TSLA @ $420.36 [STOP_LOSS: $-36.05 (-1.80%)] \u2014 Stop-loss triggered at $420.65 (intrabar low $419.97 <= stop $420.65)",
+        "SELL 11.0451 PLTR @ $181.43 [AGENT_SIGNAL: +$3.11 (+0.16%)] \u2014 Exiting PLTR on trend breakdown: last price ($181.56) fell below 20-SMA ($182.30)."
+      ]
     }
   ],
-  "last_updated": "2026-12-02T21:00:14Z"
+  "last_updated": "2026-12-03T14:30:49Z"
 }
