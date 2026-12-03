@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 8014.84,
-  "equity": 10081.31,
+  "equity": 10079.2,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -0.98,
-  "current_drawdown_pct": -0.94,
+  "current_drawdown_pct": -0.96,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 10115.32,
-  "daily_pnl_pct": -0.34,
+  "daily_pnl_pct": -0.36,
   "positions": {
     "XLI": {
       "ticker": "XLI",
       "shares": 12.0385,
       "avg_entry_price": 166.5465,
-      "current_price": 171.655,
+      "current_price": 171.48,
       "stop_loss": 163.93,
       "take_profit": 173.09,
       "opened_at": "2026-11-30T16:33:48Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLI (rank #4 of 11, composite RS score +2.13%, RS vs SPY +1.44%, 5d change +3.16%) trading at $166.43 above 20-SMA ($164.33). Stop at $163.93, target at $173.09.",
-      "unrealized_pnl": 61.5,
-      "unrealized_pnl_pct": 3.07,
-      "market_value": 2066.47
+      "unrealized_pnl": 59.39,
+      "unrealized_pnl_pct": 2.96,
+      "market_value": 2064.36
     }
   },
   "pending_orders": [],
@@ -2014,13 +2014,22 @@
       "daily_return_pct": -0.31
     },
     {
-      "timestamp": "2026-12-03T15:01:58Z",
+      "timestamp": "2026-12-03T15:08:22Z",
       "trading_date_et": "2026-12-03",
-      "equity": 10081.31,
+      "equity": 10081.61,
       "cash": 8014.84,
-      "positions_value": 2066.47,
+      "positions_value": 2066.77,
       "drawdown_pct": -0.94,
-      "daily_return_pct": -0.34
+      "daily_return_pct": -0.33
+    },
+    {
+      "timestamp": "2026-12-03T15:13:26Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 10079.2,
+      "cash": 8014.84,
+      "positions_value": 2064.36,
+      "drawdown_pct": -0.96,
+      "daily_return_pct": -0.36
     }
   ],
   "daily_journal": [
@@ -2117,12 +2126,12 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 10115.32,
-      "end_equity": 10081.31,
-      "daily_pnl": -34.01,
-      "daily_pnl_pct": -0.34,
+      "end_equity": 10079.2,
+      "daily_pnl": -36.12,
+      "daily_pnl_pct": -0.36,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,115.32 to $10,081.31 ($-34.01, -0.34%). Executed 3 trade(s) \u2014 Buys: none; Sells: XLK (AGENT_SIGNAL, $-13.34), XLY (STOP_LOSS, $-33.14), XLE (AGENT_SIGNAL, $-9.53).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,115.32 to $10,079.20 ($-36.12, -0.36%). Executed 3 trade(s) \u2014 Buys: none; Sells: XLK (AGENT_SIGNAL, $-13.34), XLY (STOP_LOSS, $-33.14), XLE (AGENT_SIGNAL, $-9.53).",
       "highlights": [
         "SELL 12.2906 XLK @ $163.90 [AGENT_SIGNAL: $-13.34 (-0.66%)] \u2014 Rotating out of sector ETF XLK: price ($164.01) broke below 20-SMA ($164.54).",
         "SELL 16.6634 XLY @ $119.72 [STOP_LOSS: $-33.14 (-1.63%)] \u2014 Stop-loss triggered at $119.80 (intrabar low $119.55 <= stop $119.80)",
@@ -2130,5 +2139,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T15:01:58Z"
+  "last_updated": "2026-12-03T15:13:26Z"
 }
