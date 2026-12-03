@@ -5,79 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.02,
-  "equity": 9972.15,
+  "cash": 3883.86,
+  "equity": 9848.74,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -1.05,
-  "current_drawdown_pct": -0.95,
+  "max_drawdown_pct": -2.18,
+  "current_drawdown_pct": -2.18,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9973.55,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": -1.25,
   "positions": {
     "UNP": {
       "ticker": "UNP",
       "shares": 6.6212,
       "avg_entry_price": 303.5424,
-      "current_price": 303.55,
+      "current_price": 302.46,
       "stop_loss": 296.11,
       "take_profit": 317.77,
       "opened_at": "2026-12-01T20:31:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (3e102f01) rolled 0.273 to randomly buy UNP at $303.33 with a 2.38% stop ($296.11) and 2R target ($317.77).",
-      "unrealized_pnl": 0.06,
-      "unrealized_pnl_pct": 0.0,
-      "market_value": 2009.87
+      "unrealized_pnl": -7.16,
+      "unrealized_pnl_pct": -0.36,
+      "market_value": 2002.65
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 4.3513,
       "avg_entry_price": 459.3864,
-      "current_price": 455.035,
+      "current_price": 458.625,
       "stop_loss": 445.66,
       "take_profit": 485.87,
       "opened_at": "2026-12-02T18:31:09Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5f5127c8) rolled 0.378 to randomly buy SMH at $459.06 with a 2.92% stop ($445.66) and 2R target ($485.87).",
-      "unrealized_pnl": -18.94,
-      "unrealized_pnl_pct": -0.95,
-      "market_value": 1979.99
-    },
-    "ISRG": {
-      "ticker": "ISRG",
-      "shares": 4.7374,
-      "avg_entry_price": 422.5557,
-      "current_price": 420.46,
-      "stop_loss": 410.4,
-      "take_profit": 445.98,
-      "opened_at": "2026-12-02T20:03:55Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5f416d01) rolled 0.462 to randomly buy ISRG at $422.26 with a 2.81% stop ($410.40) and 2R target ($445.98).",
-      "unrealized_pnl": -9.93,
-      "unrealized_pnl_pct": -0.5,
-      "market_value": 1991.89
+      "unrealized_pnl": -3.32,
+      "unrealized_pnl_pct": -0.17,
+      "market_value": 1995.61
     },
     "XLC": {
       "ticker": "XLC",
       "shares": 18.1005,
       "avg_entry_price": 110.6774,
-      "current_price": 110.54,
+      "current_price": 108.65,
       "stop_loss": 108.16,
       "take_profit": 115.48,
       "opened_at": "2026-12-02T20:29:30Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
-      "unrealized_pnl": -2.49,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 2000.83
-    },
-    "V": {
-      "ticker": "V",
-      "shares": 4.5937,
-      "avg_entry_price": 433.4082,
-      "current_price": 433.105,
-      "stop_loss": 424.52,
-      "take_profit": 450.28,
-      "opened_at": "2026-12-03T14:30:49Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28).",
-      "unrealized_pnl": -1.4,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1989.55
+      "unrealized_pnl": -36.7,
+      "unrealized_pnl_pct": -1.83,
+      "market_value": 1966.62
     }
   },
   "pending_orders": [],
@@ -763,6 +737,50 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_52d63c667b1e",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "ISRG",
+      "shares": 4.7374,
+      "decision_timestamp": "2026-12-03T14:36:16Z",
+      "fill_timestamp": "2026-12-03T14:36:18Z",
+      "reference_price": 408.775,
+      "fill_price": 408.4889,
+      "spread_cost_dollars": 0.3875,
+      "slippage_cost_dollars": 0.9679,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1935.18,
+      "stop_loss": 410.4,
+      "take_profit": 445.98,
+      "realized_pnl": -66.64,
+      "realized_pnl_pct": -3.33,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $408.77 (intrabar low $408.77 <= stop $410.40)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_2a95a3067e8d",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "V",
+      "shares": 4.5937,
+      "decision_timestamp": "2026-12-03T14:36:16Z",
+      "fill_timestamp": "2026-12-03T14:36:18Z",
+      "reference_price": 424.5,
+      "fill_price": 424.2029,
+      "spread_cost_dollars": 0.39,
+      "slippage_cost_dollars": 0.9748,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1948.66,
+      "stop_loss": 424.52,
+      "take_profit": 450.28,
+      "realized_pnl": -42.29,
+      "realized_pnl_pct": -2.12,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $424.50 (intrabar low $424.50 <= stop $424.52)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -2171,6 +2189,15 @@
       "positions_value": 9972.13,
       "drawdown_pct": -0.95,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-03T14:36:18Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9848.74,
+      "cash": 3883.86,
+      "positions_value": 5964.88,
+      "drawdown_pct": -2.18,
+      "daily_return_pct": -1.25
     }
   ],
   "daily_journal": [
@@ -2277,16 +2304,18 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9973.55,
-      "end_equity": 9972.15,
-      "daily_pnl": -1.4,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 1,
+      "end_equity": 9848.74,
+      "daily_pnl": -124.81,
+      "daily_pnl_pct": -1.25,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,972.15 ($-1.40, -0.01%). Executed 1 trade(s) \u2014 Buys: V ($1,991); Sells: none.",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,973.55 to $9,848.74 ($-124.81, -1.25%). Executed 3 trade(s) \u2014 Buys: V ($1,991); Sells: ISRG (STOP_LOSS, $-66.64), V (STOP_LOSS, $-42.29).",
       "highlights": [
-        "BUY 4.5937 V @ $433.41 ($1990.95, stop $424.52) \u2014 Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28)."
+        "BUY 4.5937 V @ $433.41 ($1990.95, stop $424.52) \u2014 Null-hypothesis random control: deterministic cycle seed (5b63d241) rolled 0.309 to randomly buy V at $433.11 with a 1.98% stop ($424.52) and 2R target ($450.28).",
+        "SELL 4.7374 ISRG @ $408.49 [STOP_LOSS: $-66.64 (-3.33%)] \u2014 Stop-loss triggered at $408.77 (intrabar low $408.77 <= stop $410.40)",
+        "SELL 4.5937 V @ $424.20 [STOP_LOSS: $-42.29 (-2.12%)] \u2014 Stop-loss triggered at $424.50 (intrabar low $424.50 <= stop $424.52)"
       ]
     }
   ],
-  "last_updated": "2026-12-03T14:30:49Z"
+  "last_updated": "2026-12-03T14:36:18Z"
 }
