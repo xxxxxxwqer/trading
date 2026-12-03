@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3946.21,
-  "equity": 9861.38,
+  "cash": 1972.57,
+  "equity": 9838.29,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -1.94,
-  "current_drawdown_pct": -1.74,
+  "max_drawdown_pct": -1.97,
+  "current_drawdown_pct": -1.97,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9954.18,
-  "daily_pnl_pct": -0.93,
+  "daily_pnl_pct": -1.16,
   "positions": {
     "MU": {
       "ticker": "MU",
       "shares": 2.5914,
       "avg_entry_price": 762.2833,
-      "current_price": 758.76,
+      "current_price": 753.38,
       "stop_loss": 745.18,
       "take_profit": 790.75,
       "opened_at": "2026-12-03T16:00:45Z",
       "entry_reasoning": "Buying MU on momentum breakout: price $761.75 is at/near 20-bar high ($759.58) with 10-SMA ($734.23) > 30-SMA ($730.70), RSI(14) at 69.6, and volume ratio 1.99x. Stop set at $745.18 and target at $790.75.",
-      "unrealized_pnl": -9.13,
-      "unrealized_pnl_pct": -0.46,
-      "market_value": 1966.25
+      "unrealized_pnl": -23.07,
+      "unrealized_pnl_pct": -1.17,
+      "market_value": 1952.31
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9337,
       "avg_entry_price": 673.9815,
-      "current_price": 671.755,
+      "current_price": 670.18,
       "stop_loss": 663.41,
       "take_profit": 693.72,
       "opened_at": "2026-12-03T17:30:31Z",
       "entry_reasoning": "Buying QQQ on momentum breakout: price $673.51 is at/near 20-bar high ($674.58) with 10-SMA ($668.32) > 30-SMA ($667.87), RSI(14) at 66.5, and volume ratio 1.05x. Stop set at $663.41 and target at $693.72.",
-      "unrealized_pnl": -6.53,
-      "unrealized_pnl_pct": -0.33,
-      "market_value": 1970.73
+      "unrealized_pnl": -11.15,
+      "unrealized_pnl_pct": -0.56,
+      "market_value": 1966.11
     },
     "HON": {
       "ticker": "HON",
       "shares": 8.3086,
       "avg_entry_price": 237.281,
-      "current_price": 238.09,
+      "current_price": 237.71,
       "stop_loss": 233.56,
       "take_profit": 244.23,
       "opened_at": "2026-12-03T19:04:36Z",
       "entry_reasoning": "Buying HON on momentum breakout: price $237.12 is at/near 20-bar high ($237.48) with 10-SMA ($236.40) > 30-SMA ($235.17), RSI(14) at 60.4, and volume ratio 1.19x. Stop set at $233.56 and target at $244.23.",
-      "unrealized_pnl": 6.72,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1978.19
+      "unrealized_pnl": 3.57,
+      "unrealized_pnl_pct": 0.18,
+      "market_value": 1975.04
+    },
+    "PG": {
+      "ticker": "PG",
+      "shares": 11.2823,
+      "avg_entry_price": 174.9324,
+      "current_price": 174.81,
+      "stop_loss": 172.19,
+      "take_profit": 180.05,
+      "opened_at": "2026-12-03T19:30:20Z",
+      "entry_reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1972.26
     }
   },
   "pending_orders": [],
@@ -516,6 +529,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying HON on momentum breakout: price $237.12 is at/near 20-bar high ($237.48) with 10-SMA ($236.40) > 30-SMA ($235.17), RSI(14) at 60.4, and volume ratio 1.19x. Stop set at $233.56 and target at $244.23.",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_9d5bb39127aa",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "PG",
+      "shares": 11.2823,
+      "decision_timestamp": "2026-12-03T19:30:08Z",
+      "fill_timestamp": "2026-12-03T19:30:20Z",
+      "reference_price": 174.81,
+      "fill_price": 174.9324,
+      "spread_cost_dollars": 0.3949,
+      "slippage_cost_dollars": 0.9861,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1973.64,
+      "stop_loss": 172.19,
+      "take_profit": 180.05,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
       "confidence": 0.8
     }
   ],
@@ -2149,6 +2184,15 @@
       "positions_value": 5915.17,
       "drawdown_pct": -1.74,
       "daily_return_pct": -0.93
+    },
+    {
+      "timestamp": "2026-12-03T19:30:20Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9838.29,
+      "cash": 1972.57,
+      "positions_value": 7865.72,
+      "drawdown_pct": -1.97,
+      "daily_return_pct": -1.16
     }
   ],
   "daily_journal": [
@@ -2235,21 +2279,22 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9954.18,
-      "end_equity": 9861.38,
-      "daily_pnl": -92.8,
-      "daily_pnl_pct": -0.93,
-      "trades_count": 6,
+      "end_equity": 9838.29,
+      "daily_pnl": -115.89,
+      "daily_pnl_pct": -1.16,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,954.18 to $9,861.38 ($-92.80, -0.93%). Executed 6 trade(s) \u2014 Buys: MU ($1,975), QQQ ($1,977), HON ($1,971); Sells: TSLA (STOP_LOSS, $-36.05), PLTR (AGENT_SIGNAL, +$3.11), MA (STOP_LOSS, $-41.10).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,954.18 to $9,838.29 ($-115.89, -1.16%). Executed 7 trade(s) \u2014 Buys: MU ($1,975), QQQ ($1,977), HON ($1,971), PG ($1,974); Sells: TSLA (STOP_LOSS, $-36.05), PLTR (AGENT_SIGNAL, +$3.11), MA (STOP_LOSS, $-41.10).",
       "highlights": [
         "BUY 2.5914 MU @ $762.28 ($1975.38, stop $745.18) \u2014 Buying MU on momentum breakout: price $761.75 is at/near 20-bar high ($759.58) with 10-SMA ($734.23) > 30-SMA ($730.70), RSI(14) at 69.6, and volume ratio 1.99x. Stop set at $745.18 and target at $790.75.",
         "BUY 2.9337 QQQ @ $673.98 ($1977.26, stop $663.41) \u2014 Buying QQQ on momentum breakout: price $673.51 is at/near 20-bar high ($674.58) with 10-SMA ($668.32) > 30-SMA ($667.87), RSI(14) at 66.5, and volume ratio 1.05x. Stop set at $663.41 and target at $693.72.",
         "BUY 8.3086 HON @ $237.28 ($1971.47, stop $233.56) \u2014 Buying HON on momentum breakout: price $237.12 is at/near 20-bar high ($237.48) with 10-SMA ($236.40) > 30-SMA ($235.17), RSI(14) at 60.4, and volume ratio 1.19x. Stop set at $233.56 and target at $244.23.",
+        "BUY 11.2823 PG @ $174.93 ($1973.64, stop $172.19) \u2014 Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
         "SELL 4.6708 TSLA @ $420.36 [STOP_LOSS: $-36.05 (-1.80%)] \u2014 Stop-loss triggered at $420.65 (intrabar low $419.97 <= stop $420.65)",
         "SELL 11.0451 PLTR @ $181.43 [AGENT_SIGNAL: +$3.11 (+0.16%)] \u2014 Exiting PLTR on trend breakdown: last price ($181.56) fell below 20-SMA ($182.30).",
         "SELL 2.9517 MA @ $660.51 [STOP_LOSS: $-41.10 (-2.06%)] \u2014 Stop-loss triggered at $660.97 (intrabar low $658.98 <= stop $663.85)"
       ]
     }
   ],
-  "last_updated": "2026-12-03T19:25:05Z"
+  "last_updated": "2026-12-03T19:30:20Z"
 }

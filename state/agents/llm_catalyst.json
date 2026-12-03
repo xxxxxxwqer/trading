@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5601.48,
-  "equity": 10312.11,
+  "cash": 4363.16,
+  "equity": 10295.92,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -0.84,
-  "current_drawdown_pct": -0.41,
+  "current_drawdown_pct": -0.56,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 10292.98,
-  "daily_pnl_pct": 0.19,
+  "daily_pnl_pct": 0.03,
   "positions": {
     "PLTR": {
       "ticker": "PLTR",
       "shares": 8.6701,
       "avg_entry_price": 177.8544,
-      "current_price": 183.33,
+      "current_price": 183.135,
       "stop_loss": 172.5,
       "take_profit": 186.0,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Palantir received a fresh bullish analyst initiation (Buy rating from Stifel) and announced an expanded partnership agreement with Surf Air Mobility, supporting continued positive momentum.",
-      "unrealized_pnl": 47.47,
-      "unrealized_pnl_pct": 3.08,
-      "market_value": 1589.49
+      "unrealized_pnl": 45.78,
+      "unrealized_pnl_pct": 2.97,
+      "market_value": 1587.8
     },
     "CAT": {
       "ticker": "CAT",
       "shares": 2.6385,
       "avg_entry_price": 584.0986,
-      "current_price": 598.2,
+      "current_price": 597.18,
       "stop_loss": 565.0,
       "take_profit": 615.0,
       "opened_at": "2026-12-01T15:32:55Z",
       "entry_reasoning": "Caterpillar announced a positive catalyst adopting NVIDIA AI Models for autonomous construction machinery, backed by strong momentum (+1.99% 1D, +14.04% 5D) and relative strength.",
-      "unrealized_pnl": 37.21,
-      "unrealized_pnl_pct": 2.41,
-      "market_value": 1578.35
+      "unrealized_pnl": 34.52,
+      "unrealized_pnl_pct": 2.24,
+      "market_value": 1575.66
     },
     "MU": {
       "ticker": "MU",
       "shares": 2.0333,
       "avg_entry_price": 762.5811,
-      "current_price": 758.76,
+      "current_price": 753.38,
       "stop_loss": 735.0,
       "take_profit": 800.0,
       "opened_at": "2026-12-03T18:33:25Z",
       "entry_reasoning": "Goldman Sachs upgraded Micron Technology (MU) to Buy, supported by strong price momentum (+6.16% 1D, +12.82% 5D) and strong relative strength versus SPY.",
-      "unrealized_pnl": -7.77,
-      "unrealized_pnl_pct": -0.5,
-      "market_value": 1542.79
+      "unrealized_pnl": -18.71,
+      "unrealized_pnl_pct": -1.21,
+      "market_value": 1531.85
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "shares": 6.8341,
+      "avg_entry_price": 181.1968,
+      "current_price": 181.07,
+      "stop_loss": 174.0,
+      "take_profit": 195.0,
+      "opened_at": "2026-12-03T19:30:20Z",
+      "entry_reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum.",
+      "unrealized_pnl": -0.87,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1237.45
     }
   },
   "pending_orders": [],
@@ -384,6 +397,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Goldman Sachs upgraded Micron Technology (MU) to Buy, supported by strong price momentum (+6.16% 1D, +12.82% 5D) and strong relative strength versus SPY.",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_cc0052596773",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "CRM",
+      "shares": 6.8341,
+      "decision_timestamp": "2026-12-03T19:30:08Z",
+      "fill_timestamp": "2026-12-03T19:30:20Z",
+      "reference_price": 181.07,
+      "fill_price": 181.1968,
+      "spread_cost_dollars": 0.2474,
+      "slippage_cost_dollars": 0.6192,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1238.32,
+      "stop_loss": 174.0,
+      "take_profit": 195.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum.",
       "confidence": 0.82
     }
   ],
@@ -2063,6 +2098,15 @@
       "positions_value": 4710.63,
       "drawdown_pct": -0.41,
       "daily_return_pct": 0.19
+    },
+    {
+      "timestamp": "2026-12-03T19:30:20Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 10295.92,
+      "cash": 4363.16,
+      "positions_value": 5932.76,
+      "drawdown_pct": -0.56,
+      "daily_return_pct": 0.03
     }
   ],
   "daily_journal": [
@@ -2151,16 +2195,17 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 10292.98,
-      "end_equity": 10312.11,
-      "daily_pnl": 19.13,
-      "daily_pnl_pct": 0.19,
-      "trades_count": 1,
+      "end_equity": 10295.92,
+      "daily_pnl": 2.94,
+      "daily_pnl_pct": 0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,292.98 to $10,312.11 (+$19.13, +0.19%). Executed 1 trade(s) \u2014 Buys: MU ($1,551); Sells: none.",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $10,292.98 to $10,295.92 (+$2.94, +0.03%). Executed 2 trade(s) \u2014 Buys: MU ($1,551), CRM ($1,238); Sells: none.",
       "highlights": [
-        "BUY 2.0333 MU @ $762.58 ($1550.56, stop $735.00) \u2014 Goldman Sachs upgraded Micron Technology (MU) to Buy, supported by strong price momentum (+6.16% 1D, +12.82% 5D) and strong relative strength versus SPY."
+        "BUY 2.0333 MU @ $762.58 ($1550.56, stop $735.00) \u2014 Goldman Sachs upgraded Micron Technology (MU) to Buy, supported by strong price momentum (+6.16% 1D, +12.82% 5D) and strong relative strength versus SPY.",
+        "BUY 6.8341 CRM @ $181.20 ($1238.32, stop $174.00) \u2014 Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum."
       ]
     }
   ],
-  "last_updated": "2026-12-03T19:25:05Z"
+  "last_updated": "2026-12-03T19:30:20Z"
 }

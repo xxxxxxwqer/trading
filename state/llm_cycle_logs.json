@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-01T17:31:54Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Existing position in AVGO is healthy and trending well; no new setups in the current universe meet the strict 2:1 reward-to-risk criteria without being extended."
-  },
-  {
-    "timestamp_utc": "2026-12-01T17:31:54Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at max capacity with 5 strong, actively performing open positions in a risk-on regime. Current open positions are showing positive gains, and holding allows existing momentum catalysts to run without violating risk limits."
-  },
-  {
-    "timestamp_utc": "2026-12-01T17:31:54Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at the maximum limit of 5 open positions with strong risk-on momentum across current holdings (AVGO, NVDA, TSLA, XLC, XLK). Market regime remains bullish, so maintaining existing positions without adding new risk."
-  },
-  {
-    "timestamp_utc": "2026-12-01T17:31:54Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Capital preservation is the absolute priority; no positions are currently open and no immediate A+ setups satisfy the rigorous low-volatility and 2.5:1 reward-to-risk criteria."
-  },
-  {
     "timestamp_utc": "2026-12-01T18:02:47Z",
     "trading_date_et": "2026-12-01",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is currently risk-off and defensive with SPY pulling back, offering no high-conviction A+ long setups that meet our strict 2.5:1 reward-to-risk criteria. Preserving capital in cash is the disciplined priority."
+  },
+  {
+    "timestamp_utc": "2026-12-03T19:30:08Z",
+    "trading_date_et": "2026-12-03",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions are defensive with SPY in a pullback trend, and no qualified setups meet the strict 2:1 reward-to-risk requirement near support levels."
+  },
+  {
+    "timestamp_utc": "2026-12-03T19:30:08Z",
+    "trading_date_et": "2026-12-03",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "CRM",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-03T19:30:08Z",
+    "trading_date_et": "2026-12-03",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-03T19:30:08Z",
+    "trading_date_et": "2026-12-03",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Current market regime is defensive/risk-off with SPY pulling back and mixed sentiment across sectors, lacking ideal A+ setup conditions for capital preservation."
   }
 ]

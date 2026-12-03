@@ -2696,5 +2696,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-03T19:30:08Z",
+    "trading_date_et": "2026-12-03",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": -0.14,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.9735,
+      "P02": 0.1536,
+      "P03": -1.3233,
+      "P04": 0.284,
+      "P05": -0.6971,
+      "P06": 0.2694,
+      "P07": -0.3318,
+      "P08": 0.6046,
+      "P09": 0.288,
+      "P10": -0.5316,
+      "P11": -0.4318,
+      "P12": 1.744
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P12",
+        "ticker": "PG",
+        "z_live": 1.744,
+        "score": 1.2355,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P03",
+        "ticker": "XOM",
+        "z_live": -1.3233,
+        "score": 1.2319,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P01",
+        "ticker": "KO",
+        "z_live": -0.9735,
+        "score": 0.7113,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": -0.14
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
