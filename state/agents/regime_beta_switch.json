@@ -6,65 +6,65 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 2328.96,
-  "equity": 9850.16,
+  "equity": 9867.0,
   "peak_equity": 10061.66,
   "max_drawdown_pct": -2.13,
-  "current_drawdown_pct": -2.1,
+  "current_drawdown_pct": -1.93,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9916.27,
-  "daily_pnl_pct": -0.67,
+  "daily_pnl_pct": -0.5,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4035,
       "avg_entry_price": 296.9177,
-      "current_price": 285.92,
+      "current_price": 286.46,
       "stop_loss": 281.8745,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -70.42,
-      "unrealized_pnl_pct": -3.7,
-      "market_value": 1830.89
+      "unrealized_pnl": -66.96,
+      "unrealized_pnl_pct": -3.52,
+      "market_value": 1834.35
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.2941,
       "avg_entry_price": 577.1889,
-      "current_price": 570.75,
+      "current_price": 570.265,
       "stop_loss": 547.9457,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -21.21,
-      "unrealized_pnl_pct": -1.12,
-      "market_value": 1880.11
+      "unrealized_pnl": -22.81,
+      "unrealized_pnl_pct": -1.2,
+      "market_value": 1878.51
     },
     "LMT": {
       "ticker": "LMT",
       "shares": 3.2051,
       "avg_entry_price": 593.2151,
-      "current_price": 607.71,
+      "current_price": 610.43,
       "stop_loss": 563.16,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 46.46,
-      "unrealized_pnl_pct": 2.44,
-      "market_value": 1947.77
+      "unrealized_pnl": 55.18,
+      "unrealized_pnl_pct": 2.9,
+      "market_value": 1956.49
     },
     "MCD": {
       "ticker": "MCD",
       "shares": 6.7597,
       "avg_entry_price": 278.9151,
-      "current_price": 275.52,
+      "current_price": 276.445,
       "stop_loss": 264.784,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -22.95,
-      "unrealized_pnl_pct": -1.22,
-      "market_value": 1862.43
+      "unrealized_pnl": -16.69,
+      "unrealized_pnl_pct": -0.89,
+      "market_value": 1868.69
     }
   },
   "pending_orders": [],
@@ -1615,6 +1615,15 @@
       "positions_value": 7521.2,
       "drawdown_pct": -2.1,
       "daily_return_pct": -0.67
+    },
+    {
+      "timestamp": "2026-12-03T14:51:35Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9867.0,
+      "cash": 2328.96,
+      "positions_value": 7538.04,
+      "drawdown_pct": -1.93,
+      "daily_return_pct": -0.5
     }
   ],
   "daily_journal": [
@@ -1688,12 +1697,12 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9916.27,
-      "end_equity": 9850.16,
-      "daily_pnl": -66.11,
-      "daily_pnl_pct": -0.67,
+      "end_equity": 9867.0,
+      "daily_pnl": -49.27,
+      "daily_pnl_pct": -0.5,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,916.27 to $9,850.16 ($-66.11, -0.67%). Executed 3 trade(s) \u2014 Buys: MCD ($1,885); Sells: PFE (AGENT_SIGNAL, +$18.17), WMT (STOP_LOSS, $-99.89).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,916.27 to $9,867.00 ($-49.27, -0.50%). Executed 3 trade(s) \u2014 Buys: MCD ($1,885); Sells: PFE (AGENT_SIGNAL, +$18.17), WMT (STOP_LOSS, $-99.89).",
       "highlights": [
         "BUY 6.7597 MCD @ $278.92 ($1885.38, stop $264.78) \u2014 ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
         "SELL 67.2328 PFE @ $28.55 [AGENT_SIGNAL: +$18.17 (+0.96%)] \u2014 EXIT_BETA_RISK_OFF: rotated out of target portfolio",
@@ -1701,5 +1710,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T14:41:25Z"
+  "last_updated": "2026-12-03T14:51:35Z"
 }
