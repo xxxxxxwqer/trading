@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.0,
-  "equity": 9907.79,
+  "cash": 1952.83,
+  "equity": 9906.01,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -3.18,
-  "current_drawdown_pct": -2.67,
+  "current_drawdown_pct": -2.69,
   "current_trading_date_et": "2026-12-03",
   "day_start_equity": 9979.83,
-  "daily_pnl_pct": -0.72,
+  "daily_pnl_pct": -0.74,
   "positions": {
-    "NFLX": {
-      "ticker": "NFLX",
-      "shares": 33.2064,
-      "avg_entry_price": 59.972,
-      "current_price": 58.895,
-      "stop_loss": 58.85,
-      "take_profit": 61.43,
-      "opened_at": "2026-12-02T15:33:49Z",
-      "entry_reasoning": "Buying oversold dip in NFLX: RSI(14) is 21.2 with price $59.93 near lower Bollinger Band ($60.07) while holding structural support above 94% of 30-SMA ($61.11). Stop at $58.85, mean-reversion target at $61.43.",
-      "unrealized_pnl": -35.76,
-      "unrealized_pnl_pct": -1.8,
-      "market_value": 1955.69
-    },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.8115,
       "avg_entry_price": 292.97,
-      "current_price": 291.2,
+      "current_price": 291.24,
       "stop_loss": 287.5,
       "take_profit": 300.08,
       "opened_at": "2026-12-02T17:02:48Z",
       "entry_reasoning": "Buying oversold dip in GOOGL: RSI(14) is 26.8 with price $292.76 near lower Bollinger Band ($290.91) while holding structural support above 94% of 30-SMA ($296.23). Stop at $287.50, mean-reversion target at $300.08.",
-      "unrealized_pnl": -12.06,
-      "unrealized_pnl_pct": -0.6,
-      "market_value": 1983.51
+      "unrealized_pnl": -11.79,
+      "unrealized_pnl_pct": -0.59,
+      "market_value": 1983.78
     },
     "XLF": {
       "ticker": "XLF",
       "shares": 35.6996,
       "avg_entry_price": 55.9492,
-      "current_price": 56.535,
+      "current_price": 56.55,
       "stop_loss": 54.9,
       "take_profit": 57.31,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "Buying oversold dip in XLF: RSI(14) is 21.9 with price $55.91 near lower Bollinger Band ($56.47) while holding structural support above 94% of 30-SMA ($57.13). Stop at $54.90, mean-reversion target at $57.31.",
-      "unrealized_pnl": 20.92,
-      "unrealized_pnl_pct": 1.05,
-      "market_value": 2018.28
+      "unrealized_pnl": 21.45,
+      "unrealized_pnl_pct": 1.07,
+      "market_value": 2018.81
     },
     "WFC": {
       "ticker": "WFC",
       "shares": 24.5673,
       "avg_entry_price": 80.4663,
-      "current_price": 81.03,
+      "current_price": 81.05,
       "stop_loss": 78.96,
       "take_profit": 82.42,
       "opened_at": "2026-12-03T15:01:58Z",
       "entry_reasoning": "Buying oversold dip in WFC: RSI(14) is 6.8 with price $80.41 near lower Bollinger Band ($80.53) while holding structural support above 94% of 30-SMA ($82.25). Stop at $78.96, mean-reversion target at $82.42.",
-      "unrealized_pnl": 13.85,
-      "unrealized_pnl_pct": 0.7,
-      "market_value": 1990.69
+      "unrealized_pnl": 14.34,
+      "unrealized_pnl_pct": 0.73,
+      "market_value": 1991.18
     },
     "BAC": {
       "ticker": "BAC",
       "shares": 41.0391,
       "avg_entry_price": 47.5032,
-      "current_price": 47.75,
+      "current_price": 47.745,
       "stop_loss": 46.62,
       "take_profit": 48.7,
       "opened_at": "2026-12-03T15:34:01Z",
       "entry_reasoning": "Buying oversold dip in BAC: RSI(14) is 10.5 with price $47.47 near lower Bollinger Band ($47.64) while holding structural support above 94% of 30-SMA ($48.78). Stop at $46.62, mean-reversion target at $48.70.",
-      "unrealized_pnl": 10.13,
-      "unrealized_pnl_pct": 0.52,
-      "market_value": 1959.62
+      "unrealized_pnl": 9.92,
+      "unrealized_pnl_pct": 0.51,
+      "market_value": 1959.41
     }
   },
   "pending_orders": [],
@@ -1027,6 +1014,28 @@
       "exit_reason": "",
       "reasoning": "Buying oversold dip in BAC: RSI(14) is 10.5 with price $47.47 near lower Bollinger Band ($47.64) while holding structural support above 94% of 30-SMA ($48.78). Stop at $46.62, mean-reversion target at $48.70.",
       "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_2aec2900771f",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "NFLX",
+      "shares": 33.2064,
+      "decision_timestamp": "2026-12-03T18:59:20Z",
+      "fill_timestamp": "2026-12-03T18:59:22Z",
+      "reference_price": 58.85,
+      "fill_price": 58.8088,
+      "spread_cost_dollars": 0.3918,
+      "slippage_cost_dollars": 0.9763,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1952.83,
+      "stop_loss": 58.85,
+      "take_profit": 61.43,
+      "realized_pnl": -38.62,
+      "realized_pnl_pct": -1.94,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $58.85 (intrabar low $58.83 <= stop $58.85)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -2632,6 +2641,15 @@
       "positions_value": 9907.79,
       "drawdown_pct": -2.67,
       "daily_return_pct": -0.72
+    },
+    {
+      "timestamp": "2026-12-03T18:59:22Z",
+      "trading_date_et": "2026-12-03",
+      "equity": 9906.01,
+      "cash": 1952.83,
+      "positions_value": 7953.18,
+      "drawdown_pct": -2.69,
+      "daily_return_pct": -0.74
     }
   ],
   "daily_journal": [
@@ -2742,20 +2760,21 @@
       "trading_date_et": "2026-12-03",
       "trading_day_number": 6,
       "start_equity": 9979.83,
-      "end_equity": 9907.79,
-      "daily_pnl": -72.04,
-      "daily_pnl_pct": -0.72,
-      "trades_count": 5,
+      "end_equity": 9906.01,
+      "daily_pnl": -73.82,
+      "daily_pnl_pct": -0.74,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,979.83 to $9,907.79 ($-72.04, -0.72%). Executed 5 trade(s) \u2014 Buys: XLF ($1,997), WFC ($1,977), BAC ($1,949); Sells: NVDA (STOP_LOSS, $-64.33), QCOM (STOP_LOSS, $-42.05).",
+      "summary_text": "Day 6 (2026-12-03): Equity moved from $9,979.83 to $9,906.01 ($-73.82, -0.74%). Executed 6 trade(s) \u2014 Buys: XLF ($1,997), WFC ($1,977), BAC ($1,949); Sells: NVDA (STOP_LOSS, $-64.33), QCOM (STOP_LOSS, $-42.05), NFLX (STOP_LOSS, $-38.62).",
       "highlights": [
         "BUY 35.6996 XLF @ $55.95 ($1997.36, stop $54.90) \u2014 Buying oversold dip in XLF: RSI(14) is 21.9 with price $55.91 near lower Bollinger Band ($56.47) while holding structural support above 94% of 30-SMA ($57.13). Stop at $54.90, mean-reversion target at $57.31.",
         "BUY 24.5673 WFC @ $80.47 ($1976.84, stop $78.96) \u2014 Buying oversold dip in WFC: RSI(14) is 6.8 with price $80.41 near lower Bollinger Band ($80.53) while holding structural support above 94% of 30-SMA ($82.25). Stop at $78.96, mean-reversion target at $82.42.",
         "BUY 41.0391 BAC @ $47.50 ($1949.49, stop $46.62) \u2014 Buying oversold dip in BAC: RSI(14) is 10.5 with price $47.47 near lower Bollinger Band ($47.64) while holding structural support above 94% of 30-SMA ($48.78). Stop at $46.62, mean-reversion target at $48.70.",
         "SELL 13.0744 NVDA @ $147.52 [STOP_LOSS: $-64.33 (-3.23%)] \u2014 Stop-loss triggered at $147.62 (intrabar low $145.98 <= stop $149.59)",
-        "SELL 11.8011 QCOM @ $165.38 [STOP_LOSS: $-42.05 (-2.11%)] \u2014 Stop-loss triggered at $165.50 (intrabar low $164.21 <= stop $165.79)"
+        "SELL 11.8011 QCOM @ $165.38 [STOP_LOSS: $-42.05 (-2.11%)] \u2014 Stop-loss triggered at $165.50 (intrabar low $164.21 <= stop $165.79)",
+        "SELL 33.2064 NFLX @ $58.81 [STOP_LOSS: $-38.62 (-1.94%)] \u2014 Stop-loss triggered at $58.85 (intrabar low $58.83 <= stop $58.85)"
       ]
     }
   ],
-  "last_updated": "2026-12-03T18:54:16Z"
+  "last_updated": "2026-12-03T18:59:22Z"
 }
