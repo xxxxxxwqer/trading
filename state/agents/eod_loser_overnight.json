@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7953.78,
-  "equity": 9831.2,
+  "cash": 9893.04,
+  "equity": 9893.04,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -2.03,
-  "current_drawdown_pct": -1.8,
+  "current_drawdown_pct": -1.18,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9831.2,
-  "daily_pnl_pct": 0.0,
-  "positions": {
-    "CRM": {
-      "ticker": "CRM",
-      "shares": 10.267,
-      "avg_entry_price": 181.8722,
-      "current_price": 182.86,
-      "stop_loss": 174.4752,
-      "take_profit": 189.0148,
-      "opened_at": "2026-12-03T20:32:12Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 10.14,
-      "unrealized_pnl_pct": 0.54,
-      "market_value": 1877.42
-    }
-  },
+  "daily_pnl_pct": 0.63,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -315,6 +301,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_22d36659b565",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "CRM",
+      "shares": 10.267,
+      "decision_timestamp": "2026-12-04T14:36:19Z",
+      "fill_timestamp": "2026-12-04T14:36:20Z",
+      "reference_price": 189.0148,
+      "fill_price": 188.8825,
+      "spread_cost_dollars": 0.3881,
+      "slippage_cost_dollars": 0.9702,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1939.26,
+      "stop_loss": 174.4752,
+      "take_profit": 189.0148,
+      "realized_pnl": 71.98,
+      "realized_pnl_pct": 3.85,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $189.01 (intrabar high $189.84 >= target $189.01)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -2046,6 +2054,15 @@
       "positions_value": 1877.42,
       "drawdown_pct": -1.8,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-04T14:36:20Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9893.04,
+      "cash": 9893.04,
+      "positions_value": 0,
+      "drawdown_pct": -1.18,
+      "daily_return_pct": 0.63
     }
   ],
   "daily_journal": [
@@ -2142,14 +2159,16 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9831.2,
-      "end_equity": 9831.2,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9893.04,
+      "daily_pnl": 61.84,
+      "daily_pnl_pct": 0.63,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,831.20 to $9,831.20 (+$0.00, +0.00%). No new trades executed; held existing position(s): CRM (10.27 sh, +0.54%).",
-      "highlights": []
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,831.20 to $9,893.04 (+$61.84, +0.63%). Executed 1 trade(s) \u2014 Buys: none; Sells: CRM (TAKE_PROFIT, +$71.98).",
+      "highlights": [
+        "SELL 10.2670 CRM @ $188.88 [TAKE_PROFIT: +$71.98 (+3.85%)] \u2014 Take-profit triggered at $189.01 (intrabar high $189.84 >= target $189.01)"
+      ]
     }
   ],
-  "last_updated": "2026-12-04T14:30:31Z"
+  "last_updated": "2026-12-04T14:36:20Z"
 }
