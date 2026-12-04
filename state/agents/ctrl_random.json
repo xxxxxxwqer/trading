@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7786.48,
-  "equity": 9731.13,
+  "cash": 9723.63,
+  "equity": 9723.63,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -3.4,
-  "current_drawdown_pct": -3.34,
+  "max_drawdown_pct": -3.42,
+  "current_drawdown_pct": -3.42,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9856.66,
-  "daily_pnl_pct": -1.27,
-  "positions": {
-    "HON": {
-      "ticker": "HON",
-      "shares": 8.1956,
-      "avg_entry_price": 237.7263,
-      "current_price": 237.28,
-      "stop_loss": 232.75,
-      "take_profit": 247.18,
-      "opened_at": "2026-12-04T16:30:08Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
-      "unrealized_pnl": -3.66,
-      "unrealized_pnl_pct": -0.19,
-      "market_value": 1944.65
-    }
-  },
+  "daily_pnl_pct": -1.35,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1106,6 +1092,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_1eacb0ee10ad",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "HON",
+      "shares": 8.1956,
+      "decision_timestamp": "2026-12-04T17:32:39Z",
+      "fill_timestamp": "2026-12-04T17:32:43Z",
+      "reference_price": 236.53,
+      "fill_price": 236.3645,
+      "spread_cost_dollars": 0.3877,
+      "slippage_cost_dollars": 0.9687,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1937.15,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -11.16,
+      "realized_pnl_pct": -0.57,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (4c479deb) rolled 0.124 (< 0.25) to randomly exit held position HON.",
       "confidence": 0.5
     }
   ],
@@ -3039,13 +3047,22 @@
       "daily_return_pct": -1.27
     },
     {
-      "timestamp": "2026-12-04T17:22:34Z",
+      "timestamp": "2026-12-04T17:27:38Z",
       "trading_date_et": "2026-12-04",
-      "equity": 9731.13,
+      "equity": 9729.66,
       "cash": 7786.48,
-      "positions_value": 1944.65,
-      "drawdown_pct": -3.34,
-      "daily_return_pct": -1.27
+      "positions_value": 1943.18,
+      "drawdown_pct": -3.36,
+      "daily_return_pct": -1.29
+    },
+    {
+      "timestamp": "2026-12-04T17:32:43Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9723.63,
+      "cash": 9723.63,
+      "positions_value": 0,
+      "drawdown_pct": -3.42,
+      "daily_return_pct": -1.35
     }
   ],
   "daily_journal": [
@@ -3179,20 +3196,21 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9856.66,
-      "end_equity": 9731.13,
-      "daily_pnl": -125.53,
-      "daily_pnl_pct": -1.27,
-      "trades_count": 5,
+      "end_equity": 9723.63,
+      "daily_pnl": -133.03,
+      "daily_pnl_pct": -1.35,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,731.13 ($-125.53, -1.27%). Executed 5 trade(s) \u2014 Buys: HON ($1,948); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,723.63 ($-133.03, -1.35%). Executed 6 trade(s) \u2014 Buys: HON ($1,948); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32), HON (AGENT_SIGNAL, $-11.16).",
       "highlights": [
         "BUY 8.1956 HON @ $237.73 ($1948.31, stop $232.75) \u2014 Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
         "SELL 2.5944 MU @ $722.27 [STOP_LOSS: $-104.57 (-5.29%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
         "SELL 10.7999 PLTR @ $177.96 [STOP_LOSS: $-52.62 (-2.67%)] \u2014 Stop-loss triggered at $178.08 (intrabar low $178.08 <= stop $179.87)",
         "SELL 18.1005 XLC @ $108.53 [AGENT_SIGNAL: $-38.80 (-1.94%)] \u2014 Null-hypothesis random control: deterministic cycle seed (bac9d15b) rolled 0.187 (< 0.25) to randomly exit held position XLC.",
-        "SELL 1.4172 LLY @ $1408.26 [AGENT_SIGNAL: +$20.32 (+1.03%)] \u2014 Null-hypothesis random control: deterministic cycle seed (18f07c11) rolled 0.036 (< 0.25) to randomly exit held position LLY."
+        "SELL 1.4172 LLY @ $1408.26 [AGENT_SIGNAL: +$20.32 (+1.03%)] \u2014 Null-hypothesis random control: deterministic cycle seed (18f07c11) rolled 0.036 (< 0.25) to randomly exit held position LLY.",
+        "SELL 8.1956 HON @ $236.36 [AGENT_SIGNAL: $-11.16 (-0.57%)] \u2014 Null-hypothesis random control: deterministic cycle seed (4c479deb) rolled 0.124 (< 0.25) to randomly exit held position HON."
       ]
     }
   ],
-  "last_updated": "2026-12-04T17:22:34Z"
+  "last_updated": "2026-12-04T17:32:43Z"
 }
