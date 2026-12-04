@@ -6,13 +6,13 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 2328.96,
-  "equity": 9931.2,
+  "equity": 9952.32,
   "peak_equity": 10061.66,
   "max_drawdown_pct": -2.13,
-  "current_drawdown_pct": -1.3,
-  "current_trading_date_et": "2026-12-03",
-  "day_start_equity": 9916.27,
-  "daily_pnl_pct": 0.15,
+  "current_drawdown_pct": -1.09,
+  "current_trading_date_et": "2026-12-04",
+  "day_start_equity": 9931.2,
+  "daily_pnl_pct": 0.21,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
@@ -31,14 +31,14 @@
       "ticker": "BRK.B",
       "shares": 3.2941,
       "avg_entry_price": 577.1889,
-      "current_price": 574.34,
+      "current_price": 580.75,
       "stop_loss": 547.9457,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -9.39,
-      "unrealized_pnl_pct": -0.49,
-      "market_value": 1891.93
+      "unrealized_pnl": 11.73,
+      "unrealized_pnl_pct": 0.62,
+      "market_value": 1913.05
     },
     "LMT": {
       "ticker": "LMT",
@@ -1966,6 +1966,15 @@
       "positions_value": 7602.24,
       "drawdown_pct": -1.3,
       "daily_return_pct": 0.15
+    },
+    {
+      "timestamp": "2026-12-04T14:30:31Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9952.32,
+      "cash": 2328.96,
+      "positions_value": 7623.36,
+      "drawdown_pct": -1.09,
+      "daily_return_pct": 0.21
     }
   ],
   "daily_journal": [
@@ -2050,7 +2059,19 @@
         "SELL 67.2328 PFE @ $28.55 [AGENT_SIGNAL: +$18.17 (+0.96%)] \u2014 EXIT_BETA_RISK_OFF: rotated out of target portfolio",
         "SELL 14.3939 WMT @ $125.15 [STOP_LOSS: $-99.89 (-5.25%)] \u2014 Stop-loss triggered at $125.24 (intrabar low $125.09 <= stop $125.40)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-04",
+      "trading_day_number": 7,
+      "start_equity": 9931.2,
+      "end_equity": 9952.32,
+      "daily_pnl": 21.12,
+      "daily_pnl_pct": 0.21,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,931.20 to $9,952.32 (+$21.12, +0.21%). No new trades executed; held existing position(s): ABBV (6.40 sh, -3.81%), BRK.B (3.29 sh, +0.62%), LMT (3.21 sh, +4.23%), MCD (6.76 sh, +0.76%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-03T21:02:55Z"
+  "last_updated": "2026-12-04T14:30:31Z"
 }

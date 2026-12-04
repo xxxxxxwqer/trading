@@ -5,66 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1978.71,
-  "equity": 9856.66,
+  "cash": 7739.0,
+  "equity": 9749.41,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -2.29,
-  "current_drawdown_pct": -2.1,
-  "current_trading_date_et": "2026-12-03",
-  "day_start_equity": 9973.55,
-  "daily_pnl_pct": -1.17,
+  "max_drawdown_pct": -3.16,
+  "current_drawdown_pct": -3.16,
+  "current_trading_date_et": "2026-12-04",
+  "day_start_equity": 9856.66,
+  "daily_pnl_pct": -1.09,
   "positions": {
-    "XLC": {
-      "ticker": "XLC",
-      "shares": 18.1005,
-      "avg_entry_price": 110.6774,
-      "current_price": 108.61,
-      "stop_loss": 108.16,
-      "take_profit": 115.48,
-      "opened_at": "2026-12-02T20:29:30Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d54eefbe) rolled 0.275 to randomly buy XLC at $110.60 with a 2.20% stop ($108.16) and 2R target ($115.48).",
-      "unrealized_pnl": -37.42,
-      "unrealized_pnl_pct": -1.87,
-      "market_value": 1965.9
-    },
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.5944,
-      "avg_entry_price": 762.5811,
-      "current_price": 761.89,
-      "stop_loss": 749.69,
-      "take_profit": 785.51,
-      "opened_at": "2026-12-03T18:33:25Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (cae95ced) rolled 0.420 to randomly buy MU at $761.63 with a 1.57% stop ($749.69) and 2R target ($785.51).",
-      "unrealized_pnl": -1.79,
-      "unrealized_pnl_pct": -0.09,
-      "market_value": 1976.65
-    },
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 10.7999,
-      "avg_entry_price": 182.8279,
-      "current_price": 181.73,
-      "stop_loss": 179.87,
-      "take_profit": 188.36,
-      "opened_at": "2026-12-03T19:04:36Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4c417824) rolled 0.535 to randomly buy PLTR at $182.70 with a 1.55% stop ($179.87) and 2R target ($188.36).",
-      "unrealized_pnl": -11.85,
-      "unrealized_pnl_pct": -0.6,
-      "market_value": 1962.67
-    },
     "LLY": {
       "ticker": "LLY",
       "shares": 1.4172,
       "avg_entry_price": 1393.9252,
-      "current_price": 1391.99,
+      "current_price": 1418.58,
       "stop_loss": 1365.0,
       "take_profit": 1448.85,
       "opened_at": "2026-12-03T20:32:12Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (21ef33b5) rolled 0.643 to randomly buy LLY at $1392.95 with a 2.01% stop ($1365.00) and 2R target ($1448.85).",
-      "unrealized_pnl": -2.74,
-      "unrealized_pnl_pct": -0.14,
-      "market_value": 1972.73
+      "unrealized_pnl": 34.94,
+      "unrealized_pnl_pct": 1.77,
+      "market_value": 2010.41
     }
   },
   "pending_orders": [],
@@ -1035,6 +996,72 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (21ef33b5) rolled 0.643 to randomly buy LLY at $1392.95 with a 2.01% stop ($1365.00) and 2R target ($1448.85).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_16fb57941b06",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.5944,
+      "decision_timestamp": "2026-12-04T14:30:25Z",
+      "fill_timestamp": "2026-12-04T14:30:31Z",
+      "reference_price": 722.78,
+      "fill_price": 722.2741,
+      "spread_cost_dollars": 0.3752,
+      "slippage_cost_dollars": 0.9374,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1873.87,
+      "stop_loss": 749.69,
+      "take_profit": 785.51,
+      "realized_pnl": -104.57,
+      "realized_pnl_pct": -5.29,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1b2f9623113b",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 10.7999,
+      "decision_timestamp": "2026-12-04T14:30:25Z",
+      "fill_timestamp": "2026-12-04T14:30:31Z",
+      "reference_price": 178.08,
+      "fill_price": 177.9554,
+      "spread_cost_dollars": 0.3845,
+      "slippage_cost_dollars": 0.9612,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1921.9,
+      "stop_loss": 179.87,
+      "take_profit": 188.36,
+      "realized_pnl": -52.62,
+      "realized_pnl_pct": -2.67,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $178.08 (intrabar low $178.08 <= stop $179.87)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_ba7324d7e902",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLC",
+      "shares": 18.1005,
+      "decision_timestamp": "2026-12-04T14:30:25Z",
+      "fill_timestamp": "2026-12-04T14:30:31Z",
+      "reference_price": 108.61,
+      "fill_price": 108.534,
+      "spread_cost_dollars": 0.3928,
+      "slippage_cost_dollars": 0.9829,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1964.52,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -38.8,
+      "realized_pnl_pct": -1.94,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (bac9d15b) rolled 0.187 (< 0.25) to randomly exit held position XLC.",
       "confidence": 0.5
     }
   ],
@@ -2804,6 +2831,15 @@
       "positions_value": 7877.95,
       "drawdown_pct": -2.1,
       "daily_return_pct": -1.17
+    },
+    {
+      "timestamp": "2026-12-04T14:30:31Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9749.41,
+      "cash": 7739.0,
+      "positions_value": 2010.41,
+      "drawdown_pct": -3.16,
+      "daily_return_pct": -1.09
     }
   ],
   "daily_journal": [
@@ -2932,7 +2968,23 @@
         "SELL 4.1858 PANW @ $469.69 [AGENT_SIGNAL: $-16.66 (-0.84%)] \u2014 Null-hypothesis random control: deterministic cycle seed (36a0e9e5) rolled 0.033 (< 0.25) to randomly exit held position PANW.",
         "SELL 2.9385 QQQ @ $669.84 [AGENT_SIGNAL: $-12.52 (-0.63%)] \u2014 Null-hypothesis random control: deterministic cycle seed (58b9b59b) rolled 0.228 (< 0.25) to randomly exit held position QQQ."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-04",
+      "trading_day_number": 7,
+      "start_equity": 9856.66,
+      "end_equity": 9749.41,
+      "daily_pnl": -107.25,
+      "daily_pnl_pct": -1.09,
+      "trades_count": 3,
+      "rejections_count": 0,
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,749.41 ($-107.25, -1.09%). Executed 3 trade(s) \u2014 Buys: none; Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80).",
+      "highlights": [
+        "SELL 2.5944 MU @ $722.27 [STOP_LOSS: $-104.57 (-5.29%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
+        "SELL 10.7999 PLTR @ $177.96 [STOP_LOSS: $-52.62 (-2.67%)] \u2014 Stop-loss triggered at $178.08 (intrabar low $178.08 <= stop $179.87)",
+        "SELL 18.1005 XLC @ $108.53 [AGENT_SIGNAL: $-38.80 (-1.94%)] \u2014 Null-hypothesis random control: deterministic cycle seed (bac9d15b) rolled 0.187 (< 0.25) to randomly exit held position XLC."
+      ]
     }
   ],
-  "last_updated": "2026-12-03T21:02:55Z"
+  "last_updated": "2026-12-04T14:30:31Z"
 }

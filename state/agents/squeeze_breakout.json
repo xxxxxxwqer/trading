@@ -5,27 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8188.77,
-  "equity": 10114.63,
+  "cash": 8075.16,
+  "equity": 9996.92,
   "peak_equity": 10134.48,
-  "max_drawdown_pct": -0.58,
-  "current_drawdown_pct": -0.2,
-  "current_trading_date_et": "2026-12-03",
-  "day_start_equity": 10111.25,
-  "daily_pnl_pct": 0.03,
+  "max_drawdown_pct": -1.36,
+  "current_drawdown_pct": -1.36,
+  "current_trading_date_et": "2026-12-04",
+  "day_start_equity": 10114.63,
+  "daily_pnl_pct": -1.16,
   "positions": {
-    "INTC": {
-      "ticker": "INTC",
-      "shares": 30.5305,
-      "avg_entry_price": 62.9691,
-      "current_price": 63.08,
-      "stop_loss": 59.7787,
-      "take_profit": 66.7005,
-      "opened_at": "2026-12-03T16:00:45Z",
-      "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.26%, vol_ratio=2.18x",
-      "unrealized_pnl": 3.38,
-      "unrealized_pnl_pct": 0.18,
-      "market_value": 1925.86
+    "MCD": {
+      "ticker": "MCD",
+      "shares": 6.8384,
+      "avg_entry_price": 281.2217,
+      "current_price": 281.025,
+      "stop_loss": 272.1705,
+      "take_profit": 297.8865,
+      "opened_at": "2026-12-04T14:30:31Z",
+      "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.05%, vol_ratio=2.71x",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1921.76
     }
   },
   "pending_orders": [],
@@ -94,6 +94,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.26%, vol_ratio=2.18x",
+      "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_b366131771fe",
+      "agent_id": "squeeze_breakout",
+      "side": "SELL",
+      "ticker": "INTC",
+      "shares": 30.5305,
+      "decision_timestamp": "2026-12-04T14:30:25Z",
+      "fill_timestamp": "2026-12-04T14:30:31Z",
+      "reference_price": 59.31,
+      "fill_price": 59.2685,
+      "spread_cost_dollars": 0.3633,
+      "slippage_cost_dollars": 0.9037,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1809.5,
+      "stop_loss": 59.7787,
+      "take_profit": 66.7005,
+      "realized_pnl": -112.98,
+      "realized_pnl_pct": -5.88,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $59.31 (intrabar low $59.31 <= stop $59.78)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_e6d3407d3e92",
+      "agent_id": "squeeze_breakout",
+      "side": "BUY",
+      "ticker": "MCD",
+      "shares": 6.8384,
+      "decision_timestamp": "2026-12-04T14:30:25Z",
+      "fill_timestamp": "2026-12-04T14:30:31Z",
+      "reference_price": 281.025,
+      "fill_price": 281.2217,
+      "spread_cost_dollars": 0.3843,
+      "slippage_cost_dollars": 0.9608,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1923.11,
+      "stop_loss": 272.1705,
+      "take_profit": 297.8865,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.05%, vol_ratio=2.71x",
       "confidence": 0.76
     }
   ],
@@ -1817,6 +1861,15 @@
       "positions_value": 1925.86,
       "drawdown_pct": -0.2,
       "daily_return_pct": 0.03
+    },
+    {
+      "timestamp": "2026-12-04T14:30:31Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9996.92,
+      "cash": 8075.16,
+      "positions_value": 1921.76,
+      "drawdown_pct": -1.36,
+      "daily_return_pct": -1.16
     }
   ],
   "daily_journal": [
@@ -1896,7 +1949,22 @@
       "highlights": [
         "BUY 30.5305 INTC @ $62.97 ($1922.48, stop $59.78) \u2014 ENTRY_SQUEEZE_BO: BB squeeze breakout +0.26%, vol_ratio=2.18x"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-04",
+      "trading_day_number": 7,
+      "start_equity": 10114.63,
+      "end_equity": 9996.92,
+      "daily_pnl": -117.71,
+      "daily_pnl_pct": -1.16,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $10,114.63 to $9,996.92 ($-117.71, -1.16%). Executed 2 trade(s) \u2014 Buys: MCD ($1,923); Sells: INTC (STOP_LOSS, $-112.98).",
+      "highlights": [
+        "BUY 6.8384 MCD @ $281.22 ($1923.11, stop $272.17) \u2014 ENTRY_SQUEEZE_BO: BB squeeze breakout +0.05%, vol_ratio=2.71x",
+        "SELL 30.5305 INTC @ $59.27 [STOP_LOSS: $-112.98 (-5.88%)] \u2014 Stop-loss triggered at $59.31 (intrabar low $59.31 <= stop $59.78)"
+      ]
     }
   ],
-  "last_updated": "2026-12-03T21:02:55Z"
+  "last_updated": "2026-12-04T14:30:31Z"
 }

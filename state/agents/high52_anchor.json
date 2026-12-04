@@ -6,13 +6,13 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 312.92,
-  "equity": 9875.55,
+  "equity": 9855.14,
   "peak_equity": 10019.39,
   "max_drawdown_pct": -2.39,
-  "current_drawdown_pct": -1.44,
-  "current_trading_date_et": "2026-12-03",
-  "day_start_equity": 9883.65,
-  "daily_pnl_pct": -0.08,
+  "current_drawdown_pct": -1.64,
+  "current_trading_date_et": "2026-12-04",
+  "day_start_equity": 9875.55,
+  "daily_pnl_pct": -0.21,
   "positions": {
     "DIS": {
       "ticker": "DIS",
@@ -70,14 +70,14 @@
       "ticker": "TSLA",
       "shares": 4.4706,
       "avg_entry_price": 420.3441,
-      "current_price": 424.715,
+      "current_price": 420.15,
       "stop_loss": 399.0475,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 19.54,
-      "unrealized_pnl_pct": 1.04,
-      "market_value": 1898.73
+      "unrealized_pnl": -0.87,
+      "unrealized_pnl_pct": -0.05,
+      "market_value": 1878.32
     }
   },
   "pending_orders": [],
@@ -2045,6 +2045,15 @@
       "positions_value": 9562.63,
       "drawdown_pct": -1.44,
       "daily_return_pct": -0.08
+    },
+    {
+      "timestamp": "2026-12-04T14:30:31Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9855.14,
+      "cash": 312.92,
+      "positions_value": 9542.22,
+      "drawdown_pct": -1.64,
+      "daily_return_pct": -0.21
     }
   ],
   "daily_journal": [
@@ -2133,7 +2142,19 @@
         "SELL 6.4035 ABBV @ $286.10 [AGENT_SIGNAL: $-69.27 (-3.64%)] \u2014 EXIT_HIGH70_ANCHOR: rotated out of target portfolio",
         "SELL 14.3939 WMT @ $126.53 [AGENT_SIGNAL: $-80.04 (-4.21%)] \u2014 EXIT_HIGH70_ANCHOR: rotated out of target portfolio"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-04",
+      "trading_day_number": 7,
+      "start_equity": 9875.55,
+      "end_equity": 9855.14,
+      "daily_pnl": -20.41,
+      "daily_pnl_pct": -0.21,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,875.55 to $9,855.14 ($-20.41, -0.21%). No new trades executed; held existing position(s): DIS (15.41 sh, +5.34%), PG (10.94 sh, +0.74%), HON (7.95 sh, +0.33%), MA (2.79 sh, -1.01%), TSLA (4.47 sh, -0.05%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-03T21:02:55Z"
+  "last_updated": "2026-12-04T14:30:31Z"
 }
