@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3808.96,
-  "equity": 9730.91,
+  "cash": 5755.31,
+  "equity": 9726.93,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -3.1,
-  "current_drawdown_pct": -3.04,
+  "current_drawdown_pct": -3.08,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9865.66,
-  "daily_pnl_pct": -1.37,
+  "daily_pnl_pct": -1.41,
   "positions": {
     "PG": {
       "ticker": "PG",
       "shares": 11.2823,
       "avg_entry_price": 174.9324,
-      "current_price": 176.095,
+      "current_price": 175.98,
       "stop_loss": 172.19,
       "take_profit": 180.05,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
-      "unrealized_pnl": 13.12,
-      "unrealized_pnl_pct": 0.66,
-      "market_value": 1986.76
+      "unrealized_pnl": 11.82,
+      "unrealized_pnl_pct": 0.6,
+      "market_value": 1985.46
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 44.9358,
       "avg_entry_price": 43.9408,
-      "current_price": 44.21,
+      "current_price": 44.2,
       "stop_loss": 43.25,
       "take_profit": 45.23,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
-      "unrealized_pnl": 12.09,
-      "unrealized_pnl_pct": 0.61,
-      "market_value": 1986.61
-    },
-    "COST": {
-      "ticker": "COST",
-      "shares": 1.7667,
-      "avg_entry_price": 1111.1253,
-      "current_price": 1102.95,
-      "stop_loss": 1088.16,
-      "take_profit": 1137.87,
-      "opened_at": "2026-12-04T15:01:40Z",
-      "entry_reasoning": "Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
-      "unrealized_pnl": -14.45,
-      "unrealized_pnl_pct": -0.74,
-      "market_value": 1948.58
+      "unrealized_pnl": 11.64,
+      "unrealized_pnl_pct": 0.59,
+      "market_value": 1986.16
     }
   },
   "pending_orders": [],
@@ -648,6 +635,28 @@
       "realized_pnl_pct": -0.6,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting HON on trend breakdown: last price ($236.01) fell below 20-SMA ($236.65).",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_a3e1381dfb32",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "COST",
+      "shares": 1.7667,
+      "decision_timestamp": "2026-12-04T19:32:36Z",
+      "fill_timestamp": "2026-12-04T19:32:54Z",
+      "reference_price": 1102.46,
+      "fill_price": 1101.6884,
+      "spread_cost_dollars": 0.3896,
+      "slippage_cost_dollars": 0.9736,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1946.35,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -16.68,
+      "realized_pnl_pct": -0.85,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting COST on trend breakdown: last price ($1102.46) fell below 20-SMA ($1103.50).",
       "confidence": 0.82
     }
   ],
@@ -2643,13 +2652,22 @@
       "daily_return_pct": -1.38
     },
     {
-      "timestamp": "2026-12-04T19:22:28Z",
+      "timestamp": "2026-12-04T19:27:34Z",
       "trading_date_et": "2026-12-04",
-      "equity": 9730.91,
+      "equity": 9728.57,
       "cash": 3808.96,
-      "positions_value": 5921.95,
-      "drawdown_pct": -3.04,
-      "daily_return_pct": -1.37
+      "positions_value": 5919.61,
+      "drawdown_pct": -3.06,
+      "daily_return_pct": -1.39
+    },
+    {
+      "timestamp": "2026-12-04T19:32:54Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9726.93,
+      "cash": 5755.31,
+      "positions_value": 3971.62,
+      "drawdown_pct": -3.08,
+      "daily_return_pct": -1.41
     }
   ],
   "daily_journal": [
@@ -2756,20 +2774,21 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9865.66,
-      "end_equity": 9730.91,
-      "daily_pnl": -134.75,
-      "daily_pnl_pct": -1.37,
-      "trades_count": 5,
+      "end_equity": 9726.93,
+      "daily_pnl": -138.73,
+      "daily_pnl_pct": -1.41,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,730.91 ($-134.75, -1.37%). Executed 5 trade(s) \u2014 Buys: XLRE ($1,975), COST ($1,963); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60), HON (AGENT_SIGNAL, $-11.89).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,726.93 ($-138.73, -1.41%). Executed 6 trade(s) \u2014 Buys: XLRE ($1,975), COST ($1,963); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60), HON (AGENT_SIGNAL, $-11.89), COST (AGENT_SIGNAL, $-16.68).",
       "highlights": [
         "BUY 44.9358 XLRE @ $43.94 ($1974.52, stop $43.25) \u2014 Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
         "BUY 1.7667 COST @ $1111.13 ($1963.03, stop $1088.16) \u2014 Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
         "SELL 2.5914 MU @ $722.27 [STOP_LOSS: $-103.68 (-5.25%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $745.18)",
         "SELL 2.9337 QQQ @ $662.19 [STOP_LOSS: $-34.60 (-1.75%)] \u2014 Stop-loss triggered at $662.65 (intrabar low $662.52 <= stop $663.41)",
-        "SELL 8.3086 HON @ $235.85 [AGENT_SIGNAL: $-11.89 (-0.60%)] \u2014 Exiting HON on trend breakdown: last price ($236.01) fell below 20-SMA ($236.65)."
+        "SELL 8.3086 HON @ $235.85 [AGENT_SIGNAL: $-11.89 (-0.60%)] \u2014 Exiting HON on trend breakdown: last price ($236.01) fell below 20-SMA ($236.65).",
+        "SELL 1.7667 COST @ $1101.69 [AGENT_SIGNAL: $-16.68 (-0.85%)] \u2014 Exiting COST on trend breakdown: last price ($1102.46) fell below 20-SMA ($1103.50)."
       ]
     }
   ],
-  "last_updated": "2026-12-04T19:22:28Z"
+  "last_updated": "2026-12-04T19:32:54Z"
 }

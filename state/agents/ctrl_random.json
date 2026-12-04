@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5831.86,
-  "equity": 9717.28,
+  "cash": 3887.32,
+  "equity": 9713.87,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -3.48,
-  "current_drawdown_pct": -3.48,
+  "max_drawdown_pct": -3.51,
+  "current_drawdown_pct": -3.51,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9856.66,
-  "daily_pnl_pct": -1.41,
+  "daily_pnl_pct": -1.45,
   "positions": {
     "TLT": {
       "ticker": "TLT",
       "shares": 24.149,
       "avg_entry_price": 80.5864,
-      "current_price": 80.47,
+      "current_price": 80.435,
       "stop_loss": 79.09,
       "take_profit": 83.41,
       "opened_at": "2026-12-04T18:35:23Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
-      "unrealized_pnl": -2.81,
-      "unrealized_pnl_pct": -0.14,
-      "market_value": 1943.27
+      "unrealized_pnl": -3.66,
+      "unrealized_pnl_pct": -0.19,
+      "market_value": 1942.42
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.2628,
       "avg_entry_price": 267.8974,
-      "current_price": 267.41,
+      "current_price": 267.245,
       "stop_loss": 263.46,
       "take_profit": 276.21,
       "opened_at": "2026-12-04T19:01:45Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
-      "unrealized_pnl": -3.54,
-      "unrealized_pnl_pct": -0.18,
-      "market_value": 1942.15
+      "unrealized_pnl": -4.74,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1940.95
+    },
+    "GLD": {
+      "ticker": "GLD",
+      "shares": 5.6069,
+      "avg_entry_price": 346.8126,
+      "current_price": 346.57,
+      "stop_loss": 336.93,
+      "take_profit": 365.85,
+      "opened_at": "2026-12-04T19:32:54Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1943.18
     }
   },
   "pending_orders": [],
@@ -1185,6 +1198,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_026e88ab4488",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "GLD",
+      "shares": 5.6069,
+      "decision_timestamp": "2026-12-04T19:32:36Z",
+      "fill_timestamp": "2026-12-04T19:32:54Z",
+      "reference_price": 346.57,
+      "fill_price": 346.8126,
+      "spread_cost_dollars": 0.3886,
+      "slippage_cost_dollars": 0.9717,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1944.54,
+      "stop_loss": 336.93,
+      "take_profit": 365.85,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
       "confidence": 0.5
     }
   ],
@@ -3226,13 +3261,22 @@
       "daily_return_pct": -1.41
     },
     {
-      "timestamp": "2026-12-04T19:22:28Z",
+      "timestamp": "2026-12-04T19:27:34Z",
       "trading_date_et": "2026-12-04",
-      "equity": 9717.28,
+      "equity": 9715.97,
       "cash": 5831.86,
-      "positions_value": 3885.42,
-      "drawdown_pct": -3.48,
-      "daily_return_pct": -1.41
+      "positions_value": 3884.11,
+      "drawdown_pct": -3.49,
+      "daily_return_pct": -1.43
+    },
+    {
+      "timestamp": "2026-12-04T19:32:54Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9713.87,
+      "cash": 3887.32,
+      "positions_value": 5826.55,
+      "drawdown_pct": -3.51,
+      "daily_return_pct": -1.45
     }
   ],
   "daily_journal": [
@@ -3366,16 +3410,17 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9856.66,
-      "end_equity": 9717.28,
-      "daily_pnl": -139.38,
-      "daily_pnl_pct": -1.41,
-      "trades_count": 8,
+      "end_equity": 9713.87,
+      "daily_pnl": -142.79,
+      "daily_pnl_pct": -1.45,
+      "trades_count": 9,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,717.28 ($-139.38, -1.41%). Executed 8 trade(s) \u2014 Buys: HON ($1,948), TLT ($1,946), JNJ ($1,946); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32), HON (AGENT_SIGNAL, $-11.16).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,713.87 ($-142.79, -1.45%). Executed 9 trade(s) \u2014 Buys: HON ($1,948), TLT ($1,946), JNJ ($1,946), GLD ($1,945); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32), HON (AGENT_SIGNAL, $-11.16).",
       "highlights": [
         "BUY 8.1956 HON @ $237.73 ($1948.31, stop $232.75) \u2014 Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
         "BUY 24.1490 TLT @ $80.59 ($1946.08, stop $79.09) \u2014 Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
         "BUY 7.2628 JNJ @ $267.90 ($1945.69, stop $263.46) \u2014 Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
+        "BUY 5.6069 GLD @ $346.81 ($1944.54, stop $336.93) \u2014 Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
         "SELL 2.5944 MU @ $722.27 [STOP_LOSS: $-104.57 (-5.29%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
         "SELL 10.7999 PLTR @ $177.96 [STOP_LOSS: $-52.62 (-2.67%)] \u2014 Stop-loss triggered at $178.08 (intrabar low $178.08 <= stop $179.87)",
         "SELL 18.1005 XLC @ $108.53 [AGENT_SIGNAL: $-38.80 (-1.94%)] \u2014 Null-hypothesis random control: deterministic cycle seed (bac9d15b) rolled 0.187 (< 0.25) to randomly exit held position XLC.",
@@ -3384,5 +3429,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-04T19:22:28Z"
+  "last_updated": "2026-12-04T19:32:54Z"
 }
