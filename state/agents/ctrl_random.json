@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7777.55,
-  "equity": 9721.67,
+  "cash": 5831.86,
+  "equity": 9720.66,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -3.44,
-  "current_drawdown_pct": -3.44,
+  "max_drawdown_pct": -3.45,
+  "current_drawdown_pct": -3.45,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9856.66,
-  "daily_pnl_pct": -1.37,
+  "daily_pnl_pct": -1.38,
   "positions": {
     "TLT": {
       "ticker": "TLT",
       "shares": 24.149,
       "avg_entry_price": 80.5864,
-      "current_price": 80.505,
+      "current_price": 80.52,
       "stop_loss": 79.09,
       "take_profit": 83.41,
       "opened_at": "2026-12-04T18:35:23Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
-      "unrealized_pnl": -1.96,
-      "unrealized_pnl_pct": -0.1,
-      "market_value": 1944.12
+      "unrealized_pnl": -1.6,
+      "unrealized_pnl_pct": -0.08,
+      "market_value": 1944.48
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "shares": 7.2628,
+      "avg_entry_price": 267.8974,
+      "current_price": 267.71,
+      "stop_loss": 263.46,
+      "take_profit": 276.21,
+      "opened_at": "2026-12-04T19:01:45Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1944.32
     }
   },
   "pending_orders": [],
@@ -1150,6 +1163,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_1e38c7298ae9",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "JNJ",
+      "shares": 7.2628,
+      "decision_timestamp": "2026-12-04T19:01:26Z",
+      "fill_timestamp": "2026-12-04T19:01:45Z",
+      "reference_price": 267.71,
+      "fill_price": 267.8974,
+      "spread_cost_dollars": 0.3886,
+      "slippage_cost_dollars": 0.9725,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1945.69,
+      "stop_loss": 263.46,
+      "take_profit": 276.21,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
       "confidence": 0.5
     }
   ],
@@ -3171,6 +3206,15 @@
       "positions_value": 1944.12,
       "drawdown_pct": -3.44,
       "daily_return_pct": -1.37
+    },
+    {
+      "timestamp": "2026-12-04T19:01:45Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9720.66,
+      "cash": 5831.86,
+      "positions_value": 3888.8,
+      "drawdown_pct": -3.45,
+      "daily_return_pct": -1.38
     }
   ],
   "daily_journal": [
@@ -3304,15 +3348,16 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9856.66,
-      "end_equity": 9721.67,
-      "daily_pnl": -134.99,
-      "daily_pnl_pct": -1.37,
-      "trades_count": 7,
+      "end_equity": 9720.66,
+      "daily_pnl": -136.0,
+      "daily_pnl_pct": -1.38,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,721.67 ($-134.99, -1.37%). Executed 7 trade(s) \u2014 Buys: HON ($1,948), TLT ($1,946); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32), HON (AGENT_SIGNAL, $-11.16).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,720.66 ($-136.00, -1.38%). Executed 8 trade(s) \u2014 Buys: HON ($1,948), TLT ($1,946), JNJ ($1,946); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32), HON (AGENT_SIGNAL, $-11.16).",
       "highlights": [
         "BUY 8.1956 HON @ $237.73 ($1948.31, stop $232.75) \u2014 Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
         "BUY 24.1490 TLT @ $80.59 ($1946.08, stop $79.09) \u2014 Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
+        "BUY 7.2628 JNJ @ $267.90 ($1945.69, stop $263.46) \u2014 Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
         "SELL 2.5944 MU @ $722.27 [STOP_LOSS: $-104.57 (-5.29%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
         "SELL 10.7999 PLTR @ $177.96 [STOP_LOSS: $-52.62 (-2.67%)] \u2014 Stop-loss triggered at $178.08 (intrabar low $178.08 <= stop $179.87)",
         "SELL 18.1005 XLC @ $108.53 [AGENT_SIGNAL: $-38.80 (-1.94%)] \u2014 Null-hypothesis random control: deterministic cycle seed (bac9d15b) rolled 0.187 (< 0.25) to randomly exit held position XLC.",
@@ -3321,5 +3366,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-04T18:56:23Z"
+  "last_updated": "2026-12-04T19:01:45Z"
 }
