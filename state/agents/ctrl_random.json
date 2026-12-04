@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7786.48,
-  "equity": 9732.36,
+  "equity": 9733.02,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -3.4,
-  "current_drawdown_pct": -3.33,
+  "current_drawdown_pct": -3.32,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9856.66,
-  "daily_pnl_pct": -1.26,
+  "daily_pnl_pct": -1.25,
   "positions": {
     "HON": {
       "ticker": "HON",
       "shares": 8.1956,
       "avg_entry_price": 237.7263,
-      "current_price": 237.43,
+      "current_price": 237.51,
       "stop_loss": 232.75,
       "take_profit": 247.18,
       "opened_at": "2026-12-04T16:30:08Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
-      "unrealized_pnl": -2.43,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1945.88
+      "unrealized_pnl": -1.77,
+      "unrealized_pnl_pct": -0.09,
+      "market_value": 1946.54
     }
   },
   "pending_orders": [],
@@ -3019,6 +3019,15 @@
       "positions_value": 1945.88,
       "drawdown_pct": -3.33,
       "daily_return_pct": -1.26
+    },
+    {
+      "timestamp": "2026-12-04T17:01:33Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9733.02,
+      "cash": 7786.48,
+      "positions_value": 1946.54,
+      "drawdown_pct": -3.32,
+      "daily_return_pct": -1.25
     }
   ],
   "daily_journal": [
@@ -3152,12 +3161,12 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9856.66,
-      "end_equity": 9732.36,
-      "daily_pnl": -124.3,
-      "daily_pnl_pct": -1.26,
+      "end_equity": 9733.02,
+      "daily_pnl": -123.64,
+      "daily_pnl_pct": -1.25,
       "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,732.36 ($-124.30, -1.26%). Executed 5 trade(s) \u2014 Buys: HON ($1,948); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,856.66 to $9,733.02 ($-123.64, -1.25%). Executed 5 trade(s) \u2014 Buys: HON ($1,948); Sells: MU (STOP_LOSS, $-104.57), PLTR (STOP_LOSS, $-52.62), XLC (AGENT_SIGNAL, $-38.80), LLY (AGENT_SIGNAL, +$20.32).",
       "highlights": [
         "BUY 8.1956 HON @ $237.73 ($1948.31, stop $232.75) \u2014 Null-hypothesis random control: deterministic cycle seed (6cccb42a) rolled 0.237 to randomly buy HON at $237.56 with a 2.02% stop ($232.75) and 2R target ($247.18).",
         "SELL 2.5944 MU @ $722.27 [STOP_LOSS: $-104.57 (-5.29%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $749.69)",
@@ -3167,5 +3176,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-04T16:56:26Z"
+  "last_updated": "2026-12-04T17:01:33Z"
 }

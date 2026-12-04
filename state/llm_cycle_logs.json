@@ -2,36 +2,6 @@
   {
     "timestamp_utc": "2026-12-02T14:30:33Z",
     "trading_date_et": "2026-12-02",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": false,
-    "reasoning": "No asset in the universe currently offers a clean trend alignment with RSI and Bollinger Band confluence meeting the strict 2:1 reward-to-risk ratio requirement from support to resistance."
-  },
-  {
-    "timestamp_utc": "2026-12-02T14:30:33Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_catalyst",
-    "action": "SELL",
-    "ticker": "NVDA",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Exit NVDA position immediately as breaking news reports DOJ subpoenas for NVIDIA in a chip smuggling probe, creating significant bearish event catalyst risks."
-  },
-  {
-    "timestamp_utc": "2026-12-02T14:30:33Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.8,
-    "is_fallback": false,
-    "reasoning": "The portfolio is currently holding the maximum allowed 5 positions in a mixed/rotational market regime, with existing exposures performing well. Holding cash and current positions allows us to monitor the regime further without adding unnecessary risk."
-  },
-  {
-    "timestamp_utc": "2026-12-02T14:30:33Z",
-    "trading_date_et": "2026-12-02",
     "agent_id": "llm_cautious",
     "action": "HOLD",
     "ticker": "",
@@ -1198,5 +1168,35 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Current market regime is strongly risk-off with SPY and QQQ in a pullback/downtrend and low RSI readings. As a cautious risk-first manager, capital preservation is paramount, so I remain entirely in cash until A+ setups appear with aligned technical trends."
+  },
+  {
+    "timestamp_utc": "2026-12-04T17:01:28Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-OFF with SPY and QQQ in pullbacks and low RSI, while existing AVGO position is managed. No qualifying setup currently presents at least a 2:1 reward-to-risk ratio relative to immediate support and resistance bands."
+  },
+  {
+    "timestamp_utc": "2026-12-04T17:01:28Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-04T17:01:28Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is strictly risk-off with SPY and QQQ in a pullback/downtrend; capital preservation is priority #1, so holding cash until an A+ setup appears."
   }
 ]
