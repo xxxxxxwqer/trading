@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1849.38,
-  "equity": 9786.38,
+  "cash": 3808.96,
+  "equity": 9780.28,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -3.02,
-  "current_drawdown_pct": -2.48,
+  "current_drawdown_pct": -2.55,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9865.66,
-  "daily_pnl_pct": -0.8,
+  "daily_pnl_pct": -0.87,
   "positions": {
-    "HON": {
-      "ticker": "HON",
-      "shares": 8.3086,
-      "avg_entry_price": 237.281,
-      "current_price": 236.145,
-      "stop_loss": 233.56,
-      "take_profit": 244.23,
-      "opened_at": "2026-12-03T19:04:36Z",
-      "entry_reasoning": "Buying HON on momentum breakout: price $237.12 is at/near 20-bar high ($237.48) with 10-SMA ($236.40) > 30-SMA ($235.17), RSI(14) at 60.4, and volume ratio 1.19x. Stop set at $233.56 and target at $244.23.",
-      "unrealized_pnl": -9.44,
-      "unrealized_pnl_pct": -0.48,
-      "market_value": 1962.03
-    },
     "PG": {
       "ticker": "PG",
       "shares": 11.2823,
       "avg_entry_price": 174.9324,
-      "current_price": 177.95,
+      "current_price": 177.655,
       "stop_loss": 172.19,
       "take_profit": 180.05,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
-      "unrealized_pnl": 34.05,
-      "unrealized_pnl_pct": 1.73,
-      "market_value": 2007.69
+      "unrealized_pnl": 30.72,
+      "unrealized_pnl_pct": 1.56,
+      "market_value": 2004.36
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 44.9358,
       "avg_entry_price": 43.9408,
-      "current_price": 44.36,
+      "current_price": 44.39,
       "stop_loss": 43.25,
       "take_profit": 45.23,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
-      "unrealized_pnl": 18.83,
-      "unrealized_pnl_pct": 0.95,
-      "market_value": 1993.35
+      "unrealized_pnl": 20.18,
+      "unrealized_pnl_pct": 1.02,
+      "market_value": 1994.7
     },
     "COST": {
       "ticker": "COST",
       "shares": 1.7667,
       "avg_entry_price": 1111.1253,
-      "current_price": 1117.3,
+      "current_price": 1116.35,
       "stop_loss": 1088.16,
       "take_profit": 1137.87,
       "opened_at": "2026-12-04T15:01:40Z",
       "entry_reasoning": "Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
-      "unrealized_pnl": 10.9,
-      "unrealized_pnl_pct": 0.56,
-      "market_value": 1973.93
+      "unrealized_pnl": 9.23,
+      "unrealized_pnl_pct": 0.47,
+      "market_value": 1972.26
     }
   },
   "pending_orders": [],
@@ -640,6 +627,28 @@
       "exit_reason": "",
       "reasoning": "Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_35ffa9640a6e",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "HON",
+      "shares": 8.3086,
+      "decision_timestamp": "2026-12-04T15:33:07Z",
+      "fill_timestamp": "2026-12-04T15:33:12Z",
+      "reference_price": 236.015,
+      "fill_price": 235.8498,
+      "spread_cost_dollars": 0.3922,
+      "slippage_cost_dollars": 0.9804,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1959.58,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -11.89,
+      "realized_pnl_pct": -0.6,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting HON on trend breakdown: last price ($236.01) fell below 20-SMA ($236.65).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -2418,13 +2427,22 @@
       "daily_return_pct": -0.95
     },
     {
-      "timestamp": "2026-12-04T15:23:02Z",
+      "timestamp": "2026-12-04T15:28:06Z",
       "trading_date_et": "2026-12-04",
-      "equity": 9786.38,
+      "equity": 9781.11,
       "cash": 1849.38,
-      "positions_value": 7937.0,
-      "drawdown_pct": -2.48,
-      "daily_return_pct": -0.8
+      "positions_value": 7931.73,
+      "drawdown_pct": -2.54,
+      "daily_return_pct": -0.86
+    },
+    {
+      "timestamp": "2026-12-04T15:33:12Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9780.28,
+      "cash": 3808.96,
+      "positions_value": 5971.32,
+      "drawdown_pct": -2.55,
+      "daily_return_pct": -0.87
     }
   ],
   "daily_journal": [
@@ -2531,19 +2549,20 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9865.66,
-      "end_equity": 9786.38,
-      "daily_pnl": -79.28,
-      "daily_pnl_pct": -0.8,
-      "trades_count": 4,
+      "end_equity": 9780.28,
+      "daily_pnl": -85.38,
+      "daily_pnl_pct": -0.87,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,786.38 ($-79.28, -0.80%). Executed 4 trade(s) \u2014 Buys: XLRE ($1,975), COST ($1,963); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,780.28 ($-85.38, -0.87%). Executed 5 trade(s) \u2014 Buys: XLRE ($1,975), COST ($1,963); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60), HON (AGENT_SIGNAL, $-11.89).",
       "highlights": [
         "BUY 44.9358 XLRE @ $43.94 ($1974.52, stop $43.25) \u2014 Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
         "BUY 1.7667 COST @ $1111.13 ($1963.03, stop $1088.16) \u2014 Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
         "SELL 2.5914 MU @ $722.27 [STOP_LOSS: $-103.68 (-5.25%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $745.18)",
-        "SELL 2.9337 QQQ @ $662.19 [STOP_LOSS: $-34.60 (-1.75%)] \u2014 Stop-loss triggered at $662.65 (intrabar low $662.52 <= stop $663.41)"
+        "SELL 2.9337 QQQ @ $662.19 [STOP_LOSS: $-34.60 (-1.75%)] \u2014 Stop-loss triggered at $662.65 (intrabar low $662.52 <= stop $663.41)",
+        "SELL 8.3086 HON @ $235.85 [AGENT_SIGNAL: $-11.89 (-0.60%)] \u2014 Exiting HON on trend breakdown: last price ($236.01) fell below 20-SMA ($236.65)."
       ]
     }
   ],
-  "last_updated": "2026-12-04T15:23:02Z"
+  "last_updated": "2026-12-04T15:33:12Z"
 }
