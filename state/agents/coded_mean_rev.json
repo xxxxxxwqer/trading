@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4018.79,
-  "equity": 9868.17,
+  "cash": 2044.55,
+  "equity": 9860.98,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -3.18,
-  "current_drawdown_pct": -3.06,
+  "current_drawdown_pct": -3.13,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 9891.31,
-  "daily_pnl_pct": -0.23,
+  "daily_pnl_pct": -0.31,
   "positions": {
     "BAC": {
       "ticker": "BAC",
       "shares": 41.0391,
       "avg_entry_price": 47.5032,
-      "current_price": 46.71,
+      "current_price": 46.73,
       "stop_loss": 46.62,
       "take_profit": 48.7,
       "opened_at": "2026-12-03T15:34:01Z",
       "entry_reasoning": "Buying oversold dip in BAC: RSI(14) is 10.5 with price $47.47 near lower Bollinger Band ($47.64) while holding structural support above 94% of 30-SMA ($48.78). Stop at $46.62, mean-reversion target at $48.70.",
-      "unrealized_pnl": -32.55,
-      "unrealized_pnl_pct": -1.67,
-      "market_value": 1916.94
+      "unrealized_pnl": -31.73,
+      "unrealized_pnl_pct": -1.63,
+      "market_value": 1917.76
     },
     "PEP": {
       "ticker": "PEP",
       "shares": 13.9659,
       "avg_entry_price": 139.8278,
-      "current_price": 139.515,
+      "current_price": 139.165,
       "stop_loss": 137.21,
       "take_profit": 143.22,
       "opened_at": "2026-12-03T19:04:36Z",
       "entry_reasoning": "Buying oversold dip in PEP: RSI(14) is 17.9 with price $139.73 near lower Bollinger Band ($137.81) while holding structural support above 94% of 30-SMA ($141.12). Stop at $137.21, mean-reversion target at $143.22.",
-      "unrealized_pnl": -4.37,
-      "unrealized_pnl_pct": -0.22,
-      "market_value": 1948.45
+      "unrealized_pnl": -9.26,
+      "unrealized_pnl_pct": -0.47,
+      "market_value": 1943.56
     },
     "XLC": {
       "ticker": "XLC",
       "shares": 18.2143,
       "avg_entry_price": 108.686,
-      "current_price": 108.925,
+      "current_price": 108.83,
       "stop_loss": 106.66,
       "take_profit": 111.33,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "Buying oversold dip in XLC: RSI(14) is 17.6 with price $108.61 near lower Bollinger Band ($107.41) while holding structural support above 94% of 30-SMA ($109.70). Stop at $106.66, mean-reversion target at $111.33.",
-      "unrealized_pnl": 4.35,
-      "unrealized_pnl_pct": 0.22,
-      "market_value": 1983.99
+      "unrealized_pnl": 2.62,
+      "unrealized_pnl_pct": 0.13,
+      "market_value": 1982.26
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "shares": 3.0085,
+      "avg_entry_price": 656.2191,
+      "current_price": 655.76,
+      "stop_loss": 643.96,
+      "take_profit": 672.15,
+      "opened_at": "2026-12-04T16:04:15Z",
+      "entry_reasoning": "Buying oversold dip in QQQ: RSI(14) is 14.1 with price $655.76 near lower Bollinger Band ($655.21) while holding structural support above 94% of 30-SMA ($667.42). Stop at $643.96, mean-reversion target at $672.15.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1972.85
     }
   },
   "pending_orders": [],
@@ -1133,6 +1146,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on WFC mean-reversion bounce: RSI(14) rebounded to 60.7 (>= 58).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_706539793825",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "QQQ",
+      "shares": 3.0085,
+      "decision_timestamp": "2026-12-04T16:04:10Z",
+      "fill_timestamp": "2026-12-04T16:04:15Z",
+      "reference_price": 655.76,
+      "fill_price": 656.2191,
+      "spread_cost_dollars": 0.3947,
+      "slippage_cost_dollars": 0.9865,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1974.24,
+      "stop_loss": 643.96,
+      "take_profit": 672.15,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in QQQ: RSI(14) is 14.1 with price $655.76 near lower Bollinger Band ($655.21) while holding structural support above 94% of 30-SMA ($667.42). Stop at $643.96, mean-reversion target at $672.15.",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -2947,13 +2982,22 @@
       "daily_return_pct": -0.25
     },
     {
-      "timestamp": "2026-12-04T15:54:06Z",
+      "timestamp": "2026-12-04T15:59:10Z",
       "trading_date_et": "2026-12-04",
-      "equity": 9868.17,
+      "equity": 9864.58,
       "cash": 4018.79,
-      "positions_value": 5849.38,
-      "drawdown_pct": -3.06,
-      "daily_return_pct": -0.23
+      "positions_value": 5845.79,
+      "drawdown_pct": -3.1,
+      "daily_return_pct": -0.27
+    },
+    {
+      "timestamp": "2026-12-04T16:04:15Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9860.98,
+      "cash": 2044.55,
+      "positions_value": 7816.43,
+      "drawdown_pct": -3.13,
+      "daily_return_pct": -0.31
     }
   ],
   "daily_journal": [
@@ -3085,18 +3129,19 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 9891.31,
-      "end_equity": 9868.17,
-      "daily_pnl": -23.14,
-      "daily_pnl_pct": -0.23,
-      "trades_count": 3,
+      "end_equity": 9860.98,
+      "daily_pnl": -30.33,
+      "daily_pnl_pct": -0.31,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,891.31 to $9,868.17 ($-23.14, -0.23%). Executed 3 trade(s) \u2014 Buys: XLC ($1,980); Sells: XLF (AGENT_SIGNAL, +$31.46), WFC (AGENT_SIGNAL, +$9.75).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,891.31 to $9,860.98 ($-30.33, -0.31%). Executed 4 trade(s) \u2014 Buys: XLC ($1,980), QQQ ($1,974); Sells: XLF (AGENT_SIGNAL, +$31.46), WFC (AGENT_SIGNAL, +$9.75).",
       "highlights": [
         "BUY 18.2143 XLC @ $108.69 ($1979.64, stop $106.66) \u2014 Buying oversold dip in XLC: RSI(14) is 17.6 with price $108.61 near lower Bollinger Band ($107.41) while holding structural support above 94% of 30-SMA ($109.70). Stop at $106.66, mean-reversion target at $111.33.",
+        "BUY 3.0085 QQQ @ $656.22 ($1974.24, stop $643.96) \u2014 Buying oversold dip in QQQ: RSI(14) is 14.1 with price $655.76 near lower Bollinger Band ($655.21) while holding structural support above 94% of 30-SMA ($667.42). Stop at $643.96, mean-reversion target at $672.15.",
         "SELL 35.6996 XLF @ $56.83 [AGENT_SIGNAL: +$31.46 (+1.57%)] \u2014 Taking profit on XLF mean-reversion bounce: RSI(14) rebounded to 76.6 (>= 58) and price ($56.87) reached the 20-period Bollinger midline ($56.63).",
         "SELL 24.5673 WFC @ $80.86 [AGENT_SIGNAL: +$9.75 (+0.49%)] \u2014 Taking profit on WFC mean-reversion bounce: RSI(14) rebounded to 60.7 (>= 58)."
       ]
     }
   ],
-  "last_updated": "2026-12-04T15:54:06Z"
+  "last_updated": "2026-12-04T16:04:15Z"
 }

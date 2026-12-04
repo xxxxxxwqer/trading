@@ -2932,5 +2932,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-04T16:04:10Z",
+    "trading_date_et": "2026-12-04",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": -1.16,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.2472,
+      "P02": 0.5809,
+      "P03": -0.1544,
+      "P04": 0.7224,
+      "P05": -1.2163,
+      "P06": -0.1755,
+      "P07": 0.0162,
+      "P08": 1.1737,
+      "P09": -0.0757,
+      "P10": -1.0349,
+      "P11": 0.1846,
+      "P12": 1.9285
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P12",
+        "ticker": "PG",
+        "z_live": 1.9285,
+        "score": 1.357,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P05",
+        "ticker": "BAC",
+        "z_live": -1.2163,
+        "score": 0.8556,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P08",
+        "ticker": "MRK",
+        "z_live": 1.1737,
+        "score": 0.8084,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": -1.16
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
