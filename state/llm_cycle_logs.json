@@ -1,35 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-01T20:31:03Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio currently holds the maximum allowed 5 positions with positive overall exposure in a strong market regime. No immediate need to add or cut as existing event-driven positions are progressing well."
-  },
-  {
-    "timestamp_utc": "2026-12-01T20:31:03Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at the maximum allowed 5 open positions with strong momentum in a bullish macro regime (SPY up, QQQ up). Maintaining current allocation as positions are performing well."
-  },
-  {
-    "timestamp_utc": "2026-12-01T20:31:03Z",
-    "trading_date_et": "2026-12-01",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "As a risk-first portfolio manager, current market conditions show high RSI values across many potential leaders, and no A+ setups currently align with our strict low-volatility and reward-to-risk criteria. Preserving 100% capital in cash until a high-conviction, low-risk pullback entry appears."
-  },
-  {
     "timestamp_utc": "2026-12-02T14:30:33Z",
     "trading_date_et": "2026-12-02",
     "agent_id": "llm_technical",
@@ -1198,5 +1168,35 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "The market is in a distinct risk-off and defensive regime with SPY in a pullback/downtrend and RSI at 21.9. Preserving capital is paramount; no A+ setup with low volatility and clear uptrend support is currently present."
+  },
+  {
+    "timestamp_utc": "2026-12-04T16:30:02Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market conditions are RISK-OFF with SPY in a pullback/downtrend (RSI 26.2). Stricter risk parameters require waiting for a high-confluence setup meeting the 2:1 reward-to-risk ratio before initiating new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-04T16:30:02Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.8,
+    "is_fallback": false,
+    "reasoning": "Market regime is defensive and risk-off with SPY dropping -1.05% and broad tech selling off. Current open positions in CAT, CRM, and PLTR are stable, and no fresh high-momentum positive catalyst warrants a new entry under these cautious market conditions."
+  },
+  {
+    "timestamp_utc": "2026-12-04T16:30:02Z",
+    "trading_date_et": "2026-12-04",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Current market regime is strongly risk-off with SPY and QQQ in a pullback/downtrend and low RSI readings. As a cautious risk-first manager, capital preservation is paramount, so I remain entirely in cash until A+ setups appear with aligned technical trends."
   }
 ]
