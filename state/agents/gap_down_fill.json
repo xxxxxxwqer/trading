@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10083.9,
-  "equity": 10083.9,
+  "cash": 6249.35,
+  "equity": 10081.22,
   "peak_equity": 10090.37,
   "max_drawdown_pct": -0.64,
-  "current_drawdown_pct": -0.06,
+  "current_drawdown_pct": -0.09,
   "current_trading_date_et": "2026-12-04",
   "day_start_equity": 10083.9,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.03,
+  "positions": {
+    "QCOM": {
+      "ticker": "QCOM",
+      "shares": 11.611,
+      "avg_entry_price": 165.1255,
+      "current_price": 165.01,
+      "stop_loss": 161.4089,
+      "take_profit": 169.195,
+      "opened_at": "2026-12-04T15:01:40Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.12%, target prev_close=$169.19",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1915.93
+    },
+    "PLTR": {
+      "ticker": "PLTR",
+      "shares": 10.6583,
+      "avg_entry_price": 179.8859,
+      "current_price": 179.76,
+      "stop_loss": 177.0636,
+      "take_profit": 181.73,
+      "opened_at": "2026-12-04T15:01:40Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.02%, target prev_close=$181.73",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1915.94
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -279,6 +306,50 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for ADBE (8.7736 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_48131dbb3327",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "QCOM",
+      "shares": 11.611,
+      "decision_timestamp": "2026-12-04T15:01:34Z",
+      "fill_timestamp": "2026-12-04T15:01:40Z",
+      "reference_price": 165.01,
+      "fill_price": 165.1255,
+      "spread_cost_dollars": 0.3832,
+      "slippage_cost_dollars": 0.9579,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1917.27,
+      "stop_loss": 161.4089,
+      "take_profit": 169.195,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=1.12%, target prev_close=$169.19",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_581890c64a5d",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "PLTR",
+      "shares": 10.6583,
+      "decision_timestamp": "2026-12-04T15:01:34Z",
+      "fill_timestamp": "2026-12-04T15:01:40Z",
+      "reference_price": 179.76,
+      "fill_price": 179.8859,
+      "spread_cost_dollars": 0.3837,
+      "slippage_cost_dollars": 0.9582,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1917.28,
+      "stop_loss": 177.0636,
+      "take_profit": 181.73,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.02%, target prev_close=$181.73",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -2037,6 +2108,15 @@
       "positions_value": 0,
       "drawdown_pct": -0.06,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-04T15:01:40Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 10081.22,
+      "cash": 6249.35,
+      "positions_value": 3831.87,
+      "drawdown_pct": -0.09,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -2131,14 +2211,17 @@
       "trading_date_et": "2026-12-04",
       "trading_day_number": 7,
       "start_equity": 10083.9,
-      "end_equity": 10083.9,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10081.22,
+      "daily_pnl": -2.68,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $10,083.90 to $10,083.90 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $10,083.90 to $10,081.22 ($-2.68, -0.03%). Executed 2 trade(s) \u2014 Buys: QCOM ($1,917), PLTR ($1,917); Sells: none.",
+      "highlights": [
+        "BUY 11.6110 QCOM @ $165.13 ($1917.27, stop $161.41) \u2014 ENTRY_GAP_FILL: gap bounce=1.12%, target prev_close=$169.19",
+        "BUY 10.6583 PLTR @ $179.89 ($1917.28, stop $177.06) \u2014 ENTRY_GAP_FILL: gap bounce=0.02%, target prev_close=$181.73"
+      ]
     }
   ],
-  "last_updated": "2026-12-04T14:56:32Z"
+  "last_updated": "2026-12-04T15:01:40Z"
 }

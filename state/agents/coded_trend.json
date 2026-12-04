@@ -5,7 +5,7 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3812.41,
+  "cash": 1849.38,
   "equity": 9759.0,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -3.02,
@@ -18,40 +18,53 @@
       "ticker": "HON",
       "shares": 8.3086,
       "avg_entry_price": 237.281,
-      "current_price": 236.33,
+      "current_price": 236.93,
       "stop_loss": 233.56,
       "take_profit": 244.23,
       "opened_at": "2026-12-03T19:04:36Z",
       "entry_reasoning": "Buying HON on momentum breakout: price $237.12 is at/near 20-bar high ($237.48) with 10-SMA ($236.40) > 30-SMA ($235.17), RSI(14) at 60.4, and volume ratio 1.19x. Stop set at $233.56 and target at $244.23.",
-      "unrealized_pnl": -7.9,
-      "unrealized_pnl_pct": -0.4,
-      "market_value": 1963.57
+      "unrealized_pnl": -2.91,
+      "unrealized_pnl_pct": -0.15,
+      "market_value": 1968.56
     },
     "PG": {
       "ticker": "PG",
       "shares": 11.2823,
       "avg_entry_price": 174.9324,
-      "current_price": 177.03,
+      "current_price": 177.43,
       "stop_loss": 172.19,
       "take_profit": 180.05,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
-      "unrealized_pnl": 23.67,
-      "unrealized_pnl_pct": 1.2,
-      "market_value": 1997.31
+      "unrealized_pnl": 28.18,
+      "unrealized_pnl_pct": 1.43,
+      "market_value": 2001.82
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 44.9358,
       "avg_entry_price": 43.9408,
-      "current_price": 44.19,
+      "current_price": 44.23,
       "stop_loss": 43.25,
       "take_profit": 45.23,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
-      "unrealized_pnl": 11.19,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 1985.71
+      "unrealized_pnl": 12.99,
+      "unrealized_pnl_pct": 0.66,
+      "market_value": 1987.51
+    },
+    "COST": {
+      "ticker": "COST",
+      "shares": 1.7667,
+      "avg_entry_price": 1111.1253,
+      "current_price": 1104.73,
+      "stop_loss": 1088.16,
+      "take_profit": 1137.87,
+      "opened_at": "2026-12-04T15:01:40Z",
+      "entry_reasoning": "Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
+      "unrealized_pnl": -11.3,
+      "unrealized_pnl_pct": -0.58,
+      "market_value": 1951.73
     }
   },
   "pending_orders": [],
@@ -605,6 +618,28 @@
       "exit_reason": "",
       "reasoning": "Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_62f4dbc12119",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 1.7667,
+      "decision_timestamp": "2026-12-04T15:01:34Z",
+      "fill_timestamp": "2026-12-04T15:01:40Z",
+      "reference_price": 1110.1,
+      "fill_price": 1111.1253,
+      "spread_cost_dollars": 0.8303,
+      "slippage_cost_dollars": 0.981,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1963.03,
+      "stop_loss": 1088.16,
+      "take_profit": 1137.87,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -2363,6 +2398,15 @@
       "positions_value": 5946.59,
       "drawdown_pct": -2.76,
       "daily_return_pct": -1.08
+    },
+    {
+      "timestamp": "2026-12-04T15:01:40Z",
+      "trading_date_et": "2026-12-04",
+      "equity": 9759.0,
+      "cash": 1849.38,
+      "positions_value": 7909.62,
+      "drawdown_pct": -2.76,
+      "daily_return_pct": -1.08
     }
   ],
   "daily_journal": [
@@ -2472,15 +2516,16 @@
       "end_equity": 9759.0,
       "daily_pnl": -106.66,
       "daily_pnl_pct": -1.08,
-      "trades_count": 3,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,759.00 ($-106.66, -1.08%). Executed 3 trade(s) \u2014 Buys: XLRE ($1,975); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60).",
+      "summary_text": "Day 7 (2026-12-04): Equity moved from $9,865.66 to $9,759.00 ($-106.66, -1.08%). Executed 4 trade(s) \u2014 Buys: XLRE ($1,975), COST ($1,963); Sells: MU (STOP_LOSS, $-103.68), QQQ (STOP_LOSS, $-34.60).",
       "highlights": [
         "BUY 44.9358 XLRE @ $43.94 ($1974.52, stop $43.25) \u2014 Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
+        "BUY 1.7667 COST @ $1111.13 ($1963.03, stop $1088.16) \u2014 Buying COST on momentum breakout: price $1104.73 is at/near 20-bar high ($1107.05) with 10-SMA ($1098.33) > 30-SMA ($1092.21), RSI(14) at 66.3, and volume ratio 1.05x. Stop set at $1088.16 and target at $1137.87.",
         "SELL 2.5914 MU @ $722.27 [STOP_LOSS: $-103.68 (-5.25%)] \u2014 Stop-loss triggered at $722.78 (intrabar low $719.20 <= stop $745.18)",
         "SELL 2.9337 QQQ @ $662.19 [STOP_LOSS: $-34.60 (-1.75%)] \u2014 Stop-loss triggered at $662.65 (intrabar low $662.52 <= stop $663.41)"
       ]
     }
   ],
-  "last_updated": "2026-12-04T14:56:32Z"
+  "last_updated": "2026-12-04T15:01:40Z"
 }
