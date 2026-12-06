@@ -236,6 +236,26 @@ def get_session_hours_et(d: date) -> Tuple[str, str]:
     return ("09:30", "16:00")
 
 
+def is_rth_bar_timestamp(ts_or_dt: str | datetime) -> bool:
+    """Return True iff `ts_or_dt` starts inside US Regular Trading Hours [09:30, session_close) ET.
+
+    Strictly excludes Nasdaq/NYSE 23/5 overnight sessions (21:00-04:00 ET, incl. Sunday evening),
+    pre-market (04:00-09:30 ET), after-hours (16:00-20:00 ET), and early-close post-session bars.
+    """
+    try:
+        dt_et = to_et_datetime(ts_or_dt)
+    except Exception:
+        return False
+    cur_date = dt_et.date()
+    if not is_us_trading_day(cur_date):
+        return False
+    open_str, close_str = get_session_hours_et(cur_date)
+    open_h, open_m = (int(x) for x in open_str.split(":"))
+    close_h, close_m = (int(x) for x in close_str.split(":"))
+    cur_min = dt_et.hour * 60 + dt_et.minute
+    return (open_h * 60 + open_m) <= cur_min < (close_h * 60 + close_m)
+
+
 def build_local_calendar(start_date: str, end_date: str) -> List[Dict[str, str]]:
     """Build a calendar list matching Alpaca's /v2/calendar schema for [start_date, end_date]."""
     cur = date.fromisoformat(start_date[:10])
@@ -629,6 +649,12 @@ class AlpacaDataClient:
         try:
             data = self._get_json(self.paper_base_url, "/v2/clock")
             if isinstance(data, dict) and "is_open" in data:
+                # Defense-in-depth for 23/5 trading: Arena trades strictly during US RTH (09:30-16:00 ET)
+                if data.get("is_open"):
+                    clk_ts = str(data.get("timestamp") or "")
+                    if not is_rth_bar_timestamp(clk_ts if clk_ts else datetime.now(timezone.utc)):
+                        data = dict(data)
+                        data["is_open"] = False
                 return data
         except Exception:
             pass
@@ -661,13 +687,18 @@ class AlpacaDataClient:
         decision_timestamp: str,
         lookback_days: int = 12,
         timeframe: str = "30Min",
+        rth_only: bool = True,
     ) -> Dict[str, List[Bar]]:
-        """Fetch 30-minute bars up to decision_timestamp, strictly filtering bar.timestamp <= decision_timestamp."""
+        """Fetch bars up to decision_timestamp, strictly filtering <= decision_timestamp and RTH (for intraday)."""
         assert_paper_trading_only(self.paper_base_url)
         cutoff_dt = parse_iso_utc(decision_timestamp)
         cutoff_iso = format_iso_utc(cutoff_dt)
         start_dt = cutoff_dt - timedelta(days=lookback_days)
         start_iso = format_iso_utc(start_dt)
+        tf_clean = timeframe.strip()
+        filter_intraday_rth = rth_only and tf_clean not in (
+            "1Day", "1day", "1D", "1d", "1Week", "1week", "1W", "1w", "1Month", "1month", "1M"
+        )
 
         bars_by_ticker: Dict[str, List[Bar]] = {t: [] for t in tickers}
         if not self.has_credentials():
@@ -701,6 +732,8 @@ class AlpacaDataClient:
                     for item in raw_list:
                         bar_ts = format_iso_utc(parse_iso_utc(str(item.get("t", ""))))
                         if parse_iso_utc(bar_ts) <= cutoff_dt:
+                            if filter_intraday_rth and not is_rth_bar_timestamp(bar_ts):
+                                continue
                             bars_by_ticker[sym].append(
                                 Bar(
                                     ticker=sym,

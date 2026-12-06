@@ -8,5 +8,15 @@
     "old_sha256": "NEW",
     "new_sha256": "85610638501d0a676037d6c27f63af8d9b4788e11bc5a27d907e6b76e6fc6ca6",
     "summary": "Added 2 deterministic zero-LLM Quant-Lab agents (#36 quantlab_vol_parity and #37 quantlab_regime_hybrid) mid-challenge before Day 3 open starting at $10,000.00 cash. Zero existing agents, ledgers, or locked SHA-256 strategy files were altered."
+  },
+  {
+    "id": "2026-12-06-nasdaq-23x5-rth-guard",
+    "timestamp_utc": "2026-12-06T14:32:00Z",
+    "category": "Infrastructure Data Safety",
+    "strategy_logic_changed": false,
+    "file": "src/arena/data/alpaca_client.py",
+    "old_sha256": "INFRA",
+    "new_sha256": "INFRA",
+    "summary": "Added strict US Regular Trading Hours [09:30, session_close) ET filter (`is_rth_bar_timestamp`) to `fetch_bars_up_to()` and `get_clock()` ahead of Nasdaq/NYSE Arca 23/5 overnight launch (2026-12-06 21:00 ET) so pre-market, after-hours, and overnight bars can never pollute ORB, VWAP, or prior-close indicators. All 18 locked strategy hashes unchanged."
   }
 ]
