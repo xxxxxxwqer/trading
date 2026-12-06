@@ -1485,6 +1485,123 @@ class DashboardBuilder:
           <text x="{width - pad_right}" y="{height - 12}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="monospace">{end_label}</text>
         </svg>"""
 
+    def _build_daily_rankings_data(
+        self,
+        normalized_agents: List[AgentLedgerState],
+        sorted_metrics: List[Dict[str, Any]],
+        metrics_by_id: Dict[str, Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """Build day-by-day end-of-day rankings and cross-day rank matrix from daily_journal entries."""
+        journal_by_agent: Dict[str, Dict[str, DailyJournalEntry]] = {}
+        all_dates_set: set[str] = set()
+        for a in normalized_agents:
+            jmap: Dict[str, DailyJournalEntry] = {}
+            for j in a.daily_journal:
+                if j.trading_date_et:
+                    jmap[j.trading_date_et] = j
+                    all_dates_set.add(j.trading_date_et)
+            journal_by_agent[a.agent_id] = jmap
+
+        sorted_dates = sorted(all_dates_set)
+        days_list: List[Dict[str, Any]] = []
+        prev_ranks: Dict[str, int] = {}
+        cell_lookup: Dict[str, Dict[str, Dict[str, Any]]] = {a.agent_id: {} for a in normalized_agents}
+
+        for day_idx, d in enumerate(sorted_dates, start=1):
+            # SPY cumulative return on date d
+            spy_j = journal_by_agent.get("ctrl_spy", {}).get(d)
+            spy_init = metrics_by_id.get("ctrl_spy", {}).get("initial_cash", INITIAL_CASH) or INITIAL_CASH
+            spy_cum_ret = (
+                round(((spy_j.end_equity - spy_init) / spy_init) * 100.0, 2)
+                if spy_j is not None and spy_init > 0
+                else 0.0
+            )
+            spy_daily_pct = round(spy_j.daily_pnl_pct, 2) if spy_j is not None else 0.0
+
+            raw_rows: List[Dict[str, Any]] = []
+            for a in normalized_agents:
+                j = journal_by_agent.get(a.agent_id, {}).get(d)
+                if j is None:
+                    continue
+                m = metrics_by_id[a.agent_id]
+                init_c = a.initial_cash if a.initial_cash > 0 else INITIAL_CASH
+                cum_ret = round(((j.end_equity - init_c) / init_c) * 100.0, 2)
+                raw_rows.append({
+                    "agent_id": a.agent_id,
+                    "name": a.name,
+                    "short_category": m["short_category"],
+                    "category_class": m["category_class"],
+                    "color": m["color"],
+                    "equity": round(j.end_equity, 2),
+                    "cum_ret_pct": cum_ret,
+                    "daily_pnl": round(j.daily_pnl, 2),
+                    "daily_pnl_pct": round(j.daily_pnl_pct, 2),
+                    "vs_spy_pp": round(cum_ret - spy_cum_ret, 2),
+                    "trades": int(j.trades_count),
+                })
+
+            raw_rows.sort(key=lambda r: (-r["equity"], -r["cum_ret_pct"], r["agent_id"]))
+            cur_ranks: Dict[str, int] = {}
+            beat_spy = 0
+            for rank_i, r in enumerate(raw_rows, start=1):
+                r["rank"] = rank_i
+                cur_ranks[r["agent_id"]] = rank_i
+                if r["agent_id"] != "ctrl_spy" and r["cum_ret_pct"] > spy_cum_ret:
+                    beat_spy += 1
+                if day_idx == 1:
+                    r["rank_delta"] = None
+                    r["delta_type"] = "first"
+                elif r["agent_id"] not in prev_ranks:
+                    r["rank_delta"] = None
+                    r["delta_type"] = "new"
+                else:
+                    delta = prev_ranks[r["agent_id"]] - rank_i
+                    r["rank_delta"] = delta
+                    r["delta_type"] = "up" if delta > 0 else ("down" if delta < 0 else "flat")
+                cell_lookup[r["agent_id"]][d] = {
+                    "rank": rank_i,
+                    "cum_ret_pct": r["cum_ret_pct"],
+                    "daily_pnl_pct": r["daily_pnl_pct"],
+                    "delta": r["rank_delta"],
+                    "delta_type": r["delta_type"],
+                    "total_in_day": len(raw_rows),
+                }
+
+            prev_ranks = cur_ranks
+            leader = raw_rows[0] if raw_rows else None
+            days_list.append({
+                "day": day_idx,
+                "date": d,
+                "short_date": d[5:] if len(d) >= 10 else d,
+                "count": len(raw_rows),
+                "spy_cum_ret_pct": spy_cum_ret,
+                "spy_daily_pct": spy_daily_pct,
+                "beat_spy_count": beat_spy,
+                "leader_name": leader["name"] if leader else "—",
+                "leader_cum_ret_pct": leader["cum_ret_pct"] if leader else 0.0,
+                "rows": raw_rows,
+            })
+
+        matrix_rows = []
+        for idx, m in enumerate(sorted_metrics, start=1):
+            aid = m["agent_id"]
+            matrix_rows.append({
+                "latest_rank": idx,
+                "agent_id": aid,
+                "name": m["name"],
+                "short_category": m["short_category"],
+                "category_class": m["category_class"],
+                "color": m["color"],
+                "cells": cell_lookup.get(aid, {}),
+            })
+
+        return {
+            "dates": [{"day": x["day"], "date": x["date"], "short_date": x["short_date"], "count": x["count"]} for x in days_list],
+            "days": days_list,
+            "matrix": matrix_rows,
+            "top10_ids": [m["agent_id"] for m in sorted_metrics[:10]],
+        }
+
     def _render_index_html(
         self,
         normalized_agents: List[AgentLedgerState],
@@ -1574,6 +1691,12 @@ class DashboardBuilder:
                 "tension": 0.18,
             })
         chart_json = json.dumps({"labels": labels, "datasets": chart_datasets}, ensure_ascii=False)
+        daily_rankings_data = self._build_daily_rankings_data(normalized_agents, sorted_metrics, metrics_by_id)
+        daily_rankings_json = json.dumps(daily_rankings_data, ensure_ascii=False)
+        n_coded_btn = sum(1 for m in sorted_metrics if m["short_category"] == "Coded")
+        n_llm_btn = sum(1 for m in sorted_metrics if m["short_category"] == "Gemini Flash LLM")
+        n_style_btn = sum(1 for m in sorted_metrics if m["short_category"] == "Filing-Style")
+        n_ctrl_btn = sum(1 for m in sorted_metrics if m["short_category"] == "Control")
 
         # Recent Arena Activity Feed (latest 20 trades across all agents)
         all_trades: List[Tuple[AgentLedgerState, TradeRecord]] = []
@@ -1613,7 +1736,8 @@ class DashboardBuilder:
         # Bug Fixes & Strategy Integrity Log
         bug_rows = []
         for idx, bf in enumerate(bug_fixes, start=1):
-            ts_str = format_kst(bf.get("timestamp") or bf.get("date")) if (bf.get("timestamp") or bf.get("date")) else "—"
+            raw_ts = bf.get("timestamp") or bf.get("timestamp_utc") or bf.get("date")
+            ts_str = format_kst(raw_ts) if raw_ts else "—"
             file_str = bf.get("file") or bf.get("module") or bf.get("component") or "Infrastructure"
             desc_str = bf.get("description") or bf.get("summary") or bf.get("reason") or json.dumps(bf)
             cat_str = bf.get("category") or bf.get("type") or "Technical Bug Fix"
@@ -1718,6 +1842,7 @@ class DashboardBuilder:
           <p class="panel-sub">Sorted by current total virtual equity descending. Click any agent name to inspect open positions, plain-English daily journals, trade fills, and risk rejections.</p>
         </div>
         <div class="panel-actions">
+          <a href="#daily-rankings" class="btn-secondary">&#128197; 날짜별 순위표 보기 &darr;</a>
           <a href="final_report.html" class="btn-secondary">View {COMPETITION_TRADING_DAYS}-Day Final Analysis &amp; Luck vs. Skill &rarr;</a>
         </div>
       </div>
@@ -1746,19 +1871,88 @@ class DashboardBuilder:
       </div>
     </section>
 
+    <!-- Daily Rankings by Day & Rank History Matrix -->
+    <section class="panel" id="daily-rankings">
+      <div class="panel-header">
+        <div>
+          <h2>&#128197; 날짜별 순위표 (Daily Rankings by Day)</h2>
+          <p class="panel-sub">36개 선 그래프 대신 날짜 버튼(Day 1 ~ Day N)으로 그날 마감 순위·전일 대비 순위 변동을 확인하거나, 전체 날짜 순위표를 한눈에 비교하세요.</p>
+        </div>
+        <div class="daily-view-tabs" role="tablist" aria-label="Daily Rankings View Mode">
+          <button type="button" class="view-tab-btn active" data-rank-view="by-day">&#128203; 날짜별 순위 (Day 선택)</button>
+          <button type="button" class="view-tab-btn" data-rank-view="matrix">&#128202; 전체 날짜 한눈에 (Day 1 &rarr; 최신)</button>
+        </div>
+      </div>
+
+      <div id="dailyRankByDayView">
+        <div class="daily-rank-controls">
+          <div class="day-nav-bar" id="dayButtonBar" role="group" aria-label="Select Trading Day"></div>
+          <div class="daily-filter-row">
+            <div class="chart-filter-bar" id="dayLimitBar" role="group" aria-label="Row Limit">
+              <button type="button" class="btn-rank-opt active" data-day-limit="all">전체 보기</button>
+              <button type="button" class="btn-rank-opt" data-day-limit="10">Top 10만</button>
+            </div>
+            <div class="chart-filter-bar" id="dayCatBar" role="group" aria-label="Filter Category">
+              <button type="button" class="btn-rank-cat active" data-day-cat="all">전체 전략군</button>
+              <button type="button" class="btn-rank-cat" data-day-cat="Coded">Coded ({n_coded_btn})</button>
+              <button type="button" class="btn-rank-cat" data-day-cat="Gemini Flash LLM">Gemini LLM ({n_llm_btn})</button>
+              <button type="button" class="btn-rank-cat" data-day-cat="Filing-Style">공시 스타일 ({n_style_btn})</button>
+              <button type="button" class="btn-rank-cat" data-day-cat="Control">대조군 ({n_ctrl_btn})</button>
+            </div>
+          </div>
+        </div>
+        <div class="day-summary-bar" id="daySummaryBar"></div>
+        <div class="table-wrap">
+          <table class="arena-table">
+            <thead>
+              <tr>
+                <th>순위</th>
+                <th>전일 대비</th>
+                <th>에이전트 &amp; 전략군</th>
+                <th class="num">누적 수익률</th>
+                <th class="num">당일 수익률</th>
+                <th class="num">마감 평가액</th>
+                <th class="num">vs SPY</th>
+                <th class="num">당일 체결</th>
+              </tr>
+            </thead>
+            <tbody id="dailyRankTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="dailyRankMatrixView" style="display:none;">
+        <div class="daily-filter-row" style="margin-bottom:12px;">
+          <div class="chart-filter-bar" id="matrixLimitBar" role="group" aria-label="Matrix Row Limit">
+            <button type="button" class="btn-matrix-opt active" data-matrix-limit="all">전체 {total_agents}개</button>
+            <button type="button" class="btn-matrix-opt" data-matrix-limit="15">상위 15개만</button>
+            <button type="button" class="btn-matrix-opt" data-matrix-limit="10">Top 10만</button>
+          </div>
+          <span class="panel-sub" style="margin:0;">칸 표기: <strong>#순위</strong> / 누적 수익률 &bull; 금색=#1, 초록=#2~5, 연붉은색=하위 5위 &bull; 날짜 헤더 클릭 시 상세 보기</span>
+        </div>
+        <div class="table-wrap">
+          <table class="arena-table matrix-table">
+            <thead id="matrixThead"></thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- Equity Curves Chart -->
     <section class="panel" id="equity-curves">
       <div class="panel-header">
         <div>
           <h2>&#128200; All {total_agents} Agents — Equity Curves ($10,000 Starting Virtual Capital)</h2>
-          <p class="panel-sub">Interactive mark-to-market trajectory net of bid/ask half-spread and 5 bps slippage on every fill. Toggle cohorts or hover any point for exact equity.</p>
+          <p class="panel-sub">Interactive mark-to-market trajectory net of bid/ask half-spread and 5 bps slippage on every fill. Use <strong>Top 10 + SPY</strong> or cohort filters for a cleaner view.</p>
         </div>
         <div class="chart-filter-bar" role="group" aria-label="Filter Equity Curves by Category">
-          <button type="button" class="btn-filter active" data-filter="all">All {total_agents} Agents</button>
-          <button type="button" class="btn-filter" data-filter="Coded">5 Coded</button>
-          <button type="button" class="btn-filter" data-filter="Gemini Flash LLM">4 Gemini Flash LLMs</button>
-          <button type="button" class="btn-filter" data-filter="Filing-Style">2 Filing-Style</button>
-          <button type="button" class="btn-filter" data-filter="Control">2 Controls</button>
+          <button type="button" class="btn-filter active" data-filter="top10">Top 10 + SPY</button>
+          <button type="button" class="btn-filter" data-filter="all">All {total_agents} Agents</button>
+          <button type="button" class="btn-filter" data-filter="Coded">{n_coded_btn} Coded</button>
+          <button type="button" class="btn-filter" data-filter="Gemini Flash LLM">{n_llm_btn} Gemini Flash LLMs</button>
+          <button type="button" class="btn-filter" data-filter="Filing-Style">{n_style_btn} Filing-Style</button>
+          <button type="button" class="btn-filter" data-filter="Control">{n_ctrl_btn} Controls</button>
         </div>
       </div>
 
@@ -1854,6 +2048,217 @@ class DashboardBuilder:
 
   <script>
     (function() {{
+      const rankData = {daily_rankings_json};
+      const top10Set = new Set(rankData.top10_ids || []);
+      top10Set.add('ctrl_spy');
+
+      function escHtml(s) {{
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }}
+      function fmtSignedPct(v) {{
+        const n = Number(v || 0);
+        return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+      }}
+      function fmtMoney(v) {{
+        return '$' + Number(v || 0).toLocaleString('en-US', {{minimumFractionDigits: 2, maximumFractionDigits: 2}});
+      }}
+      function pnlCls(v) {{
+        const n = Number(v || 0);
+        return n > 0.0001 ? 'pos' : (n < -0.0001 ? 'neg' : 'neutral');
+      }}
+      function deltaBadge(row) {{
+        if (row.delta_type === 'new') return '<span class="rank-delta rank-delta-new">NEW</span>';
+        if (row.delta_type === 'first' || row.rank_delta == null) return '<span class="rank-delta rank-delta-flat">&mdash;</span>';
+        if (row.rank_delta > 0) return '<span class="rank-delta rank-delta-up">&#9650; ' + row.rank_delta + '</span>';
+        if (row.rank_delta < 0) return '<span class="rank-delta rank-delta-down">&#9660; ' + Math.abs(row.rank_delta) + '</span>';
+        return '<span class="rank-delta rank-delta-flat">&mdash;</span>';
+      }}
+
+      // ---- Daily Rankings interactive UI ----
+      const days = rankData.days || [];
+      let selectedDayIdx = Math.max(0, days.length - 1);
+      let dayLimit = 'all';
+      let dayCat = 'all';
+      let matrixLimit = 'all';
+
+      const byDayView = document.getElementById('dailyRankByDayView');
+      const matrixView = document.getElementById('dailyRankMatrixView');
+      const dayBtnBar = document.getElementById('dayButtonBar');
+      const daySummary = document.getElementById('daySummaryBar');
+      const dayTbody = document.getElementById('dailyRankTbody');
+      const matrixThead = document.getElementById('matrixThead');
+      const matrixTbody = document.getElementById('matrixTbody');
+
+      function renderDayButtons() {{
+        if (!dayBtnBar) return;
+        if (!days.length) {{
+          dayBtnBar.innerHTML = '<span class="panel-sub">아직 마감된 거래일이 없습니다.</span>';
+          return;
+        }}
+        let html = '<button type="button" class="day-nav-arrow" id="dayPrevBtn" ' + (selectedDayIdx <= 0 ? 'disabled' : '') + '>&larr; 이전 날</button>';
+        days.forEach(function(d, idx) {{
+          const activeCls = idx === selectedDayIdx ? ' active' : '';
+          html += '<button type="button" class="day-btn' + activeCls + '" data-day-idx="' + idx + '"><strong>Day ' + d.day + '</strong><span>' + escHtml(d.short_date) + '</span></button>';
+        }});
+        html += '<button type="button" class="day-nav-arrow" id="dayNextBtn" ' + (selectedDayIdx >= days.length - 1 ? 'disabled' : '') + '>다음 날 &rarr;</button>';
+        dayBtnBar.innerHTML = html;
+
+        const prevBtn = document.getElementById('dayPrevBtn');
+        const nextBtn = document.getElementById('dayNextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', function() {{ if (selectedDayIdx > 0) {{ selectedDayIdx--; renderDayView(); }} }});
+        if (nextBtn) nextBtn.addEventListener('click', function() {{ if (selectedDayIdx < days.length - 1) {{ selectedDayIdx++; renderDayView(); }} }});
+        dayBtnBar.querySelectorAll('.day-btn').forEach(function(b) {{
+          b.addEventListener('click', function() {{
+            selectedDayIdx = Number(b.getAttribute('data-day-idx'));
+            renderDayView();
+          }});
+        }});
+      }}
+
+      function renderDayView() {{
+        renderDayButtons();
+        if (!days.length || !dayTbody || !daySummary) {{
+          if (dayTbody) dayTbody.innerHTML = '<tr><td colspan="8" class="empty-state">첫 거래일 마감 후 날짜별 순위표가 자동으로 채워집니다.</td></tr>';
+          return;
+        }}
+        const d = days[selectedDayIdx];
+        daySummary.innerHTML =
+          '<span><strong>Day ' + d.day + ' (' + escHtml(d.date) + ')</strong> 마감 기준 (' + d.count + '개 참가)</span>' +
+          '<span>&#129351; 1위: <strong>' + escHtml(d.leader_name) + '</strong> (<span class="' + pnlCls(d.leader_cum_ret_pct) + '">' + fmtSignedPct(d.leader_cum_ret_pct) + '</span>)</span>' +
+          '<span>SPY 벤치마크: <strong class="' + pnlCls(d.spy_cum_ret_pct) + '">' + fmtSignedPct(d.spy_cum_ret_pct) + '</strong> (당일 ' + fmtSignedPct(d.spy_daily_pct) + ')</span>' +
+          '<span>SPY 초과: <strong>' + d.beat_spy_count + '개</strong></span>';
+
+        let rows = d.rows.slice();
+        if (dayCat !== 'all') {{
+          rows = rows.filter(function(r) {{ return r.short_category === dayCat; }});
+        }}
+        if (dayLimit === '10') {{
+          rows = rows.slice(0, 10);
+        }}
+        if (!rows.length) {{
+          dayTbody.innerHTML = '<tr><td colspan="8" class="empty-state">선택한 조건에 해당하는 에이전트가 없습니다.</td></tr>';
+          return;
+        }}
+        dayTbody.innerHTML = rows.map(function(r) {{
+          const rCls = r.rank <= 3 ? (' rank-' + r.rank) : '';
+          const spyRow = r.agent_id === 'ctrl_spy' ? ' class="spy-highlight-row"' : '';
+          return '<tr' + spyRow + '>' +
+            '<td><span class="rank-pill' + rCls + '">#' + r.rank + '</span></td>' +
+            '<td>' + deltaBadge(r) + '</td>' +
+            '<td><div class="agent-cell"><span class="agent-color-dot" style="background:' + escHtml(r.color) + '"></span><div>' +
+              '<a href="agents/' + escHtml(r.agent_id) + '.html" class="agent-link">' + escHtml(r.name) + '</a>' +
+              '<div class="agent-sub-row"><span class="cat-pill ' + escHtml(r.category_class) + '">' + escHtml(r.short_category) + '</span></div>' +
+            '</div></div></td>' +
+            '<td class="num strong ' + pnlCls(r.cum_ret_pct) + '">' + fmtSignedPct(r.cum_ret_pct) + '</td>' +
+            '<td class="num ' + pnlCls(r.daily_pnl_pct) + '">' + fmtSignedPct(r.daily_pnl_pct) + '</td>' +
+            '<td class="num">' + fmtMoney(r.equity) + '</td>' +
+            '<td class="num ' + pnlCls(r.vs_spy_pp) + '">' + (r.vs_spy_pp > 0 ? '+' : '') + Number(r.vs_spy_pp).toFixed(2) + ' pp</td>' +
+            '<td class="num">' + r.trades + '건</td>' +
+          '</tr>';
+        }}).join('');
+      }}
+
+      function renderMatrixView() {{
+        if (!matrixThead || !matrixTbody) return;
+        const dates = rankData.dates || [];
+        if (!dates.length) {{
+          matrixThead.innerHTML = '';
+          matrixTbody.innerHTML = '<tr><td class="empty-state">아직 마감된 거래일이 없습니다.</td></tr>';
+          return;
+        }}
+        let headHtml = '<tr><th class="sticky-col">에이전트 (최신 순위순)</th>';
+        dates.forEach(function(dt, idx) {{
+          headHtml += '<th class="num matrix-day-th" data-jump-day="' + idx + '" title="클릭하면 Day ' + dt.day + ' 상세 순위로 이동">Day ' + dt.day + '<div class="sub-num">' + escHtml(dt.short_date) + '</div></th>';
+        }});
+        headHtml += '</tr>';
+        matrixThead.innerHTML = headHtml;
+
+        matrixThead.querySelectorAll('.matrix-day-th').forEach(function(th) {{
+          th.addEventListener('click', function() {{
+            selectedDayIdx = Number(th.getAttribute('data-jump-day'));
+            setViewMode('by-day');
+            renderDayView();
+          }});
+        }});
+
+        let mrows = (rankData.matrix || []).slice();
+        if (matrixLimit === '10') mrows = mrows.slice(0, 10);
+        else if (matrixLimit === '15') mrows = mrows.slice(0, 15);
+
+        matrixTbody.innerHTML = mrows.map(function(row) {{
+          const spyRow = row.agent_id === 'ctrl_spy' ? ' class="spy-highlight-row"' : '';
+          let html = '<tr' + spyRow + '><td class="sticky-col"><div class="agent-cell">' +
+            '<span class="agent-color-dot" style="background:' + escHtml(row.color) + '"></span>' +
+            '<a href="agents/' + escHtml(row.agent_id) + '.html" class="agent-link">' + escHtml(row.name) + '</a>' +
+            '</div></td>';
+          dates.forEach(function(dt) {{
+            const cell = row.cells ? row.cells[dt.date] : null;
+            if (!cell) {{
+              html += '<td class="num matrix-cell matrix-empty">&mdash;</td>';
+            }} else {{
+              let heat = '';
+              if (cell.rank === 1) heat = ' matrix-rank-1';
+              else if (cell.rank <= 5) heat = ' matrix-rank-top5';
+              else if (cell.rank > cell.total_in_day - 5) heat = ' matrix-rank-bot5';
+              html += '<td class="num matrix-cell' + heat + '">' +
+                '<div class="matrix-rank-num">#' + cell.rank + '</div>' +
+                '<div class="matrix-ret ' + pnlCls(cell.cum_ret_pct) + '">' + fmtSignedPct(cell.cum_ret_pct) + '</div>' +
+              '</td>';
+            }}
+          }});
+          html += '</tr>';
+          return html;
+        }}).join('');
+      }}
+
+      function setViewMode(mode) {{
+        document.querySelectorAll('.view-tab-btn').forEach(function(b) {{
+          b.classList.toggle('active', b.getAttribute('data-rank-view') === mode);
+        }});
+        if (byDayView && matrixView) {{
+          byDayView.style.display = mode === 'by-day' ? '' : 'none';
+          matrixView.style.display = mode === 'matrix' ? '' : 'none';
+        }}
+      }}
+
+      document.querySelectorAll('.view-tab-btn').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          const mode = btn.getAttribute('data-rank-view');
+          setViewMode(mode);
+          if (mode === 'matrix') renderMatrixView();
+        }});
+      }});
+      document.querySelectorAll('.btn-rank-opt').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          document.querySelectorAll('.btn-rank-opt').forEach(function(b) {{ b.classList.remove('active'); }});
+          btn.classList.add('active');
+          dayLimit = btn.getAttribute('data-day-limit');
+          renderDayView();
+        }});
+      }});
+      document.querySelectorAll('.btn-rank-cat').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          document.querySelectorAll('.btn-rank-cat').forEach(function(b) {{ b.classList.remove('active'); }});
+          btn.classList.add('active');
+          dayCat = btn.getAttribute('data-day-cat');
+          renderDayView();
+        }});
+      }});
+      document.querySelectorAll('.btn-matrix-opt').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          document.querySelectorAll('.btn-matrix-opt').forEach(function(b) {{ b.classList.remove('active'); }});
+          btn.classList.add('active');
+          matrixLimit = btn.getAttribute('data-matrix-limit');
+          renderMatrixView();
+        }});
+      }});
+
+      renderDayView();
+      renderMatrixView();
+
+      // ---- Equity Curves Chart (defaults to cleaner Top 10 + SPY view) ----
       const payload = {chart_json};
       const canvas = document.getElementById('equityChart');
       if (!canvas || typeof Chart === 'undefined') return;
@@ -1906,20 +2311,27 @@ class DashboardBuilder:
         }}
       }});
 
+      function applyChartFilter(filter) {{
+        chart.data.datasets.forEach(function(ds, idx) {{
+          const meta = chart.getDatasetMeta(idx);
+          if (filter === 'all') {{
+            meta.hidden = false;
+          }} else if (filter === 'top10') {{
+            meta.hidden = !top10Set.has(ds.agent_id);
+          }} else {{
+            meta.hidden = (ds.category !== filter && ds.agent_id !== 'ctrl_spy');
+          }}
+        }});
+        chart.update();
+      }}
+
+      applyChartFilter('top10');
+
       document.querySelectorAll('.btn-filter').forEach(function(btn) {{
         btn.addEventListener('click', function() {{
           document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-          chart.data.datasets.forEach(function(ds, idx) {{
-            const meta = chart.getDatasetMeta(idx);
-            if (filter === 'all') {{
-              meta.hidden = false;
-            }} else {{
-              meta.hidden = (ds.category !== filter && ds.agent_id !== 'ctrl_spy');
-            }}
-          }});
-          chart.update();
+          applyChartFilter(btn.getAttribute('data-filter'));
         }});
       }});
     }})();
@@ -4159,5 +4571,202 @@ code, .mono {
   line-height: 1.5;
   color: var(--text-secondary);
   white-space: pre-wrap;
+}
+
+/* Daily Rankings & Rank History Matrix */
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.daily-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.view-tab-btn, .btn-rank-opt, .btn-rank-cat, .btn-matrix-opt, .day-nav-arrow {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.view-tab-btn:hover, .btn-rank-opt:hover, .btn-rank-cat:hover, .btn-matrix-opt:hover, .day-nav-arrow:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.view-tab-btn.active, .btn-rank-opt.active, .btn-rank-cat.active, .btn-matrix-opt.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.day-nav-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.daily-rank-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.day-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.day-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 66px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.day-btn span {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.day-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.day-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.day-btn.active span {
+  color: #bae6fd;
+}
+
+.daily-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-blue);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.rank-delta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.rank-delta-up { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+.rank-delta-down { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+.rank-delta-flat { color: var(--text-muted); }
+.rank-delta-new { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+
+.spy-highlight-row {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.matrix-table .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg-panel);
+  min-width: 240px;
+  border-right: 1px solid var(--border-strong);
+}
+
+.matrix-table thead .sticky-col {
+  background: var(--bg-card);
+  z-index: 3;
+}
+
+.matrix-day-th {
+  cursor: pointer;
+  min-width: 78px;
+  transition: color 0.15s ease;
+}
+
+.matrix-day-th:hover {
+  color: var(--accent-blue);
+}
+
+.matrix-cell {
+  min-width: 76px;
+  padding: 8px 9px !important;
+}
+
+.matrix-rank-num {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.matrix-ret {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.matrix-rank-1 {
+  background: rgba(250, 204, 21, 0.18);
+}
+
+.matrix-rank-1 .matrix-rank-num {
+  color: #facc15;
+}
+
+.matrix-rank-top5 {
+  background: rgba(34, 197, 94, 0.11);
+}
+
+.matrix-rank-bot5 {
+  background: rgba(244, 63, 94, 0.10);
+}
+
+.matrix-empty {
+  color: var(--text-muted);
 }
 """
