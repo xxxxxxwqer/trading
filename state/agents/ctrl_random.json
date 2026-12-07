@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.68,
-  "equity": 9700.8,
+  "equity": 9701.85,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -3.77,
-  "current_drawdown_pct": -3.64,
+  "current_drawdown_pct": -3.63,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9725.66,
-  "daily_pnl_pct": -0.26,
+  "daily_pnl_pct": -0.24,
   "positions": {
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.2628,
       "avg_entry_price": 267.8974,
-      "current_price": 267.58,
+      "current_price": 267.35,
       "stop_loss": 263.46,
       "take_profit": 276.21,
       "opened_at": "2026-12-04T19:01:45Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
-      "unrealized_pnl": -2.31,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1943.38
+      "unrealized_pnl": -3.98,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1941.71
     },
     "GLD": {
       "ticker": "GLD",
       "shares": 5.6069,
       "avg_entry_price": 346.8126,
-      "current_price": 345.29,
+      "current_price": 345.675,
       "stop_loss": 336.93,
       "take_profit": 365.85,
       "opened_at": "2026-12-04T19:32:54Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
-      "unrealized_pnl": -8.53,
-      "unrealized_pnl_pct": -0.44,
-      "market_value": 1936.01
+      "unrealized_pnl": -6.37,
+      "unrealized_pnl_pct": -0.33,
+      "market_value": 1938.17
     },
     "JPM": {
       "ticker": "JPM",
       "shares": 6.1225,
       "avg_entry_price": 317.9224,
-      "current_price": 313.76,
+      "current_price": 313.91,
       "stop_loss": 312.18,
       "take_profit": 328.74,
       "opened_at": "2026-12-07T14:30:42Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
-      "unrealized_pnl": -25.48,
-      "unrealized_pnl_pct": -1.31,
-      "market_value": 1921.0
+      "unrealized_pnl": -24.57,
+      "unrealized_pnl_pct": -1.26,
+      "market_value": 1921.91
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 6.322,
       "avg_entry_price": 307.5452,
-      "current_price": 308.735,
+      "current_price": 308.835,
       "stop_loss": 300.37,
       "take_profit": 319.6,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
-      "unrealized_pnl": 7.52,
-      "unrealized_pnl_pct": 0.39,
-      "market_value": 1951.82
+      "unrealized_pnl": 8.15,
+      "unrealized_pnl_pct": 0.42,
+      "market_value": 1952.45
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.3723,
       "avg_entry_price": 576.3532,
-      "current_price": 577.62,
+      "current_price": 577.33,
       "stop_loss": 559.68,
       "take_profit": 608.49,
       "opened_at": "2026-12-07T17:33:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a39e18a3) rolled 0.308 to randomly buy BRK.B at $575.95 with a 2.82% stop ($559.68) and 2R target ($608.49).",
-      "unrealized_pnl": 4.27,
-      "unrealized_pnl_pct": 0.22,
-      "market_value": 1947.91
+      "unrealized_pnl": 3.29,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 1946.93
     }
   },
   "pending_orders": [],
@@ -1418,6 +1418,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 440.25,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (996e46ab) rolled 0.301 to randomly buy PANW at $453.68 with a 2.96% stop ($440.25) and 2R target ($480.54)."
+    },
+    {
+      "timestamp": "2026-12-07T20:03:10Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "SMH",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 412.52,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (056afcf5) rolled 0.503 to randomly buy SMH at $421.50 with a 2.13% stop ($412.52) and 2R target ($439.46)."
     }
   ],
   "equity_curve": [
@@ -3807,13 +3816,22 @@
       "daily_return_pct": -0.29
     },
     {
-      "timestamp": "2026-12-07T19:53:05Z",
+      "timestamp": "2026-12-07T19:58:09Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9700.8,
+      "equity": 9698.51,
       "cash": 0.68,
-      "positions_value": 9700.12,
-      "drawdown_pct": -3.64,
-      "daily_return_pct": -0.26
+      "positions_value": 9697.83,
+      "drawdown_pct": -3.67,
+      "daily_return_pct": -0.28
+    },
+    {
+      "timestamp": "2026-12-07T20:03:14Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9701.85,
+      "cash": 0.68,
+      "positions_value": 9701.17,
+      "drawdown_pct": -3.63,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -3969,12 +3987,12 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9725.66,
-      "end_equity": 9700.8,
-      "daily_pnl": -24.86,
-      "daily_pnl_pct": -0.26,
+      "end_equity": 9701.85,
+      "daily_pnl": -23.81,
+      "daily_pnl_pct": -0.24,
       "trades_count": 4,
-      "rejections_count": 4,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,725.66 to $9,700.80 ($-24.86, -0.26%). Executed 4 trade(s) \u2014 Buys: JPM ($1,946), AVGO ($1,944), BRK.B ($1,944); Sells: TLT (AGENT_SIGNAL, $-1.76). Risk Manager blocked 4 order(s) (ADBE: Max open positions (5) reached; CAT: Max open positions (5) reached).",
+      "rejections_count": 5,
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,725.66 to $9,701.85 ($-23.81, -0.24%). Executed 4 trade(s) \u2014 Buys: JPM ($1,946), AVGO ($1,944), BRK.B ($1,944); Sells: TLT (AGENT_SIGNAL, $-1.76). Risk Manager blocked 5 order(s) (ADBE: Max open positions (5) reached; CAT: Max open positions (5) reached).",
       "highlights": [
         "BUY 6.1225 JPM @ $317.92 ($1946.48, stop $312.18) \u2014 Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
         "BUY 6.3220 AVGO @ $307.55 ($1944.30, stop $300.37) \u2014 Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
@@ -3983,9 +4001,10 @@
         "REJECTED BUY ADBE: Max open positions (5) reached",
         "REJECTED BUY CAT: Max open positions (5) reached",
         "REJECTED BUY HON: Max open positions (5) reached",
-        "REJECTED BUY PANW: Max open positions (5) reached"
+        "REJECTED BUY PANW: Max open positions (5) reached",
+        "REJECTED BUY SMH: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-07T19:53:05Z"
+  "last_updated": "2026-12-07T20:03:14Z"
 }
