@@ -5,53 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4250.07,
-  "equity": 9922.71,
+  "cash": 7757.74,
+  "equity": 9679.67,
   "peak_equity": 10011.23,
-  "max_drawdown_pct": -2.03,
-  "current_drawdown_pct": -0.88,
+  "max_drawdown_pct": -3.31,
+  "current_drawdown_pct": -3.31,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9921.42,
-  "daily_pnl_pct": 0.01,
+  "daily_pnl_pct": -2.44,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.6271,
       "avg_entry_price": 283.8335,
-      "current_price": 285.415,
+      "current_price": 290.01,
       "stop_loss": 272.2896,
       "take_profit": 294.9804,
       "opened_at": "2026-12-04T20:29:51Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 10.48,
-      "unrealized_pnl_pct": 0.56,
-      "market_value": 1891.47
-    },
-    "ORCL": {
-      "ticker": "ORCL",
-      "shares": 19.4221,
-      "avg_entry_price": 96.8478,
-      "current_price": 97.48,
-      "stop_loss": 92.9088,
-      "take_profit": 100.6512,
-      "opened_at": "2026-12-04T20:29:51Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 12.28,
-      "unrealized_pnl_pct": 0.65,
-      "market_value": 1893.27
-    },
-    "TSLA": {
-      "ticker": "TSLA",
-      "shares": 4.5978,
-      "avg_entry_price": 409.1063,
-      "current_price": 410.61,
-      "stop_loss": 392.4672,
-      "take_profit": 425.1728,
-      "opened_at": "2026-12-04T20:29:51Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 6.91,
-      "unrealized_pnl_pct": 0.37,
-      "market_value": 1887.9
+      "unrealized_pnl": 40.94,
+      "unrealized_pnl_pct": 2.18,
+      "market_value": 1921.93
     }
   },
   "pending_orders": [],
@@ -429,6 +403,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_2e86bde968c2",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "ORCL",
+      "shares": 19.4221,
+      "decision_timestamp": "2026-12-07T14:36:34Z",
+      "fill_timestamp": "2026-12-07T14:36:35Z",
+      "reference_price": 92.9088,
+      "fill_price": 92.8438,
+      "spread_cost_dollars": 0.3613,
+      "slippage_cost_dollars": 0.9012,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1803.22,
+      "stop_loss": 92.9088,
+      "take_profit": 100.6512,
+      "realized_pnl": -77.77,
+      "realized_pnl_pct": -4.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $92.91 (intrabar low $92.31 <= stop $92.91)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_413c9e242df6",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "TSLA",
+      "shares": 4.5978,
+      "decision_timestamp": "2026-12-07T14:36:34Z",
+      "fill_timestamp": "2026-12-07T14:36:35Z",
+      "reference_price": 370.97,
+      "fill_price": 370.7104,
+      "spread_cost_dollars": 0.3412,
+      "slippage_cost_dollars": 0.8524,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1704.45,
+      "stop_loss": 392.4672,
+      "take_profit": 425.1728,
+      "realized_pnl": -176.54,
+      "realized_pnl_pct": -9.39,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $370.97 (intrabar low $359.00 <= stop $392.47)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -2529,6 +2547,15 @@
       "positions_value": 5672.64,
       "drawdown_pct": -0.88,
       "daily_return_pct": 0.01
+    },
+    {
+      "timestamp": "2026-12-07T14:36:35Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9679.67,
+      "cash": 7757.74,
+      "positions_value": 1921.93,
+      "drawdown_pct": -3.31,
+      "daily_return_pct": -2.44
     }
   ],
   "daily_journal": [
@@ -2642,14 +2669,17 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9921.42,
-      "end_equity": 9922.71,
-      "daily_pnl": 1.29,
-      "daily_pnl_pct": 0.01,
-      "trades_count": 0,
+      "end_equity": 9679.67,
+      "daily_pnl": -241.75,
+      "daily_pnl_pct": -2.44,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,921.42 to $9,922.71 (+$1.29, +0.01%). No new trades executed; held existing position(s): GOOGL (6.63 sh, +0.56%), ORCL (19.42 sh, +0.65%), TSLA (4.60 sh, +0.37%).",
-      "highlights": []
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,921.42 to $9,679.67 ($-241.75, -2.44%). Executed 2 trade(s) \u2014 Buys: none; Sells: ORCL (STOP_LOSS, $-77.77), TSLA (STOP_LOSS, $-176.54).",
+      "highlights": [
+        "SELL 19.4221 ORCL @ $92.84 [STOP_LOSS: $-77.77 (-4.13%)] \u2014 Stop-loss triggered at $92.91 (intrabar low $92.31 <= stop $92.91)",
+        "SELL 4.5978 TSLA @ $370.71 [STOP_LOSS: $-176.54 (-9.39%)] \u2014 Stop-loss triggered at $370.97 (intrabar low $359.00 <= stop $392.47)"
+      ]
     }
   ],
-  "last_updated": "2026-12-07T14:30:42Z"
+  "last_updated": "2026-12-07T14:36:35Z"
 }

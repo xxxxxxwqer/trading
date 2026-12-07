@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 312.92,
-  "equity": 9788.57,
+  "cash": 1970.22,
+  "equity": 9680.4,
   "peak_equity": 10019.39,
-  "max_drawdown_pct": -2.42,
-  "current_drawdown_pct": -2.3,
+  "max_drawdown_pct": -3.38,
+  "current_drawdown_pct": -3.38,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9788.57,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -1.11,
   "positions": {
     "DIS": {
       "ticker": "DIS",
       "shares": 15.4083,
       "avg_entry_price": 123.3964,
-      "current_price": 130.03,
+      "current_price": 132.33,
       "stop_loss": 117.1445,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 102.21,
-      "unrealized_pnl_pct": 5.38,
-      "market_value": 2003.54
+      "unrealized_pnl": 137.65,
+      "unrealized_pnl_pct": 7.24,
+      "market_value": 2038.98
     },
     "PG": {
       "ticker": "PG",
       "shares": 10.9365,
       "avg_entry_price": 173.8516,
-      "current_price": 175.87,
+      "current_price": 177.03,
       "stop_loss": 165.0435,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 22.07,
-      "unrealized_pnl_pct": 1.16,
-      "market_value": 1923.4
+      "unrealized_pnl": 34.76,
+      "unrealized_pnl_pct": 1.83,
+      "market_value": 1936.09
     },
     "HON": {
       "ticker": "HON",
       "shares": 7.9474,
       "avg_entry_price": 236.4555,
-      "current_price": 232.73,
+      "current_price": 231.83,
       "stop_loss": 224.4755,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -29.61,
-      "unrealized_pnl_pct": -1.58,
-      "market_value": 1849.6
+      "unrealized_pnl": -36.76,
+      "unrealized_pnl_pct": -1.96,
+      "market_value": 1842.45
     },
     "MA": {
       "ticker": "MA",
       "shares": 2.7902,
       "avg_entry_price": 673.4712,
-      "current_price": 667.85,
+      "current_price": 678.325,
       "stop_loss": 639.35,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -15.68,
-      "unrealized_pnl_pct": -0.83,
-      "market_value": 1863.44
-    },
-    "TSLA": {
-      "ticker": "TSLA",
-      "shares": 4.4706,
-      "avg_entry_price": 420.3441,
-      "current_price": 410.61,
-      "stop_loss": 399.0475,
-      "take_profit": null,
-      "opened_at": "2026-12-03T14:30:49Z",
-      "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -43.52,
-      "unrealized_pnl_pct": -2.32,
-      "market_value": 1835.67
+      "unrealized_pnl": 13.54,
+      "unrealized_pnl_pct": 0.72,
+      "market_value": 1892.66
     }
   },
   "pending_orders": [],
@@ -323,6 +310,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_860e6e556d8a",
+      "agent_id": "high52_anchor",
+      "side": "SELL",
+      "ticker": "TSLA",
+      "shares": 4.4706,
+      "decision_timestamp": "2026-12-07T14:36:34Z",
+      "fill_timestamp": "2026-12-07T14:36:35Z",
+      "reference_price": 370.97,
+      "fill_price": 370.7104,
+      "spread_cost_dollars": 0.3317,
+      "slippage_cost_dollars": 0.8288,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1657.3,
+      "stop_loss": 399.0475,
+      "take_profit": null,
+      "realized_pnl": -221.89,
+      "realized_pnl_pct": -11.81,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $370.97 (intrabar low $359.00 <= stop $399.05)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -2423,6 +2432,15 @@
       "positions_value": 9475.65,
       "drawdown_pct": -2.3,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-07T14:36:35Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9680.4,
+      "cash": 1970.22,
+      "positions_value": 7710.18,
+      "drawdown_pct": -3.38,
+      "daily_return_pct": -1.11
     }
   ],
   "daily_journal": [
@@ -2528,14 +2546,16 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9788.57,
-      "end_equity": 9788.57,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9680.4,
+      "daily_pnl": -108.17,
+      "daily_pnl_pct": -1.11,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,788.57 to $9,788.57 (+$0.00, +0.00%). No new trades executed; held existing position(s): DIS (15.41 sh, +5.38%), PG (10.94 sh, +1.16%), HON (7.95 sh, -1.58%), MA (2.79 sh, -0.83%), TSLA (4.47 sh, -2.32%).",
-      "highlights": []
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,788.57 to $9,680.40 ($-108.17, -1.11%). Executed 1 trade(s) \u2014 Buys: none; Sells: TSLA (STOP_LOSS, $-221.89).",
+      "highlights": [
+        "SELL 4.4706 TSLA @ $370.71 [STOP_LOSS: $-221.89 (-11.81%)] \u2014 Stop-loss triggered at $370.97 (intrabar low $359.00 <= stop $399.05)"
+      ]
     }
   ],
-  "last_updated": "2026-12-07T14:30:42Z"
+  "last_updated": "2026-12-07T14:36:35Z"
 }

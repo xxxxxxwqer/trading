@@ -5,79 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 31.78,
-  "equity": 9826.64,
+  "cash": 3866.34,
+  "equity": 9724.65,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -3.88,
-  "current_drawdown_pct": -3.47,
+  "max_drawdown_pct": -4.47,
+  "current_drawdown_pct": -4.47,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9826.16,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -1.03,
   "positions": {
     "PEP": {
       "ticker": "PEP",
       "shares": 13.9659,
       "avg_entry_price": 139.8278,
-      "current_price": 138.19,
+      "current_price": 139.2,
       "stop_loss": 137.21,
       "take_profit": 143.22,
       "opened_at": "2026-12-03T19:04:36Z",
       "entry_reasoning": "Buying oversold dip in PEP: RSI(14) is 17.9 with price $139.73 near lower Bollinger Band ($137.81) while holding structural support above 94% of 30-SMA ($141.12). Stop at $137.21, mean-reversion target at $143.22.",
-      "unrealized_pnl": -22.87,
-      "unrealized_pnl_pct": -1.17,
-      "market_value": 1929.95
-    },
-    "QQQ": {
-      "ticker": "QQQ",
-      "shares": 3.0085,
-      "avg_entry_price": 656.2191,
-      "current_price": 654.57,
-      "stop_loss": 643.96,
-      "take_profit": 672.15,
-      "opened_at": "2026-12-04T16:04:15Z",
-      "entry_reasoning": "Buying oversold dip in QQQ: RSI(14) is 14.1 with price $655.76 near lower Bollinger Band ($655.21) while holding structural support above 94% of 30-SMA ($667.42). Stop at $643.96, mean-reversion target at $672.15.",
-      "unrealized_pnl": -4.97,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1969.27
-    },
-    "AVGO": {
-      "ticker": "AVGO",
-      "shares": 6.2011,
-      "avg_entry_price": 318.1026,
-      "current_price": 317.05,
-      "stop_loss": 310.06,
-      "take_profit": 334.96,
-      "opened_at": "2026-12-04T16:30:08Z",
-      "entry_reasoning": "Buying oversold dip in AVGO: RSI(14) is 21.3 with price $317.88 near lower Bollinger Band ($314.05) while holding structural support above 94% of 30-SMA ($337.17). Stop at $310.06, mean-reversion target at $334.96.",
-      "unrealized_pnl": -6.53,
-      "unrealized_pnl_pct": -0.33,
-      "market_value": 1966.06
+      "unrealized_pnl": -8.77,
+      "unrealized_pnl_pct": -0.45,
+      "market_value": 1944.05
     },
     "BAC": {
       "ticker": "BAC",
       "shares": 42.1573,
       "avg_entry_price": 46.7277,
-      "current_price": 46.75,
+      "current_price": 46.89,
       "stop_loss": 45.85,
       "take_profit": 47.86,
       "opened_at": "2026-12-04T17:32:43Z",
       "entry_reasoning": "Buying oversold dip in BAC: RSI(14) is 17.8 with price $46.70 near lower Bollinger Band ($46.47) while holding structural support above 94% of 30-SMA ($47.74). Stop at $45.85, mean-reversion target at $47.86.",
-      "unrealized_pnl": 0.94,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1970.85
+      "unrealized_pnl": 6.85,
+      "unrealized_pnl_pct": 0.35,
+      "market_value": 1976.76
     },
     "XLI": {
       "ticker": "XLI",
       "shares": 11.4767,
       "avg_entry_price": 171.1097,
-      "current_price": 170.67,
+      "current_price": 168.82,
       "stop_loss": 167.91,
       "take_profit": 175.26,
       "opened_at": "2026-12-04T18:03:40Z",
       "entry_reasoning": "Buying oversold dip in XLI: RSI(14) is 17.0 with price $170.99 near lower Bollinger Band ($170.94) while holding structural support above 94% of 30-SMA ($171.75). Stop at $167.91, mean-reversion target at $175.26.",
-      "unrealized_pnl": -5.04,
-      "unrealized_pnl_pct": -0.26,
-      "market_value": 1958.73
+      "unrealized_pnl": -26.27,
+      "unrealized_pnl_pct": -1.34,
+      "market_value": 1937.5
     }
   },
   "pending_orders": [],
@@ -1291,6 +1265,50 @@
       "exit_reason": "",
       "reasoning": "Buying oversold dip in XLI: RSI(14) is 17.0 with price $170.99 near lower Bollinger Band ($170.94) while holding structural support above 94% of 30-SMA ($171.75). Stop at $167.91, mean-reversion target at $175.26.",
       "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_ae3f3193f3f2",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "QQQ",
+      "shares": 3.0085,
+      "decision_timestamp": "2026-12-07T14:36:34Z",
+      "fill_timestamp": "2026-12-07T14:36:35Z",
+      "reference_price": 643.96,
+      "fill_price": 643.5093,
+      "spread_cost_dollars": 0.3875,
+      "slippage_cost_dollars": 0.9684,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1936.0,
+      "stop_loss": 643.96,
+      "take_profit": 672.15,
+      "realized_pnl": -38.24,
+      "realized_pnl_pct": -1.94,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $643.96 (intrabar low $642.25 <= stop $643.96)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_24ff5c52e968",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "AVGO",
+      "shares": 6.2011,
+      "decision_timestamp": "2026-12-07T14:36:34Z",
+      "fill_timestamp": "2026-12-07T14:36:35Z",
+      "reference_price": 306.38,
+      "fill_price": 306.1655,
+      "spread_cost_dollars": 0.3801,
+      "slippage_cost_dollars": 0.95,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1898.56,
+      "stop_loss": 310.06,
+      "take_profit": 334.96,
+      "realized_pnl": -74.03,
+      "realized_pnl_pct": -3.75,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $306.38 (intrabar low $300.93 <= stop $310.06)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3409,6 +3427,15 @@
       "positions_value": 9794.86,
       "drawdown_pct": -3.47,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-07T14:36:35Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9724.65,
+      "cash": 3866.34,
+      "positions_value": 5858.31,
+      "drawdown_pct": -4.47,
+      "daily_return_pct": -1.03
     }
   ],
   "daily_journal": [
@@ -3562,14 +3589,17 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9826.16,
-      "end_equity": 9826.64,
-      "daily_pnl": 0.48,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9724.65,
+      "daily_pnl": -101.51,
+      "daily_pnl_pct": -1.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,826.64 (+$0.48, +0.00%). No new trades executed; held existing position(s): PEP (13.97 sh, -1.17%), QQQ (3.01 sh, -0.25%), AVGO (6.20 sh, -0.33%), BAC (42.16 sh, +0.05%), XLI (11.48 sh, -0.26%).",
-      "highlights": []
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,724.65 ($-101.51, -1.03%). Executed 2 trade(s) \u2014 Buys: none; Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03).",
+      "highlights": [
+        "SELL 3.0085 QQQ @ $643.51 [STOP_LOSS: $-38.24 (-1.94%)] \u2014 Stop-loss triggered at $643.96 (intrabar low $642.25 <= stop $643.96)",
+        "SELL 6.2011 AVGO @ $306.17 [STOP_LOSS: $-74.03 (-3.75%)] \u2014 Stop-loss triggered at $306.38 (intrabar low $300.93 <= stop $310.06)"
+      ]
     }
   ],
-  "last_updated": "2026-12-07T14:30:42Z"
+  "last_updated": "2026-12-07T14:36:35Z"
 }
