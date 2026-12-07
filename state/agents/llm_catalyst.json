@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4297.7,
-  "equity": 10152.9,
+  "cash": 5787.41,
+  "equity": 10159.6,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -2.09,
-  "current_drawdown_pct": -1.94,
+  "current_drawdown_pct": -1.88,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 10152.3,
-  "daily_pnl_pct": 0.01,
+  "daily_pnl_pct": 0.07,
   "positions": {
     "PLTR": {
       "ticker": "PLTR",
       "shares": 8.6701,
       "avg_entry_price": 177.8544,
-      "current_price": 179.23,
+      "current_price": 180.8,
       "stop_loss": 172.5,
       "take_profit": 186.0,
       "opened_at": "2026-12-01T15:01:44Z",
       "entry_reasoning": "Palantir received a fresh bullish analyst initiation (Buy rating from Stifel) and announced an expanded partnership agreement with Surf Air Mobility, supporting continued positive momentum.",
-      "unrealized_pnl": 11.92,
-      "unrealized_pnl_pct": 0.77,
-      "market_value": 1553.94
-    },
-    "CAT": {
-      "ticker": "CAT",
-      "shares": 2.6385,
-      "avg_entry_price": 584.0986,
-      "current_price": 567.08,
-      "stop_loss": 565.0,
-      "take_profit": 615.0,
-      "opened_at": "2026-12-01T15:32:55Z",
-      "entry_reasoning": "Caterpillar announced a positive catalyst adopting NVIDIA AI Models for autonomous construction machinery, backed by strong momentum (+1.99% 1D, +14.04% 5D) and relative strength.",
-      "unrealized_pnl": -44.9,
-      "unrealized_pnl_pct": -2.91,
-      "market_value": 1496.24
+      "unrealized_pnl": 25.53,
+      "unrealized_pnl_pct": 1.66,
+      "market_value": 1567.55
     },
     "CRM": {
       "ticker": "CRM",
       "shares": 6.8341,
       "avg_entry_price": 181.1968,
-      "current_price": 186.13,
+      "current_price": 185.435,
       "stop_loss": 174.0,
       "take_profit": 195.0,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum.",
-      "unrealized_pnl": 33.71,
-      "unrealized_pnl_pct": 2.72,
-      "market_value": 1272.03
+      "unrealized_pnl": 28.96,
+      "unrealized_pnl_pct": 2.34,
+      "market_value": 1267.28
     },
     "PANW": {
       "ticker": "PANW",
       "shares": 3.2664,
       "avg_entry_price": 469.6486,
-      "current_price": 469.32,
+      "current_price": 470.66,
       "stop_loss": 450.0,
       "take_profit": 510.0,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Wedbush substantially raised its price target on Palo Alto Networks (PANW) to $525 from $400, providing a strong positive news catalyst with excellent 5-day momentum confirmation.",
-      "unrealized_pnl": -1.07,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1532.99
+      "unrealized_pnl": 3.3,
+      "unrealized_pnl_pct": 0.22,
+      "market_value": 1537.36
     }
   },
   "pending_orders": [],
@@ -464,6 +451,28 @@
       "exit_reason": "",
       "reasoning": "Wedbush substantially raised its price target on Palo Alto Networks (PANW) to $525 from $400, providing a strong positive news catalyst with excellent 5-day momentum confirmation.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_dfa106b43eb1",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "CAT",
+      "shares": 2.6385,
+      "decision_timestamp": "2026-12-07T15:12:43Z",
+      "fill_timestamp": "2026-12-07T15:12:44Z",
+      "reference_price": 565.0,
+      "fill_price": 564.6046,
+      "spread_cost_dollars": 0.2982,
+      "slippage_cost_dollars": 0.7451,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1489.71,
+      "stop_loss": 565.0,
+      "take_profit": 615.0,
+      "realized_pnl": -51.43,
+      "realized_pnl_pct": -3.34,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $565.00 (intrabar low $563.46 <= stop $565.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -2639,13 +2648,22 @@
       "daily_return_pct": 0.05
     },
     {
-      "timestamp": "2026-12-07T15:02:07Z",
+      "timestamp": "2026-12-07T15:07:42Z",
       "trading_date_et": "2026-12-07",
-      "equity": 10152.9,
+      "equity": 10168.14,
       "cash": 4297.7,
-      "positions_value": 5855.2,
-      "drawdown_pct": -1.94,
-      "daily_return_pct": 0.01
+      "positions_value": 5870.44,
+      "drawdown_pct": -1.8,
+      "daily_return_pct": 0.16
+    },
+    {
+      "timestamp": "2026-12-07T15:12:44Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 10159.6,
+      "cash": 5787.41,
+      "positions_value": 4372.19,
+      "drawdown_pct": -1.88,
+      "daily_return_pct": 0.07
     }
   ],
   "daily_journal": [
@@ -2763,16 +2781,17 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 10152.3,
-      "end_equity": 10152.9,
-      "daily_pnl": 0.6,
-      "daily_pnl_pct": 0.01,
-      "trades_count": 1,
+      "end_equity": 10159.6,
+      "daily_pnl": 7.3,
+      "daily_pnl_pct": 0.07,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,152.30 to $10,152.90 (+$0.60, +0.01%). Executed 1 trade(s) \u2014 Buys: PANW ($1,534); Sells: none.",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,152.30 to $10,159.60 (+$7.30, +0.07%). Executed 2 trade(s) \u2014 Buys: PANW ($1,534); Sells: CAT (STOP_LOSS, $-51.43).",
       "highlights": [
-        "BUY 3.2664 PANW @ $469.65 ($1534.06, stop $450.00) \u2014 Wedbush substantially raised its price target on Palo Alto Networks (PANW) to $525 from $400, providing a strong positive news catalyst with excellent 5-day momentum confirmation."
+        "BUY 3.2664 PANW @ $469.65 ($1534.06, stop $450.00) \u2014 Wedbush substantially raised its price target on Palo Alto Networks (PANW) to $525 from $400, providing a strong positive news catalyst with excellent 5-day momentum confirmation.",
+        "SELL 2.6385 CAT @ $564.60 [STOP_LOSS: $-51.43 (-3.34%)] \u2014 Stop-loss triggered at $565.00 (intrabar low $563.46 <= stop $565.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-07T15:02:07Z"
+  "last_updated": "2026-12-07T15:12:44Z"
 }
