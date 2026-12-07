@@ -6,26 +6,26 @@
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
   "cash": 8132.2,
-  "equity": 9582.02,
+  "equity": 9550.68,
   "peak_equity": 10236.49,
-  "max_drawdown_pct": -6.43,
-  "current_drawdown_pct": -6.39,
+  "max_drawdown_pct": -6.7,
+  "current_drawdown_pct": -6.7,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9803.94,
-  "daily_pnl_pct": -2.26,
+  "daily_pnl_pct": -2.58,
   "positions": {
     "PANW": {
       "ticker": "PANW",
       "shares": 3.0804,
       "avg_entry_price": 469.6486,
-      "current_price": 470.66,
+      "current_price": 460.485,
       "stop_loss": 455.0,
       "take_profit": 490.0,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Given the risk-off equity regime, we rotate into top relative-strength leaders with strong momentum, such as PANW which boasts a robust relative strength vs SPY of 9.35 and recent analyst target upgrades.",
-      "unrealized_pnl": 3.11,
-      "unrealized_pnl_pct": 0.22,
-      "market_value": 1449.82
+      "unrealized_pnl": -28.23,
+      "unrealized_pnl_pct": -1.95,
+      "market_value": 1418.48
     }
   },
   "pending_orders": [],
@@ -2409,13 +2409,22 @@
       "daily_return_pct": -2.22
     },
     {
-      "timestamp": "2026-12-07T15:12:44Z",
+      "timestamp": "2026-12-07T15:17:49Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9582.02,
+      "equity": 9554.64,
       "cash": 8132.2,
-      "positions_value": 1449.82,
-      "drawdown_pct": -6.39,
-      "daily_return_pct": -2.26
+      "positions_value": 1422.44,
+      "drawdown_pct": -6.66,
+      "daily_return_pct": -2.54
+    },
+    {
+      "timestamp": "2026-12-07T15:22:51Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9550.68,
+      "cash": 8132.2,
+      "positions_value": 1418.48,
+      "drawdown_pct": -6.7,
+      "daily_return_pct": -2.58
     }
   ],
   "daily_journal": [
@@ -2519,12 +2528,12 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9803.94,
-      "end_equity": 9582.02,
-      "daily_pnl": -221.92,
-      "daily_pnl_pct": -2.26,
+      "end_equity": 9550.68,
+      "daily_pnl": -253.26,
+      "daily_pnl_pct": -2.58,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,803.94 to $9,582.02 ($-221.92, -2.26%). Executed 4 trade(s) \u2014 Buys: PANW ($1,447); Sells: AVGO (STOP_LOSS, $-84.35), TSLA (STOP_LOSS, $-133.50), XLK (STOP_LOSS, $-47.56).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,803.94 to $9,550.68 ($-253.26, -2.58%). Executed 4 trade(s) \u2014 Buys: PANW ($1,447); Sells: AVGO (STOP_LOSS, $-84.35), TSLA (STOP_LOSS, $-133.50), XLK (STOP_LOSS, $-47.56).",
       "highlights": [
         "BUY 3.0804 PANW @ $469.65 ($1446.71, stop $455.00) \u2014 Given the risk-off equity regime, we rotate into top relative-strength leaders with strong momentum, such as PANW which boasts a robust relative strength vs SPY of 9.35 and recent analyst target upgrades.",
         "SELL 4.6191 AVGO @ $306.17 [STOP_LOSS: $-84.35 (-5.63%)] \u2014 Stop-loss triggered at $306.38 (intrabar low $300.93 <= stop $312.00)",
@@ -2533,5 +2542,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-07T15:12:44Z"
+  "last_updated": "2026-12-07T15:22:51Z"
 }
