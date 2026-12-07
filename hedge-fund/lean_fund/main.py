@@ -192,10 +192,24 @@ class MultiAssetAutomatedFund(QCAlgorithm):
             if exec_sym is None or not self.securities.contains_key(exec_sym):
                 continue
             tgt_w = alloc.final_weights.get(alias, 0.0)
-            if abs(tgt_w) < 1e-4:
-                self.liquidate(exec_sym, tag=f"CIO_EXIT[{alloc.risk_state}]")
+            if alias in self.fut_objects:
+                # Explicit notional-based integer contract sizing to prevent futures margin over-leverage
+                sec = self.securities[exec_sym]
+                if not sec.is_tradable or sec.price <= 0:
+                    continue
+                mult = float(sec.symbol_properties.contract_multiplier)
+                if mult <= 0:
+                    continue
+                target_qty = int(round((tgt_w * equity) / (float(sec.price) * mult)))
+                cur_qty = int(self.portfolio[exec_sym].quantity) if exec_sym in self.portfolio else 0
+                delta_qty = target_qty - cur_qty
+                if delta_qty != 0:
+                    self.market_order(exec_sym, delta_qty, tag=f"CIO_FUT[{regime}|{alloc.risk_state}]")
             else:
-                self.set_holdings(exec_sym, tgt_w, tag=f"CIO_TARGET[{regime}|{alloc.risk_state}]")
+                if abs(tgt_w) < 1e-4:
+                    self.liquidate(exec_sym, tag=f"CIO_EXIT[{alloc.risk_state}]")
+                else:
+                    self.set_holdings(exec_sym, tgt_w, tag=f"CIO_TARGET[{regime}|{alloc.risk_state}]")
 
         self.plot("CIO Risk", "Gross Leverage %", alloc.netted_gross * 100.0)
         self.plot("CIO Risk", "Netting Saved %", alloc.netting_saved_weight * 100.0)
