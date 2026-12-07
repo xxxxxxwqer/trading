@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Dict
 
+from .audit import evaluate_satellite_gate, run_full_audit
 from .dashboard import build_fund_dashboard
 from .data import BarsBySymbol, fetch_universe
 from .engine import (
@@ -70,6 +71,20 @@ def main() -> None:
     p_ver = sub.add_parser("verify", help="Verify SHA-256 strategy integrity hashes")
     p_ver.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
 
+    p_aud = sub.add_parser("audit", help="Run Stage-2 mechanical audit gate & emit Red-Team audit packet")
+    p_aud.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
+    p_aud.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
+    p_aud.add_argument("--check-only", action="store_true", help="Run checks without overwriting LATEST_AUDIT_PACKET.md")
+    p_aud.add_argument("--record-trial", action="store_true", help="Evaluate satellite gate & append to audit/trials.jsonl")
+    p_aud.add_argument("--name", default="", help="Satellite trial identifier")
+    p_aud.add_argument("--sat-sharpe", type=float, default=None)
+    p_aud.add_argument("--core-sharpe", type=float, default=None)
+    p_aud.add_argument("--blended-sharpe", type=float, default=None)
+    p_aud.add_argument("--sat-mdd", type=float, default=-10.0)
+    p_aud.add_argument("--turnover", type=float, default=5.0)
+    p_aud.add_argument("--days", type=int, default=2000)
+    p_aud.add_argument("--notes", default="")
+
     args = parser.parse_args()
 
     if args.cmd == "step":
@@ -120,6 +135,40 @@ def main() -> None:
         ok, hashes = verify_strategy_integrity(st)
         print(f"integrity_verified={ok} hashes={hashes}")
         if not ok:
+            raise SystemExit(1)
+
+    elif args.cmd == "audit":
+        sat_gate = None
+        if args.sat_sharpe is not None:
+            if args.core_sharpe is None or args.blended_sharpe is None:
+                raise SystemExit("--sat-sharpe requires --core-sharpe and --blended-sharpe")
+            sat_gate = evaluate_satellite_gate(
+                trial_name=args.name or "unnamed_satellite_trial",
+                sat_sharpe=args.sat_sharpe,
+                core_sharpe=args.core_sharpe,
+                blended_sharpe=args.blended_sharpe,
+                sat_mdd_pct=args.sat_mdd,
+                turnover_x=args.turnover,
+                trading_days=args.days,
+                notes=args.notes,
+                record_trial=args.record_trial,
+            )
+        all_ok, checks, packet_path = run_full_audit(
+            config_path=args.config,
+            state_path=args.state,
+            write_packet=not args.check_only,
+            sat_gate=sat_gate,
+        )
+        for c in checks:
+            print(f"[{'PASS' if c.passed else 'FAIL'}] {c.name}: {c.detail}")
+        if sat_gate is not None:
+            print(f"\n--- Satellite Deployment Gate ({sat_gate.trial_name}) ---")
+            for gc in sat_gate.checks:
+                print(f"[{'PASS' if gc.passed else 'FAIL'}] {gc.name}: {gc.detail}")
+            print(f"Satellite Gate Verdict: {'PASS' if sat_gate.passed else 'FAIL'} (cumulative trials={sat_gate.total_trials_logged})")
+        if packet_path:
+            print(f"[PACKET] Wrote Red-Team handoff packet: {packet_path}")
+        if not all_ok:
             raise SystemExit(1)
 
 
