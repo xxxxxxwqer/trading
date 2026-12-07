@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-02T19:02:17Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Current open position AVGO is performing well (+5.26%), and no new candidates present an optimal 2:1 reward-to-risk setup combined with clear momentum confluence and volume confirmation in the current rotational regime."
-  },
-  {
-    "timestamp_utc": "2026-12-02T19:02:17Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Existing positions in CAT and PLTR are progressing well with positive unrealized gains, and current news catalysts lack high-momentum volume confirmation for new entries, so maintaining current holdings."
-  },
-  {
-    "timestamp_utc": "2026-12-02T19:02:17Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The market regime is currently mixed and rotational with firming yields and gold strength, while our portfolio already holds the maximum allowed 5 positions with solid unrealized gains."
-  },
-  {
-    "timestamp_utc": "2026-12-02T19:02:17Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market conditions are mixed and rotational with SPY near resistance and several leaders showing overbought RSI levels or lack of a clear low-risk entry, prompting strict capital preservation in cash."
-  },
-  {
     "timestamp_utc": "2026-12-02T19:33:07Z",
     "trading_date_et": "2026-12-02",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market is in a RISK-OFF defensive regime with SPY in a pullback and declining RSI, violating risk-first criteria for entering new long positions."
+  },
+  {
+    "timestamp_utc": "2026-12-07T16:04:20Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "The market is in a RISK-OFF / DEFENSIVE regime with SPY down and oversold (RSI 26.6), and no setup currently meets our strict requirement of a 2:1 reward-to-risk ratio with aligned technicals."
+  },
+  {
+    "timestamp_utc": "2026-12-07T16:04:20Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is defensive and risk-off with SPY in a pullback/downtrend; current news catalysts lack broad momentum confirmation across low volume ratios. Holding existing positions and remaining patient."
+  },
+  {
+    "timestamp_utc": "2026-12-07T16:04:20Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "GLD",
+    "confidence": 0.8,
+    "is_fallback": false,
+    "reasoning": "In a risk-off defensive regime with SPY in a pullback and declining RSI, capital rotates into safe havens like GLD which shows strong relative strength vs SPY."
+  },
+  {
+    "timestamp_utc": "2026-12-07T16:04:20Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]

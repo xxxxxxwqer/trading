@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.0,
-  "equity": 9708.67,
+  "equity": 9705.69,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -3.57,
-  "current_drawdown_pct": -3.57,
+  "max_drawdown_pct": -3.6,
+  "current_drawdown_pct": -3.6,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9725.66,
-  "daily_pnl_pct": -0.17,
+  "daily_pnl_pct": -0.21,
   "positions": {
     "TLT": {
       "ticker": "TLT",
       "shares": 24.149,
       "avg_entry_price": 80.5864,
-      "current_price": 80.34,
+      "current_price": 80.43,
       "stop_loss": 79.09,
       "take_profit": 83.41,
       "opened_at": "2026-12-04T18:35:23Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (191c574e) rolled 0.137 to randomly buy TLT at $80.53 with a 1.79% stop ($79.09) and 2R target ($83.41).",
-      "unrealized_pnl": -5.95,
-      "unrealized_pnl_pct": -0.31,
-      "market_value": 1940.13
+      "unrealized_pnl": -3.78,
+      "unrealized_pnl_pct": -0.19,
+      "market_value": 1942.3
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.2628,
       "avg_entry_price": 267.8974,
-      "current_price": 268.51,
+      "current_price": 268.215,
       "stop_loss": 263.46,
       "take_profit": 276.21,
       "opened_at": "2026-12-04T19:01:45Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
-      "unrealized_pnl": 4.44,
-      "unrealized_pnl_pct": 0.23,
-      "market_value": 1950.13
+      "unrealized_pnl": 2.3,
+      "unrealized_pnl_pct": 0.12,
+      "market_value": 1947.99
     },
     "GLD": {
       "ticker": "GLD",
       "shares": 5.6069,
       "avg_entry_price": 346.8126,
-      "current_price": 344.45,
+      "current_price": 343.985,
       "stop_loss": 336.93,
       "take_profit": 365.85,
       "opened_at": "2026-12-04T19:32:54Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
-      "unrealized_pnl": -13.24,
-      "unrealized_pnl_pct": -0.68,
-      "market_value": 1931.3
+      "unrealized_pnl": -15.85,
+      "unrealized_pnl_pct": -0.82,
+      "market_value": 1928.69
     },
     "JPM": {
       "ticker": "JPM",
       "shares": 6.1225,
       "avg_entry_price": 317.9224,
-      "current_price": 316.255,
+      "current_price": 316.39,
       "stop_loss": 312.18,
       "take_profit": 328.74,
       "opened_at": "2026-12-07T14:30:42Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
-      "unrealized_pnl": -10.21,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1936.27
+      "unrealized_pnl": -9.38,
+      "unrealized_pnl_pct": -0.48,
+      "market_value": 1937.1
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 6.322,
       "avg_entry_price": 307.5452,
-      "current_price": 308.58,
+      "current_price": 308.385,
       "stop_loss": 300.37,
       "take_profit": 319.6,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
-      "unrealized_pnl": 6.54,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1950.84
+      "unrealized_pnl": 5.31,
+      "unrealized_pnl_pct": 0.27,
+      "market_value": 1949.61
     }
   },
   "pending_orders": [],
@@ -1338,6 +1338,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 140.9,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (57d512af) rolled 0.388 to randomly buy MRK at $144.20 with a 2.29% stop ($140.90) and 2R target ($150.80)."
+    },
+    {
+      "timestamp": "2026-12-07T16:04:20Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "ADBE",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 212.89,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (59d6764e) rolled 0.650 to randomly buy ADBE at $218.74 with a 2.68% stop ($212.89) and 2R target ($230.44)."
     }
   ],
   "equity_curve": [
@@ -3518,6 +3527,15 @@
       "positions_value": 9708.67,
       "drawdown_pct": -3.57,
       "daily_return_pct": -0.17
+    },
+    {
+      "timestamp": "2026-12-07T16:04:32Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9705.69,
+      "cash": 0.0,
+      "positions_value": 9705.69,
+      "drawdown_pct": -3.6,
+      "daily_return_pct": -0.21
     }
   ],
   "daily_journal": [
@@ -3673,17 +3691,18 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9725.66,
-      "end_equity": 9708.67,
-      "daily_pnl": -16.99,
-      "daily_pnl_pct": -0.17,
+      "end_equity": 9705.69,
+      "daily_pnl": -19.97,
+      "daily_pnl_pct": -0.21,
       "trades_count": 2,
-      "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,725.66 to $9,708.67 ($-16.99, -0.17%). Executed 2 trade(s) \u2014 Buys: JPM ($1,946), AVGO ($1,944); Sells: none.",
+      "rejections_count": 1,
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,725.66 to $9,705.69 ($-19.97, -0.21%). Executed 2 trade(s) \u2014 Buys: JPM ($1,946), AVGO ($1,944); Sells: none. Risk Manager blocked 1 order(s) (ADBE: Max open positions (5) reached).",
       "highlights": [
         "BUY 6.1225 JPM @ $317.92 ($1946.48, stop $312.18) \u2014 Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
-        "BUY 6.3220 AVGO @ $307.55 ($1944.30, stop $300.37) \u2014 Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60)."
+        "BUY 6.3220 AVGO @ $307.55 ($1944.30, stop $300.37) \u2014 Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
+        "REJECTED BUY ADBE: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-07T15:59:16Z"
+  "last_updated": "2026-12-07T16:04:32Z"
 }

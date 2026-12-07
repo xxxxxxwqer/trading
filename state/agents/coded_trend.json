@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3787.12,
-  "equity": 9710.82,
+  "cash": 5717.72,
+  "equity": 9708.26,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -3.24,
-  "current_drawdown_pct": -3.24,
+  "max_drawdown_pct": -3.26,
+  "current_drawdown_pct": -3.26,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9733.93,
-  "daily_pnl_pct": -0.24,
+  "daily_pnl_pct": -0.26,
   "positions": {
     "PG": {
       "ticker": "PG",
       "shares": 11.2823,
       "avg_entry_price": 174.9324,
-      "current_price": 176.815,
+      "current_price": 176.9,
       "stop_loss": 172.19,
       "take_profit": 180.05,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Buying PG on momentum breakout: price $174.81 is at/near 20-bar high ($174.78) with 10-SMA ($174.14) > 30-SMA ($173.40), RSI(14) at 57.9, and volume ratio 1.49x. Stop set at $172.19 and target at $180.05.",
-      "unrealized_pnl": 21.24,
-      "unrealized_pnl_pct": 1.08,
-      "market_value": 1994.88
+      "unrealized_pnl": 22.2,
+      "unrealized_pnl_pct": 1.12,
+      "market_value": 1995.84
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 44.9358,
       "avg_entry_price": 43.9408,
-      "current_price": 44.38,
+      "current_price": 44.39,
       "stop_loss": 43.25,
       "take_profit": 45.23,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "Buying XLRE on momentum breakout: price $43.91 is at/near 20-bar high ($43.90) with 10-SMA ($43.76) > 30-SMA ($43.73), RSI(14) at 60.0, and volume ratio 5.20x. Stop set at $43.25 and target at $45.23.",
-      "unrealized_pnl": 19.73,
-      "unrealized_pnl_pct": 1.0,
-      "market_value": 1994.25
-    },
-    "GLD": {
-      "ticker": "GLD",
-      "shares": 5.6164,
-      "avg_entry_price": 346.7376,
-      "current_price": 344.45,
-      "stop_loss": 341.3,
-      "take_profit": 356.89,
-      "opened_at": "2026-12-04T20:29:51Z",
-      "entry_reasoning": "Buying GLD on momentum breakout: price $346.50 is at/near 20-bar high ($347.11) with 10-SMA ($345.00) > 30-SMA ($343.05), RSI(14) at 57.6, and volume ratio 1.77x. Stop set at $341.30 and target at $356.89.",
-      "unrealized_pnl": -12.85,
-      "unrealized_pnl_pct": -0.66,
-      "market_value": 1934.57
+      "unrealized_pnl": 20.18,
+      "unrealized_pnl_pct": 1.02,
+      "market_value": 1994.7
     }
   },
   "pending_orders": [],
@@ -736,6 +723,28 @@
       "realized_pnl_pct": -1.07,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting LMT on trend breakdown: last price ($621.01) fell below 20-SMA ($622.63).",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_0d60003b07ba",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "GLD",
+      "shares": 5.6164,
+      "decision_timestamp": "2026-12-07T16:04:20Z",
+      "fill_timestamp": "2026-12-07T16:04:32Z",
+      "reference_price": 343.985,
+      "fill_price": 343.7442,
+      "spread_cost_dollars": 0.3864,
+      "slippage_cost_dollars": 0.966,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1930.6,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -16.82,
+      "realized_pnl_pct": -0.86,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting GLD on trend breakdown: last price ($343.99) fell below 20-SMA ($344.44).",
       "confidence": 0.82
     }
   ],
@@ -2918,6 +2927,15 @@
       "positions_value": 5923.7,
       "drawdown_pct": -3.24,
       "daily_return_pct": -0.24
+    },
+    {
+      "timestamp": "2026-12-07T16:04:32Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9708.26,
+      "cash": 5717.72,
+      "positions_value": 3990.54,
+      "drawdown_pct": -3.26,
+      "daily_return_pct": -0.26
     }
   ],
   "daily_journal": [
@@ -3044,17 +3062,18 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9733.93,
-      "end_equity": 9710.82,
-      "daily_pnl": -23.11,
-      "daily_pnl_pct": -0.24,
-      "trades_count": 2,
+      "end_equity": 9708.26,
+      "daily_pnl": -25.67,
+      "daily_pnl_pct": -0.26,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,733.93 to $9,710.82 ($-23.11, -0.24%). Executed 2 trade(s) \u2014 Buys: LMT ($1,948); Sells: LMT (AGENT_SIGNAL, $-20.77).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,733.93 to $9,708.26 ($-25.67, -0.26%). Executed 3 trade(s) \u2014 Buys: LMT ($1,948); Sells: LMT (AGENT_SIGNAL, $-20.77), GLD (AGENT_SIGNAL, $-16.82).",
       "highlights": [
         "BUY 3.1057 LMT @ $627.27 ($1948.11, stop $617.43) \u2014 Buying LMT on momentum breakout: price $626.83 is at/near 20-bar high ($628.29) with 10-SMA ($623.12) > 30-SMA ($618.94), RSI(14) at 67.1, and volume ratio 3.91x. Stop set at $617.43 and target at $645.63.",
-        "SELL 3.1057 LMT @ $620.58 [AGENT_SIGNAL: $-20.77 (-1.07%)] \u2014 Exiting LMT on trend breakdown: last price ($621.01) fell below 20-SMA ($622.63)."
+        "SELL 3.1057 LMT @ $620.58 [AGENT_SIGNAL: $-20.77 (-1.07%)] \u2014 Exiting LMT on trend breakdown: last price ($621.01) fell below 20-SMA ($622.63).",
+        "SELL 5.6164 GLD @ $343.74 [AGENT_SIGNAL: $-16.82 (-0.86%)] \u2014 Exiting GLD on trend breakdown: last price ($343.99) fell below 20-SMA ($344.44)."
       ]
     }
   ],
-  "last_updated": "2026-12-07T15:59:16Z"
+  "last_updated": "2026-12-07T16:04:32Z"
 }
