@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7736.13,
-  "equity": 9702.77,
+  "cash": 5795.6,
+  "equity": 9703.52,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -4.69,
-  "current_drawdown_pct": -4.69,
+  "current_drawdown_pct": -4.68,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9826.16,
-  "daily_pnl_pct": -1.26,
+  "daily_pnl_pct": -1.25,
   "positions": {
     "BAC": {
       "ticker": "BAC",
       "shares": 42.1573,
       "avg_entry_price": 46.7277,
-      "current_price": 46.65,
+      "current_price": 46.7,
       "stop_loss": 45.85,
       "take_profit": 47.86,
       "opened_at": "2026-12-04T17:32:43Z",
       "entry_reasoning": "Buying oversold dip in BAC: RSI(14) is 17.8 with price $46.70 near lower Bollinger Band ($46.47) while holding structural support above 94% of 30-SMA ($47.74). Stop at $45.85, mean-reversion target at $47.86.",
-      "unrealized_pnl": -3.27,
-      "unrealized_pnl_pct": -0.17,
-      "market_value": 1966.64
+      "unrealized_pnl": -1.16,
+      "unrealized_pnl_pct": -0.06,
+      "market_value": 1968.75
+    },
+    "HD": {
+      "ticker": "HD",
+      "shares": 5.4973,
+      "avg_entry_price": 352.997,
+      "current_price": 352.75,
+      "stop_loss": 346.67,
+      "take_profit": 361.85,
+      "opened_at": "2026-12-07T15:33:10Z",
+      "entry_reasoning": "Buying oversold dip in HD: RSI(14) is 1.3 with price $353.02 near lower Bollinger Band ($352.04) while holding structural support above 94% of 30-SMA ($356.11). Stop at $346.67, mean-reversion target at $361.85.",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1939.17
     }
   },
   "pending_orders": [],
@@ -1327,6 +1340,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on PEP mean-reversion bounce: price ($139.30) reached the 20-period Bollinger midline ($138.86).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_41aefd187135",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "HD",
+      "shares": 5.4973,
+      "decision_timestamp": "2026-12-07T15:32:58Z",
+      "fill_timestamp": "2026-12-07T15:33:10Z",
+      "reference_price": 352.75,
+      "fill_price": 352.997,
+      "spread_cost_dollars": 0.3881,
+      "slippage_cost_dollars": 0.9697,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1940.53,
+      "stop_loss": 346.67,
+      "take_profit": 361.85,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in HD: RSI(14) is 1.3 with price $353.02 near lower Bollinger Band ($352.04) while holding structural support above 94% of 30-SMA ($356.11). Stop at $346.67, mean-reversion target at $361.85.",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -3492,13 +3527,22 @@
       "daily_return_pct": -1.26
     },
     {
-      "timestamp": "2026-12-07T15:22:51Z",
+      "timestamp": "2026-12-07T15:27:56Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9702.77,
+      "equity": 9703.4,
       "cash": 7736.13,
-      "positions_value": 1966.64,
-      "drawdown_pct": -4.69,
-      "daily_return_pct": -1.26
+      "positions_value": 1967.27,
+      "drawdown_pct": -4.68,
+      "daily_return_pct": -1.25
+    },
+    {
+      "timestamp": "2026-12-07T15:33:10Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9703.52,
+      "cash": 5795.6,
+      "positions_value": 3907.92,
+      "drawdown_pct": -4.68,
+      "daily_return_pct": -1.25
     }
   ],
   "daily_journal": [
@@ -3652,13 +3696,14 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9826.16,
-      "end_equity": 9702.77,
-      "daily_pnl": -123.39,
-      "daily_pnl_pct": -1.26,
-      "trades_count": 4,
+      "end_equity": 9703.52,
+      "daily_pnl": -122.64,
+      "daily_pnl_pct": -1.25,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,702.77 ($-123.39, -1.26%). Executed 4 trade(s) \u2014 Buys: none; Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07), PEP (AGENT_SIGNAL, $-8.73).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,703.52 ($-122.64, -1.25%). Executed 5 trade(s) \u2014 Buys: HD ($1,941); Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07), PEP (AGENT_SIGNAL, $-8.73).",
       "highlights": [
+        "BUY 5.4973 HD @ $353.00 ($1940.53, stop $346.67) \u2014 Buying oversold dip in HD: RSI(14) is 1.3 with price $353.02 near lower Bollinger Band ($352.04) while holding structural support above 94% of 30-SMA ($356.11). Stop at $346.67, mean-reversion target at $361.85.",
         "SELL 3.0085 QQQ @ $643.51 [STOP_LOSS: $-38.24 (-1.94%)] \u2014 Stop-loss triggered at $643.96 (intrabar low $642.25 <= stop $643.96)",
         "SELL 6.2011 AVGO @ $306.17 [STOP_LOSS: $-74.03 (-3.75%)] \u2014 Stop-loss triggered at $306.38 (intrabar low $300.93 <= stop $310.06)",
         "SELL 11.4767 XLI @ $167.79 [STOP_LOSS: $-38.07 (-1.94%)] \u2014 Stop-loss triggered at $167.91 (intrabar low $167.68 <= stop $167.91)",
@@ -3666,5 +3711,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-07T15:22:51Z"
+  "last_updated": "2026-12-07T15:33:10Z"
 }
