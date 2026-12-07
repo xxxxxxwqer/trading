@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10034.62,
-  "equity": 10034.62,
+  "cash": 8126.59,
+  "equity": 10033.28,
   "peak_equity": 10111.39,
-  "max_drawdown_pct": -0.76,
-  "current_drawdown_pct": -0.76,
+  "max_drawdown_pct": -0.77,
+  "current_drawdown_pct": -0.77,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 10034.62,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "CAT": {
+      "ticker": "CAT",
+      "shares": 3.3623,
+      "avg_entry_price": 567.477,
+      "current_price": 567.08,
+      "stop_loss": 558.5295,
+      "take_profit": 586.53,
+      "opened_at": "2026-12-07T15:02:07Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.18%, target prev_close=$586.53",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1906.69
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -367,6 +381,28 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for QCOM (11.6110 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_04d79d2a8284",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "CAT",
+      "shares": 3.3623,
+      "decision_timestamp": "2026-12-07T15:01:55Z",
+      "fill_timestamp": "2026-12-07T15:02:07Z",
+      "reference_price": 567.08,
+      "fill_price": 567.477,
+      "spread_cost_dollars": 0.3813,
+      "slippage_cost_dollars": 0.9535,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1908.03,
+      "stop_loss": 558.5295,
+      "take_profit": 586.53,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.18%, target prev_close=$586.53",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -2485,6 +2521,24 @@
       "positions_value": 0,
       "drawdown_pct": -0.76,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-07T14:56:54Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 10034.62,
+      "cash": 10034.62,
+      "positions_value": 0,
+      "drawdown_pct": -0.76,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-07T15:02:07Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 10033.28,
+      "cash": 8126.59,
+      "positions_value": 1906.69,
+      "drawdown_pct": -0.77,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -2596,14 +2650,16 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 10034.62,
-      "end_equity": 10034.62,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10033.28,
+      "daily_pnl": -1.34,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,034.62 to $10,034.62 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,034.62 to $10,033.28 ($-1.34, -0.01%). Executed 1 trade(s) \u2014 Buys: CAT ($1,908); Sells: none.",
+      "highlights": [
+        "BUY 3.3623 CAT @ $567.48 ($1908.03, stop $558.53) \u2014 ENTRY_GAP_FILL: gap bounce=0.18%, target prev_close=$586.53"
+      ]
     }
   ],
-  "last_updated": "2026-12-07T14:51:49Z"
+  "last_updated": "2026-12-07T15:02:07Z"
 }

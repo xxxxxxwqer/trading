@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5792.04,
-  "equity": 9706.65,
+  "cash": 7736.13,
+  "equity": 9702.14,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -4.68,
-  "current_drawdown_pct": -4.65,
+  "max_drawdown_pct": -4.69,
+  "current_drawdown_pct": -4.69,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9826.16,
-  "daily_pnl_pct": -1.22,
+  "daily_pnl_pct": -1.26,
   "positions": {
-    "PEP": {
-      "ticker": "PEP",
-      "shares": 13.9659,
-      "avg_entry_price": 139.8278,
-      "current_price": 139.42,
-      "stop_loss": 137.21,
-      "take_profit": 143.22,
-      "opened_at": "2026-12-03T19:04:36Z",
-      "entry_reasoning": "Buying oversold dip in PEP: RSI(14) is 17.9 with price $139.73 near lower Bollinger Band ($137.81) while holding structural support above 94% of 30-SMA ($141.12). Stop at $137.21, mean-reversion target at $143.22.",
-      "unrealized_pnl": -5.69,
-      "unrealized_pnl_pct": -0.29,
-      "market_value": 1947.13
-    },
     "BAC": {
       "ticker": "BAC",
       "shares": 42.1573,
       "avg_entry_price": 46.7277,
-      "current_price": 46.67,
+      "current_price": 46.635,
       "stop_loss": 45.85,
       "take_profit": 47.86,
       "opened_at": "2026-12-04T17:32:43Z",
       "entry_reasoning": "Buying oversold dip in BAC: RSI(14) is 17.8 with price $46.70 near lower Bollinger Band ($46.47) while holding structural support above 94% of 30-SMA ($47.74). Stop at $45.85, mean-reversion target at $47.86.",
-      "unrealized_pnl": -2.43,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1967.48
+      "unrealized_pnl": -3.9,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1966.01
     }
   },
   "pending_orders": [],
@@ -1318,6 +1305,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $167.91 (intrabar low $167.68 <= stop $167.91)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_6a85f9c6f090",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "PEP",
+      "shares": 13.9659,
+      "decision_timestamp": "2026-12-07T15:01:55Z",
+      "fill_timestamp": "2026-12-07T15:02:07Z",
+      "reference_price": 139.3,
+      "fill_price": 139.2025,
+      "spread_cost_dollars": 0.3896,
+      "slippage_cost_dollars": 0.972,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1944.09,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -8.73,
+      "realized_pnl_pct": -0.45,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on PEP mean-reversion bounce: price ($139.30) reached the 20-period Bollinger midline ($138.86).",
+      "confidence": 0.84
     }
   ],
   "rejections": [],
@@ -3456,13 +3465,22 @@
       "daily_return_pct": -1.25
     },
     {
-      "timestamp": "2026-12-07T14:51:49Z",
+      "timestamp": "2026-12-07T14:56:54Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9706.65,
+      "equity": 9712.19,
       "cash": 5792.04,
-      "positions_value": 3914.61,
-      "drawdown_pct": -4.65,
-      "daily_return_pct": -1.22
+      "positions_value": 3920.15,
+      "drawdown_pct": -4.59,
+      "daily_return_pct": -1.16
+    },
+    {
+      "timestamp": "2026-12-07T15:02:07Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9702.14,
+      "cash": 7736.13,
+      "positions_value": 1966.01,
+      "drawdown_pct": -4.69,
+      "daily_return_pct": -1.26
     }
   ],
   "daily_journal": [
@@ -3616,18 +3634,19 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9826.16,
-      "end_equity": 9706.65,
-      "daily_pnl": -119.51,
-      "daily_pnl_pct": -1.22,
-      "trades_count": 3,
+      "end_equity": 9702.14,
+      "daily_pnl": -124.02,
+      "daily_pnl_pct": -1.26,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,706.65 ($-119.51, -1.22%). Executed 3 trade(s) \u2014 Buys: none; Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,702.14 ($-124.02, -1.26%). Executed 4 trade(s) \u2014 Buys: none; Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07), PEP (AGENT_SIGNAL, $-8.73).",
       "highlights": [
         "SELL 3.0085 QQQ @ $643.51 [STOP_LOSS: $-38.24 (-1.94%)] \u2014 Stop-loss triggered at $643.96 (intrabar low $642.25 <= stop $643.96)",
         "SELL 6.2011 AVGO @ $306.17 [STOP_LOSS: $-74.03 (-3.75%)] \u2014 Stop-loss triggered at $306.38 (intrabar low $300.93 <= stop $310.06)",
-        "SELL 11.4767 XLI @ $167.79 [STOP_LOSS: $-38.07 (-1.94%)] \u2014 Stop-loss triggered at $167.91 (intrabar low $167.68 <= stop $167.91)"
+        "SELL 11.4767 XLI @ $167.79 [STOP_LOSS: $-38.07 (-1.94%)] \u2014 Stop-loss triggered at $167.91 (intrabar low $167.68 <= stop $167.91)",
+        "SELL 13.9659 PEP @ $139.20 [AGENT_SIGNAL: $-8.73 (-0.45%)] \u2014 Taking profit on PEP mean-reversion bounce: price ($139.30) reached the 20-period Bollinger midline ($138.86)."
       ]
     }
   ],
-  "last_updated": "2026-12-07T14:51:49Z"
+  "last_updated": "2026-12-07T15:02:07Z"
 }
