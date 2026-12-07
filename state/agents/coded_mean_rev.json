@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7768.87,
-  "equity": 9712.28,
+  "equity": 9714.36,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -4.69,
-  "current_drawdown_pct": -4.59,
+  "current_drawdown_pct": -4.57,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 9826.16,
-  "daily_pnl_pct": -1.16,
+  "daily_pnl_pct": -1.14,
   "positions": {
     "HD": {
       "ticker": "HD",
       "shares": 5.4973,
       "avg_entry_price": 352.997,
-      "current_price": 353.52,
+      "current_price": 353.9,
       "stop_loss": 346.67,
       "take_profit": 361.85,
       "opened_at": "2026-12-07T15:33:10Z",
       "entry_reasoning": "Buying oversold dip in HD: RSI(14) is 1.3 with price $353.02 near lower Bollinger Band ($352.04) while holding structural support above 94% of 30-SMA ($356.11). Stop at $346.67, mean-reversion target at $361.85.",
-      "unrealized_pnl": 2.88,
-      "unrealized_pnl_pct": 0.15,
-      "market_value": 1943.41
+      "unrealized_pnl": 4.96,
+      "unrealized_pnl_pct": 0.26,
+      "market_value": 1945.49
     }
   },
   "pending_orders": [],
@@ -3572,13 +3572,22 @@
       "daily_return_pct": -1.15
     },
     {
-      "timestamp": "2026-12-07T16:04:32Z",
+      "timestamp": "2026-12-07T16:10:24Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9712.28,
+      "equity": 9711.07,
       "cash": 7768.87,
-      "positions_value": 1943.41,
-      "drawdown_pct": -4.59,
-      "daily_return_pct": -1.16
+      "positions_value": 1942.2,
+      "drawdown_pct": -4.6,
+      "daily_return_pct": -1.17
+    },
+    {
+      "timestamp": "2026-12-07T16:15:26Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9714.36,
+      "cash": 7768.87,
+      "positions_value": 1945.49,
+      "drawdown_pct": -4.57,
+      "daily_return_pct": -1.14
     }
   ],
   "daily_journal": [
@@ -3732,12 +3741,12 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 9826.16,
-      "end_equity": 9712.28,
-      "daily_pnl": -113.88,
-      "daily_pnl_pct": -1.16,
+      "end_equity": 9714.36,
+      "daily_pnl": -111.8,
+      "daily_pnl_pct": -1.14,
       "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,712.28 ($-113.88, -1.16%). Executed 6 trade(s) \u2014 Buys: HD ($1,941); Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07), PEP (AGENT_SIGNAL, $-8.73), BAC (AGENT_SIGNAL, +$3.36).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,826.16 to $9,714.36 ($-111.80, -1.14%). Executed 6 trade(s) \u2014 Buys: HD ($1,941); Sells: QQQ (STOP_LOSS, $-38.24), AVGO (STOP_LOSS, $-74.03), XLI (STOP_LOSS, $-38.07), PEP (AGENT_SIGNAL, $-8.73), BAC (AGENT_SIGNAL, +$3.36).",
       "highlights": [
         "BUY 5.4973 HD @ $353.00 ($1940.53, stop $346.67) \u2014 Buying oversold dip in HD: RSI(14) is 1.3 with price $353.02 near lower Bollinger Band ($352.04) while holding structural support above 94% of 30-SMA ($356.11). Stop at $346.67, mean-reversion target at $361.85.",
         "SELL 3.0085 QQQ @ $643.51 [STOP_LOSS: $-38.24 (-1.94%)] \u2014 Stop-loss triggered at $643.96 (intrabar low $642.25 <= stop $643.96)",
@@ -3748,5 +3757,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-07T16:04:32Z"
+  "last_updated": "2026-12-07T16:15:26Z"
 }
