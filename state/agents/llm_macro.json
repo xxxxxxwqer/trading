@@ -2,17 +2,17 @@
   "agent_id": "llm_macro",
   "name": "7. Macro & Sector Strategist (Gemini Flash)",
   "category": "LLM Trader (Gemini Flash)",
-  "status": "DAILY_HALTED",
-  "status_reason": "Daily loss limit -3% reached",
+  "status": "ACTIVE",
+  "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
   "cash": 5347.36,
   "equity": 9803.94,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -4.45,
   "current_drawdown_pct": -4.23,
-  "current_trading_date_et": "2026-12-04",
-  "day_start_equity": 10144.94,
-  "daily_pnl_pct": -3.36,
+  "current_trading_date_et": "2026-12-07",
+  "day_start_equity": 9803.94,
+  "daily_pnl_pct": 0.0,
   "positions": {
     "AVGO": {
       "ticker": "AVGO",
@@ -2300,6 +2300,15 @@
       "positions_value": 4456.58,
       "drawdown_pct": -4.23,
       "daily_return_pct": -3.36
+    },
+    {
+      "timestamp": "2026-12-07T14:30:42Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9803.94,
+      "cash": 5347.36,
+      "positions_value": 4456.58,
+      "drawdown_pct": -4.23,
+      "daily_return_pct": 0.0
     }
   ],
   "daily_journal": [
@@ -2398,7 +2407,19 @@
       "highlights": [
         "SELL 9.8691 NVDA @ $139.76 [STOP_LOSS: $-121.72 (-8.11%)] \u2014 Stop-loss triggered at $139.86 (intrabar low $139.37 <= stop $145.00)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-07",
+      "trading_day_number": 8,
+      "start_equity": 9803.94,
+      "end_equity": 9803.94,
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,803.94 to $9,803.94 (+$0.00, +0.00%). No new trades executed; held existing position(s): AVGO (4.62 sh, -2.27%), TSLA (3.67 sh, +0.87%), XLK (9.24 sh, -1.28%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-04T21:01:13Z"
+  "last_updated": "2026-12-07T14:30:42Z"
 }

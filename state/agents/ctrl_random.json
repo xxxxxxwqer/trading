@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3887.32,
-  "equity": 9725.66,
+  "cash": 1940.84,
+  "equity": 9724.3,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -3.55,
-  "current_drawdown_pct": -3.4,
-  "current_trading_date_et": "2026-12-04",
-  "day_start_equity": 9856.66,
-  "daily_pnl_pct": -1.33,
+  "current_drawdown_pct": -3.41,
+  "current_trading_date_et": "2026-12-07",
+  "day_start_equity": 9725.66,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -52,6 +52,19 @@
       "unrealized_pnl": 0.63,
       "unrealized_pnl_pct": 0.03,
       "market_value": 1945.17
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "shares": 6.1225,
+      "avg_entry_price": 317.9224,
+      "current_price": 317.7,
+      "stop_loss": 312.18,
+      "take_profit": 328.74,
+      "opened_at": "2026-12-07T14:30:42Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1945.12
     }
   },
   "pending_orders": [],
@@ -1220,6 +1233,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_2773834c18dd",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "JPM",
+      "shares": 6.1225,
+      "decision_timestamp": "2026-12-07T14:30:30Z",
+      "fill_timestamp": "2026-12-07T14:30:42Z",
+      "reference_price": 317.7,
+      "fill_price": 317.9224,
+      "spread_cost_dollars": 0.3888,
+      "slippage_cost_dollars": 0.9729,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1946.48,
+      "stop_loss": 312.18,
+      "take_profit": 328.74,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
       "confidence": 0.5
     }
   ],
@@ -3358,6 +3393,15 @@
       "positions_value": 5838.34,
       "drawdown_pct": -3.4,
       "daily_return_pct": -1.33
+    },
+    {
+      "timestamp": "2026-12-07T14:30:42Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9724.3,
+      "cash": 1940.84,
+      "positions_value": 7783.46,
+      "drawdown_pct": -3.41,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -3508,7 +3552,21 @@
         "SELL 1.4172 LLY @ $1408.26 [AGENT_SIGNAL: +$20.32 (+1.03%)] \u2014 Null-hypothesis random control: deterministic cycle seed (18f07c11) rolled 0.036 (< 0.25) to randomly exit held position LLY.",
         "SELL 8.1956 HON @ $236.36 [AGENT_SIGNAL: $-11.16 (-0.57%)] \u2014 Null-hypothesis random control: deterministic cycle seed (4c479deb) rolled 0.124 (< 0.25) to randomly exit held position HON."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-07",
+      "trading_day_number": 8,
+      "start_equity": 9725.66,
+      "end_equity": 9724.3,
+      "daily_pnl": -1.36,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $9,725.66 to $9,724.30 ($-1.36, -0.01%). Executed 1 trade(s) \u2014 Buys: JPM ($1,946); Sells: none.",
+      "highlights": [
+        "BUY 6.1225 JPM @ $317.92 ($1946.48, stop $312.18) \u2014 Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74)."
+      ]
     }
   ],
-  "last_updated": "2026-12-04T21:01:13Z"
+  "last_updated": "2026-12-07T14:30:42Z"
 }
