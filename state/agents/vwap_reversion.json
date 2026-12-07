@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8081.33,
-  "equity": 9959.58,
+  "cash": 9955.07,
+  "equity": 9955.07,
   "peak_equity": 10047.03,
-  "max_drawdown_pct": -0.87,
-  "current_drawdown_pct": -0.87,
+  "max_drawdown_pct": -0.92,
+  "current_drawdown_pct": -0.92,
   "current_trading_date_et": "2026-12-07",
   "day_start_equity": 10018.98,
-  "daily_pnl_pct": -0.59,
-  "positions": {
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 8.6099,
-      "avg_entry_price": 221.425,
-      "current_price": 218.15,
-      "stop_loss": 217.7786,
-      "take_profit": 224.0466,
-      "opened_at": "2026-12-07T15:33:10Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.56\u03c3 below VWAP $224.05",
-      "unrealized_pnl": -28.2,
-      "unrealized_pnl_pct": -1.48,
-      "market_value": 1878.25
-    }
-  },
+  "daily_pnl_pct": -0.64,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -710,6 +696,28 @@
       "realized_pnl_pct": -1.64,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $452.10 (intrabar low $450.25 <= stop $452.10)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_66703a1afe93",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 8.6099,
+      "decision_timestamp": "2026-12-07T17:23:05Z",
+      "fill_timestamp": "2026-12-07T17:23:06Z",
+      "reference_price": 217.7786,
+      "fill_price": 217.6261,
+      "spread_cost_dollars": 0.3754,
+      "slippage_cost_dollars": 0.9376,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1873.74,
+      "stop_loss": 217.7786,
+      "take_profit": 224.0466,
+      "realized_pnl": -32.71,
+      "realized_pnl_pct": -1.72,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $217.78 (intrabar low $217.68 <= stop $217.78)",
       "confidence": 1.0
     }
   ],
@@ -2966,13 +2974,22 @@
       "daily_return_pct": -0.58
     },
     {
-      "timestamp": "2026-12-07T17:12:58Z",
+      "timestamp": "2026-12-07T17:18:04Z",
       "trading_date_et": "2026-12-07",
-      "equity": 9959.58,
+      "equity": 9957.77,
       "cash": 8081.33,
-      "positions_value": 1878.25,
-      "drawdown_pct": -0.87,
-      "daily_return_pct": -0.59
+      "positions_value": 1876.44,
+      "drawdown_pct": -0.89,
+      "daily_return_pct": -0.61
+    },
+    {
+      "timestamp": "2026-12-07T17:23:06Z",
+      "trading_date_et": "2026-12-07",
+      "equity": 9955.07,
+      "cash": 9955.07,
+      "positions_value": 0,
+      "drawdown_pct": -0.92,
+      "daily_return_pct": -0.64
     }
   ],
   "daily_journal": [
@@ -3095,18 +3112,19 @@
       "trading_date_et": "2026-12-07",
       "trading_day_number": 8,
       "start_equity": 10018.98,
-      "end_equity": 9959.58,
-      "daily_pnl": -59.4,
-      "daily_pnl_pct": -0.59,
-      "trades_count": 3,
+      "end_equity": 9955.07,
+      "daily_pnl": -63.91,
+      "daily_pnl_pct": -0.64,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,018.98 to $9,959.58 ($-59.40, -0.59%). Executed 3 trade(s) \u2014 Buys: PANW ($1,905), ADBE ($1,906); Sells: PANW (STOP_LOSS, $-31.20).",
+      "summary_text": "Day 8 (2026-12-07): Equity moved from $10,018.98 to $9,955.07 ($-63.91, -0.64%). Executed 4 trade(s) \u2014 Buys: PANW ($1,905), ADBE ($1,906); Sells: PANW (STOP_LOSS, $-31.20), ADBE (STOP_LOSS, $-32.71).",
       "highlights": [
         "BUY 4.1474 PANW @ $459.31 ($1904.93, stop $452.10) \u2014 ENTRY_VWAP_REV: z=-3.19\u03c3 below VWAP $464.78",
         "BUY 8.6099 ADBE @ $221.43 ($1906.45, stop $217.78) \u2014 ENTRY_VWAP_REV: z=-2.56\u03c3 below VWAP $224.05",
-        "SELL 4.1474 PANW @ $451.78 [STOP_LOSS: $-31.20 (-1.64%)] \u2014 Stop-loss triggered at $452.10 (intrabar low $450.25 <= stop $452.10)"
+        "SELL 4.1474 PANW @ $451.78 [STOP_LOSS: $-31.20 (-1.64%)] \u2014 Stop-loss triggered at $452.10 (intrabar low $450.25 <= stop $452.10)",
+        "SELL 8.6099 ADBE @ $217.63 [STOP_LOSS: $-32.71 (-1.72%)] \u2014 Stop-loss triggered at $217.78 (intrabar low $217.68 <= stop $217.78)"
       ]
     }
   ],
-  "last_updated": "2026-12-07T17:12:58Z"
+  "last_updated": "2026-12-07T17:23:06Z"
 }
