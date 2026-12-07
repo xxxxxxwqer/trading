@@ -42,7 +42,9 @@ def compute_strategy_hashes(root: Path = HEDGE_FUND_ROOT) -> Dict[str, str]:
     for rel in LOCKED_RELATIVE_PATHS:
         p = root / rel
         if p.exists():
-            out[rel] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+            # Normalize CRLF -> LF so Windows local & Ubuntu GitHub Actions produce identical SHA-256 locks
+            normalized = p.read_bytes().replace(b"\r\n", b"\n")
+            out[rel] = hashlib.sha256(normalized).hexdigest()[:16]
     return out
 
 

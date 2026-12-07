@@ -1,6 +1,6 @@
 # Automated Quant Audit Packet (Stage 2 -> Stage 3 Red-Team Handoff)
 
-- **Generated:** `2026-12-07 14:28:22 UTC`
+- **Generated:** `2026-12-07 14:33:06 UTC`
 - **Mechanical Gate Overall:** **PASS**
 - **Cumulative Logged Research Trials (`trials.jsonl`):** `3`
 
@@ -23,15 +23,8 @@
 ```text
 M docs/fund/fund_data.json
  M docs/fund/index.html
- M hedge-fund/audit/LATEST_AUDIT_PACKET.md
- M hedge-fund/config.json
- M hedge-fund/src/hedge_fund/cli.py
- M hedge-fund/src/hedge_fund/dashboard.py
  M hedge-fund/src/hedge_fund/engine.py
  M hedge-fund/state/fund_state.json
- M hedge-fund/tests/test_virtual_fund.py
-?? hedge-fund/audit/trials.jsonl
-?? hedge-fund/quantconnect/core_only_verification.py
 ```
 
 ## 5. Next Step -> Hand to Alternate AI Model (Red-Team Auditor)
