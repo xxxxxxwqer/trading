@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-02T20:03:47Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current holdings are performing well with AVGO up 5.81%, and no new setups in the market universe offer a clear 2:1 reward-to-risk ratio with aligned moving averages and momentum indicators at this time."
-  },
-  {
-    "timestamp_utc": "2026-12-02T20:03:47Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.6,
-    "is_fallback": false,
-    "reasoning": "Existing positions in CAT and PLTR are performing well with positive unrealized gains, and current news catalysts lack strong volume confirmation across the universe, so holding existing positions is prudent."
-  },
-  {
-    "timestamp_utc": "2026-12-02T20:03:47Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "With the market regime currently mixed and rotational (SPY up moderately while TLT yields firm and gold rallies), portfolio is already at max capacity with 5 diversified open positions showing positive unrealized gains. Holding current allocations ensures risk compliance without forcing entries in a"
-  },
-  {
-    "timestamp_utc": "2026-12-02T20:03:47Z",
-    "trading_date_et": "2026-12-02",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market conditions are mixed with low conviction setups, and capital preservation is paramount; maintaining 100% cash until an A+ trend alignment with a 2.5:1 reward-to-risk ratio appears."
-  },
-  {
     "timestamp_utc": "2026-12-02T20:29:23Z",
     "trading_date_et": "2026-12-02",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is strictly RISK-OFF with SPY in a clear downtrend and low RSI, violating core cautious risk-first rules; preserving capital in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-07T17:02:12Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market regime is strictly RISK-OFF with SPY in a strong pullback/downtrend (RSI 20.5), and no long setups meet the strict 2:1 reward-to-risk requirement above support without catching falling knives."
+  },
+  {
+    "timestamp_utc": "2026-12-07T17:02:12Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-07T17:02:12Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the current RISK-OFF / DEFENSIVE regime with SPY pulling back and negative daily returns, maintaining our existing GLD position and holding cash protects capital as dictated by macro rules."
+  },
+  {
+    "timestamp_utc": "2026-12-07T17:02:12Z",
+    "trading_date_et": "2026-12-07",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 1.0,
+    "is_fallback": false,
+    "reasoning": "The market regime is strongly risk-off with SPY in a pullback/downtrend and low RSI across major indices; following cautious risk-first rules, capital preservation is paramount and cash is held as no A+ low-volatility setups meeting the strict 2.5:1 reward-to-risk criteria are available."
   }
 ]

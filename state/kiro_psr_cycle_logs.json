@@ -3654,5 +3654,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-07T17:02:12Z",
+    "trading_date_et": "2026-12-07",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.98,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": 0.0884,
+      "P02": 0.3685,
+      "P03": -0.1612,
+      "P04": 0.7192,
+      "P05": -0.625,
+      "P06": 0.2632,
+      "P07": -0.3383,
+      "P08": 0.4726,
+      "P09": 0.2923,
+      "P10": -0.0056,
+      "P11": 0.0926,
+      "P12": 1.6169
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P12",
+        "ticker": "PG",
+        "z_live": 1.6169,
+        "score": 1.1349,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P04",
+        "ticker": "JPM",
+        "z_live": 0.7192,
+        "score": 0.5324,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P05",
+        "ticker": "BAC",
+        "z_live": -0.625,
+        "score": 0.4397,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.98
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
