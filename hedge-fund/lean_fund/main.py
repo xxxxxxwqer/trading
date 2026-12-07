@@ -109,18 +109,17 @@ class MultiAssetAutomatedFund(QCAlgorithm):
         self._last_regime = "MID_NEUTRAL"
 
     def _fetch_prior_daily_closes(self, lookback: int = 80) -> Dict[str, List[float]]:
-        """Pull strictly completed prior daily closes for all 11 instruments (zero look-ahead)."""
+        """Pull strictly completed prior daily closes per symbol (QuoteBar for Forex, TradeBar for Equities/Futures)."""
         closes_by_alias: Dict[str, List[float]] = {}
-        symbols = list(self.sym_map.values())
-        hist = self.history(symbols, lookback, Resolution.DAILY)
-        if hist.empty:
-            return closes_by_alias
-
         for alias, sym in self.sym_map.items():
             try:
-                if sym in hist.index.get_level_values(0):
-                    series = hist.loc[sym]["close"].dropna()
-                    closes_by_alias[alias] = [float(x) for x in series.tolist() if float(x) > 0]
+                if sym.security_type == SecurityType.FOREX:
+                    bars = self.history[QuoteBar](sym, lookback, Resolution.DAILY)
+                else:
+                    bars = self.history[TradeBar](sym, lookback, Resolution.DAILY)
+                vals = [float(b.close) for b in bars if b.close > 0]
+                if vals:
+                    closes_by_alias[alias] = vals
             except Exception:
                 continue
         return closes_by_alias

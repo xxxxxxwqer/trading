@@ -183,19 +183,17 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
         return self.core_syms.get(alias)
 
     def _pull_closes(self, symbols_dict: Dict[str, Symbol], lookback: int = 265) -> Dict[str, List[float]]:
-        syms = list(symbols_dict.values())
-        hist = self.history(syms, lookback, Resolution.DAILY)
+        """Query typed bar history per symbol (QuoteBar for Forex, TradeBar for Equities/Futures) to avoid mixed-type DataFrame errors."""
         out: Dict[str, List[float]] = {}
-        if hist.empty:
-            return out
-        lv0 = hist.index.get_level_values(0)
         for alias, sym in symbols_dict.items():
             try:
-                if sym in lv0:
-                    s = hist.loc[sym]["close"].dropna()
-                    vals = [float(x) for x in s.tolist() if float(x) > 0]
-                    if vals:
-                        out[alias] = vals
+                if sym.security_type == SecurityType.FOREX:
+                    bars = self.history[QuoteBar](sym, lookback, Resolution.DAILY)
+                else:
+                    bars = self.history[TradeBar](sym, lookback, Resolution.DAILY)
+                vals = [float(b.close) for b in bars if b.close > 0]
+                if vals:
+                    out[alias] = vals
             except Exception:
                 continue
         return out
