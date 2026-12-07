@@ -31,10 +31,11 @@
     @media (max-width:900px) { .grid-2 { grid-template-columns:1fr; } }
     .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:15px 16px; margin-bottom:14px; }
     .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
-    .alloc-row { display:grid; grid-template-columns:110px 1fr 56px; gap:10px; align-items:center; margin-bottom:8px; font-size:12px; }
+    .alloc-row { display:grid; grid-template-columns:135px 1fr 56px; gap:10px; align-items:center; margin-bottom:8px; font-size:12px; }
     .track { height:9px; background:var(--bg); border:1px solid var(--border); border-radius:5px; overflow:hidden; }
     .fill-long { height:100%; background:linear-gradient(90deg,#059669,#34d399); }
     .fill-short { height:100%; background:linear-gradient(90deg,#dc2626,#f87171); }
+    .fill-sweep { height:100%; background:linear-gradient(90deg,#0284c7,#38bdf8); }
     .fill-cash { height:100%; background:#475569; }
     .val { text-align:right; font-weight:700; }
     .pods-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:11px; margin-bottom:16px; }
@@ -69,7 +70,7 @@
           Inception: 2026-12-04 ·
           Last US Close: <strong>2026-12-04</strong> ·
           Trading Days: <strong>1</strong> ·
-          Updated UTC: 2026-12-07T09:03:03Z
+          Updated UTC: 2026-12-07T14:28:17Z
         </div>
       </div>
       <nav>
@@ -82,37 +83,37 @@
     <section class="kpis mono">
       <div class="kpi">
         <div class="lbl">Virtual NAV</div>
-        <div class="num">$100,178.00</div>
+        <div class="num">$100,162.79</div>
         <div class="sub2">Start $100,000.00 · SPY $99,178.60</div>
       </div>
       <div class="kpi">
         <div class="lbl">Cumulative Return</div>
-        <div class="num pos">+0.18%</div>
-        <div class="sub2">SPY -0.82% · Alpha +1.00%</div>
+        <div class="num pos">+0.16%</div>
+        <div class="sub2">SPY -0.82% · Alpha +0.98%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Drawdown &amp; CIO Risk</div>
-        <div class="num neg">0.00%</div>
-        <div class="sub2">Max DD 0.00% · <strong>NORMAL (1.00x)</strong></div>
+        <div class="num neg">-0.00%</div>
+        <div class="sub2">Max DD -0.00% · <strong>NORMAL (1.00x)</strong></div>
       </div>
       <div class="kpi">
         <div class="lbl">Market Regime (AA6)</div>
         <div class="num"><span class="pill pill-HIGH_STRESS" style="font-size:13px;padding:4px 10px">HIGH_STRESS</span></div>
-        <div class="sub2">Gross Exp 68.6% · Cash 31.4%</div>
+        <div class="sub2">Risky 68.6% · T-Bill 30.4% · Cash 1.0%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Forward Sharpe / Vol</div>
         <div class="num cyan">Collecting (&gt;=5d)</div>
-        <div class="sub2">Ann Vol Collecting · Cost $34.29</div>
+        <div class="sub2">Ann Vol Collecting · Cost $49.50</div>
       </div>
       <div class="kpi">
         <div class="lbl">Code Integrity Lock</div>
         <div class="num pos">VERIFIED</div>
-        <div class="sub2">Turnover 0.69x · Netting Saved 0.0%</div>
+        <div class="sub2">Turnover 0.99x · Netting Saved 0.0%</div>
       </div>
     </section>
 
-    <div class="bt-strip mono"><span><strong>22y Same-Code Reference (2005-02-23 → 2026-12-04):</strong></span><span>Fund CAGR <strong>+7.02%</strong> (SPY +10.68%)</span><span>Sharpe <strong class="cyan">+1.03</strong> (SPY +0.63)</span><span>MDD <strong class="neg">-12.9%</strong> (SPY -55.2%)</span><span>Turnover <strong>3.3x/yr</strong></span><span>Vol <strong>6.8%</strong></span></div>
+    <div class="bt-strip mono"><span><strong>Same-Code Reference (2007-09-04 → 2026-12-04, 19.2y):</strong></span><span>Fund CAGR <strong>+7.11%</strong> (SPY +10.67%)</span><span>Sharpe <strong class="cyan">+1.02</strong> (SPY +0.61)</span><span>MDD <strong class="neg">-12.2%</strong> (SPY -55.2%)</span><span>Turnover <strong>6.8x/yr</strong></span><span>Vol <strong>7.0%</strong></span></div>
 
     <div class="grid-2">
       <section class="card">
@@ -124,24 +125,24 @@
           <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01"/>
         </linearGradient>
       </defs>
-      <line x1="68" y1="230.0" x2="858" y2="230.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="234.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,059</text><line x1="68" y1="177.0" x2="858" y2="177.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="181.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,368</text><line x1="68" y1="124.0" x2="858" y2="124.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="128.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,678</text><line x1="68" y1="71.0" x2="858" y2="71.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="75.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,988</text><line x1="68" y1="18.0" x2="858" y2="18.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="22.0" fill="#8a9bb5" font-size="10" text-anchor="end">$100,298</text>
-      <line x1="68" y1="69.0" x2="858" y2="69.0" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
-      <polygon points="68.0,230.0 68.0,69.0 858.0,38.5 858.0,230.0" fill="url(#fundGrad)"/>
-      <polyline points="68.0,69.0 858.0,209.5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <polyline points="68.0,69.0 858.0,38.5" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-      <circle cx="858.0" cy="209.5" r="3.5" fill="#94a3b8"/>
-      <circle cx="858.0" cy="38.5" r="4.5" fill="#38bdf8" stroke="#0a0e17" stroke-width="1.5"/>
+      <line x1="68" y1="230.0" x2="858" y2="230.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="234.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,059</text><line x1="68" y1="177.0" x2="858" y2="177.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="181.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,365</text><line x1="68" y1="124.0" x2="858" y2="124.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="128.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,671</text><line x1="68" y1="71.0" x2="858" y2="71.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="75.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,977</text><line x1="68" y1="18.0" x2="858" y2="18.0" stroke="#1e293b" stroke-width="1"/><text x="60" y="22.0" fill="#8a9bb5" font-size="10" text-anchor="end">$100,283</text>
+      <line x1="68" y1="67.0" x2="858" y2="67.0" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+      <polygon points="68.0,230.0 68.0,67.0 858.0,38.8 858.0,230.0" fill="url(#fundGrad)"/>
+      <polyline points="68.0,67.0 858.0,209.2" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <polyline points="68.0,67.0 858.0,38.8" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="858.0" cy="209.2" r="3.5" fill="#94a3b8"/>
+      <circle cx="858.0" cy="38.8" r="4.5" fill="#38bdf8" stroke="#0a0e17" stroke-width="1.5"/>
       <text x="68.0" y="252" fill="#8a9bb5" font-size="10" text-anchor="start">Start</text><text x="858.0" y="252" fill="#38bdf8" font-size="10" text-anchor="end">2026-12-04</text>
     </svg>
       </section>
       <section class="card">
-        <h2>Current Netted Portfolio Allocation <span class="mono" style="color:var(--cyan)">Gross 68.6%</span></h2>
-        <div class="alloc-row"><span class="mono sym">TLT</span><div class="track"><div class="fill-long" style="width:68.5%"></div></div><span class="mono val">31.1%</span></div><div class="alloc-row"><span class="mono sym">GLD</span><div class="track"><div class="fill-long" style="width:37.0%"></div></div><span class="mono val">16.8%</span></div><div class="alloc-row"><span class="mono sym">SPY</span><div class="track"><div class="fill-long" style="width:26.4%"></div></div><span class="mono val">12.0%</span></div><div class="alloc-row"><span class="mono sym">QQQ</span><div class="track"><div class="fill-long" style="width:10.8%"></div></div><span class="mono val">4.9%</span></div><div class="alloc-row"><span class="mono sym">XLK</span><div class="track"><div class="fill-long" style="width:8.4%"></div></div><span class="mono val">3.8%</span></div><div class="alloc-row"><span class="mono sym">CASH (0% Idle)</span><div class="track"><div class="fill-cash" style="width:69.0%"></div></div><span class="mono val">31.4%</span></div>
+        <h2>Current Netted Portfolio Allocation <span class="mono" style="color:var(--cyan)">Risky 68.6% · T-Bill 30.4%</span></h2>
+        <div class="alloc-row"><span class="mono sym">TLT</span><div class="track"><div class="fill-long" style="width:68.5%"></div></div><span class="mono val">31.1%</span></div><div class="alloc-row"><span class="mono sym">GLD</span><div class="track"><div class="fill-long" style="width:37.0%"></div></div><span class="mono val">16.8%</span></div><div class="alloc-row"><span class="mono sym">SPY</span><div class="track"><div class="fill-long" style="width:26.4%"></div></div><span class="mono val">12.0%</span></div><div class="alloc-row"><span class="mono sym">QQQ</span><div class="track"><div class="fill-long" style="width:10.8%"></div></div><span class="mono val">4.9%</span></div><div class="alloc-row"><span class="mono sym">XLK</span><div class="track"><div class="fill-long" style="width:8.4%"></div></div><span class="mono val">3.8%</span></div><div class="alloc-row"><span class="mono sym">BIL (T-Bill Sweep)</span><div class="track"><div class="fill-sweep" style="width:66.8%"></div></div><span class="mono val">30.4%</span></div><div class="alloc-row"><span class="mono sym">CASH (Buffer)</span><div class="track"><div class="fill-cash" style="width:2.2%"></div></div><span class="mono val">1.0%</span></div>
       </section>
     </div>
 
     <section class="pods-grid">
-      <div class="pod-card"><div class="pod-head"><strong class="mono">pod_etf_vol_parity</strong><span class="badge badge-active">ACTIVE · 60%</span></div><p class="pod-desc">US ETF EWMA 1/sigma vol-parity across SPY/QQQ/TLT/GLD/XLK with SPY stress throttle</p><div class="pod-targets mono">Latest Pod Signal: TLT 35%, GLD 20%, SPY 13%, QQQ 8%, XLK 6%</div></div><div class="pod-card"><div class="pod-head"><strong class="mono">pod_risk_parity_3</strong><span class="badge badge-active">ACTIVE · 40%</span></div><p class="pod-desc">Defensive SPY/TLT/GLD inverse-vol risk parity scaled to 10% target vol</p><div class="pod-targets mono">Latest Pod Signal: TLT 25%, GLD 11%, SPY 11%</div></div><div class="pod-card"><div class="pod-head"><strong class="mono">pod_fx_futures_trend</strong><span class="badge badge-research">RESEARCH · 0%</span></div><p class="pod-desc">FX &amp; Futures long/short trend satellite. NOT deployed until it passes the QuantConnect gate.</p><div class="pod-targets mono">Latest Pod Signal: —</div><div class="pod-gate">Deployment Gate: Net-of-cost Sharpe &gt;= 0.5 on QuantConnect roll-adjusted data AND adding it raises total fund Sharpe</div></div>
+      <div class="pod-card"><div class="pod-head"><strong class="mono">pod_etf_vol_parity</strong><span class="badge badge-active">ACTIVE · 60%</span></div><p class="pod-desc">US ETF EWMA 1/sigma vol-parity across SPY/QQQ/TLT/GLD/XLK with SPY stress throttle</p><div class="pod-targets mono">Latest Pod Signal: TLT 35%, GLD 20%, SPY 13%, QQQ 8%, XLK 6%</div></div><div class="pod-card"><div class="pod-head"><strong class="mono">pod_risk_parity_3</strong><span class="badge badge-active">ACTIVE · 40%</span></div><p class="pod-desc">Defensive SPY/TLT/GLD inverse-vol risk parity scaled to 10% target vol</p><div class="pod-targets mono">Latest Pod Signal: TLT 25%, GLD 11%, SPY 11%</div></div><div class="pod-card"><div class="pod-head"><strong class="mono">pod_fx_futures_trend</strong><span class="badge badge-research">RESEARCH · 0%</span></div><p class="pod-desc">FX &amp; Futures long/short trend satellite. REJECTED in QC Trial #1 (-31.0%, PSR 0.0%); locked at 0%.</p><div class="pod-targets mono">Latest Pod Signal: —</div><div class="pod-gate">Deployment Gate: Net-of-cost Sharpe &gt;= 0.5 on QuantConnect roll-adjusted data AND adding it raises total fund Sharpe</div></div>
     </section>
 
     <section class="card">
@@ -151,7 +152,7 @@
           <thead>
             <tr><th>Date</th><th>NAV</th><th>Fund Day%</th><th>SPY Day%</th><th>Drawdown</th><th>Gross Exp</th><th>Regime</th><th>CIO Risk</th></tr>
           </thead>
-          <tbody><tr><td>2026-12-04</td><td>$100,178.00</td><td class="pos">+0.18%</td><td class="neg">-0.82%</td><td class='neg'>0.00%</td><td>68.6%</td><td><span class='pill pill-HIGH_STRESS'>HIGH_STRESS</span></td><td>NORMAL</td></tr></tbody>
+          <tbody><tr><td>2026-12-04</td><td>$100,162.79</td><td class="pos">+0.16%</td><td class="neg">-0.82%</td><td class='neg'>-0.00%</td><td>99.0%</td><td><span class='pill pill-HIGH_STRESS'>HIGH_STRESS</span></td><td>NORMAL</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -163,13 +164,13 @@
           <thead>
             <tr><th>Date</th><th>Symbol</th><th>Action</th><th>Weight Change</th><th>Notional</th><th>Est. Cost</th><th>Close Px</th><th>Trigger</th></tr>
           </thead>
-          <tbody><tr><td>2026-12-04</td><td><strong>XLK</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 3.9% (+3.9%)</td><td>$3,857</td><td>$1.93</td><td>$160.81</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>TLT</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 31.1% (+31.1%)</td><td>$31,095</td><td>$15.55</td><td>$80.51</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>SPY</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 12.1% (+12.1%)</td><td>$12,104</td><td>$6.05</td><td>$728.08</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>QQQ</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 5.0% (+5.0%)</td><td>$4,971</td><td>$2.49</td><td>$654.41</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>GLD</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 16.5% (+16.5%)</td><td>$16,544</td><td>$8.27</td><td>$346.91</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr></tbody>
+          <tbody><tr><td>2026-12-04</td><td><strong>XLK</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 3.9% (+3.9%)</td><td>$3,857</td><td>$1.93</td><td>$160.81</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>TLT</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 31.1% (+31.1%)</td><td>$31,095</td><td>$15.55</td><td>$80.51</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>SPY</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 12.1% (+12.1%)</td><td>$12,104</td><td>$6.05</td><td>$728.08</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>QQQ</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 5.0% (+5.0%)</td><td>$4,971</td><td>$2.49</td><td>$654.41</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>GLD</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 16.5% (+16.5%)</td><td>$16,544</td><td>$8.27</td><td>$346.91</td><td class='muted'>INCEPTION · HIGH_STRESS</td></tr><tr><td>2026-12-04</td><td><strong>BIL</strong></td><td><span class='act act-BUY'>BUY</span></td><td>0.0% → 30.4% (+30.4%)</td><td>$30,429</td><td>$15.21</td><td>$91.44</td><td class='muted'>TBILL_SWEEP · HIGH_STRESS</td></tr></tbody>
         </table>
       </div>
     </section>
 
     <footer class="mono">
-      <span>SHA-256 Lock: config.json:6718d2ce · engine.py:91a862d3 · cio_risk_allocator.py:af2e4c39 · etf_vol_parity_pod.py:50a844d5</span>
+      <span>SHA-256 Lock: config.json:07c1e510 · engine.py:bd7ca6ca · cio_risk_allocator.py:af2e4c39 · etf_vol_parity_pod.py:50a844d5</span>
       <span>Research &amp; Virtual Paper Tracking Only — Not Financial Advice</span>
     </footer>
   </div>

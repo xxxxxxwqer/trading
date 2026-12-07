@@ -74,6 +74,14 @@ def make_cio_from_config(cfg: Dict[str, Any], peak_equity: float = 0.0) -> CIORi
     return cio
 
 
+def required_symbols(cfg: Dict[str, Any]) -> List[str]:
+    syms = list(cfg["universe"])
+    cs = cfg.get("cash_sweep_symbol")
+    if cs and cs not in syms:
+        syms.append(str(cs))
+    return syms
+
+
 def common_trading_dates(bars: BarsBySymbol, universe: List[str]) -> List[str]:
     sets = [set(bars.get(sym, {}).keys()) for sym in universe]
     if not sets:
@@ -157,6 +165,9 @@ def _step_one_day(
     d = dates[date_idx]
     d_prev = dates[date_idx - 1]
     universe: List[str] = list(cfg["universe"])
+    cash_sym: Optional[str] = cfg.get("cash_sweep_symbol") or None
+    cash_band = float(cfg.get("cash_sweep_band", 0.05))
+    cash_min = float(cfg.get("cash_sweep_min_weight", 0.02))
     benchmark: str = str(cfg.get("benchmark", "SPY"))
     cost_rate = float(cfg.get("cost_bps_per_side", 5.0)) * 1e-4
     reb_every = int(cfg.get("rebalance_every_n_days", 5))
@@ -217,26 +228,45 @@ def _step_one_day(
     dd_scale = float(state.get("dd_scale", 1.0))
 
     if rebalance_due:
+        cur_risky_open = {s: w for s, w in cur_w_open.items() if s in universe}
         alloc = cio.allocate(
             pod_targets=pod_targets,
-            current_weights=cur_w_open,
+            current_weights=cur_risky_open,
             current_equity=eq_open,
         )
         new_w = dict(alloc.final_weights)
+        # Sweep uninvested idle cash into 1-3M US Treasury Bill ETF (e.g. BIL) with its own no-trade band
+        if cash_sym and cash_sym in bars and d in bars[cash_sym]:
+            risky_gross = sum(abs(v) for v in new_w.values())
+            target_idle = max(0.0, 0.99 - risky_gross)
+            cur_cash_w = cur_w_open.get(cash_sym, 0.0)
+            sweep_change = (
+                abs(target_idle - cur_cash_w) > cash_band
+                or (cur_cash_w < 1e-4 and target_idle >= cash_min)
+                or target_idle < cash_min
+            )
+            eff_cash_w = target_idle if sweep_change else min(cur_cash_w, max(0.0, 0.995 - risky_gross))
+            if eff_cash_w >= cash_min:
+                new_w[cash_sym] = round(eff_cash_w, 5)
+
         risk_state = alloc.risk_state
         dd_scale = alloc.dd_scale
         state["last_rebalance_day_idx"] = day_idx
         state["cumulative_netting_saved_weight"] = round(
             float(state.get("cumulative_netting_saved_weight", 0.0)) + alloc.netting_saved_weight, 5
         )
-        for sym, dw in sorted(alloc.order_deltas.items()):
+        all_trade_syms = sorted(set(cur_w_open.keys()) | set(new_w.keys()))
+        for sym in all_trade_syms:
+            prev_w = cur_w_open.get(sym, 0.0)
+            tgt_w = new_w.get(sym, 0.0)
+            dw = tgt_w - prev_w
+            if abs(dw) <= 1e-4:
+                continue
             traded_turnover += abs(dw)
             notional = abs(dw) * eq_open
             c_usd = notional * cost_rate
             day_cost_usd += c_usd
             px_raw = bars[sym][d].get("raw_c", bars[sym][d]["c"])
-            prev_w = cur_w_open.get(sym, 0.0)
-            tgt_w = new_w.get(sym, 0.0)
             if abs(prev_w) < 1e-4 and tgt_w > 0:
                 act = "BUY"
             elif abs(tgt_w) < 1e-4 and prev_w > 0:
@@ -245,6 +275,7 @@ def _step_one_day(
                 act = "ADD"
             else:
                 act = "TRIM"
+            tr_reason = "TBILL_SWEEP" if sym == cash_sym else rebalance_reason
             new_trades.append(
                 {
                     "date": d,
@@ -258,7 +289,7 @@ def _step_one_day(
                     "price": round(float(px_raw), 2),
                     "regime": regime,
                     "risk_state": risk_state,
-                    "reason": rebalance_reason,
+                    "reason": tr_reason,
                 }
             )
     else:
@@ -304,6 +335,8 @@ def _step_one_day(
 
     denom_end = max(1e-6, 1.0 + intra_r)
     end_w = {s: round(v / denom_end, 5) for s, v in end_raw.items() if abs(v) > 1e-5}
+    risky_exp_pct = round(sum(abs(v) for s, v in end_w.items() if s != cash_sym) * 100.0, 1)
+    cash_sweep_pct = round((abs(end_w.get(cash_sym, 0.0)) * 100.0) if cash_sym else 0.0, 1)
     gross_exp_pct = round(sum(abs(v) for v in end_w.values()) * 100.0, 1)
 
     # Persist updated fields
@@ -330,6 +363,8 @@ def _step_one_day(
             "daily_ret_pct": round(day_ret * 100.0, 3),
             "spy_daily_ret_pct": round(spy_r * 100.0, 3),
             "dd_pct": round(dd_pct, 2),
+            "risky_exp_pct": risky_exp_pct,
+            "cash_sweep_pct": cash_sweep_pct,
             "gross_exp_pct": gross_exp_pct,
             "regime": regime,
             "risk_state": risk_state,
@@ -357,8 +392,8 @@ def step_live_fund(
     max_catchup_days: int = 30,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Process any new completed US trading days into the persistent virtual fund state (idempotent)."""
-    universe: List[str] = list(cfg["universe"])
-    dates = common_trading_dates(bars, universe)
+    syms = required_symbols(cfg)
+    dates = common_trading_dates(bars, syms)
     if len(dates) < 70:
         raise RuntimeError(f"Insufficient aligned trading history ({len(dates)} days; need >= 70)")
 
@@ -400,12 +435,12 @@ def step_live_fund(
 def run_historical_backtest(
     bars: BarsBySymbol,
     cfg: Dict[str, Any],
-    start_date: str = "2005-01-03",
+    start_date: str = "2007-09-01",
     root: Path = HEDGE_FUND_ROOT,
 ) -> Dict[str, Any]:
     """Run the EXACT live VirtualFundEngine day-by-day over multi-decade history (zero code drift)."""
-    universe: List[str] = list(cfg["universe"])
-    dates = common_trading_dates(bars, universe)
+    syms = required_symbols(cfg)
+    dates = common_trading_dates(bars, syms)
     t0 = next((i for i, d in enumerate(dates) if d >= start_date and i >= 65), None)
     if t0 is None:
         raise RuntimeError(f"Cannot start backtest at {start_date}: aligned history {dates[0] if dates else 'empty'}..{dates[-1] if dates else 'empty'}")

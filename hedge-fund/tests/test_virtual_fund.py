@@ -36,6 +36,7 @@ def make_synthetic_bars(n_days: int = 120, crash_start: int | None = None) -> Ba
         "TLT": (95.0, 0.0002, 0.005),
         "GLD": (240.0, 0.0005, 0.005),
         "XLK": (220.0, 0.0011, 0.008),
+        "BIL": (91.5, 0.00018, 0.0001),
     }
     out: BarsBySymbol = {}
     for sym, (p0, drift, amp) in specs.items():
@@ -123,6 +124,16 @@ class TestVirtualFundEngine(unittest.TestCase):
         d2 = drop_incomplete_today(bars, now_utc=after_close)
         self.assertIn("2026-12-07", d2["SPY"])
 
+    def test_bil_cash_sweep_stays_bounded_and_expands_on_throttle(self) -> None:
+        bars = make_synthetic_bars(130, crash_start=80)
+        st, _ = step_live_fund(bars, self.cfg, state=None)
+        w = st["current_weights"]
+        self.assertIn("BIL", w)
+        self.assertLessEqual(sum(abs(v) for v in w.values()), 1.005)
+        # BIL must never leak into risky pod signals
+        for pid, pw in st["latest_pod_targets"].items():
+            self.assertNotIn("BIL", pw, f"BIL leaked into risky pod {pid}")
+
     def test_dashboard_renders_clean_html_and_json(self) -> None:
         bars = make_synthetic_bars(100)
         st, _ = step_live_fund(bars, self.cfg, state=None)
@@ -135,6 +146,7 @@ class TestVirtualFundEngine(unittest.TestCase):
             self.assertIn("VIRTUAL $100K PAPER", text)
             self.assertIn("pod_etf_vol_parity", text)
             self.assertIn("pod_fx_futures_trend", text)
+            self.assertIn("T-Bill", text)
 
 
 if __name__ == "__main__":

@@ -110,6 +110,9 @@ def build_fund_dashboard(
         live_vol = "Collecting"
 
     cur_w: Dict[str, float] = dict(state.get("current_weights") or {})
+    cash_sym = cfg.get("cash_sweep_symbol") or None
+    risky_pct = sum(abs(v) for s, v in cur_w.items() if s != cash_sym) * 100.0
+    sweep_pct = (abs(cur_w.get(cash_sym, 0.0)) * 100.0) if cash_sym else 0.0
     gross_pct = sum(abs(v) for v in cur_w.values()) * 100.0
     cash_pct = max(0.0, 100.0 - gross_pct)
 
@@ -118,14 +121,16 @@ def build_fund_dashboard(
     dd_scale = float(state.get("dd_scale", 1.0))
     integrity_ok = bool(state.get("strategy_integrity_verified", True))
 
-    # Build Allocation Bars
-    alloc_items = sorted(cur_w.items(), key=lambda kv: -abs(kv[1]))
-    alloc_items.append(("CASH (0% Idle)", cash_pct / 100.0))
+    # Build Allocation Bars (Risky ETFs first, then T-Bill Cash Sweep, then residual 0% Cash)
+    alloc_items = sorted([(s, w) for s, w in cur_w.items() if s != cash_sym], key=lambda kv: -abs(kv[1]))
+    if cash_sym and sweep_pct > 0.05:
+        alloc_items.append((f"{cash_sym} (T-Bill Sweep)", cur_w[cash_sym]))
+    alloc_items.append(("CASH (Buffer)", cash_pct / 100.0))
     alloc_rows = []
     for sym, w in alloc_items:
         pct = w * 100.0
         bar_w = min(100.0, abs(pct) * 2.2)
-        bar_cls = "fill-cash" if "CASH" in sym else ("fill-long" if pct >= 0 else "fill-short")
+        bar_cls = "fill-cash" if "CASH" in sym else ("fill-sweep" if "T-Bill" in sym else ("fill-long" if pct >= 0 else "fill-short"))
         alloc_rows.append(
             f'<div class="alloc-row">'
             f'<span class="mono sym">{_esc(sym)}</span>'
@@ -160,7 +165,7 @@ def build_fund_dashboard(
     if isinstance(bt, dict):
         bt_html = (
             f'<div class="bt-strip mono">'
-            f'<span><strong>22y Same-Code Reference ({_esc(bt["start_date"])} → {_esc(bt["end_date"])}):</strong></span>'
+            f'<span><strong>Same-Code Reference ({_esc(bt["start_date"])} → {_esc(bt["end_date"])}, {bt["years"]}y):</strong></span>'
             f'<span>Fund CAGR <strong>{_fmt_pct(bt["cagr_pct"])}</strong> (SPY {_fmt_pct(bt["spy_cagr_pct"])})</span>'
             f'<span>Sharpe <strong class="cyan">{bt["sharpe"]:+.2f}</strong> (SPY {bt["spy_sharpe"]:+.2f})</span>'
             f'<span>MDD <strong class="neg">{bt["mdd_pct"]:.1f}%</strong> (SPY {bt["spy_mdd_pct"]:.1f}%)</span>'
@@ -241,10 +246,11 @@ def build_fund_dashboard(
     @media (max-width:900px) {{ .grid-2 {{ grid-template-columns:1fr; }} }}
     .card {{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:15px 16px; margin-bottom:14px; }}
     .card h2 {{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }}
-    .alloc-row {{ display:grid; grid-template-columns:110px 1fr 56px; gap:10px; align-items:center; margin-bottom:8px; font-size:12px; }}
+    .alloc-row {{ display:grid; grid-template-columns:135px 1fr 56px; gap:10px; align-items:center; margin-bottom:8px; font-size:12px; }}
     .track {{ height:9px; background:var(--bg); border:1px solid var(--border); border-radius:5px; overflow:hidden; }}
     .fill-long {{ height:100%; background:linear-gradient(90deg,#059669,#34d399); }}
     .fill-short {{ height:100%; background:linear-gradient(90deg,#dc2626,#f87171); }}
+    .fill-sweep {{ height:100%; background:linear-gradient(90deg,#0284c7,#38bdf8); }}
     .fill-cash {{ height:100%; background:#475569; }}
     .val {{ text-align:right; font-weight:700; }}
     .pods-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:11px; margin-bottom:16px; }}
@@ -308,7 +314,7 @@ def build_fund_dashboard(
       <div class="kpi">
         <div class="lbl">Market Regime (AA6)</div>
         <div class="num"><span class="pill pill-{_esc(regime)}" style="font-size:13px;padding:4px 10px">{_esc(regime)}</span></div>
-        <div class="sub2">Gross Exp {gross_pct:.1f}% · Cash {cash_pct:.1f}%</div>
+        <div class="sub2">Risky {risky_pct:.1f}% · T-Bill {sweep_pct:.1f}% · Cash {cash_pct:.1f}%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Forward Sharpe / Vol</div>
@@ -330,7 +336,7 @@ def build_fund_dashboard(
         {svg_chart}
       </section>
       <section class="card">
-        <h2>Current Netted Portfolio Allocation <span class="mono" style="color:var(--cyan)">Gross {gross_pct:.1f}%</span></h2>
+        <h2>Current Netted Portfolio Allocation <span class="mono" style="color:var(--cyan)">Risky {risky_pct:.1f}% · T-Bill {sweep_pct:.1f}%</span></h2>
         {''.join(alloc_rows)}
       </section>
     </div>

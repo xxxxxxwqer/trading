@@ -1,7 +1,11 @@
 {
+  "version": "1.1.0-bil-cash-sweep",
   "fund_name": "Automated Multi-Asset Hedge Fund (Virtual Paper)",
   "inception_capital_usd": 100000.0,
   "universe": ["SPY", "QQQ", "TLT", "GLD", "XLK"],
+  "cash_sweep_symbol": "BIL",
+  "cash_sweep_band": 0.03,
+  "cash_sweep_min_weight": 0.02,
   "benchmark": "SPY",
   "cost_bps_per_side": 5.0,
   "rebalance_every_n_days": 5,
@@ -20,7 +24,7 @@
     "pod_fx_futures_trend": {
       "status": "RESEARCH",
       "budget": 0.0,
-      "description": "FX & Futures long/short trend satellite. NOT deployed until it passes the QuantConnect gate.",
+      "description": "FX & Futures long/short trend satellite. REJECTED in QC Trial #1 (-31.0%, PSR 0.0%); locked at 0%.",
       "deployment_gate": "Net-of-cost Sharpe >= 0.5 on QuantConnect roll-adjusted data AND adding it raises total fund Sharpe"
     }
   },

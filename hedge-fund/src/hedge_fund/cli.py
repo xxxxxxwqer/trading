@@ -16,6 +16,7 @@ from .engine import (
     HEDGE_FUND_ROOT,
     load_config,
     load_state,
+    required_symbols,
     run_historical_backtest,
     save_state,
     step_live_fund,
@@ -59,7 +60,7 @@ def main() -> None:
 
     p_bt = sub.add_parser("backtest", help="Run exact same engine over multi-decade history and optionally store reference stats")
     p_bt.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
-    p_bt.add_argument("--start", default="2005-01-03")
+    p_bt.add_argument("--start", default="2007-09-01")
     p_bt.add_argument("--cache-dir", type=Path, default=None)
     p_bt.add_argument("--save-ref-to-state", type=Path, default=None)
 
@@ -89,7 +90,8 @@ def main() -> None:
 
     if args.cmd == "step":
         cfg = load_config(args.config)
-        bars = _load_local_cache_bars(args.cache_dir, cfg["universe"]) if args.cache_dir else fetch_universe(cfg["universe"])
+        syms = required_symbols(cfg)
+        bars = _load_local_cache_bars(args.cache_dir, syms) if args.cache_dir else fetch_universe(syms)
         existing = load_state(args.state)
         state, ran = step_live_fund(bars, cfg, state=existing)
         save_state(state, args.state)
@@ -106,11 +108,12 @@ def main() -> None:
 
     elif args.cmd == "backtest":
         cfg = load_config(args.config)
+        syms = required_symbols(cfg)
         if args.cache_dir:
-            bars = _load_local_cache_bars(args.cache_dir, cfg["universe"])
+            bars = _load_local_cache_bars(args.cache_dir, syms)
         else:
             from .data import fetch_symbol
-            bars = {s: fetch_symbol(s, range_str="max") for s in cfg["universe"]}
+            bars = {s: fetch_symbol(s, range_str="max") for s in syms}
         res = run_historical_backtest(bars, cfg, start_date=args.start)
         print(json.dumps(res, indent=2))
         if args.save_ref_to_state and args.save_ref_to_state.exists():
