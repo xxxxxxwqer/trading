@@ -26,7 +26,7 @@ from AlgorithmImports import *
 
 import math
 import statistics
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 
 def _ewma_vol(closes: List[float], com: float = 60.0, min_periods: int = 20) -> Optional[float]:
@@ -101,7 +101,6 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
         self.set_cash(5_000_000)
 
         self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.MARGIN)
-        self.set_benchmark("SPY")
 
         # 1. Core US ETFs (Total-Return adjusted for shadow Core comparison)
         self.core_tickers = ["SPY", "QQQ", "TLT", "GLD", "XLK"]
@@ -110,6 +109,7 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
             eq = self.add_equity(tkr, Resolution.DAILY)
             eq.set_data_normalization_mode(DataNormalizationMode.TOTAL_RETURN)
             self.core_syms[tkr] = eq.symbol
+        self.set_benchmark(self.core_syms["SPY"])
 
         # 2. All 9 Satellite Markets as Institutional Roll-Adjusted Futures (FX Carry + Macro Trend)
         fut_defs = {
@@ -144,6 +144,7 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
 
         self._week_counter = 0
         self._last_targets: Dict[str, float] = {}
+        self._pending_rolls: Dict[Symbol, int] = {}
         self._prev_eq: Optional[float] = None
         self._algo_daily_rets: List[float] = []
         self._notional_lev_samples: List[float] = []
@@ -166,13 +167,10 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
     def _pull_tradebar_closes(self, symbols_dict: Dict[str, Symbol], lookback: int = 265) -> Dict[str, List[float]]:
         out: Dict[str, List[float]] = {}
         for alias, sym in symbols_dict.items():
-            try:
-                bars = self.history[TradeBar](sym, lookback, Resolution.DAILY)
-                vals = [float(b.close) for b in bars if b.close > 0]
-                if vals:
-                    out[alias] = vals
-            except Exception:
-                continue
+            bars = self.history[TradeBar](sym, lookback, Resolution.DAILY)
+            vals = [float(b.close) for b in bars if b.close > 0]
+            if vals:
+                out[alias] = vals
         return out
 
     def _compute_core_weights(self, core_closes: Dict[str, List[float]]) -> Dict[str, float]:
@@ -247,7 +245,7 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
         if mapped is None or not self.securities.contains_key(mapped):
             return
         sec = self.securities[mapped]
-        if not sec.is_tradable or sec.price <= 0:
+        if not sec.is_tradable or not sec.has_data or sec.price <= 0:
             return
         mult = float(sec.symbol_properties.contract_multiplier)
         if mult <= 0:
@@ -270,15 +268,27 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
             self.market_order(mapped, delta_qty, tag=f"{self.MODE}_{alias}")
 
     def on_symbol_changed_events(self, symbol_changed_events: SymbolChangedEvents) -> None:
-        """Roll open continuous futures contracts cleanly onto the new front-month contract."""
+        """Roll open continuous futures safely: exit old contract immediately, enter new contract once it has price data."""
         for canonical, changed in symbol_changed_events.items():
             old_sym = changed.old_symbol
             new_sym = changed.new_symbol
             if old_sym in self.portfolio and self.portfolio[old_sym].invested:
                 qty = int(self.portfolio[old_sym].quantity)
                 self.liquidate(old_sym, tag="FUT_ROLL_EXIT")
-                if qty != 0 and new_sym in self.securities and self.securities[new_sym].is_tradable:
-                    self.market_order(new_sym, qty, tag="FUT_ROLL_ENTER")
+                if qty != 0:
+                    if new_sym in self.securities and self.securities[new_sym].has_data and self.securities[new_sym].price > 0:
+                        self.market_order(new_sym, qty, tag="FUT_ROLL_ENTER")
+                    else:
+                        self._pending_rolls[new_sym] = qty
+
+    def on_data(self, slice: Slice) -> None:
+        if self.is_warming_up or not self._pending_rolls:
+            return
+        for sym in list(self._pending_rolls.keys()):
+            if sym in self.securities and self.securities[sym].has_data and self.securities[sym].price > 0 and self.securities[sym].is_tradable:
+                qty = self._pending_rolls.pop(sym)
+                if qty != 0:
+                    self.market_order(sym, qty, tag="FUT_ROLL_ENTER")
 
     def on_weekly_schedule(self) -> None:
         if self.is_warming_up:
@@ -380,7 +390,7 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
         self._core_prev_px = cur_px
 
     @staticmethod
-    def _metrics(rets: List[float]) -> Tuple[float, float, float, float]:
+    def _metrics(rets: List[float]) -> tuple[float, float, float, float]:
         if len(rets) < 20:
             return 0.0, 0.0, 0.0, 0.0
         eq = 1.0
@@ -424,10 +434,17 @@ class FXFuturesSatelliteResearch(QCAlgorithm):
 
         gate1 = (self.MODE == "SATELLITE_ONLY") and (s_sr >= 0.50)
         gate2 = (self.MODE == "SATELLITE_ONLY") and (b_sr > c_sr)
-        verdict = "PASS -> APPROVE SATELLITE" if (gate1 and gate2) else "FAIL -> KEEP AT 0% RESEARCH"
+        verdict = "PASS -> APPROVE" if (gate1 and gate2) else "FAIL -> KEEP 0%"
+
+        # Always display directly in QuantConnect's top Runtime Statistics banner (never truncated by 10KB log cap!)
+        self.set_runtime_statistic("Avg Notional Lev", f"{avg_lev:.2f}x (max {max_lev:.2f}x)")
+        self.set_runtime_statistic("Sat CAGR / Sharpe", f"{s_cagr:+.2f}% / {s_sr:+.2f}")
+        self.set_runtime_statistic("Core CAGR / Sharpe", f"{c_cagr:+.2f}% / {c_sr:+.2f}")
+        self.set_runtime_statistic("Blend 75/25 Sharpe", f"{b_sr:+.2f} (corr {corr:+.2f})")
+        self.set_runtime_statistic("Gate Verdict", f"G1:{'P' if gate1 else 'F'} G2:{'P' if gate2 else 'F'} | {verdict}")
 
         report = (
-            f"\n==================== DEPLOYMENT GATE REPORT (v2) ====================\n"
+            f"\n==================== DEPLOYMENT GATE REPORT (v2.1) ==================\n"
             f"MODE={self.MODE} | N={n} days | Avg Notional Lev={avg_lev:.2f}x (Max {max_lev:.2f}x)\n"
             f"1. Active ({self.MODE}): CAGR {s_cagr:+.2f}% | Sharpe {s_sr:+.2f} | MDD {s_mdd:.2f}% | Vol {s_vol:.1f}%\n"
             f"2. Shadow Core (60/40) : CAGR {c_cagr:+.2f}% | Sharpe {c_sr:+.2f} | MDD {c_mdd:.2f}% | Vol {c_vol:.1f}%\n"
