@@ -1,0 +1,74 @@
+name: Automated Hedge Fund — Daily Virtual Paper Run ($100k)
+
+on:
+  # Runs Mon-Fri at 22:15 UTC (17:15 EST / 18:15 EDT / 07:15 KST next morning), safely after US close settles
+  schedule:
+    - cron: "15 22 * * 1-5"
+
+  # Manual 1-click trigger anytime from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      run_tests_only:
+        description: "Set true to only run unit tests without updating virtual fund state"
+        required: false
+        default: "false"
+        type: boolean
+
+concurrency:
+  group: automated-hedge-fund-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily-virtual-fund:
+    name: Test, Step Virtual $100k Fund & Rebuild docs/fund/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Hedge Fund & CIO Unit Tests
+        run: |
+          python -m unittest discover -s hedge-fund/tests -v
+          python -m unittest discover -s hedge-fund/lean_fund/tests -v
+
+      - name: Step Virtual $100k Hedge Fund Ledger & Rebuild Dashboard
+        if: inputs.run_tests_only != true
+        env:
+          PYTHONPATH: hedge-fund/src
+        run: |
+          python -m hedge_fund step
+          python -m hedge_fund verify
+
+      - name: Commit & Push Virtual Fund State & Dashboard Only (Never Touches Arena State)
+        if: inputs.run_tests_only != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hedge-fund/state/ docs/fund/
+          if git diff --staged --quiet; then
+            echo "No changes in hedge-fund/state/ or docs/fund/ (market holiday or already processed)."
+            exit 0
+          fi
+          DATE_UTC=$(date -u +"%Y-%m-%d")
+          git commit -m "chore(hedge-fund): daily virtual fund NAV & dashboard [${DATE_UTC}]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed hedge-fund daily update on attempt ${attempt}."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 4))
+          done
+          exit 1

@@ -1,0 +1,37 @@
+{
+  "fund_name": "Automated Multi-Asset Hedge Fund (Virtual Paper)",
+  "inception_capital_usd": 100000.0,
+  "universe": ["SPY", "QQQ", "TLT", "GLD", "XLK"],
+  "benchmark": "SPY",
+  "cost_bps_per_side": 5.0,
+  "rebalance_every_n_days": 5,
+  "history_closes_for_signals": 252,
+  "pods": {
+    "pod_etf_vol_parity": {
+      "status": "ACTIVE",
+      "budget": 0.60,
+      "description": "US ETF EWMA 1/sigma vol-parity across SPY/QQQ/TLT/GLD/XLK with SPY stress throttle"
+    },
+    "pod_risk_parity_3": {
+      "status": "ACTIVE",
+      "budget": 0.40,
+      "description": "Defensive SPY/TLT/GLD inverse-vol risk parity scaled to 10% target vol"
+    },
+    "pod_fx_futures_trend": {
+      "status": "RESEARCH",
+      "budget": 0.0,
+      "description": "FX & Futures long/short trend satellite. NOT deployed until it passes the QuantConnect gate.",
+      "deployment_gate": "Net-of-cost Sharpe >= 0.5 on QuantConnect roll-adjusted data AND adding it raises total fund Sharpe"
+    }
+  },
+  "cio": {
+    "max_single_asset_weight": 0.35,
+    "max_gross_leverage": 1.0,
+    "dd_warn_threshold": -0.05,
+    "dd_warn_scale": 0.50,
+    "dd_hard_threshold": -0.10,
+    "dd_hard_scale": 0.25,
+    "hard_flatten_on_breach": false,
+    "no_trade_band": 0.03
+  }
+}

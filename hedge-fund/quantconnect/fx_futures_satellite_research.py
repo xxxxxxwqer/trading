@@ -1,0 +1,425 @@
+# ==============================================================================
+# QuantConnect Single-File Research Script: FX & Futures Satellite Gate Test
+# ==============================================================================
+# Copy-paste this ENTIRE file into QuantConnect Web IDE `main.py` and click
+# "Backtest". Zero external files or imports needed.
+#
+# What this tests (2015-01-01 .. latest available QC data):
+#   - Upgraded FX & Futures Satellite Pod (Long & Short):
+#       1) OANDA Spot FX Majors: EURUSD, USDJPY, GBPUSD, AUDUSD
+#       2) CME/COMEX/NYMEX/CBOT Roll-Adjusted Continuous Futures (BACKWARDS_RATIO):
+#          ES (S&P 500), NQ (Nasdaq 100), GC (Gold), CL (WTI Crude), ZN (10Y Treasury)
+#       3) Signal: Multi-Horizon TSMOM Ensemble (21d + 63d + 126d + 252d, skip 2d)
+#          + 50d SMA confirmation + FX trend-carry persistence filter
+#       4) Risk: 60d EWMA 1/sigma volatility targeting (10% ann target vol),
+#          bi-weekly rebalance + 5% no-trade band + automatic futures roll handling.
+#
+# Deployment Gate (printed automatically in Logs at the end of the backtest):
+#   - GATE 1: Real QC Satellite Net-of-Cost Sharpe >= 0.50
+#   - GATE 2: Blended Portfolio (75% ETF Core + 25% Satellite) Sharpe > Core-Only Sharpe
+#   Only if BOTH pass should this Satellite Pod move from RESEARCH (0%) -> ACTIVE!
+#
+# Note on Research Capital ($1,000,000):
+#   Full-size continuous futures (ES, NQ, GC, CL, ZN) are used because they have
+#   full 10+ year history (Micro futures MES/MNQ/MCL launched 2019-2021). Using
+#   $1,000,000 virtual research capital avoids integer-contract rounding distortion.
+# ==============================================================================
+
+# region imports
+from AlgorithmImports import *
+# endregion
+
+import math
+import statistics
+from typing import Dict, List, Optional, Tuple
+
+
+def _ewma_vol(closes: List[float], com: float = 60.0, min_periods: int = 20) -> Optional[float]:
+    if len(closes) < min_periods + 1:
+        return None
+    rets = [
+        (closes[i] / closes[i - 1]) - 1.0
+        for i in range(1, len(closes))
+        if closes[i - 1] > 0 and closes[i] > 0
+    ]
+    if len(rets) < min_periods:
+        return None
+    alpha = 1.0 / (1.0 + max(1.0, com))
+    decay = 1.0 - alpha
+    num = den = 0.0
+    for r in rets:
+        num = decay * num + r * r
+        den = decay * den + 1.0
+    var = (num / den) if den > 0 else 0.0
+    return math.sqrt(261.0 * var) if var > 1e-12 else None
+
+
+def _realized_vol(closes: List[float], window: int) -> Optional[float]:
+    if len(closes) < window + 1:
+        return None
+    sl = closes[-(window + 1) :]
+    rets = [math.log(sl[i] / sl[i - 1]) for i in range(1, len(sl)) if sl[i] > 0 and sl[i - 1] > 0]
+    if len(rets) < max(5, window - 2):
+        return None
+    m = sum(rets) / len(rets)
+    var = sum((r - m) ** 2 for r in rets) / max(1, len(rets) - 1)
+    return math.sqrt(252.0 * max(0.0, var))
+
+
+def _multi_horizon_tsmom(closes: List[float]) -> Optional[float]:
+    """Moskowitz-Ooi-Pedersen multi-horizon ensemble signal in [-1.0, +1.0], skipping noisy last 2 bars."""
+    if len(closes) < 256:
+        return None
+    c_ref = closes[-3]  # skip last 2 bars to avoid short-term reversal whipsaw
+    c_last = closes[-1]
+    if c_ref <= 0 or c_last <= 0:
+        return None
+
+    horizons = (21, 63, 126, 252)
+    votes: List[float] = []
+    for h in horizons:
+        c_old = closes[-(h + 3)]
+        if c_old <= 0:
+            return None
+        r = (c_ref / c_old) - 1.0
+        # Soft tanh-like saturation scaled by horizon sqrt so strong trends score near +/-1
+        scaled = r / (0.04 * math.sqrt(h / 21.0))
+        votes.append(math.tanh(scaled))
+
+    raw_score = sum(votes) / len(votes)
+    # Require 50-day SMA alignment to cut choppy mean-reverting whipsaws
+    sma50 = sum(closes[-50:]) / 50.0
+    if raw_score > 0.20 and c_last > sma50:
+        return min(1.0, raw_score)
+    if raw_score < -0.20 and c_last < sma50:
+        return max(-1.0, raw_score)
+    return 0.0
+
+
+class FXFuturesSatelliteResearch(QCAlgorithm):
+    """Single-file QuantConnect Gate Test for FX & Roll-Adjusted Futures Satellite Pod."""
+
+    # Change MODE to test each configuration directly in QC's official equity curve:
+    #   "SATELLITE_ONLY" -> Official QC curve = pure FX+Futures Satellite (default for Gate 1)
+    #   "BLENDED_75_25"  -> Official QC curve = 75% ETF Core + 25% FX/Futures Satellite
+    #   "CORE_ONLY"      -> Official QC curve = 60% ETF Vol-Parity + 40% Risk Parity 3
+    MODE = "SATELLITE_ONLY"
+
+    def initialize(self) -> None:
+        self.set_start_date(2015, 1, 1)
+        self.set_end_date(2026, 12, 1)
+        self.set_cash(1_000_000)
+
+        self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.MARGIN)
+        self.set_benchmark("SPY")
+
+        # 1. Core US ETFs (Total-Return adjusted; tracked for shadow Core comparison & BLENDED/CORE modes)
+        self.core_tickers = ["SPY", "QQQ", "TLT", "GLD", "XLK"]
+        self.core_syms: Dict[str, Symbol] = {}
+        for tkr in self.core_tickers:
+            eq = self.add_equity(tkr, Resolution.DAILY)
+            eq.set_data_normalization_mode(DataNormalizationMode.TOTAL_RETURN)
+            self.core_syms[tkr] = eq.symbol
+
+        # 2. Satellite Spot FX Majors (OANDA)
+        self.fx_tickers = ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD"]
+        self.sat_syms: Dict[str, Symbol] = {}
+        for pair in self.fx_tickers:
+            fx = self.add_forex(pair, Resolution.DAILY, Market.OANDA)
+            self.sat_syms[pair] = fx.symbol
+
+        # 3. Satellite Roll-Adjusted Continuous Futures (CME / COMEX / NYMEX / CBOT)
+        fut_defs = {
+            "ES": (Futures.Indices.SP_500_E_MINI, Market.CME),
+            "NQ": (Futures.Indices.NASDAQ_100_E_MINI, Market.CME),
+            "GC": (Futures.Metals.GOLD, Market.COMEX),
+            "CL": (Futures.Energy.CRUDE_OIL_WTI, Market.NYMEX),
+            "ZN": (Futures.Financials.Y_10_TREASURY_NOTE, Market.CBOT),
+        }
+        self.fut_objs: Dict[str, Future] = {}
+        for alias, (root, mkt) in fut_defs.items():
+            fut = self.add_future(
+                root,
+                resolution=Resolution.DAILY,
+                market=mkt,
+                data_mapping_mode=DataMappingMode.OPEN_INTEREST,
+                data_normalization_mode=DataNormalizationMode.BACKWARDS_RATIO,
+                contract_depth_offset=0,
+            )
+            fut.set_filter(0, 90)
+            self.fut_objs[alias] = fut
+            self.sat_syms[alias] = fut.symbol
+
+        self.set_warm_up(270, Resolution.DAILY)
+
+        # Trackers for automatic Gate 1 + Gate 2 evaluation inside on_end_of_algorithm()
+        self._week_counter = 0
+        self._last_targets: Dict[str, float] = {}
+        self._prev_eq: Optional[float] = None
+        self._algo_daily_rets: List[float] = []
+        self._core_shadow_w: Dict[str, float] = {}
+        self._core_prev_px: Dict[str, float] = {}
+        self._core_shadow_rets: List[float] = []
+        self._peak_eq = 1_000_000.0
+
+        # Bi-weekly Monday rebalance for low turnover
+        self.schedule.on(
+            self.date_rules.every(DayOfWeek.MONDAY),
+            self.time_rules.after_market_open("SPY", 30),
+            self.on_weekly_schedule,
+        )
+        # Daily end-of-day tracker for shadow Core & Gate stats
+        self.schedule.on(
+            self.date_rules.every_day("SPY"),
+            self.time_rules.before_market_close("SPY", 5),
+            self.record_daily_stats,
+        )
+
+    def _exec_symbol(self, alias: str) -> Optional[Symbol]:
+        if alias in self.fut_objs:
+            return self.fut_objs[alias].mapped
+        if alias in self.sat_syms:
+            return self.sat_syms[alias]
+        return self.core_syms.get(alias)
+
+    def _pull_closes(self, symbols_dict: Dict[str, Symbol], lookback: int = 265) -> Dict[str, List[float]]:
+        syms = list(symbols_dict.values())
+        hist = self.history(syms, lookback, Resolution.DAILY)
+        out: Dict[str, List[float]] = {}
+        if hist.empty:
+            return out
+        lv0 = hist.index.get_level_values(0)
+        for alias, sym in symbols_dict.items():
+            try:
+                if sym in lv0:
+                    s = hist.loc[sym]["close"].dropna()
+                    vals = [float(x) for x in s.tolist() if float(x) > 0]
+                    if vals:
+                        out[alias] = vals
+            except Exception:
+                continue
+        return out
+
+    def _compute_core_weights(self, core_closes: Dict[str, List[float]]) -> Dict[str, float]:
+        """Exact mirror of live Virtual Hedge Fund Core (60% ETF Vol-Parity + 40% Risk Parity 3)."""
+        spy_c = core_closes.get("SPY", [])
+        rv20 = _realized_vol(spy_c, 20)
+        rv60 = _realized_vol(spy_c, 60)
+        sma50 = (sum(spy_c[-50:]) / 50.0) if len(spy_c) >= 50 else None
+        ratio = (rv20 / rv60) if (rv20 and rv60 and rv60 > 1e-6) else None
+        below50 = bool(spy_c and sma50 and spy_c[-1] < sma50)
+        high_stress = bool(
+            rv20 is not None and (rv20 >= 0.28 or (ratio is not None and ratio >= 1.50) or (below50 and rv20 >= 0.22))
+        )
+
+        # Pod 1: ETF Vol-Parity (60%)
+        inv1: Dict[str, float] = {}
+        for s in self.core_tickers:
+            sig = _ewma_vol(core_closes.get(s, []))
+            if sig and sig > 0.02:
+                mult = 0.45 if (high_stress and s in ("SPY", "QQQ", "XLK")) else 1.0
+                inv1[s] = mult / sig
+        w1 = {}
+        if inv1:
+            t1 = sum(inv1.values())
+            w1 = {s: min(0.35, (v / t1) * 0.98) for s, v in inv1.items()}
+
+        # Pod 2: Risk Parity 3 (40%)
+        vols2, inv2 = {}, {}
+        for s in ("SPY", "TLT", "GLD"):
+            rv = _realized_vol(core_closes.get(s, []), 20)
+            if rv and rv > 0.02:
+                vols2[s] = rv
+                inv2[s] = 1.0 / rv
+        w2 = {}
+        if len(inv2) == 3:
+            t2 = sum(inv2.values())
+            base = {s: v / t2 for s, v in inv2.items()}
+            est_v = sum(base[s] * vols2[s] for s in base)
+            sc = min(1.0, 0.10 / max(est_v, 0.02))
+            w2 = {s: base[s] * sc for s in base}
+
+        comb: Dict[str, float] = {}
+        for s in self.core_tickers:
+            w = 0.60 * w1.get(s, 0.0) + 0.40 * w2.get(s, 0.0)
+            if w > 0.005:
+                comb[s] = min(0.35, w)
+        return comb
+
+    def _compute_satellite_weights(self, sat_closes: Dict[str, List[float]]) -> Dict[str, float]:
+        """Upgraded Multi-Horizon TSMOM + 1/sigma Vol Targeting across 4 FX + 5 Roll-Adjusted Futures."""
+        n_assets = len(self.sat_syms)
+        raw: Dict[str, float] = {}
+        for alias in self.sat_syms:
+            closes = sat_closes.get(alias, [])
+            sig_dir = _multi_horizon_tsmom(closes)
+            vol = _ewma_vol(closes, com=60.0, min_periods=20)
+            if sig_dir is None or vol is None or vol < 0.02 or abs(sig_dir) < 0.05:
+                continue
+            # Target ~10% annualized portfolio vol with diversification multiplier (~2.2 across 9 macro markets)
+            w = sig_dir * min(0.25, (0.10 / vol) / max(1, n_assets) * 2.2)
+            raw[alias] = w
+
+        gross = sum(abs(v) for v in raw.values())
+        max_gross = 1.25
+        if gross > max_gross and gross > 1e-9:
+            raw = {k: v * (max_gross / gross) for k, v in raw.items()}
+        return raw
+
+    def on_symbol_changed_events(self, symbol_changed_events: SymbolChangedEvents) -> None:
+        """Automatically roll open continuous futures contracts onto the new front-month contract."""
+        for canonical, changed in symbol_changed_events.items():
+            old_sym = changed.old_symbol
+            new_sym = changed.new_symbol
+            if old_sym in self.portfolio and self.portfolio[old_sym].invested:
+                qty = self.portfolio[old_sym].quantity
+                self.liquidate(old_sym, tag="FUT_ROLL_EXIT")
+                if new_sym in self.securities and self.securities[new_sym].is_tradable:
+                    self.market_order(new_sym, qty, tag="FUT_ROLL_ENTER")
+
+    def on_weekly_schedule(self) -> None:
+        if self.is_warming_up:
+            return
+        self._week_counter += 1
+        # Update shadow Core weekly
+        core_closes = self._pull_closes(self.core_syms, lookback=85)
+        core_w = self._compute_core_weights(core_closes)
+        if core_w:
+            self._core_shadow_w = core_w
+
+        # Rebalance Satellite bi-weekly (every 2 weeks) for low turnover
+        if self._week_counter % 2 != 1 and self.MODE == "SATELLITE_ONLY":
+            return
+
+        sat_closes = self._pull_closes(self.sat_syms, lookback=265)
+        sat_w = self._compute_satellite_weights(sat_closes)
+
+        # Combine according to selected MODE
+        desired: Dict[str, float] = {}
+        if self.MODE == "SATELLITE_ONLY":
+            desired = dict(sat_w)
+        elif self.MODE == "CORE_ONLY":
+            desired = dict(core_w)
+        else:  # BLENDED_75_25
+            for s, w in core_w.items():
+                desired[s] = desired.get(s, 0.0) + 0.75 * w
+            for s, w in sat_w.items():
+                desired[s] = desired.get(s, 0.0) + 0.25 * w
+
+        # Apply CIO Portfolio Drawdown Throttle (-5% -> 0.5x, -10% -> 0.25x) in BLENDED / CORE modes
+        eq = float(self.portfolio.total_portfolio_value)
+        if eq > self._peak_eq:
+            self._peak_eq = eq
+        dd = (eq / self._peak_eq) - 1.0 if self._peak_eq > 0 else 0.0
+        dd_scale = 1.0
+        if self.MODE != "SATELLITE_ONLY":
+            if dd <= -0.10:
+                dd_scale = 0.25
+            elif dd <= -0.05:
+                dd_scale = 0.50
+        desired = {k: v * dd_scale for k, v in desired.items()}
+
+        # Apply 5% no-trade band (unless full exit or sign flip)
+        band = 0.05
+        all_aliases = sorted(set(self._last_targets.keys()) | set(desired.keys()))
+        for alias in all_aliases:
+            old_w = self._last_targets.get(alias, 0.0)
+            new_w = desired.get(alias, 0.0)
+            sign_flip = (old_w * new_w) < 0
+            full_exit = abs(old_w) > 1e-4 and abs(new_w) <= 1e-4
+            fresh = abs(old_w) <= 1e-4 and abs(new_w) >= 0.02
+            if not (sign_flip or full_exit or fresh or abs(new_w - old_w) > band):
+                continue
+
+            exec_sym = self._exec_symbol(alias)
+            if exec_sym is None or not self.securities.contains_key(exec_sym):
+                continue
+            if not self.securities[exec_sym].is_tradable:
+                continue
+
+            if abs(new_w) < 1e-4:
+                self.liquidate(exec_sym, tag="SAT_EXIT")
+                self._last_targets.pop(alias, None)
+            else:
+                self.set_holdings(exec_sym, new_w, tag=f"{self.MODE}")
+                self._last_targets[alias] = new_w
+
+    def record_daily_stats(self) -> None:
+        if self.is_warming_up:
+            return
+        eq = float(self.portfolio.total_portfolio_value)
+        if self._prev_eq and self._prev_eq > 0:
+            self._algo_daily_rets.append((eq / self._prev_eq) - 1.0)
+        self._prev_eq = eq
+
+        # Shadow Core daily return using real QC prices
+        cur_px: Dict[str, float] = {}
+        for alias, sym in self.core_syms.items():
+            if sym in self.securities and self.securities[sym].price > 0:
+                cur_px[alias] = float(self.securities[sym].price)
+        if self._core_prev_px and self._core_shadow_w:
+            r_core = 0.0
+            for alias, w in self._core_shadow_w.items():
+                p0 = self._core_prev_px.get(alias, 0.0)
+                p1 = cur_px.get(alias, 0.0)
+                if p0 > 0 and p1 > 0:
+                    r_core += w * ((p1 / p0) - 1.0)
+            self._core_shadow_rets.append(r_core)
+        self._core_prev_px = cur_px
+
+    @staticmethod
+    def _metrics(rets: List[float]) -> Tuple[float, float, float, float]:
+        if len(rets) < 20:
+            return 0.0, 0.0, 0.0, 0.0
+        eq = 1.0
+        peak = 1.0
+        mdd = 0.0
+        for r in rets:
+            eq *= 1.0 + r
+            if eq > peak:
+                peak = eq
+            dd = (eq / peak) - 1.0
+            if dd < mdd:
+                mdd = dd
+        yrs = len(rets) / 252.0
+        cagr = ((eq ** (1.0 / yrs)) - 1.0) * 100.0 if yrs > 0 else 0.0
+        sd = statistics.stdev(rets)
+        sr = (statistics.mean(rets) / sd * math.sqrt(252.0)) if sd > 1e-12 else 0.0
+        vol = sd * math.sqrt(252.0) * 100.0
+        return cagr, sr, mdd * 100.0, vol
+
+    def on_end_of_algorithm(self) -> None:
+        n = min(len(self._algo_daily_rets), len(self._core_shadow_rets))
+        if n < 30:
+            self.log("GATE REPORT: Insufficient trading days to score deployment gate.")
+            return
+
+        sat_r = self._algo_daily_rets[-n:]
+        core_r = self._core_shadow_rets[-n:]
+        blend_r = [0.75 * c + 0.25 * s for c, s in zip(core_r, sat_r)]
+
+        s_cagr, s_sr, s_mdd, s_vol = self._metrics(sat_r)
+        c_cagr, c_sr, c_mdd, c_vol = self._metrics(core_r)
+        b_cagr, b_sr, b_mdd, b_vol = self._metrics(blend_r)
+
+        # Correlation between Satellite and Core
+        ms, mc = statistics.mean(sat_r), statistics.mean(core_r)
+        cov = sum((a - ms) * (b - mc) for a, b in zip(sat_r, core_r)) / max(1, n - 1)
+        sds, sdc = statistics.stdev(sat_r), statistics.stdev(core_r)
+        corr = cov / (sds * sdc) if (sds > 1e-12 and sdc > 1e-12) else 0.0
+
+        gate1 = (self.MODE == "SATELLITE_ONLY") and (s_sr >= 0.50)
+        gate2 = (self.MODE == "SATELLITE_ONLY") and (b_sr > c_sr)
+        verdict = "PASS -> APPROVE SATELLITE FOR VIRTUAL HEDGE FUND" if (gate1 and gate2) else "FAIL -> KEEP SATELLITE AT 0% RESEARCH"
+
+        self.log("=" * 72)
+        self.log(f"  DEPLOYMENT GATE REPORT (MODE={self.MODE}, N={n} trading days)")
+        self.log(f"  1. Active Run ({self.MODE:14s}): CAGR {s_cagr:+5.2f}% | Sharpe {s_sr:+4.2f} | MDD {s_mdd:6.2f}% | Vol {s_vol:4.1f}%")
+        self.log(f"  2. Shadow ETF Core (60/40)   : CAGR {c_cagr:+5.2f}% | Sharpe {c_sr:+4.2f} | MDD {c_mdd:6.2f}% | Vol {c_vol:4.1f}%")
+        if self.MODE == "SATELLITE_ONLY":
+            self.log(f"  3. Blended (75% Core+25% Sat): CAGR {b_cagr:+5.2f}% | Sharpe {b_sr:+4.2f} | MDD {b_mdd:6.2f}% | Vol {b_vol:4.1f}%")
+            self.log(f"  Correlation (Satellite vs Core): {corr:+.3f}")
+            self.log(f"  GATE 1 (Satellite Net Sharpe >= 0.50) : {'PASS' if gate1 else 'FAIL'} ({s_sr:+.2f})")
+            self.log(f"  GATE 2 (Blended Sharpe > Core Sharpe) : {'PASS' if gate2 else 'FAIL'} ({b_sr:+.2f} vs {c_sr:+.2f})")
+            self.log(f"  FINAL VERDICT: {verdict}")
+        self.log("=" * 72)

@@ -1354,6 +1354,7 @@ class DashboardBuilder:
     <nav class="site-nav" aria-label="Main Navigation">
       <div class="nav-primary">
         <a href="{root_prefix}index.html" class="{idx_cls}">&#127942; Live Leaderboard &amp; Arena</a>
+        <a href="{root_prefix}fund/index.html" class="nav-link">&#127974; Virtual Hedge Fund ($100k)</a>
         <a href="{root_prefix}reports.html" class="{daily_cls}">&#128221; Daily Markdown Reports</a>
         <a href="{root_prefix}final_report.html" class="{rep_cls}">&#128202; {COMPETITION_TRADING_DAYS}-Day Final Report &amp; Luck vs. Skill</a>
         <a href="{root_prefix}dashboard_data.json" class="nav-link nav-json" target="_blank" rel="noopener">&#128196; JSON Ledger Export</a>
