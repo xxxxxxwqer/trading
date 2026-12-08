@@ -10,9 +10,9 @@
   "peak_equity": 10067.74,
   "max_drawdown_pct": -3.77,
   "current_drawdown_pct": -3.44,
-  "current_trading_date_et": "2026-12-07",
-  "day_start_equity": 9725.66,
-  "daily_pnl_pct": -0.05,
+  "current_trading_date_et": "2026-12-08",
+  "day_start_equity": 9721.02,
+  "daily_pnl_pct": 0.0,
   "positions": {
     "JNJ": {
       "ticker": "JNJ",
@@ -1427,6 +1427,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 412.52,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (056afcf5) rolled 0.503 to randomly buy SMH at $421.50 with a 2.13% stop ($412.52) and 2R target ($439.46)."
+    },
+    {
+      "timestamp": "2026-12-08T14:30:32Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "QQQ",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 632.38,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (a5f8daee) rolled 0.332 to randomly buy QQQ at $644.13 with a 1.82% stop ($632.38) and 2R target ($667.63)."
     }
   ],
   "equity_curve": [
@@ -3895,6 +3904,15 @@
       "positions_value": 9720.34,
       "drawdown_pct": -3.44,
       "daily_return_pct": -0.05
+    },
+    {
+      "timestamp": "2026-12-08T14:30:49Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9721.02,
+      "cash": 0.68,
+      "positions_value": 9720.34,
+      "drawdown_pct": -3.44,
+      "daily_return_pct": 0.0
     }
   ],
   "daily_journal": [
@@ -4067,7 +4085,21 @@
         "REJECTED BUY PANW: Max open positions (5) reached",
         "REJECTED BUY SMH: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-08",
+      "trading_day_number": 9,
+      "start_equity": 9721.02,
+      "end_equity": 9721.02,
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 0,
+      "rejections_count": 1,
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,721.02 to $9,721.02 (+$0.00, +0.00%). No new trades executed; held existing position(s): JNJ (7.26 sh, -0.00%), GLD (5.61 sh, -0.12%), JPM (6.12 sh, -1.00%), AVGO (6.32 sh, +0.91%), BRK.B (3.37 sh, -0.01%). Risk Manager blocked 1 order(s) (QQQ: Max open positions (5) reached).",
+      "highlights": [
+        "REJECTED BUY QQQ: Max open positions (5) reached"
+      ]
     }
   ],
-  "last_updated": "2026-12-07T21:04:35Z"
+  "last_updated": "2026-12-08T14:30:49Z"
 }
