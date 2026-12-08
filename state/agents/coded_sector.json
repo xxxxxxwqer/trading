@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7972.11,
-  "equity": 9967.63,
+  "cash": 5977.34,
+  "equity": 9963.9,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -2.1,
-  "current_drawdown_pct": -2.06,
+  "current_drawdown_pct": -2.09,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9968.27,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": -0.04,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 17.9453,
       "avg_entry_price": 111.1578,
-      "current_price": 111.2,
+      "current_price": 111.07,
       "stop_loss": 109.41,
       "take_profit": 115.52,
       "opened_at": "2026-12-08T15:02:25Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLC (rank #4 of 11, composite RS score +1.24%, RS vs SPY +1.79%, 5d change +0.42%) trading at $111.08 above 20-SMA ($109.74). Stop at $109.41, target at $115.52.",
-      "unrealized_pnl": 0.76,
-      "unrealized_pnl_pct": 0.04,
-      "market_value": 1995.52
+      "unrealized_pnl": -1.58,
+      "unrealized_pnl_pct": -0.08,
+      "market_value": 1993.18
+    },
+    "XLV": {
+      "ticker": "XLV",
+      "shares": 10.748,
+      "avg_entry_price": 185.5949,
+      "current_price": 185.465,
+      "stop_loss": 182.68,
+      "take_profit": 192.88,
+      "opened_at": "2026-12-08T15:34:09Z",
+      "entry_reasoning": "Rotating into top-ranked sector ETF XLV (rank #3 of 11, composite RS score +1.67%, RS vs SPY +1.89%, 5d change +1.35%) trading at $185.47 above 20-SMA ($185.18). Stop at $182.68, target at $192.88.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1993.38
     }
   },
   "pending_orders": [],
@@ -1195,6 +1208,28 @@
       "exit_reason": "",
       "reasoning": "Rotating into top-ranked sector ETF XLC (rank #4 of 11, composite RS score +1.24%, RS vs SPY +1.79%, 5d change +0.42%) trading at $111.08 above 20-SMA ($109.74). Stop at $109.41, target at $115.52.",
       "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_04920784fad3",
+      "agent_id": "coded_sector",
+      "side": "BUY",
+      "ticker": "XLV",
+      "shares": 10.748,
+      "decision_timestamp": "2026-12-08T15:33:55Z",
+      "fill_timestamp": "2026-12-08T15:34:09Z",
+      "reference_price": 185.465,
+      "fill_price": 185.5949,
+      "spread_cost_dollars": 0.3988,
+      "slippage_cost_dollars": 0.9974,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1994.77,
+      "stop_loss": 182.68,
+      "take_profit": 192.88,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Rotating into top-ranked sector ETF XLV (rank #3 of 11, composite RS score +1.67%, RS vs SPY +1.89%, 5d change +1.35%) trading at $185.47 above 20-SMA ($185.18). Stop at $182.68, target at $192.88.",
+      "confidence": 0.79
     }
   ],
   "rejections": [],
@@ -3720,13 +3755,22 @@
       "daily_return_pct": -0.01
     },
     {
-      "timestamp": "2026-12-08T15:23:46Z",
+      "timestamp": "2026-12-08T15:28:53Z",
       "trading_date_et": "2026-12-08",
-      "equity": 9967.63,
+      "equity": 9966.91,
       "cash": 7972.11,
-      "positions_value": 1995.52,
+      "positions_value": 1994.8,
       "drawdown_pct": -2.06,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-08T15:34:09Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9963.9,
+      "cash": 5977.34,
+      "positions_value": 3986.56,
+      "drawdown_pct": -2.09,
+      "daily_return_pct": -0.04
     }
   ],
   "daily_journal": [
@@ -3889,17 +3933,18 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9968.27,
-      "end_equity": 9967.63,
-      "daily_pnl": -0.64,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 2,
+      "end_equity": 9963.9,
+      "daily_pnl": -4.37,
+      "daily_pnl_pct": -0.04,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,968.27 to $9,967.63 ($-0.64, -0.01%). Executed 2 trade(s) \u2014 Buys: XLC ($1,995); Sells: XLC (AGENT_SIGNAL, $-11.67).",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,968.27 to $9,963.90 ($-4.37, -0.04%). Executed 3 trade(s) \u2014 Buys: XLC ($1,995), XLV ($1,995); Sells: XLC (AGENT_SIGNAL, $-11.67).",
       "highlights": [
         "BUY 17.9453 XLC @ $111.16 ($1994.76, stop $109.41) \u2014 Rotating into top-ranked sector ETF XLC (rank #4 of 11, composite RS score +1.24%, RS vs SPY +1.79%, 5d change +0.42%) trading at $111.08 above 20-SMA ($109.74). Stop at $109.41, target at $115.52.",
+        "BUY 10.7480 XLV @ $185.59 ($1994.77, stop $182.68) \u2014 Rotating into top-ranked sector ETF XLV (rank #3 of 11, composite RS score +1.67%, RS vs SPY +1.89%, 5d change +1.35%) trading at $185.47 above 20-SMA ($185.18). Stop at $182.68, target at $192.88.",
         "SELL 18.1137 XLC @ $109.85 [AGENT_SIGNAL: $-11.67 (-0.58%)] \u2014 Rotating out of sector ETF XLC: relative-strength rank slipped to #6 of 11 (composite score +0.49%)."
       ]
     }
   ],
-  "last_updated": "2026-12-08T15:23:46Z"
+  "last_updated": "2026-12-08T15:34:09Z"
 }
