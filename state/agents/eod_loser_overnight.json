@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4157.61,
-  "equity": 9685.32,
+  "cash": 5921.58,
+  "equity": 9637.31,
   "peak_equity": 10011.23,
-  "max_drawdown_pct": -3.44,
-  "current_drawdown_pct": -3.26,
+  "max_drawdown_pct": -3.73,
+  "current_drawdown_pct": -3.73,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9685.32,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -0.5,
   "positions": {
     "CAT": {
       "ticker": "CAT",
       "shares": 3.2703,
       "avg_entry_price": 562.6537,
-      "current_price": 563.56,
+      "current_price": 564.085,
       "stop_loss": 539.7696,
       "take_profit": 584.7504,
       "opened_at": "2026-12-07T20:28:42Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 2.96,
-      "unrealized_pnl_pct": 0.16,
-      "market_value": 1843.01
+      "unrealized_pnl": 4.68,
+      "unrealized_pnl_pct": 0.25,
+      "market_value": 1844.73
     },
     "MU": {
       "ticker": "MU",
       "shares": 2.7387,
       "avg_entry_price": 671.8601,
-      "current_price": 677.74,
+      "current_price": 683.17,
       "stop_loss": 644.5344,
       "take_profit": 698.2456,
       "opened_at": "2026-12-07T20:28:42Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 16.11,
-      "unrealized_pnl_pct": 0.88,
-      "market_value": 1856.13
-    },
-    "TSLA": {
-      "ticker": "TSLA",
-      "shares": 4.968,
-      "avg_entry_price": 370.3791,
-      "current_price": 368.07,
-      "stop_loss": 355.3152,
-      "take_profit": 384.9248,
-      "opened_at": "2026-12-07T20:28:42Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -11.47,
-      "unrealized_pnl_pct": -0.62,
-      "market_value": 1828.57
+      "unrealized_pnl": 30.98,
+      "unrealized_pnl_pct": 1.68,
+      "market_value": 1871.0
     }
   },
   "pending_orders": [],
@@ -561,6 +548,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_67f27d34e624",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "TSLA",
+      "shares": 4.968,
+      "decision_timestamp": "2026-12-08T14:36:38Z",
+      "fill_timestamp": "2026-12-08T14:36:40Z",
+      "reference_price": 355.3152,
+      "fill_price": 355.0665,
+      "spread_cost_dollars": 0.3532,
+      "slippage_cost_dollars": 0.8823,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1763.97,
+      "stop_loss": 355.3152,
+      "take_profit": 384.9248,
+      "realized_pnl": -76.07,
+      "realized_pnl_pct": -4.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $355.32 (intrabar low $351.96 <= stop $355.32)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3039,6 +3048,15 @@
       "positions_value": 5527.71,
       "drawdown_pct": -3.26,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-08T14:36:40Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9637.31,
+      "cash": 5921.58,
+      "positions_value": 3715.73,
+      "drawdown_pct": -3.73,
+      "daily_return_pct": -0.5
     }
   ],
   "daily_journal": [
@@ -3171,14 +3189,16 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9685.32,
-      "end_equity": 9685.32,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9637.31,
+      "daily_pnl": -48.01,
+      "daily_pnl_pct": -0.5,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,685.32 to $9,685.32 (+$0.00, +0.00%). No new trades executed; held existing position(s): CAT (3.27 sh, +0.16%), MU (2.74 sh, +0.88%), TSLA (4.97 sh, -0.62%).",
-      "highlights": []
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,685.32 to $9,637.31 ($-48.01, -0.50%). Executed 1 trade(s) \u2014 Buys: none; Sells: TSLA (STOP_LOSS, $-76.07).",
+      "highlights": [
+        "SELL 4.9680 TSLA @ $355.07 [STOP_LOSS: $-76.07 (-4.13%)] \u2014 Stop-loss triggered at $355.32 (intrabar low $351.96 <= stop $355.32)"
+      ]
     }
   ],
-  "last_updated": "2026-12-08T14:30:49Z"
+  "last_updated": "2026-12-08T14:36:40Z"
 }
