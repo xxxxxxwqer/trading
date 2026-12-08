@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-03T20:32:01Z",
-    "trading_date_et": "2026-12-03",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Existing position in AVGO is healthy and performing well; no other setups in the market universe currently offer the required >= 2:1 reward-to-risk ratio based on the strict CMT technical criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-03T20:32:01Z",
-    "trading_date_et": "2026-12-03",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Existing positions in CAT, CRM, MU, and PLTR are performing well with positive momentum in a bullish market regime, and current news catalysts do not warrant new entries near market close."
-  },
-  {
-    "timestamp_utc": "2026-12-03T20:32:01Z",
-    "trading_date_et": "2026-12-03",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The portfolio currently holds 4 open positions in strong risk-on leaders (AVGO, NVDA, TSLA, XLK) and is near the max position limit under a bullish SPY regime, so holding current allocations is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-03T20:32:01Z",
-    "trading_date_et": "2026-12-03",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "As a cautious risk-first manager with capital preservation as the top priority, current market conditions show SPY and QQQ with extremely high RSI levels above 78, indicating short-term overbought conditions without an ideal low-volatility pullback setup offering a 2.5:1 reward-to-risk ratio. Mainta"
-  },
-  {
     "timestamp_utc": "2026-12-04T14:30:25Z",
     "trading_date_et": "2026-12-04",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Given the mixed/rotational market regime and strict capital preservation mandate, no current setup meets the stringent A+ criteria with low volatility, strong uptrend, and clear 2.5:1 reward-to-risk ratio. Maintaining 100% cash."
+  },
+  {
+    "timestamp_utc": "2026-12-08T17:34:54Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show mixed rotational action with potential pullback signals in major indices, and no individual stock setups currently meet the strict 2:1 reward-to-risk requirement combined with optimal moving average and RSI/Bollinger Band alignment."
+  },
+  {
+    "timestamp_utc": "2026-12-08T17:34:54Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-08T17:34:54Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.65,
+    "is_fallback": false,
+    "reasoning": "Given the mixed/rotational market regime and our existing profitable position in GLD, we maintain our current holdings and await clearer directional breakout signals across key macro indices."
+  },
+  {
+    "timestamp_utc": "2026-12-08T17:34:54Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is mixed and rotational with SPY in a pullback, failing to present an A+ low-volatility trend alignment for capital deployment. Maintaining 100% cash in accordance with strict risk-first capital preservation rules."
   }
 ]
