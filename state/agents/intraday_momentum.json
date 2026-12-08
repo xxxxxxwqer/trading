@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6087.09,
-  "equity": 9982.89,
+  "cash": 9979.88,
+  "equity": 9979.88,
   "peak_equity": 10000.0,
-  "max_drawdown_pct": -0.19,
-  "current_drawdown_pct": -0.17,
+  "max_drawdown_pct": -0.2,
+  "current_drawdown_pct": -0.2,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9983.27,
-  "daily_pnl_pct": -0.0,
-  "positions": {
-    "QQQ": {
-      "ticker": "QQQ",
-      "shares": 2.9973,
-      "avg_entry_price": 649.9447,
-      "current_price": 650.24,
-      "stop_loss": 639.7477,
-      "take_profit": null,
-      "opened_at": "2026-12-08T20:02:17Z",
-      "entry_reasoning": "ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%",
-      "unrealized_pnl": 0.88,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1948.96
-    },
-    "SPY": {
-      "ticker": "SPY",
-      "shares": 2.6863,
-      "avg_entry_price": 725.1973,
-      "current_price": 724.73,
-      "stop_loss": 713.8197,
-      "take_profit": null,
-      "opened_at": "2026-12-08T20:02:17Z",
-      "entry_reasoning": "ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%",
-      "unrealized_pnl": -1.26,
-      "unrealized_pnl_pct": -0.06,
-      "market_value": 1946.84
-    }
-  },
+  "daily_pnl_pct": -0.03,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -350,6 +323,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_f7c2e8b032d1",
+      "agent_id": "intraday_momentum",
+      "side": "SELL",
+      "ticker": "QQQ",
+      "shares": 2.9973,
+      "decision_timestamp": "2026-12-08T20:28:04Z",
+      "fill_timestamp": "2026-12-08T20:28:11Z",
+      "reference_price": 650.01,
+      "fill_price": 649.5551,
+      "spread_cost_dollars": 0.3896,
+      "slippage_cost_dollars": 0.9738,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1946.91,
+      "stop_loss": 639.7477,
+      "take_profit": null,
+      "realized_pnl": -1.17,
+      "realized_pnl_pct": -0.06,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for QQQ (2.9973 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_29d07625fcdf",
+      "agent_id": "intraday_momentum",
+      "side": "SELL",
+      "ticker": "SPY",
+      "shares": 2.6863,
+      "decision_timestamp": "2026-12-08T20:28:04Z",
+      "fill_timestamp": "2026-12-08T20:28:11Z",
+      "reference_price": 724.88,
+      "fill_price": 724.3726,
+      "spread_cost_dollars": 0.3895,
+      "slippage_cost_dollars": 0.9735,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1945.88,
+      "stop_loss": 713.8197,
+      "take_profit": null,
+      "realized_pnl": -2.22,
+      "realized_pnl_pct": -0.11,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for SPY (2.6863 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3152,6 +3169,15 @@
       "positions_value": 3895.8,
       "drawdown_pct": -0.17,
       "daily_return_pct": -0.0
+    },
+    {
+      "timestamp": "2026-12-08T20:28:11Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9979.88,
+      "cash": 9979.88,
+      "positions_value": 0,
+      "drawdown_pct": -0.2,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -3270,17 +3296,19 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9983.27,
-      "end_equity": 9982.89,
-      "daily_pnl": -0.38,
-      "daily_pnl_pct": -0.0,
-      "trades_count": 2,
+      "end_equity": 9979.88,
+      "daily_pnl": -3.39,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,983.27 to $9,982.89 ($-0.38, -0.00%). Executed 2 trade(s) \u2014 Buys: QQQ ($1,948), SPY ($1,948); Sells: none.",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,983.27 to $9,979.88 ($-3.39, -0.03%). Executed 4 trade(s) \u2014 Buys: QQQ ($1,948), SPY ($1,948); Sells: QQQ (EOD_FLAT, $-1.17), SPY (EOD_FLAT, $-2.22).",
       "highlights": [
         "BUY 2.9973 QQQ @ $649.94 ($1948.08, stop $639.75) \u2014 ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%",
-        "BUY 2.6863 SPY @ $725.20 ($1948.10, stop $713.82) \u2014 ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%"
+        "BUY 2.6863 SPY @ $725.20 ($1948.10, stop $713.82) \u2014 ENTRY_INTRADAY_MOM: target_weight=19.5%, stop=-1.5%",
+        "SELL 2.9973 QQQ @ $649.56 [EOD_FLAT: $-1.17 (-0.06%)] \u2014 End-of-day mandatory flatten for QQQ (2.9973 shares)",
+        "SELL 2.6863 SPY @ $724.37 [EOD_FLAT: $-2.22 (-0.11%)] \u2014 End-of-day mandatory flatten for SPY (2.6863 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-08T20:23:00Z"
+  "last_updated": "2026-12-08T20:28:11Z"
 }

@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5981.06,
-  "equity": 9971.81,
+  "cash": 9972.21,
+  "equity": 9972.21,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -0.86,
   "current_drawdown_pct": -0.79,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9973.27,
   "daily_pnl_pct": -0.01,
-  "positions": {
-    "KO": {
-      "ticker": "KO",
-      "shares": 20.6732,
-      "avg_entry_price": 96.5526,
-      "current_price": 96.72,
-      "stop_loss": 95.98,
-      "take_profit": 97.49,
-      "opened_at": "2026-12-08T16:00:47Z",
-      "entry_reasoning": "Buying KO on 30-min Opening Range Breakout: price $96.48 cleared ORH $96.29 (ORL $95.67) on 1.48x relative volume. Stop placed at opening range midpoint ($95.98) with 2R intraday target at $97.49.",
-      "unrealized_pnl": 3.46,
-      "unrealized_pnl_pct": 0.17,
-      "market_value": 1999.51
-    },
-    "LMT": {
-      "ticker": "LMT",
-      "shares": 3.2011,
-      "avg_entry_price": 623.5862,
-      "current_price": 622.05,
-      "stop_loss": 615.91,
-      "take_profit": 637.63,
-      "opened_at": "2026-12-08T19:30:56Z",
-      "entry_reasoning": "Buying LMT on 30-min Opening Range Breakout: price $623.15 cleared ORH $617.56 (ORL $614.26) on 1.87x relative volume. Stop placed at opening range midpoint ($615.91) with 2R intraday target at $637.63.",
-      "unrealized_pnl": -4.92,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1991.24
-    }
-  },
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -570,6 +543,50 @@
       "exit_reason": "",
       "reasoning": "Buying LMT on 30-min Opening Range Breakout: price $623.15 cleared ORH $617.56 (ORL $614.26) on 1.87x relative volume. Stop placed at opening range midpoint ($615.91) with 2R intraday target at $637.63.",
       "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_2f97f2ba258d",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "KO",
+      "shares": 20.6732,
+      "decision_timestamp": "2026-12-08T20:28:04Z",
+      "fill_timestamp": "2026-12-08T20:28:11Z",
+      "reference_price": 96.825,
+      "fill_price": 96.7572,
+      "spread_cost_dollars": 0.4011,
+      "slippage_cost_dollars": 1.0006,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2000.28,
+      "stop_loss": 95.98,
+      "take_profit": 97.49,
+      "realized_pnl": 4.23,
+      "realized_pnl_pct": 0.21,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for KO (20.6732 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_fb4170dc3cb4",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "LMT",
+      "shares": 3.2011,
+      "decision_timestamp": "2026-12-08T20:28:04Z",
+      "fill_timestamp": "2026-12-08T20:28:11Z",
+      "reference_price": 622.37,
+      "fill_price": 621.9344,
+      "spread_cost_dollars": 0.3985,
+      "slippage_cost_dollars": 0.9959,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1990.87,
+      "stop_loss": 615.91,
+      "take_profit": 637.63,
+      "realized_pnl": -5.29,
+      "realized_pnl_pct": -0.26,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for LMT (3.2011 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3381,6 +3398,15 @@
       "positions_value": 3990.75,
       "drawdown_pct": -0.79,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-08T20:28:11Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9972.21,
+      "cash": 9972.21,
+      "positions_value": 0,
+      "drawdown_pct": -0.79,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -3512,17 +3538,19 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9973.27,
-      "end_equity": 9971.81,
-      "daily_pnl": -1.46,
+      "end_equity": 9972.21,
+      "daily_pnl": -1.06,
       "daily_pnl_pct": -0.01,
-      "trades_count": 2,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,973.27 to $9,971.81 ($-1.46, -0.01%). Executed 2 trade(s) \u2014 Buys: KO ($1,996), LMT ($1,996); Sells: none.",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,973.27 to $9,972.21 ($-1.06, -0.01%). Executed 4 trade(s) \u2014 Buys: KO ($1,996), LMT ($1,996); Sells: KO (EOD_FLAT, +$4.23), LMT (EOD_FLAT, $-5.29).",
       "highlights": [
         "BUY 20.6732 KO @ $96.55 ($1996.05, stop $95.98) \u2014 Buying KO on 30-min Opening Range Breakout: price $96.48 cleared ORH $96.29 (ORL $95.67) on 1.48x relative volume. Stop placed at opening range midpoint ($95.98) with 2R intraday target at $97.49.",
-        "BUY 3.2011 LMT @ $623.59 ($1996.16, stop $615.91) \u2014 Buying LMT on 30-min Opening Range Breakout: price $623.15 cleared ORH $617.56 (ORL $614.26) on 1.87x relative volume. Stop placed at opening range midpoint ($615.91) with 2R intraday target at $637.63."
+        "BUY 3.2011 LMT @ $623.59 ($1996.16, stop $615.91) \u2014 Buying LMT on 30-min Opening Range Breakout: price $623.15 cleared ORH $617.56 (ORL $614.26) on 1.87x relative volume. Stop placed at opening range midpoint ($615.91) with 2R intraday target at $637.63.",
+        "SELL 20.6732 KO @ $96.76 [EOD_FLAT: +$4.23 (+0.21%)] \u2014 End-of-day mandatory flatten for KO (20.6732 shares)",
+        "SELL 3.2011 LMT @ $621.93 [EOD_FLAT: $-5.29 (-0.26%)] \u2014 End-of-day mandatory flatten for LMT (3.2011 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-08T20:23:00Z"
+  "last_updated": "2026-12-08T20:28:11Z"
 }
