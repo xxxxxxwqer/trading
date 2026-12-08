@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.68,
-  "equity": 9703.39,
+  "cash": 1910.66,
+  "equity": 9693.9,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -3.77,
-  "current_drawdown_pct": -3.62,
+  "current_drawdown_pct": -3.71,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9721.02,
-  "daily_pnl_pct": -0.18,
+  "daily_pnl_pct": -0.28,
   "positions": {
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.2628,
       "avg_entry_price": 267.8974,
-      "current_price": 267.1,
+      "current_price": 267.7,
       "stop_loss": 263.46,
       "take_profit": 276.21,
       "opened_at": "2026-12-04T19:01:45Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
-      "unrealized_pnl": -5.8,
-      "unrealized_pnl_pct": -0.3,
-      "market_value": 1939.89
+      "unrealized_pnl": -1.44,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1944.25
     },
     "GLD": {
       "ticker": "GLD",
       "shares": 5.6069,
       "avg_entry_price": 346.8126,
-      "current_price": 346.7,
+      "current_price": 346.365,
       "stop_loss": 336.93,
       "take_profit": 365.85,
       "opened_at": "2026-12-04T19:32:54Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2c8c0686) rolled 0.655 to randomly buy GLD at $346.57 with a 2.78% stop ($336.93) and 2R target ($365.85).",
-      "unrealized_pnl": -0.63,
-      "unrealized_pnl_pct": -0.03,
-      "market_value": 1943.91
-    },
-    "JPM": {
-      "ticker": "JPM",
-      "shares": 6.1225,
-      "avg_entry_price": 317.9224,
-      "current_price": 312.97,
-      "stop_loss": 312.18,
-      "take_profit": 328.74,
-      "opened_at": "2026-12-07T14:30:42Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b822474e) rolled 0.297 to randomly buy JPM at $317.70 with a 1.74% stop ($312.18) and 2R target ($328.74).",
-      "unrealized_pnl": -30.32,
-      "unrealized_pnl_pct": -1.56,
-      "market_value": 1916.16
+      "unrealized_pnl": -2.51,
+      "unrealized_pnl_pct": -0.13,
+      "market_value": 1942.03
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 6.322,
       "avg_entry_price": 307.5452,
-      "current_price": 309.62,
+      "current_price": 308.86,
       "stop_loss": 300.37,
       "take_profit": 319.6,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
-      "unrealized_pnl": 13.12,
-      "unrealized_pnl_pct": 0.67,
-      "market_value": 1957.42
+      "unrealized_pnl": 8.31,
+      "unrealized_pnl_pct": 0.43,
+      "market_value": 1952.61
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.3723,
       "avg_entry_price": 576.3532,
-      "current_price": 576.855,
+      "current_price": 576.565,
       "stop_loss": 559.68,
       "take_profit": 608.49,
       "opened_at": "2026-12-07T17:33:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a39e18a3) rolled 0.308 to randomly buy BRK.B at $575.95 with a 2.82% stop ($559.68) and 2R target ($608.49).",
-      "unrealized_pnl": 1.69,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 1945.33
+      "unrealized_pnl": 0.71,
+      "unrealized_pnl_pct": 0.04,
+      "market_value": 1944.35
     }
   },
   "pending_orders": [],
@@ -1335,6 +1322,28 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (a39e18a3) rolled 0.308 to randomly buy BRK.B at $575.95 with a 2.82% stop ($559.68) and 2R target ($608.49).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_e7c320c5cd75",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "JPM",
+      "shares": 6.1225,
+      "decision_timestamp": "2026-12-08T15:13:33Z",
+      "fill_timestamp": "2026-12-08T15:13:35Z",
+      "reference_price": 312.18,
+      "fill_price": 311.9615,
+      "spread_cost_dollars": 0.382,
+      "slippage_cost_dollars": 0.9557,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1909.98,
+      "stop_loss": 312.18,
+      "take_profit": 328.74,
+      "realized_pnl": -36.5,
+      "realized_pnl_pct": -1.87,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $312.18 (intrabar low $312.05 <= stop $312.18)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -3942,13 +3951,22 @@
       "daily_return_pct": -0.02
     },
     {
-      "timestamp": "2026-12-08T15:02:25Z",
+      "timestamp": "2026-12-08T15:08:31Z",
       "trading_date_et": "2026-12-08",
-      "equity": 9703.39,
+      "equity": 9708.51,
       "cash": 0.68,
-      "positions_value": 9702.71,
-      "drawdown_pct": -3.62,
-      "daily_return_pct": -0.18
+      "positions_value": 9707.83,
+      "drawdown_pct": -3.57,
+      "daily_return_pct": -0.13
+    },
+    {
+      "timestamp": "2026-12-08T15:13:35Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9693.9,
+      "cash": 1910.66,
+      "positions_value": 7783.24,
+      "drawdown_pct": -3.71,
+      "daily_return_pct": -0.28
     }
   ],
   "daily_journal": [
@@ -4126,16 +4144,17 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9721.02,
-      "end_equity": 9703.39,
-      "daily_pnl": -17.63,
-      "daily_pnl_pct": -0.18,
-      "trades_count": 0,
+      "end_equity": 9693.9,
+      "daily_pnl": -27.12,
+      "daily_pnl_pct": -0.28,
+      "trades_count": 1,
       "rejections_count": 1,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,721.02 to $9,703.39 ($-17.63, -0.18%). No new trades executed; held existing position(s): JNJ (7.26 sh, -0.30%), GLD (5.61 sh, -0.03%), JPM (6.12 sh, -1.56%), AVGO (6.32 sh, +0.67%), BRK.B (3.37 sh, +0.09%). Risk Manager blocked 1 order(s) (QQQ: Max open positions (5) reached).",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,721.02 to $9,693.90 ($-27.12, -0.28%). Executed 1 trade(s) \u2014 Buys: none; Sells: JPM (STOP_LOSS, $-36.50). Risk Manager blocked 1 order(s) (QQQ: Max open positions (5) reached).",
       "highlights": [
+        "SELL 6.1225 JPM @ $311.96 [STOP_LOSS: $-36.50 (-1.87%)] \u2014 Stop-loss triggered at $312.18 (intrabar low $312.05 <= stop $312.18)",
         "REJECTED BUY QQQ: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-08T15:02:25Z"
+  "last_updated": "2026-12-08T15:13:35Z"
 }
