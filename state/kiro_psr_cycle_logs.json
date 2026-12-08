@@ -4214,5 +4214,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-08T16:31:43Z",
+    "trading_date_et": "2026-12-08",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.13,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": 0.651,
+      "P02": 0.2027,
+      "P03": 0.3799,
+      "P04": 0.183,
+      "P05": -0.9397,
+      "P06": 0.1425,
+      "P07": -0.4804,
+      "P08": 0.1319,
+      "P09": -1.5551,
+      "P10": 0.0823,
+      "P11": -0.0922,
+      "P12": 1.2854
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P12",
+        "ticker": "PG",
+        "z_live": 1.2854,
+        "score": 0.9034,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P05",
+        "ticker": "BAC",
+        "z_live": -0.9397,
+        "score": 0.6587,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P01",
+        "ticker": "KO",
+        "z_live": 0.651,
+        "score": 0.4591,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.13
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
