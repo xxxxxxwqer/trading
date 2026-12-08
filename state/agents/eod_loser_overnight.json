@@ -6,7 +6,7 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7751.96,
-  "equity": 9576.88,
+  "equity": 9576.51,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -4.49,
   "current_drawdown_pct": -4.34,
@@ -18,14 +18,14 @@
       "ticker": "AMD",
       "shares": 4.3536,
       "avg_entry_price": 418.6592,
-      "current_price": 419.175,
+      "current_price": 419.09,
       "stop_loss": 401.136,
       "take_profit": 434.564,
       "opened_at": "2026-12-08T20:28:11Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 2.25,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 1824.92
+      "unrealized_pnl": 1.88,
+      "unrealized_pnl_pct": 0.1,
+      "market_value": 1824.55
     }
   },
   "pending_orders": [],
@@ -3445,11 +3445,20 @@
       "daily_return_pct": -1.14
     },
     {
-      "timestamp": "2026-12-08T20:50:45Z",
+      "timestamp": "2026-12-08T20:55:50Z",
       "trading_date_et": "2026-12-08",
-      "equity": 9576.88,
+      "equity": 9578.64,
       "cash": 7751.96,
-      "positions_value": 1824.92,
+      "positions_value": 1826.68,
+      "drawdown_pct": -4.32,
+      "daily_return_pct": -1.1
+    },
+    {
+      "timestamp": "2026-12-08T21:00:52Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9576.51,
+      "cash": 7751.96,
+      "positions_value": 1824.55,
       "drawdown_pct": -4.34,
       "daily_return_pct": -1.12
     }
@@ -3584,12 +3593,12 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9685.32,
-      "end_equity": 9576.88,
-      "daily_pnl": -108.44,
+      "end_equity": 9576.51,
+      "daily_pnl": -108.81,
       "daily_pnl_pct": -1.12,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,685.32 to $9,576.88 ($-108.44, -1.12%). Executed 4 trade(s) \u2014 Buys: AMD ($1,823); Sells: TSLA (STOP_LOSS, $-76.07), CAT (AGENT_SIGNAL, $-20.32), MU (AGENT_SIGNAL, $-6.70).",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,685.32 to $9,576.51 ($-108.81, -1.12%). Executed 4 trade(s) \u2014 Buys: AMD ($1,823); Sells: TSLA (STOP_LOSS, $-76.07), CAT (AGENT_SIGNAL, $-20.32), MU (AGENT_SIGNAL, $-6.70).",
       "highlights": [
         "BUY 4.3536 AMD @ $418.66 ($1822.67, stop $401.14) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "SELL 4.9680 TSLA @ $355.07 [STOP_LOSS: $-76.07 (-4.13%)] \u2014 Stop-loss triggered at $355.32 (intrabar low $351.96 <= stop $355.32)",
@@ -3598,5 +3607,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-08T20:50:45Z"
+  "last_updated": "2026-12-08T21:00:52Z"
 }
