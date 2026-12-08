@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-04T17:01:28Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is RISK-OFF with SPY and QQQ in pullbacks and low RSI, while existing AVGO position is managed. No qualifying setup currently presents at least a 2:1 reward-to-risk ratio relative to immediate support and resistance bands."
-  },
-  {
-    "timestamp_utc": "2026-12-04T17:01:28Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-04T17:01:28Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly risk-off with SPY and QQQ in a pullback/downtrend; capital preservation is priority #1, so holding cash until an A+ setup appears."
-  },
-  {
-    "timestamp_utc": "2026-12-04T17:32:39Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly risk-off with SPY in a downtrend and RSI at 28.9, while existing long AVGO requires holding under defensive conditions without setting up any compliant new 2:1 long entries."
-  },
-  {
     "timestamp_utc": "2026-12-04T17:32:39Z",
     "trading_date_et": "2026-12-04",
     "agent_id": "llm_catalyst",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "Market regime is mixed with SPY in a pullback/downtrend and high volatility, failing to meet our strict criteria for an A+ low-risk setup; preserving 100% capital in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-08T20:02:09Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No asset currently meets the strict CMT criteria of offering a clear 2:1 reward-to-risk setup from support to resistance with optimal momentum confluence, so maintaining a cash position."
+  },
+  {
+    "timestamp_utc": "2026-12-08T20:02:09Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Recent news catalysts across the market lack strong explosive price and volume confirmation today, so maintaining current positions in CRM and PANW while waiting for clearer setups."
+  },
+  {
+    "timestamp_utc": "2026-12-08T20:02:09Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "PANW",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Under a risk-on regime with SPY extending gains, PANW demonstrates exceptional relative strength vs SPY (+11.64) and strong momentum following solid 5D performance."
+  },
+  {
+    "timestamp_utc": "2026-12-08T20:02:09Z",
+    "trading_date_et": "2026-12-08",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "As a risk-first portfolio manager, capital preservation is paramount. Current market conditions show extended short-term momentum with high RSI levels across major indices (SPY RSI 73.9), presenting no pristine A+ setups with favorable low-volatility support and the required 2.5:1 reward-to-risk rat"
   }
 ]
