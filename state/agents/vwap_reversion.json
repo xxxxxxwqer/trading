@@ -5,27 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8059.7,
-  "equity": 9949.86,
+  "cash": 4276.12,
+  "equity": 9938.76,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.09,
-  "current_drawdown_pct": -0.97,
+  "current_drawdown_pct": -1.08,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9955.07,
-  "daily_pnl_pct": -0.05,
+  "daily_pnl_pct": -0.16,
   "positions": {
     "ORCL": {
       "ticker": "ORCL",
       "shares": 19.9059,
       "avg_entry_price": 95.2166,
-      "current_price": 94.955,
+      "current_price": 94.53,
       "stop_loss": 93.5947,
       "take_profit": 96.3387,
       "opened_at": "2026-12-08T15:34:09Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.32\u03c3 below VWAP $96.34",
-      "unrealized_pnl": -5.21,
-      "unrealized_pnl_pct": -0.27,
-      "market_value": 1890.16
+      "unrealized_pnl": -13.67,
+      "unrealized_pnl_pct": -0.72,
+      "market_value": 1881.7
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 14.5667,
+      "avg_entry_price": 129.8709,
+      "current_price": 129.78,
+      "stop_loss": 127.8333,
+      "take_profit": 131.0601,
+      "opened_at": "2026-12-08T16:00:47Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.52\u03c3 below VWAP $131.06",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1890.47
+    },
+    "NFLX": {
+      "ticker": "NFLX",
+      "shares": 31.8905,
+      "avg_entry_price": 59.3215,
+      "current_price": 59.28,
+      "stop_loss": 58.3908,
+      "take_profit": 59.8294,
+      "opened_at": "2026-12-08T16:00:47Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.36\u03c3 below VWAP $59.83",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1890.47
     }
   },
   "pending_orders": [],
@@ -754,6 +780,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.32\u03c3 below VWAP $96.34",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_86c159b57449",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 14.5667,
+      "decision_timestamp": "2026-12-08T16:00:31Z",
+      "fill_timestamp": "2026-12-08T16:00:47Z",
+      "reference_price": 129.78,
+      "fill_price": 129.8709,
+      "spread_cost_dollars": 0.3787,
+      "slippage_cost_dollars": 0.9454,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1891.79,
+      "stop_loss": 127.8333,
+      "take_profit": 131.0601,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-3.52\u03c3 below VWAP $131.06",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_7f18d7e7cce9",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "NFLX",
+      "shares": 31.8905,
+      "decision_timestamp": "2026-12-08T16:00:31Z",
+      "fill_timestamp": "2026-12-08T16:00:47Z",
+      "reference_price": 59.28,
+      "fill_price": 59.3215,
+      "spread_cost_dollars": 0.3795,
+      "slippage_cost_dollars": 0.944,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1891.79,
+      "stop_loss": 58.3908,
+      "take_profit": 59.8294,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.36\u03c3 below VWAP $59.83",
       "confidence": 0.72
     }
   ],
@@ -3323,6 +3393,15 @@
       "positions_value": 1890.16,
       "drawdown_pct": -0.97,
       "daily_return_pct": -0.05
+    },
+    {
+      "timestamp": "2026-12-08T16:00:47Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9938.76,
+      "cash": 4276.12,
+      "positions_value": 5662.64,
+      "drawdown_pct": -1.08,
+      "daily_return_pct": -0.16
     }
   ],
   "daily_journal": [
@@ -3462,16 +3541,18 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9955.07,
-      "end_equity": 9949.86,
-      "daily_pnl": -5.21,
-      "daily_pnl_pct": -0.05,
-      "trades_count": 1,
+      "end_equity": 9938.76,
+      "daily_pnl": -16.31,
+      "daily_pnl_pct": -0.16,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,955.07 to $9,949.86 ($-5.21, -0.05%). Executed 1 trade(s) \u2014 Buys: ORCL ($1,895); Sells: none.",
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,955.07 to $9,938.76 ($-16.31, -0.16%). Executed 3 trade(s) \u2014 Buys: ORCL ($1,895), NVDA ($1,892), NFLX ($1,892); Sells: none.",
       "highlights": [
-        "BUY 19.9059 ORCL @ $95.22 ($1895.37, stop $93.59) \u2014 ENTRY_VWAP_REV: z=-2.32\u03c3 below VWAP $96.34"
+        "BUY 19.9059 ORCL @ $95.22 ($1895.37, stop $93.59) \u2014 ENTRY_VWAP_REV: z=-2.32\u03c3 below VWAP $96.34",
+        "BUY 14.5667 NVDA @ $129.87 ($1891.79, stop $127.83) \u2014 ENTRY_VWAP_REV: z=-3.52\u03c3 below VWAP $131.06",
+        "BUY 31.8905 NFLX @ $59.32 ($1891.79, stop $58.39) \u2014 ENTRY_VWAP_REV: z=-2.36\u03c3 below VWAP $59.83"
       ]
     }
   ],
-  "last_updated": "2026-12-08T15:55:27Z"
+  "last_updated": "2026-12-08T16:00:47Z"
 }

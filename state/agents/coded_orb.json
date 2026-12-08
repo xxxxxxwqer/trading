@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9973.27,
-  "equity": 9973.27,
+  "cash": 7977.22,
+  "equity": 9971.87,
   "peak_equity": 10051.26,
-  "max_drawdown_pct": -0.78,
-  "current_drawdown_pct": -0.78,
+  "max_drawdown_pct": -0.79,
+  "current_drawdown_pct": -0.79,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 9973.27,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "KO": {
+      "ticker": "KO",
+      "shares": 20.6732,
+      "avg_entry_price": 96.5526,
+      "current_price": 96.485,
+      "stop_loss": 95.98,
+      "take_profit": 97.49,
+      "opened_at": "2026-12-08T16:00:47Z",
+      "entry_reasoning": "Buying KO on 30-min Opening Range Breakout: price $96.48 cleared ORH $96.29 (ORL $95.67) on 1.48x relative volume. Stop placed at opening range midpoint ($95.98) with 2R intraday target at $97.49.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1994.65
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -499,6 +513,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $1418.58 (intrabar low $1418.31 <= stop $1418.58)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_02c648b8aca4",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "KO",
+      "shares": 20.6732,
+      "decision_timestamp": "2026-12-08T16:00:31Z",
+      "fill_timestamp": "2026-12-08T16:00:47Z",
+      "reference_price": 96.485,
+      "fill_price": 96.5526,
+      "spread_cost_dollars": 0.399,
+      "slippage_cost_dollars": 0.9985,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1996.05,
+      "stop_loss": 95.98,
+      "take_profit": 97.49,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying KO on 30-min Opening Range Breakout: price $96.48 cleared ORH $96.29 (ORL $95.67) on 1.48x relative volume. Stop placed at opening range midpoint ($95.98) with 2R intraday target at $97.49.",
+      "confidence": 0.79
     }
   ],
   "rejections": [],
@@ -3067,6 +3103,15 @@
       "positions_value": 0,
       "drawdown_pct": -0.78,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-08T16:00:47Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9971.87,
+      "cash": 7977.22,
+      "positions_value": 1994.65,
+      "drawdown_pct": -0.79,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -3198,14 +3243,16 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 9973.27,
-      "end_equity": 9973.27,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9971.87,
+      "daily_pnl": -1.4,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,973.27 to $9,973.27 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,973.27 to $9,971.87 ($-1.40, -0.01%). Executed 1 trade(s) \u2014 Buys: KO ($1,996); Sells: none.",
+      "highlights": [
+        "BUY 20.6732 KO @ $96.55 ($1996.05, stop $95.98) \u2014 Buying KO on 30-min Opening Range Breakout: price $96.48 cleared ORH $96.29 (ORL $95.67) on 1.48x relative volume. Stop placed at opening range midpoint ($95.98) with 2R intraday target at $97.49."
+      ]
     }
   ],
-  "last_updated": "2026-12-08T15:55:27Z"
+  "last_updated": "2026-12-08T16:00:47Z"
 }
