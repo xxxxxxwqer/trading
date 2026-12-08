@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5752.83,
-  "equity": 10175.29,
+  "cash": 7364.34,
+  "equity": 10209.87,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -3.31,
-  "current_drawdown_pct": -1.73,
+  "current_drawdown_pct": -1.39,
   "current_trading_date_et": "2026-12-08",
   "day_start_equity": 10034.14,
-  "daily_pnl_pct": 1.41,
+  "daily_pnl_pct": 1.75,
   "positions": {
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 8.6701,
-      "avg_entry_price": 177.8544,
-      "current_price": 183.93,
-      "stop_loss": 172.5,
-      "take_profit": 186.0,
-      "opened_at": "2026-12-01T15:01:44Z",
-      "entry_reasoning": "Palantir received a fresh bullish analyst initiation (Buy rating from Stifel) and announced an expanded partnership agreement with Surf Air Mobility, supporting continued positive momentum.",
-      "unrealized_pnl": 52.67,
-      "unrealized_pnl_pct": 3.42,
-      "market_value": 1594.69
-    },
     "CRM": {
       "ticker": "CRM",
       "shares": 6.8341,
       "avg_entry_price": 181.1968,
-      "current_price": 185.0,
+      "current_price": 185.42,
       "stop_loss": 174.0,
       "take_profit": 195.0,
       "opened_at": "2026-12-03T19:30:20Z",
       "entry_reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum.",
-      "unrealized_pnl": 25.99,
-      "unrealized_pnl_pct": 2.1,
-      "market_value": 1264.31
+      "unrealized_pnl": 28.86,
+      "unrealized_pnl_pct": 2.33,
+      "market_value": 1267.18
     },
     "PANW": {
       "ticker": "PANW",
       "shares": 3.3167,
       "avg_entry_price": 453.2921,
-      "current_price": 471.39,
+      "current_price": 475.88,
       "stop_loss": 438.0,
       "take_profit": 490.0,
       "opened_at": "2026-12-07T20:03:14Z",
       "entry_reasoning": "Wedbush significantly raised its price target on Palo Alto Networks to $525 from $400, providing strong event-driven catalyst momentum despite a defensive market regime.",
-      "unrealized_pnl": 60.03,
-      "unrealized_pnl_pct": 3.99,
-      "market_value": 1563.46
+      "unrealized_pnl": 74.92,
+      "unrealized_pnl_pct": 4.98,
+      "market_value": 1578.35
     }
   },
   "pending_orders": [],
@@ -517,6 +504,28 @@
       "exit_reason": "",
       "reasoning": "Wedbush significantly raised its price target on Palo Alto Networks to $525 from $400, providing strong event-driven catalyst momentum despite a defensive market regime.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_ac6328f589ed",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 8.6701,
+      "decision_timestamp": "2026-12-08T14:51:55Z",
+      "fill_timestamp": "2026-12-08T14:51:57Z",
+      "reference_price": 186.0,
+      "fill_price": 185.8698,
+      "spread_cost_dollars": 0.3225,
+      "slippage_cost_dollars": 0.8063,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1611.51,
+      "stop_loss": 172.5,
+      "take_profit": 186.0,
+      "realized_pnl": 69.49,
+      "realized_pnl_pct": 4.51,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $186.00 (intrabar high $186.66 >= target $186.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -3068,6 +3077,15 @@
       "positions_value": 4422.46,
       "drawdown_pct": -1.73,
       "daily_return_pct": 1.41
+    },
+    {
+      "timestamp": "2026-12-08T14:51:57Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 10209.87,
+      "cash": 7364.34,
+      "positions_value": 2845.53,
+      "drawdown_pct": -1.39,
+      "daily_return_pct": 1.75
     }
   ],
   "daily_journal": [
@@ -3202,14 +3220,16 @@
       "trading_date_et": "2026-12-08",
       "trading_day_number": 9,
       "start_equity": 10034.14,
-      "end_equity": 10175.29,
-      "daily_pnl": 141.15,
-      "daily_pnl_pct": 1.41,
-      "trades_count": 0,
+      "end_equity": 10209.87,
+      "daily_pnl": 175.73,
+      "daily_pnl_pct": 1.75,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 9 (2026-12-08): Equity moved from $10,034.14 to $10,175.29 (+$141.15, +1.41%). No new trades executed; held existing position(s): PLTR (8.67 sh, +3.42%), CRM (6.83 sh, +2.10%), PANW (3.32 sh, +3.99%).",
-      "highlights": []
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $10,034.14 to $10,209.87 (+$175.73, +1.75%). Executed 1 trade(s) \u2014 Buys: none; Sells: PLTR (TAKE_PROFIT, +$69.49).",
+      "highlights": [
+        "SELL 8.6701 PLTR @ $185.87 [TAKE_PROFIT: +$69.49 (+4.51%)] \u2014 Take-profit triggered at $186.00 (intrabar high $186.66 >= target $186.00)"
+      ]
     }
   ],
-  "last_updated": "2026-12-08T14:46:51Z"
+  "last_updated": "2026-12-08T14:51:57Z"
 }
