@@ -358,7 +358,7 @@ def build_fund_dashboard(
     </section>
 
     <section class="card">
-      <h2>Immutable Rebalance &amp; Trade Audit Log (5bp/side simulated cost)</h2>
+      <h2>Immutable Rebalance &amp; Trade Audit Log ({float(cfg.get("cost_bps_per_side", 8.0)):.1f}bp/side simulated cost)</h2>
       <div class="tbl-wrap">
         <table class="mono">
           <thead>
@@ -370,8 +370,8 @@ def build_fund_dashboard(
     </section>
 
     <footer class="mono">
-      <span>SHA-256 Lock: {_esc(hashes_str)}</span>
-      <span>Research &amp; Virtual Paper Tracking Only — Not Financial Advice</span>
+      <span>SHA-256 Lock ({_esc(cfg.get("version", "v1.2"))}): {_esc(hashes_str)}</span>
+      <span>8bp/side (kr_event/IBKR) · BIL 15% US Div Tax · QQQ/XLK ~1.0–1.5%p/yr Selection Bias Note · Research Only</span>
     </footer>
   </div>
 </body>

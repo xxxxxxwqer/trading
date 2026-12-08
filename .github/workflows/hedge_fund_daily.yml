@@ -13,6 +13,11 @@ on:
         required: false
         default: "false"
         type: boolean
+      allow_catchup:
+        description: "Explicit human override to replay >30 missed trading days sequentially (never skips dates)"
+        required: false
+        default: "false"
+        type: boolean
 
 concurrency:
   group: automated-hedge-fund-daily
@@ -49,7 +54,11 @@ jobs:
         env:
           PYTHONPATH: hedge-fund/src
         run: |
-          python -m hedge_fund step
+          if [ "${{ inputs.allow_catchup }}" = "true" ]; then
+            python -m hedge_fund step --allow-catchup
+          else
+            python -m hedge_fund step
+          fi
           python -m hedge_fund verify
 
       - name: Commit & Push Virtual Fund State & Dashboard Only (Never Touches Arena State)

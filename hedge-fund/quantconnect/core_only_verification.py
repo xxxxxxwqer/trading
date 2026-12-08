@@ -73,12 +73,12 @@ def _classify_spy_regime(spy_closes: List[float]) -> str:
 
 
 class VirtualHedgeFundCoreVerification(QCAlgorithm):
-    """Exact mirror of live Virtual Hedge Fund Core v1.1 (60% Vol-Parity + 40% Risk Parity 3 + BIL T-Bill Sweep)."""
+    """Exact 1:1 mirror of live Virtual Hedge Fund Core v1.2 (60/40 + BIL 3% band + 5-trading-day cadence + 8bp cost)."""
 
     def initialize(self) -> None:
-        # BIL (1-3M T-Bill ETF) listed May 2007 -> start Sep 2007 for full 19.3y exact v1.1 match
-        self.set_start_date(2007, 9, 1)
-        self.set_end_date(2026, 12, 1)
+        # BIL (1-3M T-Bill ETF) listed May 2007 -> start Sep 2007 for exact 19.2y v1.2 parity
+        self.set_start_date(2007, 9, 4)
+        self.set_end_date(2026, 12, 4)
         self.set_cash(100_000)
 
         self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.CASH)
@@ -89,31 +89,30 @@ class VirtualHedgeFundCoreVerification(QCAlgorithm):
         for tkr in self.tickers + [self.cash_sweep_ticker]:
             eq = self.add_equity(tkr, Resolution.DAILY)
             eq.set_data_normalization_mode(DataNormalizationMode.TOTAL_RETURN)
+            # Match live config.json realistic Korean kr_event / conservative IBKR friction: 8bp per side
+            eq.set_slippage_model(ConstantSlippageModel(0.0008))
             self.syms[tkr] = eq.symbol
         self.set_benchmark(self.syms["SPY"])
 
-        self.set_warm_up(70, Resolution.DAILY)
+        self.set_warm_up(260, Resolution.DAILY)
 
         self._peak_eq = 100_000.0
         self._last_regime = "MID_NEUTRAL"
         self._last_risk_state = "NORMAL"
+        self._trading_day_idx = 0
+        self._last_reb_day_idx: Optional[int] = None
         self._throttle_days = 0
         self._prev_eq: Optional[float] = None
         self._prev_spy: Optional[float] = None
         self._fund_rets: List[float] = []
         self._spy_rets: List[float] = []
 
-        # Weekly Monday rebalance 30m after open (strictly D-1 completed closes)
-        self.schedule.on(
-            self.date_rules.every(DayOfWeek.MONDAY),
-            self.time_rules.after_market_open(self.syms["SPY"], 30),
-            self.rebalance_core,
-        )
-        # Daily monitor for off-cycle HIGH_STRESS flip or CIO Drawdown Throttle escalation
+        # Daily open check matches live engine.py EXACTLY: rebalances on Day 0, every 5 trading days,
+        # on HIGH_STRESS flip, or on CIO Drawdown Throttle state transition (no Monday-holiday drift!)
         self.schedule.on(
             self.date_rules.every_day(self.syms["SPY"]),
-            self.time_rules.after_market_open(self.syms["SPY"], 35),
-            self.daily_risk_monitor,
+            self.time_rules.after_market_open(self.syms["SPY"], 30),
+            self.daily_open_step,
         )
         # Daily EOD performance stats tracker
         self.schedule.on(
@@ -122,7 +121,7 @@ class VirtualHedgeFundCoreVerification(QCAlgorithm):
             self.record_daily_stats,
         )
 
-    def _pull_prior_closes(self, lookback: int = 85) -> Dict[str, List[float]]:
+    def _pull_prior_closes(self, lookback: int = 252) -> Dict[str, List[float]]:
         out: Dict[str, List[float]] = {}
         for tkr, sym in self.syms.items():
             bars = self.history[TradeBar](sym, lookback, Resolution.DAILY)
@@ -184,38 +183,34 @@ class VirtualHedgeFundCoreVerification(QCAlgorithm):
             netted = {s: v / gross for s, v in netted.items()}
         return netted, regime
 
-    def daily_risk_monitor(self) -> None:
+    def daily_open_step(self) -> None:
         if self.is_warming_up:
             return
-        eq = float(self.portfolio.total_portfolio_value)
-        risk_state, _ = self._risk_state_and_scale(eq)
-        if risk_state != "NORMAL":
-            self._throttle_days += 1
-
-        closes = self._pull_prior_closes(75)
-        if len(closes.get("SPY", [])) < 62:
-            return
-        regime = _classify_spy_regime(closes["SPY"])
-        regime_flip = (self._last_regime == "HIGH_STRESS") != (regime == "HIGH_STRESS")
-        risk_changed = risk_state != self._last_risk_state
-
-        if regime_flip or risk_changed:
-            self.rebalance_core()
-        else:
-            self._last_regime = regime
-            self._last_risk_state = risk_state
-
-    def rebalance_core(self) -> None:
-        if self.is_warming_up:
-            return
-        closes = self._pull_prior_closes(85)
-        if len(closes.get("SPY", [])) < 62:
-            return
+        day_i = self._trading_day_idx
+        self._trading_day_idx += 1
 
         eq = float(self.portfolio.total_portfolio_value)
         if eq <= 0:
             return
         risk_state, dd_scale = self._risk_state_and_scale(eq)
+        if risk_state != "NORMAL":
+            self._throttle_days += 1
+
+        closes = self._pull_prior_closes(252)
+        if len(closes.get("SPY", [])) < 62:
+            return
+        regime = _classify_spy_regime(closes["SPY"])
+        is_inc = day_i == 0
+        regime_flip = (not is_inc) and ((self._last_regime == "HIGH_STRESS") != (regime == "HIGH_STRESS"))
+        risk_changed = (not is_inc) and (risk_state != self._last_risk_state)
+        cadence_due = is_inc or self._last_reb_day_idx is None or ((day_i - self._last_reb_day_idx) >= 5)
+
+        if not (cadence_due or regime_flip or risk_changed):
+            self._last_regime = regime
+            self._last_risk_state = risk_state
+            return
+
+        self._last_reb_day_idx = day_i
         targets, regime = self._compute_cio_targets(closes, dd_scale)
         self._last_regime = regime
         self._last_risk_state = risk_state

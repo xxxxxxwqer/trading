@@ -16,6 +16,7 @@ from .engine import (
     HEDGE_FUND_ROOT,
     load_config,
     load_state,
+    reconcile_ledger_history,
     required_symbols,
     run_historical_backtest,
     save_state,
@@ -57,6 +58,7 @@ def main() -> None:
     p_step.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     p_step.add_argument("--docs-dir", type=Path, default=DEFAULT_DOCS_DIR)
     p_step.add_argument("--cache-dir", type=Path, default=None, help="Optional offline Yahoo cache dir for local testing")
+    p_step.add_argument("--allow-catchup", action="store_true", help="Explicitly replay >30 missed trading days chronologically")
 
     p_bt = sub.add_parser("backtest", help="Run exact same engine over multi-decade history and optionally store reference stats")
     p_bt.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
@@ -93,7 +95,7 @@ def main() -> None:
         syms = required_symbols(cfg)
         bars = _load_local_cache_bars(args.cache_dir, syms) if args.cache_dir else fetch_universe(syms)
         existing = load_state(args.state)
-        state, ran = step_live_fund(bars, cfg, state=existing)
+        state, ran = step_live_fund(bars, cfg, state=existing, allow_catchup=args.allow_catchup)
         save_state(state, args.state)
         out_html = build_fund_dashboard(state, cfg, args.docs_dir)
         if ran:
@@ -136,8 +138,9 @@ def main() -> None:
         if st is None:
             raise SystemExit(f"No state file found at {args.state}")
         ok, hashes = verify_strategy_integrity(st)
-        print(f"integrity_verified={ok} hashes={hashes}")
-        if not ok:
+        ok_nav, nav_msg = reconcile_ledger_history(st)
+        print(f"integrity_verified={ok} ledger_ok={ok_nav} ({nav_msg}) hashes={hashes}")
+        if not ok or not ok_nav:
             raise SystemExit(1)
 
     elif args.cmd == "audit":

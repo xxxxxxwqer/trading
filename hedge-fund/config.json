@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0-bil-cash-sweep",
+  "version": "1.2.0-kr-event-8bp-hardened",
   "fund_name": "Automated Multi-Asset Hedge Fund (Virtual Paper)",
   "inception_capital_usd": 100000.0,
   "universe": ["SPY", "QQQ", "TLT", "GLD", "XLK"],
@@ -7,9 +7,19 @@
   "cash_sweep_band": 0.03,
   "cash_sweep_min_weight": 0.02,
   "benchmark": "SPY",
-  "cost_bps_per_side": 5.0,
+  "cost_bps_per_side": 8.0,
   "rebalance_every_n_days": 5,
   "history_closes_for_signals": 252,
+  "guards": {
+    "max_catchup_days_without_override": 30,
+    "max_daily_return_risky_pct": 0.15,
+    "max_daily_return_cash_sweep_pct": 0.05
+  },
+  "disclosures": {
+    "cost_profile": "8bp per side (Korean promo kr_event 7bp + 1bp slip; conservative upper bound for IBKR). Note: at 26bp standard Korean fees, BIL sweep degrades performance (-0.79%p/yr vs 0% cash).",
+    "tax_profile_kr": "BIL returns are ~100% monthly distributions subject to 15% US dividend withholding (final if KR financial income <= 20M KRW/yr), NOT 22% capital gains.",
+    "selection_bias_note": "Including QQQ/XLK reflects post-2010 US tech strength (~1.0-1.5%p/yr CAGR sensitivity vs broad non-tech ETFs)."
+  },
   "pods": {
     "pod_etf_vol_parity": {
       "status": "ACTIVE",

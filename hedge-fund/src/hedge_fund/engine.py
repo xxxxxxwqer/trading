@@ -153,6 +153,65 @@ def verify_strategy_integrity(state: Dict[str, Any], root: Path = HEDGE_FUND_ROO
     return ok, current
 
 
+def validate_daily_price_moves(
+    bars: BarsBySymbol,
+    d_prev: str,
+    d: str,
+    universe: List[str],
+    cash_sym: Optional[str],
+    max_risky_ret: float = 0.15,
+    max_cash_ret: float = 0.05,
+) -> None:
+    """Halt immediately if a bad Yahoo bar or unadjusted split creates an implausible single-day ETF jump."""
+    check_syms = list(universe) + ([cash_sym] if cash_sym and cash_sym in bars else [])
+    for sym in check_syms:
+        b0 = bars[sym].get(d_prev)
+        b1 = bars[sym].get(d)
+        if not b0 or not b1:
+            raise RuntimeError(f"MISSING_BAR_HALT: {sym} missing bar on {d_prev} or {d}")
+        c0, o1, c1 = float(b0["c"]), float(b1["o"]), float(b1["c"])
+        if c0 <= 0 or o1 <= 0 or c1 <= 0:
+            raise RuntimeError(f"NON_POSITIVE_PRICE_HALT: {sym} on {d} (c0={c0}, o1={o1}, c1={c1})")
+        lim = max_cash_ret if sym == cash_sym else max_risky_ret
+        r_cc = abs((c1 / c0) - 1.0)
+        r_co = abs((o1 / c0) - 1.0)
+        r_oc = abs((c1 / o1) - 1.0)
+        worst = max(r_cc, r_co, r_oc)
+        if worst > lim:
+            raise RuntimeError(
+                f"PRICE_ANOMALY_HALT: {sym} moved {worst*100:.2f}% on {d} (limit ±{lim*100:.1f}%; "
+                f"c0={c0:.4f}, o1={o1:.4f}, c1={c1:.4f}). Inspect Yahoo split/bar data before resuming."
+            )
+
+
+def reconcile_ledger_history(state: Dict[str, Any]) -> Tuple[bool, str]:
+    """Verify monotonic unique dates, no silent multi-week date skips, and compounded NAV consistency."""
+    hist = state.get("equity_history") or []
+    if not hist:
+        return True, "empty ledger (pre-inception)"
+    cap = float(state.get("inception_capital_usd", 100_000.0))
+    comp = cap
+    prev_d: Optional[dt.date] = None
+    for row in hist:
+        d_obj = dt.date.fromisoformat(row["date"])
+        if prev_d is not None:
+            gap_cal = (d_obj - prev_d).days
+            if gap_cal <= 0:
+                return False, f"Non-monotonic or duplicate date in equity_history: {row['date']} after {prev_d}"
+            if gap_cal > 10:
+                return False, f"Suspicious {gap_cal}-calendar-day ledger gap between {prev_d} and {d_obj}"
+        prev_d = d_obj
+        comp *= 1.0 + (float(row["daily_ret_pct"]) / 100.0)
+
+    stored = float(state.get("equity_usd", cap))
+    drift_pct = abs((comp / stored) - 1.0) * 100.0 if stored > 0 else 100.0
+    if drift_pct > 0.25:
+        return False, f"Compounded NAV ${comp:,.2f} diverges from stored ${stored:,.2f} by {drift_pct:.3f}%"
+    if len(hist) != int(state.get("trading_days_completed", -1)):
+        return False, f"equity_history len={len(hist)} != trading_days_completed={state.get('trading_days_completed')}"
+    return True, f"{len(hist)} sessions verified (NAV drift {drift_pct:.4f}%)"
+
+
 def _step_one_day(
     state: Dict[str, Any],
     cfg: Dict[str, Any],
@@ -174,6 +233,17 @@ def _step_one_day(
     cost_rate = float(cfg.get("cost_bps_per_side", 5.0)) * 1e-4
     reb_every = int(cfg.get("rebalance_every_n_days", 5))
     lookback = int(cfg.get("history_closes_for_signals", 252))
+
+    guards = cfg.get("guards") or {}
+    validate_daily_price_moves(
+        bars=bars,
+        d_prev=d_prev,
+        d=d,
+        universe=universe,
+        cash_sym=cash_sym,
+        max_risky_ret=float(guards.get("max_daily_return_risky_pct", 0.15)),
+        max_cash_ret=float(guards.get("max_daily_return_cash_sweep_pct", 0.05)),
+    )
 
     eq_prev = float(state["equity_usd"])
     held_w: Dict[str, float] = {k: float(v) for k, v in (state.get("current_weights") or {}).items() if abs(float(v)) > 1e-6}
@@ -391,9 +461,10 @@ def step_live_fund(
     cfg: Dict[str, Any],
     state: Optional[Dict[str, Any]] = None,
     root: Path = HEDGE_FUND_ROOT,
-    max_catchup_days: int = 30,
+    max_catchup_days: Optional[int] = None,
+    allow_catchup: bool = False,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    """Process any new completed US trading days into the persistent virtual fund state (idempotent)."""
+    """Process all new completed US trading days into the persistent virtual fund state (idempotent, ZERO silent skips)."""
     syms = required_symbols(cfg)
     dates = common_trading_dates(bars, syms)
     if len(dates) < 70:
@@ -407,14 +478,20 @@ def step_live_fund(
     if not state.get("strategy_hashes"):
         state["strategy_hashes"] = cur_hashes
 
+    guards = cfg.get("guards") or {}
+    limit = int(max_catchup_days if max_catchup_days is not None else guards.get("max_catchup_days_without_override", 30))
+
     last_date = state.get("last_processed_date")
     if last_date is None:
         # First-ever live start: process ONLY the latest completed US trading day as Day 1!
         target_indices = [len(dates) - 1]
     else:
         target_indices = [i for i, d in enumerate(dates) if d > last_date]
-        if len(target_indices) > max_catchup_days:
-            target_indices = target_indices[-max_catchup_days:]
+        if len(target_indices) > limit and not allow_catchup:
+            raise RuntimeError(
+                f"CATCHUP_HALT: {len(target_indices)} missed trading days since {last_date} exceeds "
+                f"limit={limit}. Refusing to silently skip days; re-run with --allow-catchup to replay ALL missed days."
+            )
 
     if not target_indices:
         state["last_updated_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

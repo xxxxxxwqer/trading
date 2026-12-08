@@ -26,8 +26,10 @@ from .engine import (
     DEFAULT_CONFIG_PATH,
     DEFAULT_STATE_PATH,
     HEDGE_FUND_ROOT,
+    compute_strategy_hashes,
     load_config,
     load_state,
+    reconcile_ledger_history,
     verify_strategy_integrity,
 )
 
@@ -123,14 +125,82 @@ def scan_code_safety_and_lookahead(root: Path = HEDGE_FUND_ROOT) -> CheckResult:
     return CheckResult("Static Look-Ahead & Safety Scan", True, f"Scanned {files_scanned} Python files — 0 violations")
 
 
-def check_locks(state_path: Path = DEFAULT_STATE_PATH, root: Path = HEDGE_FUND_ROOT) -> CheckResult:
+def read_latest_git_lock_tag(repo_root: Path) -> Tuple[Optional[str], Optional[Dict[str, str]]]:
+    """Read immutable SHA-256 lock manifest embedded in the latest annotated `fund-lock-*` git tag."""
+    try:
+        proc = subprocess.run(
+            ["git", "tag", "-l", "fund-lock-*", "--sort=-v:refname"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        tags = [t.strip() for t in (proc.stdout or "").splitlines() if t.strip()]
+        if not tags:
+            return None, None
+        latest = tags[0]
+        body_proc = subprocess.run(
+            ["git", "for-each-ref", "--format=%(contents)", f"refs/tags/{latest}"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        body = (body_proc.stdout or "").strip()
+        m = re.search(r"(\{.*\})", body, re.S)
+        if not m:
+            return latest, None
+        return latest, json.loads(m.group(1))
+    except Exception:
+        return None, None
+
+
+def check_locks(
+    state_path: Path = DEFAULT_STATE_PATH,
+    root: Path = HEDGE_FUND_ROOT,
+    expected_tag_hashes: Optional[Dict[str, str]] = None,
+) -> CheckResult:
     st = load_state(state_path)
     if st is None:
         return CheckResult("SHA-256 Strategy Lock", True, "No live state file yet (pre-inception)")
-    ok, hashes = verify_strategy_integrity(st, root=root)
-    if not ok:
-        return CheckResult("SHA-256 Strategy Lock", False, f"Locked file hash mismatch! Current={hashes}")
-    return CheckResult("SHA-256 Strategy Lock", True, f"{len(hashes)}/4 core strategy files verified intact")
+    ok_state, hashes = verify_strategy_integrity(st, root=root)
+    if not ok_state:
+        return CheckResult("SHA-256 Strategy Lock", False, f"State lock mismatch! Current={hashes}")
+
+    # Independent anti-self-signing check against latest immutable `fund-lock-*` annotated git tag
+    tag_name = "injected-tag" if expected_tag_hashes is not None else None
+    tag_hashes = expected_tag_hashes
+    if tag_hashes is None:
+        tag_name, tag_hashes = read_latest_git_lock_tag(root.parent)
+
+    if tag_hashes is not None:
+        mismatches = [k for k, v in hashes.items() if tag_hashes.get(k) != v]
+        if mismatches:
+            return CheckResult(
+                "SHA-256 Strategy Lock",
+                False,
+                f"Locked files differ from immutable git tag '{tag_name}': {mismatches}",
+            )
+        return CheckResult(
+            "SHA-256 Strategy Lock",
+            True,
+            f"{len(hashes)}/4 core files verified against state AND immutable git tag '{tag_name}'",
+        )
+    return CheckResult(
+        "SHA-256 Strategy Lock",
+        True,
+        f"{len(hashes)}/4 core files match state (no fund-lock-* git tag yet)",
+    )
+
+
+def check_ledger_reconciliation(state_path: Path = DEFAULT_STATE_PATH) -> CheckResult:
+    st = load_state(state_path)
+    if st is None:
+        return CheckResult("Ledger NAV Reconciliation", True, "No live state file yet")
+    ok, msg = reconcile_ledger_history(st)
+    return CheckResult("Ledger NAV Reconciliation", ok, msg)
 
 
 def run_unit_test_suites(root: Path = HEDGE_FUND_ROOT) -> CheckResult:
@@ -236,6 +306,7 @@ def run_full_audit(
     cfg = load_config(config_path)
     checks = [
         check_locks(state_path=state_path, root=root),
+        check_ledger_reconciliation(state_path=state_path),
         check_config_guardrails(cfg),
         scan_code_safety_and_lookahead(root=root),
         run_unit_test_suites(root=root),

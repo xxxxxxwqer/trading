@@ -15,6 +15,7 @@ from hedge_fund.dashboard import build_fund_dashboard
 from hedge_fund.data import BarsBySymbol, drop_incomplete_today
 from hedge_fund.engine import (
     load_config,
+    reconcile_ledger_history,
     run_historical_backtest,
     step_live_fund,
     verify_strategy_integrity,
@@ -133,6 +134,81 @@ class TestVirtualFundEngine(unittest.TestCase):
         # BIL must never leak into risky pod signals
         for pid, pw in st["latest_pod_targets"].items():
             self.assertNotIn("BIL", pw, f"BIL leaked into risky pod {pid}")
+
+    def test_gap_over_30_days_halts_instead_of_silently_skipping(self) -> None:
+        bars = make_synthetic_bars(130)
+        all_dates = sorted(bars["SPY"].keys())
+        # Step Day 1 at day index 80 (leaving 49 future days)
+        early_bars = {s: {d: b for d, b in m.items() if d <= all_dates[80]} for s, m in bars.items()}
+        st, _ = step_live_fund(early_bars, self.cfg, state=None)
+        self.assertEqual(st["trading_days_completed"], 1)
+
+        # Default step after 49-day outage MUST halt loudly (never silently skip 19 days!)
+        with self.assertRaises(RuntimeError) as ctx:
+            step_live_fund(bars, self.cfg, state=st, max_catchup_days=30, allow_catchup=False)
+        self.assertIn("CATCHUP_HALT", str(ctx.exception))
+
+        # Explicit allow_catchup=True MUST replay ALL 49 missed days with ZERO skips
+        st_full, ran = step_live_fund(bars, self.cfg, state=st, max_catchup_days=30, allow_catchup=True)
+        self.assertEqual(len(ran), 49)
+        self.assertEqual(st_full["trading_days_completed"], 50)
+        ok_nav, msg = reconcile_ledger_history(st_full)
+        self.assertTrue(ok_nav, msg)
+
+    def test_price_anomaly_guard_halts_on_corrupted_etf_or_bil_bar(self) -> None:
+        bars = make_synthetic_bars(100)
+        all_dates = sorted(bars["SPY"].keys())
+        last_d = all_dates[-1]
+
+        # Corrupted +25% SPY unadjusted split glitch -> MUST halt
+        bad_spy = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        bad_spy["SPY"][last_d]["c"] *= 1.25
+        with self.assertRaises(RuntimeError) as ctx1:
+            step_live_fund(bad_spy, self.cfg, state=None)
+        self.assertIn("PRICE_ANOMALY_HALT", str(ctx1.exception))
+
+        # Corrupted +8% BIL glitch -> MUST halt (>5% cash-sweep limit)
+        bad_bil = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        bad_bil["BIL"][last_d]["c"] *= 1.08
+        with self.assertRaises(RuntimeError) as ctx2:
+            step_live_fund(bad_bil, self.cfg, state=None)
+        self.assertIn("PRICE_ANOMALY_HALT", str(ctx2.exception))
+
+    def test_ledger_reconciliation_catches_tampered_nav_and_gap(self) -> None:
+        bars = make_synthetic_bars(100)
+        st, _ = step_live_fund(bars, self.cfg, state=None)
+        ok, _ = reconcile_ledger_history(st)
+        self.assertTrue(ok)
+
+        # Tamper stored equity -> MUST fail reconciliation
+        st["equity_usd"] = 125_000.0
+        ok_bad, msg = reconcile_ledger_history(st)
+        self.assertFalse(ok_bad)
+        self.assertIn("diverges", msg)
+
+    def test_missing_bar_for_one_symbol_excludes_incomplete_session_cleanly(self) -> None:
+        bars = make_synthetic_bars(100)
+        all_dates = sorted(bars["SPY"].keys())
+        last_d = all_dates[-1]
+        prev_d = all_dates[-2]
+        # Drop GLD bar on the final date -> common_dates should safely stop at prev_d without crashing
+        bars["GLD"].pop(last_d)
+        st, ran = step_live_fund(bars, self.cfg, state=None)
+        self.assertEqual(st["last_processed_date"], prev_d)
+        self.assertEqual([r["date"] for r in ran], [prev_d])
+        ok, msg = reconcile_ledger_history(st)
+        self.assertTrue(ok, msg)
+
+    def test_pre_inception_asset_start_date_handled_cleanly(self) -> None:
+        bars = make_synthetic_bars(130)
+        all_dates = sorted(bars["SPY"].keys())
+        # Simulate BIL launching 20 days after SPY/TLT/GLD (pre-inception gap)
+        for d in all_dates[:20]:
+            bars["BIL"].pop(d)
+        # Engine must only step on dates where all required symbols have sufficient history
+        res = run_historical_backtest(bars, self.cfg, start_date=all_dates[0])
+        self.assertGreater(res["trading_days"], 10)
+        self.assertGreater(res["end_equity_usd"], 0.0)
 
     def test_dashboard_renders_clean_html_and_json(self) -> None:
         bars = make_synthetic_bars(100)

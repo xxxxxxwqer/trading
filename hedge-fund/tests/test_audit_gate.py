@@ -35,6 +35,18 @@ class TestAuditGate(unittest.TestCase):
         res_lock = check_locks(ROOT / "state" / "fund_state.json", ROOT)
         self.assertTrue(res_lock.passed, res_lock.detail)
 
+    def test_immutable_git_tag_lock_catches_simultaneous_code_and_state_tamper(self) -> None:
+        # Even when state matches current files, a mismatch against the immutable git tag MUST FAIL
+        fake_tag_hashes = {
+            "config.json": "0000000000000000",
+            "src/hedge_fund/engine.py": "0000000000000000",
+            "src/hedge_fund/pods/cio_risk_allocator.py": "0000000000000000",
+            "src/hedge_fund/pods/etf_vol_parity_pod.py": "0000000000000000",
+        }
+        res = check_locks(ROOT / "state" / "fund_state.json", ROOT, expected_tag_hashes=fake_tag_hashes)
+        self.assertFalse(res.passed)
+        self.assertIn("immutable git tag", res.detail)
+
     def test_guardrails_reject_research_pod_with_budget_or_zero_cost(self) -> None:
         bad1 = copy.deepcopy(self.cfg)
         bad1["pods"]["pod_fx_futures_trend"]["budget"] = 0.20
