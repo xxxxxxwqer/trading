@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1911.55,
-  "equity": 9727.98,
+  "cash": 3819.91,
+  "equity": 9671.88,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -3.42,
-  "current_drawdown_pct": -3.07,
+  "max_drawdown_pct": -3.63,
+  "current_drawdown_pct": -3.63,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9729.34,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": -0.59,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 17.6026,
       "avg_entry_price": 110.3923,
-      "current_price": 111.75,
+      "current_price": 111.53,
       "stop_loss": 108.66,
       "take_profit": 113.62,
       "opened_at": "2026-12-07T18:30:42Z",
       "entry_reasoning": "Buying XLC on momentum breakout: price $110.31 is at/near 20-bar high ($110.84) with 10-SMA ($109.79) > 30-SMA ($108.99), RSI(14) at 69.0, and volume ratio 1.71x. Stop set at $108.66 and target at $113.62.",
-      "unrealized_pnl": 23.9,
-      "unrealized_pnl_pct": 1.23,
-      "market_value": 1967.09
-    },
-    "TMO": {
-      "ticker": "TMO",
-      "shares": 2.734,
-      "avg_entry_price": 709.6364,
-      "current_price": 714.03,
-      "stop_loss": 698.5,
-      "take_profit": 730.41,
-      "opened_at": "2026-12-08T14:30:49Z",
-      "entry_reasoning": "Buying TMO on momentum breakout: price $709.14 is at/near 20-bar high ($711.62) with 10-SMA ($707.71) > 30-SMA ($703.43), RSI(14) at 65.3, and volume ratio 5.11x. Stop set at $698.50 and target at $730.41.",
-      "unrealized_pnl": 12.01,
-      "unrealized_pnl_pct": 0.62,
-      "market_value": 1952.16
+      "unrealized_pnl": 20.03,
+      "unrealized_pnl_pct": 1.03,
+      "market_value": 1963.22
     },
     "KO": {
       "ticker": "KO",
       "shares": 20.1097,
       "avg_entry_price": 96.8928,
-      "current_price": 97.035,
+      "current_price": 96.655,
       "stop_loss": 95.37,
       "take_profit": 99.73,
       "opened_at": "2026-12-08T20:28:11Z",
       "entry_reasoning": "Buying KO on momentum breakout: price $96.83 is at/near 20-bar high ($96.69) with 10-SMA ($96.50) > 30-SMA ($96.22), RSI(14) at 62.0, and volume ratio 1.95x. Stop set at $95.37 and target at $99.73.",
-      "unrealized_pnl": 2.85,
-      "unrealized_pnl_pct": 0.15,
-      "market_value": 1951.34
+      "unrealized_pnl": -4.79,
+      "unrealized_pnl_pct": -0.25,
+      "market_value": 1943.7
     },
     "DIA": {
       "ticker": "DIA",
       "shares": 3.835,
       "avg_entry_price": 507.7452,
-      "current_price": 507.39,
+      "current_price": 507.185,
       "stop_loss": 499.78,
       "take_profit": 522.61,
       "opened_at": "2026-12-09T14:30:46Z",
       "entry_reasoning": "Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
-      "unrealized_pnl": -1.36,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1945.84
+      "unrealized_pnl": -2.15,
+      "unrealized_pnl_pct": -0.11,
+      "market_value": 1945.05
     }
   },
   "pending_orders": [],
@@ -948,6 +935,28 @@
       "exit_reason": "",
       "reasoning": "Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_e972c81ddd75",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "TMO",
+      "shares": 2.734,
+      "decision_timestamp": "2026-12-09T14:41:15Z",
+      "fill_timestamp": "2026-12-09T14:41:17Z",
+      "reference_price": 698.5,
+      "fill_price": 698.0111,
+      "spread_cost_dollars": 0.3819,
+      "slippage_cost_dollars": 0.9547,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1908.36,
+      "stop_loss": 698.5,
+      "take_profit": 730.41,
+      "realized_pnl": -31.79,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $698.50 (intrabar low $696.27 <= stop $698.50)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3795,6 +3804,24 @@
       "positions_value": 7816.43,
       "drawdown_pct": -3.07,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-09T14:36:14Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9682.62,
+      "cash": 1911.55,
+      "positions_value": 7771.07,
+      "drawdown_pct": -3.52,
+      "daily_return_pct": -0.48
+    },
+    {
+      "timestamp": "2026-12-09T14:41:17Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9671.88,
+      "cash": 3819.91,
+      "positions_value": 5851.97,
+      "drawdown_pct": -3.63,
+      "daily_return_pct": -0.59
     }
   ],
   "daily_journal": [
@@ -3957,16 +3984,17 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9729.34,
-      "end_equity": 9727.98,
-      "daily_pnl": -1.36,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 1,
+      "end_equity": 9671.88,
+      "daily_pnl": -57.46,
+      "daily_pnl_pct": -0.59,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,727.98 ($-1.36, -0.01%). Executed 1 trade(s) \u2014 Buys: DIA ($1,947); Sells: none.",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,671.88 ($-57.46, -0.59%). Executed 2 trade(s) \u2014 Buys: DIA ($1,947); Sells: TMO (STOP_LOSS, $-31.79).",
       "highlights": [
-        "BUY 3.8350 DIA @ $507.75 ($1947.20, stop $499.78) \u2014 Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61."
+        "BUY 3.8350 DIA @ $507.75 ($1947.20, stop $499.78) \u2014 Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
+        "SELL 2.7340 TMO @ $698.01 [STOP_LOSS: $-31.79 (-1.64%)] \u2014 Stop-loss triggered at $698.50 (intrabar low $696.27 <= stop $698.50)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T14:30:46Z"
+  "last_updated": "2026-12-09T14:41:17Z"
 }
