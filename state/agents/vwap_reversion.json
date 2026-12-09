@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6188.57,
-  "equity": 9963.16,
+  "cash": 9967.36,
+  "equity": 9967.36,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.36,
-  "current_drawdown_pct": -0.83,
+  "current_drawdown_pct": -0.79,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9994.69,
-  "daily_pnl_pct": -0.32,
-  "positions": {
-    "WFC": {
-      "ticker": "WFC",
-      "shares": 24.033,
-      "avg_entry_price": 79.1554,
-      "current_price": 78.44,
-      "stop_loss": 77.9135,
-      "take_profit": 79.8579,
-      "opened_at": "2026-12-09T17:30:28Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
-      "unrealized_pnl": -17.19,
-      "unrealized_pnl_pct": -0.9,
-      "market_value": 1885.15
-    },
-    "AMZN": {
-      "ticker": "AMZN",
-      "shares": 7.4186,
-      "avg_entry_price": 257.1399,
-      "current_price": 254.69,
-      "stop_loss": 253.1056,
-      "take_profit": 258.7964,
-      "opened_at": "2026-12-09T19:03:49Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $258.80",
-      "unrealized_pnl": -18.18,
-      "unrealized_pnl_pct": -0.95,
-      "market_value": 1889.44
-    }
-  },
+  "daily_pnl_pct": -0.27,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1097,6 +1070,50 @@
       "realized_pnl_pct": -1.7,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $175.25 (intrabar low $175.07 <= stop $175.25)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_b990e163c001",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "WFC",
+      "shares": 24.033,
+      "decision_timestamp": "2026-12-09T20:31:43Z",
+      "fill_timestamp": "2026-12-09T20:31:54Z",
+      "reference_price": 78.64,
+      "fill_price": 78.585,
+      "spread_cost_dollars": 0.3773,
+      "slippage_cost_dollars": 0.9445,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1888.63,
+      "stop_loss": 77.9135,
+      "take_profit": 79.8579,
+      "realized_pnl": -13.71,
+      "realized_pnl_pct": -0.72,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for WFC (24.0330 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_5557356542db",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "AMZN",
+      "shares": 7.4186,
+      "decision_timestamp": "2026-12-09T20:31:43Z",
+      "fill_timestamp": "2026-12-09T20:31:54Z",
+      "reference_price": 254.965,
+      "fill_price": 254.7865,
+      "spread_cost_dollars": 0.3783,
+      "slippage_cost_dollars": 0.9459,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1890.16,
+      "stop_loss": 253.1056,
+      "take_profit": 258.7964,
+      "realized_pnl": -17.46,
+      "realized_pnl_pct": -0.92,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for AMZN (7.4186 shares)",
       "confidence": 1.0
     }
   ],
@@ -4271,13 +4288,22 @@
       "daily_return_pct": -0.09
     },
     {
-      "timestamp": "2026-12-09T20:21:36Z",
+      "timestamp": "2026-12-09T20:26:42Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9963.16,
+      "equity": 9963.13,
       "cash": 6188.57,
-      "positions_value": 3774.59,
-      "drawdown_pct": -0.83,
+      "positions_value": 3774.56,
+      "drawdown_pct": -0.84,
       "daily_return_pct": -0.32
+    },
+    {
+      "timestamp": "2026-12-09T20:31:54Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9967.36,
+      "cash": 9967.36,
+      "positions_value": 0,
+      "drawdown_pct": -0.79,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -4436,12 +4462,12 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9994.69,
-      "end_equity": 9963.16,
-      "daily_pnl": -31.53,
-      "daily_pnl_pct": -0.32,
-      "trades_count": 10,
+      "end_equity": 9967.36,
+      "daily_pnl": -27.33,
+      "daily_pnl_pct": -0.27,
+      "trades_count": 12,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $9,963.16 ($-31.53, -0.32%). Executed 10 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905), WFC ($1,902), AMZN ($1,908); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03), ISRG (AGENT_SIGNAL, +$6.09), CRM (STOP_LOSS, $-32.30).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $9,967.36 ($-27.33, -0.27%). Executed 12 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905), WFC ($1,902), AMZN ($1,908); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03), ISRG (AGENT_SIGNAL, +$6.09), CRM (STOP_LOSS, $-32.30), WFC (EOD_FLAT, $-13.71), AMZN (EOD_FLAT, $-17.46).",
       "highlights": [
         "BUY 10.6732 CRM @ $178.04 ($1900.31, stop $175.25) \u2014 ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
         "BUY 4.1792 PANW @ $454.70 ($1900.27, stop $447.56) \u2014 ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
@@ -4452,9 +4478,11 @@
         "SELL 4.1792 PANW @ $459.49 [TAKE_PROFIT: +$20.02 (+1.05%)] \u2014 Take-profit triggered at $459.81 (intrabar high $460.33 >= target $459.81)",
         "SELL 15.2455 WMT @ $125.31 [TAKE_PROFIT: +$10.03 (+0.53%)] \u2014 Take-profit triggered at $125.39 (intrabar high $125.46 >= target $125.39)",
         "SELL 4.5354 ISRG @ $421.32 [AGENT_SIGNAL: +$6.09 (+0.32%)] \u2014 EXIT_VWAP_REVERT: price $421.62 reverted to session VWAP $421.24",
-        "SELL 10.6732 CRM @ $175.02 [STOP_LOSS: $-32.30 (-1.70%)] \u2014 Stop-loss triggered at $175.25 (intrabar low $175.07 <= stop $175.25)"
+        "SELL 10.6732 CRM @ $175.02 [STOP_LOSS: $-32.30 (-1.70%)] \u2014 Stop-loss triggered at $175.25 (intrabar low $175.07 <= stop $175.25)",
+        "SELL 24.0330 WFC @ $78.58 [EOD_FLAT: $-13.71 (-0.72%)] \u2014 End-of-day mandatory flatten for WFC (24.0330 shares)",
+        "SELL 7.4186 AMZN @ $254.79 [EOD_FLAT: $-17.46 (-0.92%)] \u2014 End-of-day mandatory flatten for AMZN (7.4186 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T20:21:36Z"
+  "last_updated": "2026-12-09T20:31:54Z"
 }

@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5984.71,
-  "equity": 9955.59,
+  "cash": 9951.99,
+  "equity": 9951.99,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.12,
-  "current_drawdown_pct": -0.95,
+  "current_drawdown_pct": -0.99,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9972.21,
-  "daily_pnl_pct": -0.17,
-  "positions": {
-    "GE": {
-      "ticker": "GE",
-      "shares": 5.7694,
-      "avg_entry_price": 345.932,
-      "current_price": 342.785,
-      "stop_loss": 339.98,
-      "take_profit": 357.11,
-      "opened_at": "2026-12-09T16:01:12Z",
-      "entry_reasoning": "Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11.",
-      "unrealized_pnl": -18.16,
-      "unrealized_pnl_pct": -0.91,
-      "market_value": 1977.66
-    },
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 24.4958,
-      "avg_entry_price": 81.3068,
-      "current_price": 81.37,
-      "stop_loss": 80.77,
-      "take_profit": 82.29,
-      "opened_at": "2026-12-09T20:01:07Z",
-      "entry_reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29.",
-      "unrealized_pnl": 1.54,
-      "unrealized_pnl_pct": 0.08,
-      "market_value": 1993.22
-    }
-  },
+  "daily_pnl_pct": -0.2,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -658,6 +631,50 @@
       "exit_reason": "",
       "reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29.",
       "confidence": 0.89
+    },
+    {
+      "trade_id": "trd_bc209b74fdfe",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "GE",
+      "shares": 5.7694,
+      "decision_timestamp": "2026-12-09T20:31:43Z",
+      "fill_timestamp": "2026-12-09T20:31:54Z",
+      "reference_price": 342.77,
+      "fill_price": 342.53,
+      "spread_cost_dollars": 0.3958,
+      "slippage_cost_dollars": 0.9889,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1976.19,
+      "stop_loss": 339.98,
+      "take_profit": 357.11,
+      "realized_pnl": -19.63,
+      "realized_pnl_pct": -0.98,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for GE (5.7694 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_3ed77e1181fa",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 24.4958,
+      "decision_timestamp": "2026-12-09T20:31:43Z",
+      "fill_timestamp": "2026-12-09T20:31:54Z",
+      "reference_price": 81.34,
+      "fill_price": 81.283,
+      "spread_cost_dollars": 0.3993,
+      "slippage_cost_dollars": 0.997,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1991.09,
+      "stop_loss": 80.77,
+      "take_profit": 82.29,
+      "realized_pnl": -0.59,
+      "realized_pnl_pct": -0.03,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for TLT (24.4958 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3831,13 +3848,22 @@
       "daily_return_pct": -0.07
     },
     {
-      "timestamp": "2026-12-09T20:21:36Z",
+      "timestamp": "2026-12-09T20:26:42Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9955.59,
+      "equity": 9956.85,
       "cash": 5984.71,
-      "positions_value": 3970.88,
-      "drawdown_pct": -0.95,
-      "daily_return_pct": -0.17
+      "positions_value": 3972.14,
+      "drawdown_pct": -0.94,
+      "daily_return_pct": -0.15
+    },
+    {
+      "timestamp": "2026-12-09T20:31:54Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9951.99,
+      "cash": 9951.99,
+      "positions_value": 0,
+      "drawdown_pct": -0.99,
+      "daily_return_pct": -0.2
     }
   ],
   "daily_journal": [
@@ -3986,17 +4012,19 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9972.21,
-      "end_equity": 9955.59,
-      "daily_pnl": -16.62,
-      "daily_pnl_pct": -0.17,
-      "trades_count": 2,
+      "end_equity": 9951.99,
+      "daily_pnl": -20.22,
+      "daily_pnl_pct": -0.2,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,972.21 to $9,955.59 ($-16.62, -0.17%). Executed 2 trade(s) \u2014 Buys: GE ($1,996), TLT ($1,992); Sells: none.",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,972.21 to $9,951.99 ($-20.22, -0.20%). Executed 4 trade(s) \u2014 Buys: GE ($1,996), TLT ($1,992); Sells: GE (EOD_FLAT, $-19.63), TLT (EOD_FLAT, $-0.59).",
       "highlights": [
         "BUY 5.7694 GE @ $345.93 ($1995.82, stop $339.98) \u2014 Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11.",
-        "BUY 24.4958 TLT @ $81.31 ($1991.68, stop $80.77) \u2014 Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29."
+        "BUY 24.4958 TLT @ $81.31 ($1991.68, stop $80.77) \u2014 Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29.",
+        "SELL 5.7694 GE @ $342.53 [EOD_FLAT: $-19.63 (-0.98%)] \u2014 End-of-day mandatory flatten for GE (5.7694 shares)",
+        "SELL 24.4958 TLT @ $81.28 [EOD_FLAT: $-0.59 (-0.03%)] \u2014 End-of-day mandatory flatten for TLT (24.4958 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T20:21:36Z"
+  "last_updated": "2026-12-09T20:31:54Z"
 }
