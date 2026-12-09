@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5815.9,
-  "equity": 9657.07,
+  "equity": 9655.79,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.14,
-  "current_drawdown_pct": -4.08,
+  "current_drawdown_pct": -4.09,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9703.82,
-  "daily_pnl_pct": -0.48,
+  "daily_pnl_pct": -0.49,
   "positions": {
     "COST": {
       "ticker": "COST",
       "shares": 1.7552,
       "avg_entry_price": 1088.5316,
-      "current_price": 1081.88,
+      "current_price": 1081.59,
       "stop_loss": 1070.14,
       "take_profit": 1123.03,
       "opened_at": "2026-12-08T16:00:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6431282d) rolled 0.457 to randomly buy COST at $1087.77 with a 1.62% stop ($1070.14) and 2R target ($1123.03).",
-      "unrealized_pnl": -11.67,
-      "unrealized_pnl_pct": -0.61,
-      "market_value": 1898.92
+      "unrealized_pnl": -12.18,
+      "unrealized_pnl_pct": -0.64,
+      "market_value": 1898.41
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9807,
       "avg_entry_price": 649.024,
-      "current_price": 651.61,
+      "current_price": 651.35,
       "stop_loss": 629.76,
       "take_profit": 686.19,
       "opened_at": "2026-12-08T19:00:08Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a9c76949) rolled 0.523 to randomly buy QQQ at $648.57 with a 2.90% stop ($629.76) and 2R target ($686.19).",
-      "unrealized_pnl": 7.7,
-      "unrealized_pnl_pct": 0.4,
-      "market_value": 1942.25
+      "unrealized_pnl": 6.93,
+      "unrealized_pnl_pct": 0.36,
+      "market_value": 1941.48
     }
   },
   "pending_orders": [],
@@ -4660,13 +4660,22 @@
       "daily_return_pct": -0.53
     },
     {
-      "timestamp": "2026-12-09T18:32:41Z",
+      "timestamp": "2026-12-09T18:38:18Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9657.07,
+      "equity": 9657.9,
       "cash": 5815.9,
-      "positions_value": 3841.17,
-      "drawdown_pct": -4.08,
-      "daily_return_pct": -0.48
+      "positions_value": 3842.0,
+      "drawdown_pct": -4.07,
+      "daily_return_pct": -0.47
+    },
+    {
+      "timestamp": "2026-12-09T18:43:21Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9655.79,
+      "cash": 5815.9,
+      "positions_value": 3839.89,
+      "drawdown_pct": -4.09,
+      "daily_return_pct": -0.49
     }
   ],
   "daily_journal": [
@@ -4866,12 +4875,12 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9703.82,
-      "end_equity": 9657.07,
-      "daily_pnl": -46.75,
-      "daily_pnl_pct": -0.48,
+      "end_equity": 9655.79,
+      "daily_pnl": -48.03,
+      "daily_pnl_pct": -0.49,
       "trades_count": 3,
       "rejections_count": 1,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,657.07 ($-46.75, -0.48%). Executed 3 trade(s) \u2014 Buys: none; Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91), BRK.B (AGENT_SIGNAL, $-15.01). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,655.79 ($-48.03, -0.49%). Executed 3 trade(s) \u2014 Buys: none; Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91), BRK.B (AGENT_SIGNAL, $-15.01). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
       "highlights": [
         "SELL 7.2628 JNJ @ $262.99 [STOP_LOSS: $-35.66 (-1.83%)] \u2014 Stop-loss triggered at $263.46 (intrabar low $263.22 <= stop $263.46)",
         "SELL 6.3220 AVGO @ $312.75 [AGENT_SIGNAL: +$32.91 (+1.69%)] \u2014 Null-hypothesis random control: deterministic cycle seed (fdfda537) rolled 0.182 (< 0.25) to randomly exit held position AVGO.",
@@ -4880,5 +4889,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-09T18:32:41Z"
+  "last_updated": "2026-12-09T18:43:21Z"
 }
