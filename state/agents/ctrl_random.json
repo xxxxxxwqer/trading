@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5811.59,
-  "equity": 9642.71,
+  "equity": 9631.09,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.42,
-  "current_drawdown_pct": -4.22,
+  "current_drawdown_pct": -4.34,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9703.82,
-  "daily_pnl_pct": -0.63,
+  "daily_pnl_pct": -0.75,
   "positions": {
     "COST": {
       "ticker": "COST",
       "shares": 1.7552,
       "avg_entry_price": 1088.5316,
-      "current_price": 1080.575,
+      "current_price": 1080.79,
       "stop_loss": 1070.14,
       "take_profit": 1123.03,
       "opened_at": "2026-12-08T16:00:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6431282d) rolled 0.457 to randomly buy COST at $1087.77 with a 1.62% stop ($1070.14) and 2R target ($1123.03).",
-      "unrealized_pnl": -13.96,
-      "unrealized_pnl_pct": -0.73,
-      "market_value": 1896.63
+      "unrealized_pnl": -13.59,
+      "unrealized_pnl_pct": -0.71,
+      "market_value": 1897.0
     },
     "XLI": {
       "ticker": "XLI",
       "shares": 11.5265,
       "avg_entry_price": 167.6273,
-      "current_price": 167.83,
+      "current_price": 166.79,
       "stop_loss": 164.71,
       "take_profit": 173.11,
       "opened_at": "2026-12-09T19:03:49Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (66a7ddd6) rolled 0.319 to randomly buy XLI at $167.51 with a 1.67% stop ($164.71) and 2R target ($173.11).",
-      "unrealized_pnl": 2.33,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 1934.49
+      "unrealized_pnl": -9.66,
+      "unrealized_pnl_pct": -0.5,
+      "market_value": 1922.5
     }
   },
   "pending_orders": [],
@@ -4794,13 +4794,22 @@
       "daily_return_pct": -0.61
     },
     {
-      "timestamp": "2026-12-09T20:11:27Z",
+      "timestamp": "2026-12-09T20:16:32Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9642.71,
+      "equity": 9641.42,
       "cash": 5811.59,
-      "positions_value": 3831.12,
-      "drawdown_pct": -4.22,
-      "daily_return_pct": -0.63
+      "positions_value": 3829.83,
+      "drawdown_pct": -4.23,
+      "daily_return_pct": -0.64
+    },
+    {
+      "timestamp": "2026-12-09T20:21:36Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9631.09,
+      "cash": 5811.59,
+      "positions_value": 3819.5,
+      "drawdown_pct": -4.34,
+      "daily_return_pct": -0.75
     }
   ],
   "daily_journal": [
@@ -5000,12 +5009,12 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9703.82,
-      "end_equity": 9642.71,
-      "daily_pnl": -61.11,
-      "daily_pnl_pct": -0.63,
+      "end_equity": 9631.09,
+      "daily_pnl": -72.73,
+      "daily_pnl_pct": -0.75,
       "trades_count": 5,
       "rejections_count": 1,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,642.71 ($-61.11, -0.63%). Executed 5 trade(s) \u2014 Buys: XLI ($1,932); Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91), BRK.B (AGENT_SIGNAL, $-15.01), QQQ (AGENT_SIGNAL, $-6.70). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,631.09 ($-72.73, -0.75%). Executed 5 trade(s) \u2014 Buys: XLI ($1,932); Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91), BRK.B (AGENT_SIGNAL, $-15.01), QQQ (AGENT_SIGNAL, $-6.70). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
       "highlights": [
         "BUY 11.5265 XLI @ $167.63 ($1932.16, stop $164.71) \u2014 Null-hypothesis random control: deterministic cycle seed (66a7ddd6) rolled 0.319 to randomly buy XLI at $167.51 with a 1.67% stop ($164.71) and 2R target ($173.11).",
         "SELL 7.2628 JNJ @ $262.99 [STOP_LOSS: $-35.66 (-1.83%)] \u2014 Stop-loss triggered at $263.46 (intrabar low $263.22 <= stop $263.46)",
@@ -5016,5 +5025,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-09T20:11:27Z"
+  "last_updated": "2026-12-09T20:21:36Z"
 }

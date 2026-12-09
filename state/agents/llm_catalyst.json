@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2808.74,
-  "equity": 10036.33,
+  "cash": 3997.04,
+  "equity": 9937.35,
   "peak_equity": 10354.1,
-  "max_drawdown_pct": -3.4,
-  "current_drawdown_pct": -3.07,
+  "max_drawdown_pct": -4.03,
+  "current_drawdown_pct": -4.03,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 10179.5,
-  "daily_pnl_pct": -1.41,
+  "daily_pnl_pct": -2.38,
   "positions": {
-    "CRM": {
-      "ticker": "CRM",
-      "shares": 6.8341,
-      "avg_entry_price": 181.1968,
-      "current_price": 175.3,
-      "stop_loss": 174.0,
-      "take_profit": 195.0,
-      "opened_at": "2026-12-03T19:30:20Z",
-      "entry_reasoning": "Salesforce announced a fresh major partnership with OpenAI for ChatGPTforce, driving a +3.04% daily gain and strong upside momentum.",
-      "unrealized_pnl": -40.3,
-      "unrealized_pnl_pct": -3.25,
-      "market_value": 1198.02
-    },
     "PANW": {
       "ticker": "PANW",
       "shares": 3.3167,
       "avg_entry_price": 453.2921,
-      "current_price": 458.05,
+      "current_price": 454.31,
       "stop_loss": 438.0,
       "take_profit": 490.0,
       "opened_at": "2026-12-07T20:03:14Z",
       "entry_reasoning": "Wedbush significantly raised its price target on Palo Alto Networks to $525 from $400, providing strong event-driven catalyst momentum despite a defensive market regime.",
-      "unrealized_pnl": 15.78,
-      "unrealized_pnl_pct": 1.05,
-      "market_value": 1519.21
+      "unrealized_pnl": 3.38,
+      "unrealized_pnl_pct": 0.22,
+      "market_value": 1506.81
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 15.1823,
       "avg_entry_price": 99.4146,
-      "current_price": 99.085,
+      "current_price": 97.43,
       "stop_loss": 97.0,
       "take_profit": 105.0,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "Oppenheimer adjusted its price target on Oracle to $225, confirming strong bullish sentiment with Oracle showing a solid 2.19% 1D gain and high RSI of 82.3.",
-      "unrealized_pnl": -5.0,
-      "unrealized_pnl_pct": -0.33,
-      "market_value": 1504.34
+      "unrealized_pnl": -30.13,
+      "unrealized_pnl_pct": -2.0,
+      "market_value": 1479.21
     },
     "PLTR": {
       "ticker": "PLTR",
       "shares": 8.0215,
       "avg_entry_price": 188.2117,
-      "current_price": 188.25,
+      "current_price": 186.07,
       "stop_loss": 182.0,
       "take_profit": 200.0,
       "opened_at": "2026-12-09T19:03:49Z",
       "entry_reasoning": "Fresh positive catalyst with Oracle on NATO AI Defense Solutions, supported by strong relative strength and positive price/volume momentum.",
-      "unrealized_pnl": 0.31,
-      "unrealized_pnl_pct": 0.02,
-      "market_value": 1510.05
+      "unrealized_pnl": -17.18,
+      "unrealized_pnl_pct": -1.14,
+      "market_value": 1492.56
     },
     "MU": {
       "ticker": "MU",
       "shares": 2.0581,
       "avg_entry_price": 726.9286,
-      "current_price": 726.87,
+      "current_price": 710.235,
       "stop_loss": 705.0,
       "take_profit": 780.0,
       "opened_at": "2026-12-09T20:01:07Z",
       "entry_reasoning": "Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
-      "unrealized_pnl": -0.12,
-      "unrealized_pnl_pct": -0.01,
-      "market_value": 1495.97
+      "unrealized_pnl": -34.36,
+      "unrealized_pnl_pct": -2.3,
+      "market_value": 1461.73
     }
   },
   "pending_orders": [],
@@ -675,6 +662,28 @@
       "exit_reason": "",
       "reasoning": "Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_f03ef18a377e",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "CRM",
+      "shares": 6.8341,
+      "decision_timestamp": "2026-12-09T20:21:34Z",
+      "fill_timestamp": "2026-12-09T20:21:36Z",
+      "reference_price": 174.0,
+      "fill_price": 173.8782,
+      "spread_cost_dollars": 0.2378,
+      "slippage_cost_dollars": 0.5946,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1188.3,
+      "stop_loss": 174.0,
+      "take_profit": 195.0,
+      "realized_pnl": -50.02,
+      "realized_pnl_pct": -4.04,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $174.00 (intrabar low $173.98 <= stop $174.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -3885,13 +3894,22 @@
       "daily_return_pct": -1.43
     },
     {
-      "timestamp": "2026-12-09T20:11:27Z",
+      "timestamp": "2026-12-09T20:16:32Z",
       "trading_date_et": "2026-12-09",
-      "equity": 10036.33,
+      "equity": 10010.47,
       "cash": 2808.74,
-      "positions_value": 7227.59,
-      "drawdown_pct": -3.07,
-      "daily_return_pct": -1.41
+      "positions_value": 7201.73,
+      "drawdown_pct": -3.32,
+      "daily_return_pct": -1.66
+    },
+    {
+      "timestamp": "2026-12-09T20:21:36Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9937.35,
+      "cash": 3997.04,
+      "positions_value": 5940.31,
+      "drawdown_pct": -4.03,
+      "daily_return_pct": -2.38
     }
   ],
   "daily_journal": [
@@ -4040,20 +4058,21 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 10179.5,
-      "end_equity": 10036.33,
-      "daily_pnl": -143.17,
-      "daily_pnl_pct": -1.41,
-      "trades_count": 5,
+      "end_equity": 9937.35,
+      "daily_pnl": -242.15,
+      "daily_pnl_pct": -2.38,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $10,179.50 to $10,036.33 ($-143.17, -1.41%). Executed 5 trade(s) \u2014 Buys: MSFT ($1,528), ORCL ($1,509), PLTR ($1,510), MU ($1,496); Sells: MSFT (STOP_LOSS, $-40.43).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $10,179.50 to $9,937.35 ($-242.15, -2.38%). Executed 6 trade(s) \u2014 Buys: MSFT ($1,528), ORCL ($1,509), PLTR ($1,510), MU ($1,496); Sells: MSFT (STOP_LOSS, $-40.43), CRM (STOP_LOSS, $-50.02).",
       "highlights": [
         "BUY 3.2012 MSFT @ $477.30 ($1527.95, stop $465.00) \u2014 Fresh major catalyst with Nvidia, OpenAI, and Microsoft forming a consortium for AI agents, backed by a strong volume ratio of 3.72 and clear bullish momentum.",
         "BUY 15.1823 ORCL @ $99.41 ($1509.34, stop $97.00) \u2014 Oppenheimer adjusted its price target on Oracle to $225, confirming strong bullish sentiment with Oracle showing a solid 2.19% 1D gain and high RSI of 82.3.",
         "BUY 8.0215 PLTR @ $188.21 ($1509.74, stop $182.00) \u2014 Fresh positive catalyst with Oracle on NATO AI Defense Solutions, supported by strong relative strength and positive price/volume momentum.",
         "BUY 2.0581 MU @ $726.93 ($1496.09, stop $705.00) \u2014 Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
-        "SELL 3.2012 MSFT @ $464.67 [STOP_LOSS: $-40.43 (-2.65%)] \u2014 Stop-loss triggered at $465.00 (intrabar low $464.25 <= stop $465.00)"
+        "SELL 3.2012 MSFT @ $464.67 [STOP_LOSS: $-40.43 (-2.65%)] \u2014 Stop-loss triggered at $465.00 (intrabar low $464.25 <= stop $465.00)",
+        "SELL 6.8341 CRM @ $173.88 [STOP_LOSS: $-50.02 (-4.04%)] \u2014 Stop-loss triggered at $174.00 (intrabar low $173.98 <= stop $174.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T20:11:27Z"
+  "last_updated": "2026-12-09T20:21:36Z"
 }
