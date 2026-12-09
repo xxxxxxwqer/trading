@@ -6,10 +6,10 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3887.27,
-  "equity": 9658.61,
+  "equity": 9658.49,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.14,
-  "current_drawdown_pct": -4.06,
+  "current_drawdown_pct": -4.07,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9703.82,
   "daily_pnl_pct": -0.47,
@@ -18,40 +18,40 @@
       "ticker": "BRK.B",
       "shares": 3.3723,
       "avg_entry_price": 576.3532,
-      "current_price": 573.34,
+      "current_price": 572.72,
       "stop_loss": 559.68,
       "take_profit": 608.49,
       "opened_at": "2026-12-07T17:33:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a39e18a3) rolled 0.308 to randomly buy BRK.B at $575.95 with a 2.82% stop ($559.68) and 2R target ($608.49).",
-      "unrealized_pnl": -10.17,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1933.47
+      "unrealized_pnl": -12.26,
+      "unrealized_pnl_pct": -0.63,
+      "market_value": 1931.38
     },
     "COST": {
       "ticker": "COST",
       "shares": 1.7552,
       "avg_entry_price": 1088.5316,
-      "current_price": 1082.02,
+      "current_price": 1082.62,
       "stop_loss": 1070.14,
       "take_profit": 1123.03,
       "opened_at": "2026-12-08T16:00:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6431282d) rolled 0.457 to randomly buy COST at $1087.77 with a 1.62% stop ($1070.14) and 2R target ($1123.03).",
-      "unrealized_pnl": -11.43,
-      "unrealized_pnl_pct": -0.6,
-      "market_value": 1899.16
+      "unrealized_pnl": -10.38,
+      "unrealized_pnl_pct": -0.54,
+      "market_value": 1900.21
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9807,
       "avg_entry_price": 649.024,
-      "current_price": 650.42,
+      "current_price": 650.73,
       "stop_loss": 629.76,
       "take_profit": 686.19,
       "opened_at": "2026-12-08T19:00:08Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a9c76949) rolled 0.523 to randomly buy QQQ at $648.57 with a 2.90% stop ($629.76) and 2R target ($686.19).",
-      "unrealized_pnl": 4.16,
-      "unrealized_pnl_pct": 0.22,
-      "market_value": 1938.71
+      "unrealized_pnl": 5.08,
+      "unrealized_pnl_pct": 0.26,
+      "market_value": 1939.63
     }
   },
   "pending_orders": [],
@@ -4606,12 +4606,21 @@
       "daily_return_pct": -0.47
     },
     {
-      "timestamp": "2026-12-09T17:40:50Z",
+      "timestamp": "2026-12-09T17:45:57Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9658.61,
+      "equity": 9660.0,
       "cash": 3887.27,
-      "positions_value": 5771.34,
-      "drawdown_pct": -4.06,
+      "positions_value": 5772.73,
+      "drawdown_pct": -4.05,
+      "daily_return_pct": -0.45
+    },
+    {
+      "timestamp": "2026-12-09T17:51:00Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9658.49,
+      "cash": 3887.27,
+      "positions_value": 5771.22,
+      "drawdown_pct": -4.07,
       "daily_return_pct": -0.47
     }
   ],
@@ -4812,12 +4821,12 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9703.82,
-      "end_equity": 9658.61,
-      "daily_pnl": -45.21,
+      "end_equity": 9658.49,
+      "daily_pnl": -45.33,
       "daily_pnl_pct": -0.47,
       "trades_count": 2,
       "rejections_count": 1,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,658.61 ($-45.21, -0.47%). Executed 2 trade(s) \u2014 Buys: none; Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,658.49 ($-45.33, -0.47%). Executed 2 trade(s) \u2014 Buys: none; Sells: JNJ (STOP_LOSS, $-35.66), AVGO (AGENT_SIGNAL, +$32.91). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
       "highlights": [
         "SELL 7.2628 JNJ @ $262.99 [STOP_LOSS: $-35.66 (-1.83%)] \u2014 Stop-loss triggered at $263.46 (intrabar low $263.22 <= stop $263.46)",
         "SELL 6.3220 AVGO @ $312.75 [AGENT_SIGNAL: +$32.91 (+1.69%)] \u2014 Null-hypothesis random control: deterministic cycle seed (fdfda537) rolled 0.182 (< 0.25) to randomly exit held position AVGO.",
@@ -4825,5 +4834,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-09T17:40:50Z"
+  "last_updated": "2026-12-09T17:51:00Z"
 }
