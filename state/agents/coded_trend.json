@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7703.85,
-  "equity": 9649.92,
+  "cash": 5772.47,
+  "equity": 9646.8,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -3.84,
-  "current_drawdown_pct": -3.84,
+  "max_drawdown_pct": -3.88,
+  "current_drawdown_pct": -3.88,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9729.34,
-  "daily_pnl_pct": -0.82,
+  "daily_pnl_pct": -0.85,
   "positions": {
     "DIA": {
       "ticker": "DIA",
       "shares": 3.835,
       "avg_entry_price": 507.7452,
-      "current_price": 507.45,
+      "current_price": 506.99,
       "stop_loss": 499.78,
       "take_profit": 522.61,
       "opened_at": "2026-12-09T14:30:46Z",
       "entry_reasoning": "Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
-      "unrealized_pnl": -1.13,
-      "unrealized_pnl_pct": -0.06,
-      "market_value": 1946.07
+      "unrealized_pnl": -2.89,
+      "unrealized_pnl_pct": -0.15,
+      "market_value": 1944.31
+    },
+    "GS": {
+      "ticker": "GS",
+      "shares": 2.3559,
+      "avg_entry_price": 819.8035,
+      "current_price": 819.23,
+      "stop_loss": 806.94,
+      "take_profit": 843.81,
+      "opened_at": "2026-12-09T16:32:50Z",
+      "entry_reasoning": "Buying GS on momentum breakout: price $819.23 is at/near 20-bar high ($821.74) with 10-SMA ($807.96) > 30-SMA ($803.87), RSI(14) at 73.3, and volume ratio 2.15x. Stop set at $806.94 and target at $843.81.",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1930.02
     }
   },
   "pending_orders": [],
@@ -975,6 +988,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting KO on trend breakdown: last price ($95.98) fell below 20-SMA ($96.44).",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_b0723ebdbebe",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "GS",
+      "shares": 2.3559,
+      "decision_timestamp": "2026-12-09T16:32:37Z",
+      "fill_timestamp": "2026-12-09T16:32:50Z",
+      "reference_price": 819.23,
+      "fill_price": 819.8035,
+      "spread_cost_dollars": 0.3859,
+      "slippage_cost_dollars": 0.9652,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1931.38,
+      "stop_loss": 806.94,
+      "take_profit": 843.81,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying GS on momentum breakout: price $819.23 is at/near 20-bar high ($821.74) with 10-SMA ($807.96) > 30-SMA ($803.87), RSI(14) at 73.3, and volume ratio 2.15x. Stop set at $806.94 and target at $843.81.",
+      "confidence": 0.89
     }
   ],
   "rejections": [],
@@ -3923,13 +3958,22 @@
       "daily_return_pct": -0.82
     },
     {
-      "timestamp": "2026-12-09T16:22:29Z",
+      "timestamp": "2026-12-09T16:27:35Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9649.92,
+      "equity": 9650.42,
       "cash": 7703.85,
-      "positions_value": 1946.07,
+      "positions_value": 1946.57,
       "drawdown_pct": -3.84,
-      "daily_return_pct": -0.82
+      "daily_return_pct": -0.81
+    },
+    {
+      "timestamp": "2026-12-09T16:32:50Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9646.8,
+      "cash": 5772.47,
+      "positions_value": 3874.33,
+      "drawdown_pct": -3.88,
+      "daily_return_pct": -0.85
     }
   ],
   "daily_journal": [
@@ -4092,19 +4136,20 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9729.34,
-      "end_equity": 9649.92,
-      "daily_pnl": -79.42,
-      "daily_pnl_pct": -0.82,
-      "trades_count": 4,
+      "end_equity": 9646.8,
+      "daily_pnl": -82.54,
+      "daily_pnl_pct": -0.85,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,649.92 ($-79.42, -0.82%). Executed 4 trade(s) \u2014 Buys: DIA ($1,947); Sells: TMO (STOP_LOSS, $-31.79), XLC (AGENT_SIGNAL, +$11.97), KO (AGENT_SIGNAL, $-19.71).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,646.80 ($-82.54, -0.85%). Executed 5 trade(s) \u2014 Buys: DIA ($1,947), GS ($1,931); Sells: TMO (STOP_LOSS, $-31.79), XLC (AGENT_SIGNAL, +$11.97), KO (AGENT_SIGNAL, $-19.71).",
       "highlights": [
         "BUY 3.8350 DIA @ $507.75 ($1947.20, stop $499.78) \u2014 Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
+        "BUY 2.3559 GS @ $819.80 ($1931.38, stop $806.94) \u2014 Buying GS on momentum breakout: price $819.23 is at/near 20-bar high ($821.74) with 10-SMA ($807.96) > 30-SMA ($803.87), RSI(14) at 73.3, and volume ratio 2.15x. Stop set at $806.94 and target at $843.81.",
         "SELL 2.7340 TMO @ $698.01 [STOP_LOSS: $-31.79 (-1.64%)] \u2014 Stop-loss triggered at $698.50 (intrabar low $696.27 <= stop $698.50)",
         "SELL 17.6026 XLC @ $111.07 [AGENT_SIGNAL: +$11.97 (+0.62%)] \u2014 Exiting XLC on trend breakdown: last price ($111.15) fell below 20-SMA ($111.21).",
         "SELL 20.1097 KO @ $95.91 [AGENT_SIGNAL: $-19.71 (-1.01%)] \u2014 Exiting KO on trend breakdown: last price ($95.98) fell below 20-SMA ($96.44)."
       ]
     }
   ],
-  "last_updated": "2026-12-09T16:22:29Z"
+  "last_updated": "2026-12-09T16:32:50Z"
 }

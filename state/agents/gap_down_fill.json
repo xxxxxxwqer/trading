@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6199.4,
-  "equity": 9960.54,
+  "cash": 8070.17,
+  "equity": 9956.64,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -1.73,
-  "current_drawdown_pct": -1.49,
+  "current_drawdown_pct": -1.53,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 10003.22,
-  "daily_pnl_pct": -0.43,
+  "daily_pnl_pct": -0.47,
   "positions": {
     "PANW": {
       "ticker": "PANW",
       "shares": 4.0996,
       "avg_entry_price": 463.9245,
-      "current_price": 460.3,
+      "current_price": 460.16,
       "stop_loss": 450.4763,
       "take_profit": 471.05,
       "opened_at": "2026-12-09T15:01:50Z",
       "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.11%, target prev_close=$471.05",
-      "unrealized_pnl": -14.85,
-      "unrealized_pnl_pct": -0.78,
-      "market_value": 1887.05
-    },
-    "MSFT": {
-      "ticker": "MSFT",
-      "shares": 4.078,
-      "avg_entry_price": 466.3863,
-      "current_price": 459.56,
-      "stop_loss": 459.0691,
-      "take_profit": 476.97,
-      "opened_at": "2026-12-09T15:01:50Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.12%, target prev_close=$476.97",
-      "unrealized_pnl": -27.83,
-      "unrealized_pnl_pct": -1.46,
-      "market_value": 1874.09
+      "unrealized_pnl": -15.43,
+      "unrealized_pnl_pct": -0.81,
+      "market_value": 1886.47
     }
   },
   "pending_orders": [],
@@ -482,6 +469,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_GAP_FILL: gap bounce=0.12%, target prev_close=$476.97",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_1b4db7970843",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "MSFT",
+      "shares": 4.078,
+      "decision_timestamp": "2026-12-09T16:32:37Z",
+      "fill_timestamp": "2026-12-09T16:32:50Z",
+      "reference_price": 459.0691,
+      "fill_price": 458.7478,
+      "spread_cost_dollars": 0.3744,
+      "slippage_cost_dollars": 0.9359,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1870.77,
+      "stop_loss": 459.0691,
+      "take_profit": 476.97,
+      "realized_pnl": -31.15,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $459.07 (intrabar low $458.65 <= stop $459.07)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3439,13 +3448,22 @@
       "daily_return_pct": -0.37
     },
     {
-      "timestamp": "2026-12-09T16:22:29Z",
+      "timestamp": "2026-12-09T16:27:35Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9960.54,
+      "equity": 9959.18,
       "cash": 6199.4,
-      "positions_value": 3761.14,
-      "drawdown_pct": -1.49,
-      "daily_return_pct": -0.43
+      "positions_value": 3759.78,
+      "drawdown_pct": -1.51,
+      "daily_return_pct": -0.44
+    },
+    {
+      "timestamp": "2026-12-09T16:32:50Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9956.64,
+      "cash": 8070.17,
+      "positions_value": 1886.47,
+      "drawdown_pct": -1.53,
+      "daily_return_pct": -0.47
     }
   ],
   "daily_journal": [
@@ -3584,17 +3602,18 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 10003.22,
-      "end_equity": 9960.54,
-      "daily_pnl": -42.68,
-      "daily_pnl_pct": -0.43,
-      "trades_count": 2,
+      "end_equity": 9956.64,
+      "daily_pnl": -46.58,
+      "daily_pnl_pct": -0.47,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $10,003.22 to $9,960.54 ($-42.68, -0.43%). Executed 2 trade(s) \u2014 Buys: PANW ($1,902), MSFT ($1,902); Sells: none.",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $10,003.22 to $9,956.64 ($-46.58, -0.47%). Executed 3 trade(s) \u2014 Buys: PANW ($1,902), MSFT ($1,902); Sells: MSFT (STOP_LOSS, $-31.15).",
       "highlights": [
         "BUY 4.0996 PANW @ $463.92 ($1901.90, stop $450.48) \u2014 ENTRY_GAP_FILL: gap bounce=1.11%, target prev_close=$471.05",
-        "BUY 4.0780 MSFT @ $466.39 ($1901.92, stop $459.07) \u2014 ENTRY_GAP_FILL: gap bounce=0.12%, target prev_close=$476.97"
+        "BUY 4.0780 MSFT @ $466.39 ($1901.92, stop $459.07) \u2014 ENTRY_GAP_FILL: gap bounce=0.12%, target prev_close=$476.97",
+        "SELL 4.0780 MSFT @ $458.75 [STOP_LOSS: $-31.15 (-1.64%)] \u2014 Stop-loss triggered at $459.07 (intrabar low $458.65 <= stop $459.07)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T16:22:29Z"
+  "last_updated": "2026-12-09T16:32:50Z"
 }

@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-07T14:30:30Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-07T14:30:30Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-07T14:30:30Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed/rotational with SPY and QQQ showing low RSI and downtrend tendencies while portfolio drawdown is at -4.23%; maintaining current open positions and cash without adding new risk."
-  },
-  {
-    "timestamp_utc": "2026-12-07T14:30:30Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-07T15:01:55Z",
     "trading_date_et": "2026-12-07",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As a cautious risk-first trader, capital preservation is paramount and no current assets meet the strict criteria of low volatility and optimal reward-to-risk setup; maintaining 100% cash."
+  },
+  {
+    "timestamp_utc": "2026-12-09T16:32:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No candidate asset currently satisfies the strict CMT playbook requirements of a clear support test with an aligned >2:1 reward-to-risk ratio and non-extended momentum structure."
+  },
+  {
+    "timestamp_utc": "2026-12-09T16:32:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.7,
+    "is_fallback": false,
+    "reasoning": "Holding current open positions as existing catalysts remain intact, while monitoring the news feed for new high-momentum breakout opportunities."
+  },
+  {
+    "timestamp_utc": "2026-12-09T16:32:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "The market regime remains broadly risk-on with steady performance across SPY and QQQ, while our existing positions in GLD, PANW, XLC, and XLI provide a balanced macroeconomic and sector mix. Holding current allocations allows positions to develop while managing drawdowns."
+  },
+  {
+    "timestamp_utc": "2026-12-09T16:32:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "As a risk-first portfolio manager prioritizing capital preservation, no current setup meets the strict A+ criteria of low volatility and clear structural support with a 2.5:1 reward-to-risk ratio. Maintaining 100% cash to preserve capital."
   }
 ]

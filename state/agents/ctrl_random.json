@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.03,
-  "equity": 9675.57,
+  "equity": 9672.39,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.05,
-  "current_drawdown_pct": -3.9,
+  "current_drawdown_pct": -3.93,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9703.82,
-  "daily_pnl_pct": -0.29,
+  "daily_pnl_pct": -0.32,
   "positions": {
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.2628,
       "avg_entry_price": 267.8974,
-      "current_price": 264.43,
+      "current_price": 264.13,
       "stop_loss": 263.46,
       "take_profit": 276.21,
       "opened_at": "2026-12-04T19:01:45Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1c19aca9) rolled 0.698 to randomly buy JNJ at $267.71 with a 1.59% stop ($263.46) and 2R target ($276.21).",
-      "unrealized_pnl": -25.19,
-      "unrealized_pnl_pct": -1.29,
-      "market_value": 1920.5
+      "unrealized_pnl": -27.37,
+      "unrealized_pnl_pct": -1.41,
+      "market_value": 1918.32
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 6.322,
       "avg_entry_price": 307.5452,
-      "current_price": 314.76,
+      "current_price": 314.04,
       "stop_loss": 300.37,
       "take_profit": 319.6,
       "opened_at": "2026-12-07T15:02:07Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f8259e6a) rolled 0.263 to randomly buy AVGO at $306.78 with a 2.09% stop ($300.37) and 2R target ($319.60).",
-      "unrealized_pnl": 45.61,
-      "unrealized_pnl_pct": 2.35,
-      "market_value": 1989.91
+      "unrealized_pnl": 41.06,
+      "unrealized_pnl_pct": 2.11,
+      "market_value": 1985.36
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.3723,
       "avg_entry_price": 576.3532,
-      "current_price": 573.0,
+      "current_price": 572.7,
       "stop_loss": 559.68,
       "take_profit": 608.49,
       "opened_at": "2026-12-07T17:33:26Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a39e18a3) rolled 0.308 to randomly buy BRK.B at $575.95 with a 2.82% stop ($559.68) and 2R target ($608.49).",
-      "unrealized_pnl": -11.31,
-      "unrealized_pnl_pct": -0.58,
-      "market_value": 1932.33
+      "unrealized_pnl": -12.32,
+      "unrealized_pnl_pct": -0.63,
+      "market_value": 1931.32
     },
     "COST": {
       "ticker": "COST",
       "shares": 1.7552,
       "avg_entry_price": 1088.5316,
-      "current_price": 1075.42,
+      "current_price": 1078.4,
       "stop_loss": 1070.14,
       "take_profit": 1123.03,
       "opened_at": "2026-12-08T16:00:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6431282d) rolled 0.457 to randomly buy COST at $1087.77 with a 1.62% stop ($1070.14) and 2R target ($1123.03).",
-      "unrealized_pnl": -23.01,
-      "unrealized_pnl_pct": -1.2,
-      "market_value": 1887.58
+      "unrealized_pnl": -17.78,
+      "unrealized_pnl_pct": -0.93,
+      "market_value": 1892.81
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9807,
       "avg_entry_price": 649.024,
-      "current_price": 652.605,
+      "current_price": 652.38,
       "stop_loss": 629.76,
       "take_profit": 686.19,
       "opened_at": "2026-12-08T19:00:08Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a9c76949) rolled 0.523 to randomly buy QQQ at $648.57 with a 2.90% stop ($629.76) and 2R target ($686.19).",
-      "unrealized_pnl": 10.67,
-      "unrealized_pnl_pct": 0.55,
-      "market_value": 1945.22
+      "unrealized_pnl": 10.0,
+      "unrealized_pnl_pct": 0.52,
+      "market_value": 1944.55
     }
   },
   "pending_orders": [],
@@ -1560,6 +1560,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 465.97,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (955c7eee) rolled 0.320 to randomly buy MSFT at $477.21 with a 2.36% stop ($465.97) and 2R target ($499.70)."
+    },
+    {
+      "timestamp": "2026-12-09T16:32:37Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "MSFT",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 449.2,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (ded77b52) rolled 0.482 to randomly buy MSFT at $459.44 with a 2.23% stop ($449.20) and 2R target ($479.94)."
     }
   ],
   "equity_curve": [
@@ -4507,13 +4516,22 @@
       "daily_return_pct": -0.18
     },
     {
-      "timestamp": "2026-12-09T16:22:29Z",
+      "timestamp": "2026-12-09T16:27:35Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9675.57,
+      "equity": 9681.46,
       "cash": 0.03,
-      "positions_value": 9675.54,
-      "drawdown_pct": -3.9,
-      "daily_return_pct": -0.29
+      "positions_value": 9681.43,
+      "drawdown_pct": -3.84,
+      "daily_return_pct": -0.23
+    },
+    {
+      "timestamp": "2026-12-09T16:32:50Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9672.39,
+      "cash": 0.03,
+      "positions_value": 9672.36,
+      "drawdown_pct": -3.93,
+      "daily_return_pct": -0.32
     }
   ],
   "daily_journal": [
@@ -4713,14 +4731,16 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9703.82,
-      "end_equity": 9675.57,
-      "daily_pnl": -28.25,
-      "daily_pnl_pct": -0.29,
+      "end_equity": 9672.39,
+      "daily_pnl": -31.43,
+      "daily_pnl_pct": -0.32,
       "trades_count": 0,
-      "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,675.57 ($-28.25, -0.29%). No new trades executed; held existing position(s): JNJ (7.26 sh, -1.29%), AVGO (6.32 sh, +2.35%), BRK.B (3.37 sh, -0.58%), COST (1.76 sh, -1.20%), QQQ (2.98 sh, +0.55%).",
-      "highlights": []
+      "rejections_count": 1,
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,703.82 to $9,672.39 ($-31.43, -0.32%). No new trades executed; held existing position(s): JNJ (7.26 sh, -1.41%), AVGO (6.32 sh, +2.11%), BRK.B (3.37 sh, -0.63%), COST (1.76 sh, -0.93%), QQQ (2.98 sh, +0.52%). Risk Manager blocked 1 order(s) (MSFT: Max open positions (5) reached).",
+      "highlights": [
+        "REJECTED BUY MSFT: Max open positions (5) reached"
+      ]
     }
   ],
-  "last_updated": "2026-12-09T16:22:29Z"
+  "last_updated": "2026-12-09T16:32:50Z"
 }
