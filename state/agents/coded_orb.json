@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7976.39,
-  "equity": 9954.49,
+  "cash": 5984.71,
+  "equity": 9960.59,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.12,
-  "current_drawdown_pct": -0.96,
+  "current_drawdown_pct": -0.9,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9972.21,
-  "daily_pnl_pct": -0.18,
+  "daily_pnl_pct": -0.12,
   "positions": {
     "GE": {
       "ticker": "GE",
       "shares": 5.7694,
       "avg_entry_price": 345.932,
-      "current_price": 342.86,
+      "current_price": 344.16,
       "stop_loss": 339.98,
       "take_profit": 357.11,
       "opened_at": "2026-12-09T16:01:12Z",
       "entry_reasoning": "Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11.",
-      "unrealized_pnl": -17.72,
-      "unrealized_pnl_pct": -0.89,
-      "market_value": 1978.1
+      "unrealized_pnl": -10.22,
+      "unrealized_pnl_pct": -0.51,
+      "market_value": 1985.6
+    },
+    "TLT": {
+      "ticker": "TLT",
+      "shares": 24.4958,
+      "avg_entry_price": 81.3068,
+      "current_price": 81.25,
+      "stop_loss": 80.77,
+      "take_profit": 82.29,
+      "opened_at": "2026-12-09T20:01:07Z",
+      "entry_reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1990.28
     }
   },
   "pending_orders": [],
@@ -623,6 +636,28 @@
       "exit_reason": "",
       "reasoning": "Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11.",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_c0b3caeb58a6",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "TLT",
+      "shares": 24.4958,
+      "decision_timestamp": "2026-12-09T20:00:54Z",
+      "fill_timestamp": "2026-12-09T20:01:07Z",
+      "reference_price": 81.25,
+      "fill_price": 81.3068,
+      "spread_cost_dollars": 0.3968,
+      "slippage_cost_dollars": 0.9945,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1991.68,
+      "stop_loss": 80.77,
+      "take_profit": 82.29,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29.",
+      "confidence": 0.89
     }
   ],
   "rejections": [],
@@ -3776,6 +3811,15 @@
       "positions_value": 1978.1,
       "drawdown_pct": -0.96,
       "daily_return_pct": -0.18
+    },
+    {
+      "timestamp": "2026-12-09T20:01:07Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9960.59,
+      "cash": 5984.71,
+      "positions_value": 3975.88,
+      "drawdown_pct": -0.9,
+      "daily_return_pct": -0.12
     }
   ],
   "daily_journal": [
@@ -3924,16 +3968,17 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9972.21,
-      "end_equity": 9954.49,
-      "daily_pnl": -17.72,
-      "daily_pnl_pct": -0.18,
-      "trades_count": 1,
+      "end_equity": 9960.59,
+      "daily_pnl": -11.62,
+      "daily_pnl_pct": -0.12,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,972.21 to $9,954.49 ($-17.72, -0.18%). Executed 1 trade(s) \u2014 Buys: GE ($1,996); Sells: none.",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,972.21 to $9,960.59 ($-11.62, -0.12%). Executed 2 trade(s) \u2014 Buys: GE ($1,996), TLT ($1,992); Sells: none.",
       "highlights": [
-        "BUY 5.7694 GE @ $345.93 ($1995.82, stop $339.98) \u2014 Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11."
+        "BUY 5.7694 GE @ $345.93 ($1995.82, stop $339.98) \u2014 Buying GE on 30-min Opening Range Breakout: price $345.69 cleared ORH $344.24 (ORL $335.72) on 1.19x relative volume. Stop placed at opening range midpoint ($339.98) with 2R intraday target at $357.11.",
+        "BUY 24.4958 TLT @ $81.31 ($1991.68, stop $80.77) \u2014 Buying TLT on 30-min Opening Range Breakout: price $81.28 cleared ORH $80.89 (ORL $80.66) on 3.00x relative volume. Stop placed at opening range midpoint ($80.77) with 2R intraday target at $82.29."
       ]
     }
   ],
-  "last_updated": "2026-12-09T19:55:50Z"
+  "last_updated": "2026-12-09T20:01:07Z"
 }
