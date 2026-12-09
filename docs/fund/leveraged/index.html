@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Track #2 Leveraged 6-Sleeve Suite — Live Paper Tracker</title>
+  <style>
+    :root {
+      --bg:#0a0e17; --panel:#111827; --border:#1f2b42;
+      --text:#e5ecf6; --muted:#8a9bb5; --green:#10b981; --red:#ef4444; --cyan:#38bdf8; --amber:#f59e0b;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:14px; line-height:1.5; }
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 48px; }
+    .mono { font-family:'JetBrains Mono','Fira Code',Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .pos { color:var(--green); } .neg { color:var(--red); } .cyan { color:var(--cyan); } .muted { color:var(--muted); }
+    header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px; }
+    .title h1 { font-size:21px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    .tag-lev { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.45); font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
+    .sub { color:var(--muted); font-size:12px; margin-top:4px; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; }
+    nav a { color:var(--text); text-decoration:none; background:var(--panel); border:1px solid var(--border); padding:7px 12px; border-radius:7px; font-size:12px; font-weight:600; }
+    nav a:hover { border-color:var(--cyan); color:var(--cyan); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:11px; margin-bottom:16px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px 15px; }
+    .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .kpi .num { font-size:19px; font-weight:800; margin-top:4px; }
+    .kpi .sub2 { font-size:11px; color:var(--muted); margin-top:3px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:15px 16px; margin-bottom:16px; }
+    .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:11px; color:var(--muted); margin-bottom:8px; }
+    .leg { display:inline-flex; align-items:center; gap:5px; }
+    .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th { text-align:left; color:var(--muted); font-size:11px; text-transform:uppercase; padding:8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    td { padding:8px; border-bottom:1px solid rgba(31,43,66,0.55); white-space:nowrap; }
+    .badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; }
+    .badge-base { background:rgba(226,232,240,0.14); color:#e2e8f0; border:1px solid rgba(226,232,240,0.3); }
+    .badge-conservative { background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.38); }
+    .badge-balanced { background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.38); }
+    .badge-aggressive { background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.42); }
+    .pods-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:11px; margin-bottom:16px; }
+    .pod-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px 15px; }
+    .pod-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .pod-desc { font-size:11px; color:var(--muted); margin-bottom:6px; }
+    .pod-targets { font-size:11px; color:var(--cyan); line-height:1.5; }
+    .pill { font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; }
+    .pill-CALM_UP { background:rgba(16,185,129,0.16); color:#34d399; }
+    .pill-MID_NEUTRAL { background:rgba(245,158,11,0.16); color:#fbbf24; }
+    .pill-HIGH_STRESS { background:rgba(239,68,68,0.16); color:#f87171; }
+    .act { font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; }
+    .act-BUY,.act-ADD { background:rgba(16,185,129,0.16); color:#34d399; }
+    .act-TRIM,.act-EXIT { background:rgba(148,163,184,0.16); color:#cbd5e1; }
+    footer { text-align:center; color:var(--muted); font-size:11px; margin-top:24px; padding-top:14px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>⚡ Track #2 Leveraged 6-Sleeve Suite <span class="tag-lev">VIRTUAL $100K × 6 · ISOLATED</span></h1>
+        <div class="sub">
+          Inception: 2026-12-04 ·
+          Last US Close: <strong>2026-12-04</strong> ·
+          Trading Days: <strong>1</strong> ·
+          Core v1.2 &amp; Arena Untouched
+        </div>
+      </div>
+      <nav>
+        <a href="../index.html">← Core v1.2 (1.0x)</a>
+        <a href="../../index.html">AI Trading Arena</a>
+        <a href="leveraged_data.json" target="_blank" rel="noopener">JSON Ledger</a>
+      </nav>
+    </header>
+
+    <section class="kpis mono">
+      <div class="kpi">
+        <div class="lbl">Live Leader (6 Sleeves)</div>
+        <div class="num pos">+0.23%</div>
+        <div class="sub2">공격형 3.0x (IBKR마진) ($100,229.59)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">SPY Benchmark</div>
+        <div class="num neg">-0.82%</div>
+        <div class="sub2">$99,178.60 · Max DD -0.82%</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Market Regime (AA6)</div>
+        <div class="num"><span class="pill pill-HIGH_STRESS">HIGH_STRESS</span></div>
+        <div class="sub2">HIGH_STRESS 시 자동 ≤1.0x 축소</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Cost &amp; Margin Model</div>
+        <div class="num cyan">8bp / +1.5%</div>
+        <div class="sub2">Track B 차입금리: BIL + 1.50%</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Strategy Integrity</div>
+        <div class="num pos" style="font-size:15px;">LOCKED & VERIFIED</div>
+        <div class="sub2">SHA-256 · fund-lev-lock-*</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Live Multi-Sleeve Equity Curve ($100k Start vs Core v1.2 &amp; SPY)</h2>
+      <div class="legend"><span class="leg"><span class="dot" style="background:#94a3b8"></span>SPY (점선)</span><span class="leg"><span class="dot" style="background:#e2e8f0"></span>Core v1.2 1.0x (점선)</span><span class="leg"><span class="dot" style="background:#34d399"></span>보수 증폭 1.5x (현금ETF)</span><span class="leg"><span class="dot" style="background:#2dd4bf"></span>보수 증폭 1.5x (IBKR마진)</span><span class="leg"><span class="dot" style="background:#38bdf8"></span>균형형 2.0x (현금ETF)</span><span class="leg"><span class="dot" style="background:#818cf8"></span>균형형 2.0x (IBKR마진)</span><span class="leg"><span class="dot" style="background:#f59e0b"></span>공격형 3.0x (현금ETF 3x)</span><span class="leg"><span class="dot" style="background:#fb7185"></span>공격형 3.0x (IBKR마진)</span></div>
+      <svg viewBox="0 0 920 290" width="100%" height="290" role="img" aria-label="Track 2 Leveraged 6-Sleeve Equity Curves">
+      <line x1="72" y1="258.0" x2="896" y2="258.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="262.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,031</text><line x1="72" y1="198.0" x2="896" y2="198.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="202.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,368</text><line x1="72" y1="138.0" x2="896" y2="138.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="142.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,704</text><line x1="72" y1="78.0" x2="896" y2="78.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="82.0" fill="#8a9bb5" font-size="10" text-anchor="end">$100,040</text><line x1="72" y1="18.0" x2="896" y2="18.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="22.0" fill="#8a9bb5" font-size="10" text-anchor="end">$100,377</text>
+      <line x1="72" y1="85.2" x2="896" y2="85.2" stroke="#334155" stroke-dasharray="3 3" stroke-width="1"/>
+      <polyline points="72.0,85.2 896.0,231.7" fill="none" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.6"/><circle cx="896.0" cy="231.7" r="3.6" fill="#94a3b8"/><polyline points="72.0,85.2 896.0,56.2" fill="none" stroke="#e2e8f0" stroke-dasharray="5 4" stroke-width="1.6"/><circle cx="896.0" cy="56.2" r="3.6" fill="#e2e8f0"/><polyline points="72.0,85.2 896.0,67.5" fill="none" stroke="#34d399" stroke-width="2.2"/><circle cx="896.0" cy="67.5" r="3.6" fill="#34d399"/><polyline points="72.0,85.2 896.0,67.5" fill="none" stroke="#2dd4bf" stroke-width="2.2"/><circle cx="896.0" cy="67.5" r="3.6" fill="#2dd4bf"/><polyline points="72.0,85.2 896.0,57.9" fill="none" stroke="#38bdf8" stroke-width="2.2"/><circle cx="896.0" cy="57.9" r="3.6" fill="#38bdf8"/><polyline points="72.0,85.2 896.0,57.9" fill="none" stroke="#818cf8" stroke-width="2.2"/><circle cx="896.0" cy="57.9" r="3.6" fill="#818cf8"/><polyline points="72.0,85.2 896.0,44.5" fill="none" stroke="#f59e0b" stroke-width="2.2"/><circle cx="896.0" cy="44.5" r="3.6" fill="#f59e0b"/><polyline points="72.0,85.2 896.0,44.3" fill="none" stroke="#fb7185" stroke-width="2.2"/><circle cx="896.0" cy="44.3" r="3.6" fill="#fb7185"/>
+      <text x="72.0" y="282" fill="#8a9bb5" font-size="10" text-anchor="start">Start</text><text x="896.0" y="282" fill="#38bdf8" font-size="10" text-anchor="end">2026-12-04</text>
+    </svg>
+    </section>
+
+    <section class="card">
+      <h2>6-Sleeve Live Leaderboard &amp; 16.5y Real-ETF Backtest Reference (2010–2026, 8bp)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sleeve</th><th>Tier</th><th>Track</th><th>Virtual NAV</th><th>Live Ret</th>
+              <th>Live MDD</th><th>Eff Lev</th><th>Brokerage</th><th>Margin Int.</th><th>16.5y Ref (CAGR / SR / MDD)</th>
+            </tr>
+          </thead>
+          <tbody><tr style="background:rgba(226,232,240,0.04);">
+              <td><span class="dot" style="background:#e2e8f0"></span><strong>Core v1.2 (1.0x 기준선)</strong></td>
+              <td><span class="badge badge-base">CORE 1.0x</span></td>
+              <td class="muted">현금 1x+BIL</td>
+              <td class="mono"><strong>$99,910.44</strong></td>
+              <td class="mono neg"><strong>-0.09%</strong></td>
+              <td class="mono neg">-0.25%</td>
+              <td class="mono">1.00x max</td>
+              <td class="mono">$49.50</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+6.67% / SR 0.97 / -12.6%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#fb7185"></span><strong>#1 공격형 3.0x (IBKR마진)</strong></td>
+              <td><span class="badge badge-aggressive">AGGRESSIVE 3.0x</span></td>
+              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td class="mono"><strong>$100,229.59</strong></td>
+              <td class="mono pos"><strong>+0.23%</strong></td>
+              <td class="mono neg">0.00%</td>
+              <td class="mono cyan">1.00x</td>
+              <td class="mono">$80.00</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+14.25% / SR 0.92 / -26.0%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#f59e0b"></span><strong>#2 공격형 3.0x (현금ETF 3x)</strong></td>
+              <td><span class="badge badge-aggressive">AGGRESSIVE 3.0x</span></td>
+              <td class="muted">현금ETF (마진콜 0%)</td>
+              <td class="mono"><strong>$100,228.43</strong></td>
+              <td class="mono pos"><strong>+0.23%</strong></td>
+              <td class="mono neg">-0.00%</td>
+              <td class="mono cyan">1.00x</td>
+              <td class="mono">$79.60</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+15.24% / SR 1.03 / -25.2%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#38bdf8"></span><strong>#3 균형형 2.0x (현금ETF)</strong></td>
+              <td><span class="badge badge-balanced">BALANCED 2.0x</span></td>
+              <td class="muted">현금ETF (마진콜 0%)</td>
+              <td class="mono"><strong>$100,153.12</strong></td>
+              <td class="mono pos"><strong>+0.15%</strong></td>
+              <td class="mono neg">-0.00%</td>
+              <td class="mono cyan">0.75x</td>
+              <td class="mono">$79.20</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+10.95% / SR 0.98 / -19.7%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#818cf8"></span><strong>#4 균형형 2.0x (IBKR마진)</strong></td>
+              <td><span class="badge badge-balanced">BALANCED 2.0x</span></td>
+              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td class="mono"><strong>$100,153.12</strong></td>
+              <td class="mono pos"><strong>+0.15%</strong></td>
+              <td class="mono neg">-0.00%</td>
+              <td class="mono cyan">0.75x</td>
+              <td class="mono">$79.20</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+11.34% / SR 0.98 / -19.7%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#34d399"></span><strong>#5 보수 증폭 1.5x (현금ETF)</strong></td>
+              <td><span class="badge badge-conservative">CONSERVATIVE 1.5x</span></td>
+              <td class="muted">현금ETF (마진콜 0%)</td>
+              <td class="mono"><strong>$100,099.50</strong></td>
+              <td class="mono pos"><strong>+0.10%</strong></td>
+              <td class="mono neg">0.00%</td>
+              <td class="mono cyan">0.58x</td>
+              <td class="mono">$79.20</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+9.69% / SR 1.09 / -15.3%</td>
+            </tr><tr>
+              <td><span class="dot" style="background:#2dd4bf"></span><strong>#6 보수 증폭 1.5x (IBKR마진)</strong></td>
+              <td><span class="badge badge-conservative">CONSERVATIVE 1.5x</span></td>
+              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td class="mono"><strong>$100,099.50</strong></td>
+              <td class="mono pos"><strong>+0.10%</strong></td>
+              <td class="mono neg">0.00%</td>
+              <td class="mono cyan">0.58x</td>
+              <td class="mono">$79.20</td>
+              <td class="mono">$0.00</td>
+              <td class="mono muted">+9.11% / SR 1.01 / -16.1%</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pods-grid">
+      <div class="pod-card" style="border-top:2px solid #34d399;">
+              <div class="pod-head">
+                <strong>보수 증폭 1.5x (현금ETF)</strong>
+                <span class="mono cyan">0.58x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,099.50 · Risk: NORMAL (1.00x) · Gross 99.0%
+              </div>
+              <div class="pod-targets mono">BIL 41.2%, TLT 26.2%, GLD 14.2%, SPY 10.1%, QQQ 4.1%, XLK 3.2%</div>
+            </div><div class="pod-card" style="border-top:2px solid #2dd4bf;">
+              <div class="pod-head">
+                <strong>보수 증폭 1.5x (IBKR마진)</strong>
+                <span class="mono cyan">0.58x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,099.50 · Risk: NORMAL (1.00x) · Gross 99.0%
+              </div>
+              <div class="pod-targets mono">BIL 41.2%, TLT 26.2%, GLD 14.2%, SPY 10.1%, QQQ 4.1%, XLK 3.2%</div>
+            </div><div class="pod-card" style="border-top:2px solid #38bdf8;">
+              <div class="pod-head">
+                <strong>균형형 2.0x (현금ETF)</strong>
+                <span class="mono cyan">0.75x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,153.12 · Risk: NORMAL (1.00x) · Gross 99.0%
+              </div>
+              <div class="pod-targets mono">TLT 34.0%, BIL 23.9%, GLD 18.4%, SPY 13.1%, QQQ 5.4%, XLK 4.2%</div>
+            </div><div class="pod-card" style="border-top:2px solid #818cf8;">
+              <div class="pod-head">
+                <strong>균형형 2.0x (IBKR마진)</strong>
+                <span class="mono cyan">0.75x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,153.12 · Risk: NORMAL (1.00x) · Gross 99.0%
+              </div>
+              <div class="pod-targets mono">TLT 34.0%, BIL 23.9%, GLD 18.4%, SPY 13.1%, QQQ 5.4%, XLK 4.2%</div>
+            </div><div class="pod-card" style="border-top:2px solid #f59e0b;">
+              <div class="pod-head">
+                <strong>공격형 3.0x (현금ETF 3x)</strong>
+                <span class="mono cyan">1.00x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,228.43 · Risk: NORMAL (1.00x) · Gross 99.5%
+              </div>
+              <div class="pod-targets mono">TLT 45.1%, GLD 24.4%, SPY 17.4%, QQQ 7.1%, XLK 5.5%</div>
+            </div><div class="pod-card" style="border-top:2px solid #fb7185;">
+              <div class="pod-head">
+                <strong>공격형 3.0x (IBKR마진)</strong>
+                <span class="mono cyan">1.00x eff</span>
+              </div>
+              <div class="pod-desc mono">
+                NAV $100,229.59 · Risk: NORMAL (1.00x) · Gross 100.0%
+              </div>
+              <div class="pod-targets mono">TLT 45.3%, GLD 24.5%, SPY 17.5%, QQQ 7.2%, XLK 5.5%</div>
+            </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Virtual Execution Log (Latest 30 across 6 Sleeves)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Sleeve</th><th>Symbol</th><th>Action</th><th>Weight</th><th>Notional</th><th>Cost (8bp)</th><th>Reason</th></tr>
+          </thead>
+          <tbody><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>BIL</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 41.3%</td>
+          <td class="mono">$41,276.00</td>
+          <td class="mono muted">$33.02</td>
+          <td class="muted">TBILL_SWEEP</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 13.9%</td>
+          <td class="mono">$13,927.00</td>
+          <td class="mono muted">$11.14</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>QQQ</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 4.2%</td>
+          <td class="mono">$4,185.00</td>
+          <td class="mono muted">$3.35</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>SPY</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 10.2%</td>
+          <td class="mono">$10,189.00</td>
+          <td class="mono muted">$8.15</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>TLT</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 26.2%</td>
+          <td class="mono">$26,176.00</td>
+          <td class="mono muted">$20.94</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (현금ETF)</td>
+          <td class="mono"><strong>XLK</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 3.2%</td>
+          <td class="mono">$3,247.00</td>
+          <td class="mono muted">$2.60</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>BIL</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 41.3%</td>
+          <td class="mono">$41,276.00</td>
+          <td class="mono muted">$33.02</td>
+          <td class="muted">TBILL_SWEEP</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 13.9%</td>
+          <td class="mono">$13,927.00</td>
+          <td class="mono muted">$11.14</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>QQQ</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 4.2%</td>
+          <td class="mono">$4,185.00</td>
+          <td class="mono muted">$3.35</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>SPY</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 10.2%</td>
+          <td class="mono">$10,189.00</td>
+          <td class="mono muted">$8.15</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>TLT</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 26.2%</td>
+          <td class="mono">$26,176.00</td>
+          <td class="mono muted">$20.94</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td class="mono"><strong>XLK</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 3.2%</td>
+          <td class="mono">$3,247.00</td>
+          <td class="mono muted">$2.60</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>BIL</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 24.0%</td>
+          <td class="mono">$23,959.00</td>
+          <td class="mono muted">$19.17</td>
+          <td class="muted">TBILL_SWEEP</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 18.1%</td>
+          <td class="mono">$18,105.00</td>
+          <td class="mono muted">$14.48</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>QQQ</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 5.4%</td>
+          <td class="mono">$5,440.00</td>
+          <td class="mono muted">$4.35</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>SPY</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 13.2%</td>
+          <td class="mono">$13,246.00</td>
+          <td class="mono muted">$10.60</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>TLT</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 34.0%</td>
+          <td class="mono">$34,029.00</td>
+          <td class="mono muted">$27.22</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (현금ETF)</td>
+          <td class="mono"><strong>XLK</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 4.2%</td>
+          <td class="mono">$4,221.00</td>
+          <td class="mono muted">$3.38</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>BIL</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 24.0%</td>
+          <td class="mono">$23,959.00</td>
+          <td class="mono muted">$19.17</td>
+          <td class="muted">TBILL_SWEEP</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 18.1%</td>
+          <td class="mono">$18,105.00</td>
+          <td class="mono muted">$14.48</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>QQQ</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 5.4%</td>
+          <td class="mono">$5,440.00</td>
+          <td class="mono muted">$4.35</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>SPY</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 13.2%</td>
+          <td class="mono">$13,246.00</td>
+          <td class="mono muted">$10.60</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>TLT</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 34.0%</td>
+          <td class="mono">$34,029.00</td>
+          <td class="mono muted">$27.22</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>균형형 2.0x (IBKR마진)</td>
+          <td class="mono"><strong>XLK</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 4.2%</td>
+          <td class="mono">$4,221.00</td>
+          <td class="mono muted">$3.38</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 24.0%</td>
+          <td class="mono">$24,006.00</td>
+          <td class="mono muted">$19.20</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td class="mono"><strong>QQQ</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 7.2%</td>
+          <td class="mono">$7,213.00</td>
+          <td class="mono muted">$5.77</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td class="mono"><strong>SPY</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 17.6%</td>
+          <td class="mono">$17,564.00</td>
+          <td class="mono muted">$14.05</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td class="mono"><strong>TLT</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 45.1%</td>
+          <td class="mono">$45,121.00</td>
+          <td class="mono muted">$36.10</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td class="mono"><strong>XLK</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 5.6%</td>
+          <td class="mono">$5,597.00</td>
+          <td class="mono muted">$4.48</td>
+          <td class="muted">INCEPTION</td>
+        </tr><tr>
+          <td class="mono">2026-12-04</td>
+          <td>공격형 3.0x (IBKR마진)</td>
+          <td class="mono"><strong>GLD</strong></td>
+          <td><span class="act act-BUY">BUY</span></td>
+          <td class="mono">0.0% → 24.1%</td>
+          <td class="mono">$24,127.00</td>
+          <td class="mono muted">$19.30</td>
+          <td class="muted">INCEPTION</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax (8bp/side, IBKR Margin BIL+1.5%) ·
+      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Big-Tech Selection Bias ~1.9–3.5%p/yr Disclosed · Not Investment Advice
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "fund_name": "Automated Multi-Asset Hedge Fund — Track #2 Leveraged Suite (Virtual Paper)",
+  "version": "1.0.0-leveraged-6sleeve",
+  "mode": "VIRTUAL_PAPER_ONLY",
+  "inception_capital_usd": 100000.0,
+  "universe": ["SPY", "QQQ", "TLT", "GLD", "XLK"],
+  "cash_sweep_symbol": "BIL",
+  "benchmark": "SPY",
+  "etf_2x_map": {
+    "SPY": "SSO",
+    "QQQ": "QLD",
+    "XLK": "ROM",
+    "TLT": "UBT",
+    "GLD": "UGL"
+  },
+  "etf_3x_map": {
+    "SPY": "UPRO",
+    "QQQ": "TQQQ",
+    "XLK": "TECL",
+    "TLT": "TMF",
+    "GLD": "UGL"
+  },
+  "cost_bps_per_side": 8.0,
+  "margin_spread_ann": 0.015,
+  "rebalance_every_n_days": 5,
+  "history_closes_for_signals": 252,
+  "cash_sweep_band": 0.03,
+  "cash_sweep_min_weight": 0.02,
+  "guards": {
+    "max_catchup_days_without_override": 30,
+    "max_daily_return_1x_pct": 0.15,
+    "max_daily_return_2x_pct": 0.30,
+    "max_daily_return_3x_pct": 0.45,
+    "max_daily_return_cash_sweep_pct": 0.05
+  },
+  "disclosures": {
+    "cost_regime_note": "8bp/side models IBKR Pro / Korean brokerage promo (kr_event). Track A Balanced 2.0x degrades at 26bp retail fees due to 1x<->2x turnover.",
+    "margin_rate_note": "Track B IBKR Margin deducts daily dynamic borrowing cost = trailing 63d realized BIL T-Bill yield + 1.50% spread whenever gross exposure > 1.0x.",
+    "tax_note": "Pre-tax virtual paper simulation. Korean retail accounts incur 22% CGT above 2.5M KRW annual gain and 15% US dividend withholding on distributions.",
+    "tail_risk_note": "3x leveraged ETFs carry severe overnight gap risk (e.g. -15% index gap = -45% 3x ETF gap) before Open[t] rebalancing can execute.",
+    "universe_bias_note": "QQQ/XLK and their 2x/3x pairs carry ~1.9-3.5%p/yr historical big-tech selection tilt vs SPY/TLT/GLD-only."
+  },
+  "sleeves": [
+    {
+      "id": "cash_etf_conservative_1_5x",
+      "label": "보수 증폭 1.5x (현금ETF)",
+      "tier": "CONSERVATIVE",
+      "track": "cash_etf",
+      "target_vol": 0.10,
+      "max_leverage": 1.50,
+      "dd_warn": -0.08,
+      "dd_warn_scale": 0.60,
+      "dd_hard": -0.14,
+      "dd_hard_scale": 0.30,
+      "no_trade_band": 0.04,
+      "allow_3x_etfs": false
+    },
+    {
+      "id": "ibkr_margin_conservative_1_5x",
+      "label": "보수 증폭 1.5x (IBKR마진)",
+      "tier": "CONSERVATIVE",
+      "track": "ibkr_margin",
+      "target_vol": 0.10,
+      "max_leverage": 1.50,
+      "dd_warn": -0.08,
+      "dd_warn_scale": 0.60,
+      "dd_hard": -0.14,
+      "dd_hard_scale": 0.30,
+      "no_trade_band": 0.04,
+      "allow_3x_etfs": false
+    },
+    {
+      "id": "cash_etf_balanced_2_0x",
+      "label": "균형형 2.0x (현금ETF)",
+      "tier": "BALANCED",
+      "track": "cash_etf",
+      "target_vol": 0.13,
+      "max_leverage": 2.00,
+      "dd_warn": -0.11,
+      "dd_warn_scale": 0.55,
+      "dd_hard": -0.18,
+      "dd_hard_scale": 0.25,
+      "no_trade_band": 0.05,
+      "allow_3x_etfs": false
+    },
+    {
+      "id": "ibkr_margin_balanced_2_0x",
+      "label": "균형형 2.0x (IBKR마진)",
+      "tier": "BALANCED",
+      "track": "ibkr_margin",
+      "target_vol": 0.13,
+      "max_leverage": 2.00,
+      "dd_warn": -0.11,
+      "dd_warn_scale": 0.55,
+      "dd_hard": -0.18,
+      "dd_hard_scale": 0.25,
+      "no_trade_band": 0.05,
+      "allow_3x_etfs": false
+    },
+    {
+      "id": "cash_etf_aggressive_3_0x",
+      "label": "공격형 3.0x (현금ETF 3x)",
+      "tier": "AGGRESSIVE",
+      "track": "cash_etf",
+      "target_vol": 0.18,
+      "max_leverage": 3.00,
+      "dd_warn": -0.15,
+      "dd_warn_scale": 0.50,
+      "dd_hard": -0.24,
+      "dd_hard_scale": 0.25,
+      "no_trade_band": 0.06,
+      "allow_3x_etfs": true
+    },
+    {
+      "id": "ibkr_margin_aggressive_3_0x",
+      "label": "공격형 3.0x (IBKR마진)",
+      "tier": "AGGRESSIVE",
+      "track": "ibkr_margin",
+      "target_vol": 0.18,
+      "max_leverage": 3.00,
+      "dd_warn": -0.15,
+      "dd_warn_scale": 0.50,
+      "dd_hard": -0.24,
+      "dd_hard_scale": 0.25,
+      "no_trade_band": 0.06,
+      "allow_3x_etfs": false
+    }
+  ]
+}

@@ -56,10 +56,13 @@ jobs:
         run: |
           if [ "${{ inputs.allow_catchup }}" = "true" ]; then
             python -m hedge_fund step --allow-catchup
+            python -m hedge_fund lev-step --allow-catchup
           else
             python -m hedge_fund step
+            python -m hedge_fund lev-step
           fi
           python -m hedge_fund verify
+          python -m hedge_fund lev-verify
 
       - name: Commit & Push Virtual Fund State & Dashboard Only (Never Touches Arena State)
         if: inputs.run_tests_only != true

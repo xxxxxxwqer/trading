@@ -289,6 +289,7 @@ def build_fund_dashboard(
         </div>
       </div>
       <nav>
+        <a href="leveraged/index.html" style="border-color:rgba(245,158,11,0.5);color:#fbbf24;">⚡ Track #2 레버리지 6종</a>
         <a href="../index.html">← AI Trading Arena</a>
         <a href="../reports.html">Daily Reports</a>
         <a href="fund_data.json" target="_blank" rel="noopener">JSON Ledger</a>
