@@ -5,53 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4293.8,
-  "equity": 10018.25,
+  "cash": 4309.3,
+  "equity": 10021.63,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.36,
-  "current_drawdown_pct": -0.29,
+  "current_drawdown_pct": -0.25,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9994.69,
-  "daily_pnl_pct": 0.24,
+  "daily_pnl_pct": 0.27,
   "positions": {
     "CRM": {
       "ticker": "CRM",
       "shares": 10.6732,
       "avg_entry_price": 178.0446,
-      "current_price": 178.12,
+      "current_price": 178.1,
       "stop_loss": 175.2512,
       "take_profit": 180.4163,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
-      "unrealized_pnl": 0.8,
-      "unrealized_pnl_pct": 0.04,
-      "market_value": 1901.11
-    },
-    "PANW": {
-      "ticker": "PANW",
-      "shares": 4.1792,
-      "avg_entry_price": 454.6981,
-      "current_price": 458.82,
-      "stop_loss": 447.5643,
-      "take_profit": 459.8086,
-      "opened_at": "2026-12-09T15:34:18Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
-      "unrealized_pnl": 17.23,
-      "unrealized_pnl_pct": 0.91,
-      "market_value": 1917.5
+      "unrealized_pnl": 0.59,
+      "unrealized_pnl_pct": 0.03,
+      "market_value": 1900.9
     },
     "WMT": {
       "ticker": "WMT",
       "shares": 15.2455,
       "avg_entry_price": 124.6472,
-      "current_price": 125.01,
+      "current_price": 125.15,
       "stop_loss": 122.6916,
       "take_profit": 125.3928,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
-      "unrealized_pnl": 5.53,
-      "unrealized_pnl_pct": 0.29,
-      "market_value": 1905.84
+      "unrealized_pnl": 7.66,
+      "unrealized_pnl_pct": 0.4,
+      "market_value": 1907.97
+    },
+    "ISRG": {
+      "ticker": "ISRG",
+      "shares": 4.5354,
+      "avg_entry_price": 419.9838,
+      "current_price": 419.69,
+      "stop_loss": 413.3947,
+      "take_profit": 422.8043,
+      "opened_at": "2026-12-09T16:01:12Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1903.46
     }
   },
   "pending_orders": [],
@@ -956,6 +956,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_1f8bfc89e288",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "PANW",
+      "shares": 4.1792,
+      "decision_timestamp": "2026-12-09T16:00:58Z",
+      "fill_timestamp": "2026-12-09T16:01:12Z",
+      "reference_price": 459.8086,
+      "fill_price": 459.4867,
+      "spread_cost_dollars": 0.3845,
+      "slippage_cost_dollars": 0.9608,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1920.29,
+      "stop_loss": 447.5643,
+      "take_profit": 459.8086,
+      "realized_pnl": 20.02,
+      "realized_pnl_pct": 1.05,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $459.81 (intrabar high $460.33 >= target $459.81)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1dec51cacdbf",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "ISRG",
+      "shares": 4.5354,
+      "decision_timestamp": "2026-12-09T16:00:58Z",
+      "fill_timestamp": "2026-12-09T16:01:12Z",
+      "reference_price": 419.69,
+      "fill_price": 419.9838,
+      "spread_cost_dollars": 0.3805,
+      "slippage_cost_dollars": 0.952,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1904.79,
+      "stop_loss": 413.3947,
+      "take_profit": 422.8043,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
       "confidence": 0.72
     }
   ],
@@ -3894,6 +3938,15 @@
       "positions_value": 5724.45,
       "drawdown_pct": -0.29,
       "daily_return_pct": 0.24
+    },
+    {
+      "timestamp": "2026-12-09T16:01:12Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 10021.63,
+      "cash": 4309.3,
+      "positions_value": 5712.33,
+      "drawdown_pct": -0.25,
+      "daily_return_pct": 0.27
     }
   ],
   "daily_journal": [
@@ -4052,18 +4105,20 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9994.69,
-      "end_equity": 10018.25,
-      "daily_pnl": 23.56,
-      "daily_pnl_pct": 0.24,
-      "trades_count": 3,
+      "end_equity": 10021.63,
+      "daily_pnl": 26.94,
+      "daily_pnl_pct": 0.27,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,018.25 (+$23.56, +0.24%). Executed 3 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900); Sells: none.",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,021.63 (+$26.94, +0.27%). Executed 5 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905); Sells: PANW (TAKE_PROFIT, +$20.02).",
       "highlights": [
         "BUY 10.6732 CRM @ $178.04 ($1900.31, stop $175.25) \u2014 ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
         "BUY 4.1792 PANW @ $454.70 ($1900.27, stop $447.56) \u2014 ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
-        "BUY 15.2455 WMT @ $124.65 ($1900.31, stop $122.69) \u2014 ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39"
+        "BUY 15.2455 WMT @ $124.65 ($1900.31, stop $122.69) \u2014 ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
+        "BUY 4.5354 ISRG @ $419.98 ($1904.79, stop $413.39) \u2014 ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
+        "SELL 4.1792 PANW @ $459.49 [TAKE_PROFIT: +$20.02 (+1.05%)] \u2014 Take-profit triggered at $459.81 (intrabar high $460.33 >= target $459.81)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T15:55:53Z"
+  "last_updated": "2026-12-09T16:01:12Z"
 }
