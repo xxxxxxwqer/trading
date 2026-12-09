@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6228.18,
-  "equity": 10031.77,
+  "cash": 4320.56,
+  "equity": 10014.66,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.36,
-  "current_drawdown_pct": -0.15,
+  "current_drawdown_pct": -0.32,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9994.69,
-  "daily_pnl_pct": 0.37,
+  "daily_pnl_pct": 0.2,
   "positions": {
     "CRM": {
       "ticker": "CRM",
       "shares": 10.6732,
       "avg_entry_price": 178.0446,
-      "current_price": 177.29,
+      "current_price": 176.51,
       "stop_loss": 175.2512,
       "take_profit": 180.4163,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
-      "unrealized_pnl": -8.06,
-      "unrealized_pnl_pct": -0.42,
-      "market_value": 1892.25
+      "unrealized_pnl": -16.38,
+      "unrealized_pnl_pct": -0.86,
+      "market_value": 1883.93
     },
     "WFC": {
       "ticker": "WFC",
       "shares": 24.033,
       "avg_entry_price": 79.1554,
-      "current_price": 79.53,
+      "current_price": 79.22,
       "stop_loss": 77.9135,
       "take_profit": 79.8579,
       "opened_at": "2026-12-09T17:30:28Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
-      "unrealized_pnl": 9.0,
-      "unrealized_pnl_pct": 0.47,
-      "market_value": 1911.34
+      "unrealized_pnl": 1.55,
+      "unrealized_pnl_pct": 0.08,
+      "market_value": 1903.89
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "shares": 7.4186,
+      "avg_entry_price": 257.1399,
+      "current_price": 256.96,
+      "stop_loss": 253.1056,
+      "take_profit": 258.7964,
+      "opened_at": "2026-12-09T19:03:49Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $258.80",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1906.28
     }
   },
   "pending_orders": [],
@@ -1054,6 +1067,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_VWAP_REVERT: price $421.62 reverted to session VWAP $421.24",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_96f5c0748188",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "AMZN",
+      "shares": 7.4186,
+      "decision_timestamp": "2026-12-09T19:03:37Z",
+      "fill_timestamp": "2026-12-09T19:03:49Z",
+      "reference_price": 256.96,
+      "fill_price": 257.1399,
+      "spread_cost_dollars": 0.3813,
+      "slippage_cost_dollars": 0.9533,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1907.62,
+      "stop_loss": 253.1056,
+      "take_profit": 258.7964,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $258.80",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -4146,13 +4181,22 @@
       "daily_return_pct": 0.38
     },
     {
-      "timestamp": "2026-12-09T18:53:30Z",
+      "timestamp": "2026-12-09T18:58:36Z",
       "trading_date_et": "2026-12-09",
-      "equity": 10031.77,
+      "equity": 10033.08,
       "cash": 6228.18,
-      "positions_value": 3803.59,
-      "drawdown_pct": -0.15,
-      "daily_return_pct": 0.37
+      "positions_value": 3804.9,
+      "drawdown_pct": -0.14,
+      "daily_return_pct": 0.38
+    },
+    {
+      "timestamp": "2026-12-09T19:03:49Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 10014.66,
+      "cash": 4320.56,
+      "positions_value": 5694.1,
+      "drawdown_pct": -0.32,
+      "daily_return_pct": 0.2
     }
   ],
   "daily_journal": [
@@ -4311,23 +4355,24 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9994.69,
-      "end_equity": 10031.77,
-      "daily_pnl": 37.08,
-      "daily_pnl_pct": 0.37,
-      "trades_count": 8,
+      "end_equity": 10014.66,
+      "daily_pnl": 19.97,
+      "daily_pnl_pct": 0.2,
+      "trades_count": 9,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,031.77 (+$37.08, +0.37%). Executed 8 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905), WFC ($1,902); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03), ISRG (AGENT_SIGNAL, +$6.09).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,014.66 (+$19.97, +0.20%). Executed 9 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905), WFC ($1,902), AMZN ($1,908); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03), ISRG (AGENT_SIGNAL, +$6.09).",
       "highlights": [
         "BUY 10.6732 CRM @ $178.04 ($1900.31, stop $175.25) \u2014 ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
         "BUY 4.1792 PANW @ $454.70 ($1900.27, stop $447.56) \u2014 ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
         "BUY 15.2455 WMT @ $124.65 ($1900.31, stop $122.69) \u2014 ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
         "BUY 4.5354 ISRG @ $419.98 ($1904.79, stop $413.39) \u2014 ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
         "BUY 24.0330 WFC @ $79.16 ($1902.34, stop $77.91) \u2014 ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
+        "BUY 7.4186 AMZN @ $257.14 ($1907.62, stop $253.11) \u2014 ENTRY_VWAP_REV: z=-2.75\u03c3 below VWAP $258.80",
         "SELL 4.1792 PANW @ $459.49 [TAKE_PROFIT: +$20.02 (+1.05%)] \u2014 Take-profit triggered at $459.81 (intrabar high $460.33 >= target $459.81)",
         "SELL 15.2455 WMT @ $125.31 [TAKE_PROFIT: +$10.03 (+0.53%)] \u2014 Take-profit triggered at $125.39 (intrabar high $125.46 >= target $125.39)",
         "SELL 4.5354 ISRG @ $421.32 [AGENT_SIGNAL: +$6.09 (+0.32%)] \u2014 EXIT_VWAP_REVERT: price $421.62 reverted to session VWAP $421.24"
       ]
     }
   ],
-  "last_updated": "2026-12-09T18:53:30Z"
+  "last_updated": "2026-12-09T19:03:49Z"
 }

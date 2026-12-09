@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-07T17:02:12Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly RISK-OFF with SPY in a strong pullback/downtrend (RSI 20.5), and no long setups meet the strict 2:1 reward-to-risk requirement above support without catching falling knives."
-  },
-  {
-    "timestamp_utc": "2026-12-07T17:02:12Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-07T17:02:12Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the current RISK-OFF / DEFENSIVE regime with SPY pulling back and negative daily returns, maintaining our existing GLD position and holding cash protects capital as dictated by macro rules."
-  },
-  {
-    "timestamp_utc": "2026-12-07T17:02:12Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 1.0,
-    "is_fallback": false,
-    "reasoning": "The market regime is strongly risk-off with SPY in a pullback/downtrend and low RSI across major indices; following cautious risk-first rules, capital preservation is paramount and cash is held as no A+ low-volatility setups meeting the strict 2.5:1 reward-to-risk criteria are available."
-  },
-  {
     "timestamp_utc": "2026-12-07T17:33:14Z",
     "trading_date_et": "2026-12-07",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Current market regime is mixed and rotational with SPY slightly down, and no A+ low-volatility trend setups meet our strict 2.5:1 reward-to-risk criteria. Capital preservation remains top priority, keeping 100% in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-09T19:03:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions lack clear setups meeting the 2:1 reward-to-risk requirement with solid SMA alignment and volume confluence; maintaining existing positions and holding cash."
+  },
+  {
+    "timestamp_utc": "2026-12-09T19:03:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "PLTR",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Fresh positive catalyst with Oracle on NATO AI Defense Solutions, supported by strong relative strength and positive price/volume momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-09T19:03:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "Under a mixed and rotational market regime with SPY down 2.53% over 5 days, portfolio maintains 4 defensive and momentum positions including GLD and XLI while cash is preserved, warranting a hold stance."
+  },
+  {
+    "timestamp_utc": "2026-12-09T19:03:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Maintaining strict risk-first capital preservation with cash 100% intact as current market conditions present mixed rotational signals and no high-conviction A+ trend setups meeting the 2.5:1 reward-to-risk requirement."
   }
 ]
