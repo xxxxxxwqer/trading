@@ -5,15 +5,55 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9994.69,
-  "equity": 9994.69,
+  "cash": 4293.8,
+  "equity": 9990.7,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.36,
-  "current_drawdown_pct": -0.52,
+  "current_drawdown_pct": -0.56,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9994.69,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.04,
+  "positions": {
+    "CRM": {
+      "ticker": "CRM",
+      "shares": 10.6732,
+      "avg_entry_price": 178.0446,
+      "current_price": 177.92,
+      "stop_loss": 175.2512,
+      "take_profit": 180.4163,
+      "opened_at": "2026-12-09T15:34:18Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1898.98
+    },
+    "PANW": {
+      "ticker": "PANW",
+      "shares": 4.1792,
+      "avg_entry_price": 454.6981,
+      "current_price": 454.38,
+      "stop_loss": 447.5643,
+      "take_profit": 459.8086,
+      "opened_at": "2026-12-09T15:34:18Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1898.94
+    },
+    "WMT": {
+      "ticker": "WMT",
+      "shares": 15.2455,
+      "avg_entry_price": 124.6472,
+      "current_price": 124.56,
+      "stop_loss": 122.6916,
+      "take_profit": 125.3928,
+      "opened_at": "2026-12-09T15:34:18Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1898.98
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -851,6 +891,72 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_VWAP_REVERT: price $59.52 reverted to session VWAP $59.49",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_3c96c34fcae5",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "CRM",
+      "shares": 10.6732,
+      "decision_timestamp": "2026-12-09T15:34:04Z",
+      "fill_timestamp": "2026-12-09T15:34:18Z",
+      "reference_price": 177.92,
+      "fill_price": 178.0446,
+      "spread_cost_dollars": 0.38,
+      "slippage_cost_dollars": 0.9499,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1900.31,
+      "stop_loss": 175.2512,
+      "take_profit": 180.4163,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_cc99d0d009e7",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "PANW",
+      "shares": 4.1792,
+      "decision_timestamp": "2026-12-09T15:34:04Z",
+      "fill_timestamp": "2026-12-09T15:34:18Z",
+      "reference_price": 454.38,
+      "fill_price": 454.6981,
+      "spread_cost_dollars": 0.3799,
+      "slippage_cost_dollars": 0.9495,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1900.27,
+      "stop_loss": 447.5643,
+      "take_profit": 459.8086,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_d82857d0e33b",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "WMT",
+      "shares": 15.2455,
+      "decision_timestamp": "2026-12-09T15:34:04Z",
+      "fill_timestamp": "2026-12-09T15:34:18Z",
+      "reference_price": 124.56,
+      "fill_price": 124.6472,
+      "spread_cost_dollars": 0.3796,
+      "slippage_cost_dollars": 0.9498,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1900.31,
+      "stop_loss": 122.6916,
+      "take_profit": 125.3928,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -3754,13 +3860,22 @@
       "daily_return_pct": 0.0
     },
     {
-      "timestamp": "2026-12-09T15:23:55Z",
+      "timestamp": "2026-12-09T15:29:02Z",
       "trading_date_et": "2026-12-09",
       "equity": 9994.69,
       "cash": 9994.69,
       "positions_value": 0,
       "drawdown_pct": -0.52,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:34:18Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9990.7,
+      "cash": 4293.8,
+      "positions_value": 5696.9,
+      "drawdown_pct": -0.56,
+      "daily_return_pct": -0.04
     }
   ],
   "daily_journal": [
@@ -3919,14 +4034,18 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9994.69,
-      "end_equity": 9994.69,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9990.7,
+      "daily_pnl": -3.99,
+      "daily_pnl_pct": -0.04,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $9,994.69 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $9,990.70 ($-3.99, -0.04%). Executed 3 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900); Sells: none.",
+      "highlights": [
+        "BUY 10.6732 CRM @ $178.04 ($1900.31, stop $175.25) \u2014 ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
+        "BUY 4.1792 PANW @ $454.70 ($1900.27, stop $447.56) \u2014 ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
+        "BUY 15.2455 WMT @ $124.65 ($1900.31, stop $122.69) \u2014 ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39"
+      ]
     }
   ],
-  "last_updated": "2026-12-09T15:23:55Z"
+  "last_updated": "2026-12-09T15:34:18Z"
 }

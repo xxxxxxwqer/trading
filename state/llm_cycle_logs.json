@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-04T19:32:36Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.8,
-    "is_fallback": false,
-    "reasoning": "Market conditions are defensive/risk-off with SPY down 1.28% and weak volume on catalyst names. Maintaining current positions (CAT, CRM, PLTR) while waiting for clearer high-momentum news setups."
-  },
-  {
-    "timestamp_utc": "2026-12-04T19:32:36Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is distinctly risk-off and defensive with SPY in a pullback/downtrend (RSI 25.6), failing to meet our strict technical uptrend requirements; preserving capital in 100% cash."
-  },
-  {
-    "timestamp_utc": "2026-12-04T20:03:41Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Under a defensive risk-off market regime with SPY in a downtrend and low RSI across major indices, no qualifying long setups offer the strict 2:1 reward-to-risk ratio needed to initiate new exposure."
-  },
-  {
-    "timestamp_utc": "2026-12-04T20:03:41Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "The broader market environment remains strictly risk-off with SPY and QQQ down significantly, while current news catalysts lack strong volume confirmation across the board. Maintaining current positions as no high-conviction positive momentum setups are present."
-  },
-  {
     "timestamp_utc": "2026-12-04T20:03:41Z",
     "trading_date_et": "2026-12-04",
     "agent_id": "llm_cautious",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:34:04Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:34:04Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "ORCL",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "Oppenheimer adjusted its price target on Oracle to $225, confirming strong bullish sentiment with Oracle showing a solid 2.19% 1D gain and high RSI of 82.3."
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:34:04Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "XLI",
+    "confidence": 0.8,
+    "is_fallback": false,
+    "reasoning": "In a risk-on regime with strong bullish momentum and easing bond yields, leading cyclical sectors like industrials show strong relative strength and high RSI. XLI is breaking out with solid volume support."
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:34:04Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Capital preservation is my primary rule; current market conditions do not present an A+ setup with low volatility, clear uptrend support, and the required 2.5:1 reward-to-risk ratio. Remaining entirely in cash."
   }
 ]
