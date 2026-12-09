@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7708.94,
-  "equity": 9618.14,
+  "cash": 9608.68,
+  "equity": 9608.68,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -4.16,
-  "current_drawdown_pct": -4.16,
+  "max_drawdown_pct": -4.26,
+  "current_drawdown_pct": -4.26,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9729.34,
-  "daily_pnl_pct": -1.14,
-  "positions": {
-    "GS": {
-      "ticker": "GS",
-      "shares": 2.3559,
-      "avg_entry_price": 819.8035,
-      "current_price": 810.39,
-      "stop_loss": 806.94,
-      "take_profit": 843.81,
-      "opened_at": "2026-12-09T16:32:50Z",
-      "entry_reasoning": "Buying GS on momentum breakout: price $819.23 is at/near 20-bar high ($821.74) with 10-SMA ($807.96) > 30-SMA ($803.87), RSI(14) at 73.3, and volume ratio 2.15x. Stop set at $806.94 and target at $843.81.",
-      "unrealized_pnl": -22.18,
-      "unrealized_pnl_pct": -1.15,
-      "market_value": 1909.2
-    }
-  },
+  "daily_pnl_pct": -1.24,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1019,6 +1005,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting DIA on trend breakdown: last price ($505.30) fell below 20-SMA ($506.55).",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_e334b41fed19",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "GS",
+      "shares": 2.3559,
+      "decision_timestamp": "2026-12-09T19:09:07Z",
+      "fill_timestamp": "2026-12-09T19:09:09Z",
+      "reference_price": 806.94,
+      "fill_price": 806.3752,
+      "spread_cost_dollars": 0.3802,
+      "slippage_cost_dollars": 0.9504,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1899.74,
+      "stop_loss": 806.94,
+      "take_profit": 843.81,
+      "realized_pnl": -31.64,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $806.94 (intrabar low $805.91 <= stop $806.94)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -4118,6 +4126,15 @@
       "positions_value": 1909.2,
       "drawdown_pct": -4.16,
       "daily_return_pct": -1.14
+    },
+    {
+      "timestamp": "2026-12-09T19:09:09Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9608.68,
+      "cash": 9608.68,
+      "positions_value": 0,
+      "drawdown_pct": -4.26,
+      "daily_return_pct": -1.24
     }
   ],
   "daily_journal": [
@@ -4280,21 +4297,22 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9729.34,
-      "end_equity": 9618.14,
-      "daily_pnl": -111.2,
-      "daily_pnl_pct": -1.14,
-      "trades_count": 6,
+      "end_equity": 9608.68,
+      "daily_pnl": -120.66,
+      "daily_pnl_pct": -1.24,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,618.14 ($-111.20, -1.14%). Executed 6 trade(s) \u2014 Buys: DIA ($1,947), GS ($1,931); Sells: TMO (STOP_LOSS, $-31.79), XLC (AGENT_SIGNAL, +$11.97), KO (AGENT_SIGNAL, $-19.71), DIA (AGENT_SIGNAL, $-10.73).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,608.68 ($-120.66, -1.24%). Executed 7 trade(s) \u2014 Buys: DIA ($1,947), GS ($1,931); Sells: TMO (STOP_LOSS, $-31.79), XLC (AGENT_SIGNAL, +$11.97), KO (AGENT_SIGNAL, $-19.71), DIA (AGENT_SIGNAL, $-10.73), GS (STOP_LOSS, $-31.64).",
       "highlights": [
         "BUY 3.8350 DIA @ $507.75 ($1947.20, stop $499.78) \u2014 Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
         "BUY 2.3559 GS @ $819.80 ($1931.38, stop $806.94) \u2014 Buying GS on momentum breakout: price $819.23 is at/near 20-bar high ($821.74) with 10-SMA ($807.96) > 30-SMA ($803.87), RSI(14) at 73.3, and volume ratio 2.15x. Stop set at $806.94 and target at $843.81.",
         "SELL 2.7340 TMO @ $698.01 [STOP_LOSS: $-31.79 (-1.64%)] \u2014 Stop-loss triggered at $698.50 (intrabar low $696.27 <= stop $698.50)",
         "SELL 17.6026 XLC @ $111.07 [AGENT_SIGNAL: +$11.97 (+0.62%)] \u2014 Exiting XLC on trend breakdown: last price ($111.15) fell below 20-SMA ($111.21).",
         "SELL 20.1097 KO @ $95.91 [AGENT_SIGNAL: $-19.71 (-1.01%)] \u2014 Exiting KO on trend breakdown: last price ($95.98) fell below 20-SMA ($96.44).",
-        "SELL 3.8350 DIA @ $504.95 [AGENT_SIGNAL: $-10.73 (-0.55%)] \u2014 Exiting DIA on trend breakdown: last price ($505.30) fell below 20-SMA ($506.55)."
+        "SELL 3.8350 DIA @ $504.95 [AGENT_SIGNAL: $-10.73 (-0.55%)] \u2014 Exiting DIA on trend breakdown: last price ($505.30) fell below 20-SMA ($506.55).",
+        "SELL 2.3559 GS @ $806.38 [STOP_LOSS: $-31.64 (-1.64%)] \u2014 Stop-loss triggered at $806.94 (intrabar low $805.91 <= stop $806.94)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T19:03:49Z"
+  "last_updated": "2026-12-09T19:09:09Z"
 }
