@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5818.04,
-  "equity": 9667.29,
+  "cash": 3883.26,
+  "equity": 9665.94,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -5.52,
-  "current_drawdown_pct": -5.03,
-  "current_trading_date_et": "2026-12-08",
-  "day_start_equity": 9699.21,
-  "daily_pnl_pct": -0.33,
+  "current_drawdown_pct": -5.05,
+  "current_trading_date_et": "2026-12-09",
+  "day_start_equity": 9667.29,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "HD": {
       "ticker": "HD",
@@ -39,6 +39,19 @@
       "unrealized_pnl": 2.16,
       "unrealized_pnl_pct": 0.11,
       "market_value": 1933.83
+    },
+    "UNP": {
+      "ticker": "UNP",
+      "shares": 6.5764,
+      "avg_entry_price": 294.2008,
+      "current_price": 293.995,
+      "stop_loss": 288.7,
+      "take_profit": 301.34,
+      "opened_at": "2026-12-09T14:30:46Z",
+      "entry_reasoning": "Buying oversold dip in UNP: RSI(14) is 20.4 with price $294.00 near lower Bollinger Band ($291.34) while holding structural support above 94% of 30-SMA ($298.19). Stop at $288.70, mean-reversion target at $301.34.",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1933.43
     }
   },
   "pending_orders": [],
@@ -1582,6 +1595,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on NKE mean-reversion bounce: price ($34.29) reached the 20-period Bollinger midline ($34.24).",
       "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_bdaeb506e7fe",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "UNP",
+      "shares": 6.5764,
+      "decision_timestamp": "2026-12-09T14:30:31Z",
+      "fill_timestamp": "2026-12-09T14:30:46Z",
+      "reference_price": 293.995,
+      "fill_price": 294.2008,
+      "spread_cost_dollars": 0.3867,
+      "slippage_cost_dollars": 0.9667,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1934.78,
+      "stop_loss": 288.7,
+      "take_profit": 301.34,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in UNP: RSI(14) is 20.4 with price $294.00 near lower Bollinger Band ($291.34) while holding structural support above 94% of 30-SMA ($298.19). Stop at $288.70, mean-reversion target at $301.34.",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -4438,6 +4473,15 @@
       "positions_value": 3849.25,
       "drawdown_pct": -5.03,
       "daily_return_pct": -0.33
+    },
+    {
+      "timestamp": "2026-12-09T14:30:46Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9665.94,
+      "cash": 3883.26,
+      "positions_value": 5782.68,
+      "drawdown_pct": -5.05,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -4627,7 +4671,21 @@
         "SELL 11.6254 XLI @ $166.59 [AGENT_SIGNAL: $-9.35 (-0.48%)] \u2014 Taking profit on XLI mean-reversion bounce: price ($166.71) reached the 20-period Bollinger midline ($166.26).",
         "SELL 56.4138 NKE @ $34.27 [AGENT_SIGNAL: $-9.76 (-0.50%)] \u2014 Taking profit on NKE mean-reversion bounce: price ($34.29) reached the 20-period Bollinger midline ($34.24)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-09",
+      "trading_day_number": 10,
+      "start_equity": 9667.29,
+      "end_equity": 9665.94,
+      "daily_pnl": -1.35,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,667.29 to $9,665.94 ($-1.35, -0.01%). Executed 1 trade(s) \u2014 Buys: UNP ($1,935); Sells: none.",
+      "highlights": [
+        "BUY 6.5764 UNP @ $294.20 ($1934.78, stop $288.70) \u2014 Buying oversold dip in UNP: RSI(14) is 20.4 with price $294.00 near lower Bollinger Band ($291.34) while holding structural support above 94% of 30-SMA ($298.19). Stop at $288.70, mean-reversion target at $301.34."
+      ]
     }
   ],
-  "last_updated": "2026-12-08T21:00:52Z"
+  "last_updated": "2026-12-09T14:30:46Z"
 }

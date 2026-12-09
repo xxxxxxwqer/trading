@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3858.75,
-  "equity": 9729.34,
+  "cash": 1911.55,
+  "equity": 9727.98,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -3.42,
-  "current_drawdown_pct": -3.05,
-  "current_trading_date_et": "2026-12-08",
-  "day_start_equity": 9694.22,
-  "daily_pnl_pct": 0.36,
+  "current_drawdown_pct": -3.07,
+  "current_trading_date_et": "2026-12-09",
+  "day_start_equity": 9729.34,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "XLC": {
       "ticker": "XLC",
@@ -52,6 +52,19 @@
       "unrealized_pnl": 2.85,
       "unrealized_pnl_pct": 0.15,
       "market_value": 1951.34
+    },
+    "DIA": {
+      "ticker": "DIA",
+      "shares": 3.835,
+      "avg_entry_price": 507.7452,
+      "current_price": 507.39,
+      "stop_loss": 499.78,
+      "take_profit": 522.61,
+      "opened_at": "2026-12-09T14:30:46Z",
+      "entry_reasoning": "Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1945.84
     }
   },
   "pending_orders": [],
@@ -912,6 +925,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying KO on momentum breakout: price $96.83 is at/near 20-bar high ($96.69) with 10-SMA ($96.50) > 30-SMA ($96.22), RSI(14) at 62.0, and volume ratio 1.95x. Stop set at $95.37 and target at $99.73.",
+      "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_caa0f81c37da",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "DIA",
+      "shares": 3.835,
+      "decision_timestamp": "2026-12-09T14:30:31Z",
+      "fill_timestamp": "2026-12-09T14:30:46Z",
+      "reference_price": 507.39,
+      "fill_price": 507.7452,
+      "spread_cost_dollars": 0.3893,
+      "slippage_cost_dollars": 0.9729,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1947.2,
+      "stop_loss": 499.78,
+      "take_profit": 522.61,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61.",
       "confidence": 0.92
     }
   ],
@@ -3751,6 +3786,15 @@
       "positions_value": 5870.59,
       "drawdown_pct": -3.05,
       "daily_return_pct": 0.36
+    },
+    {
+      "timestamp": "2026-12-09T14:30:46Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9727.98,
+      "cash": 1911.55,
+      "positions_value": 7816.43,
+      "drawdown_pct": -3.07,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -3908,7 +3952,21 @@
         "SELL 11.2823 PG @ $176.66 [AGENT_SIGNAL: +$19.45 (+0.99%)] \u2014 Exiting PG on trend breakdown: last price ($176.79) fell below 20-SMA ($176.95).",
         "SELL 24.0190 TLT @ $80.57 [AGENT_SIGNAL: $-10.16 (-0.52%)] \u2014 Exiting TLT on trend breakdown: last price ($80.62) fell below 20-SMA ($80.69)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-09",
+      "trading_day_number": 10,
+      "start_equity": 9729.34,
+      "end_equity": 9727.98,
+      "daily_pnl": -1.36,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,729.34 to $9,727.98 ($-1.36, -0.01%). Executed 1 trade(s) \u2014 Buys: DIA ($1,947); Sells: none.",
+      "highlights": [
+        "BUY 3.8350 DIA @ $507.75 ($1947.20, stop $499.78) \u2014 Buying DIA on momentum breakout: price $507.39 is at/near 20-bar high ($507.62) with 10-SMA ($506.04) > 30-SMA ($505.70), RSI(14) at 71.5, and volume ratio 5.35x. Stop set at $499.78 and target at $522.61."
+      ]
     }
   ],
-  "last_updated": "2026-12-08T21:00:52Z"
+  "last_updated": "2026-12-09T14:30:46Z"
 }
