@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6219.64,
-  "equity": 10005.32,
+  "cash": 4317.3,
+  "equity": 10006.73,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.36,
-  "current_drawdown_pct": -0.42,
+  "current_drawdown_pct": -0.4,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9994.69,
-  "daily_pnl_pct": 0.11,
+  "daily_pnl_pct": 0.12,
   "positions": {
     "CRM": {
       "ticker": "CRM",
       "shares": 10.6732,
       "avg_entry_price": 178.0446,
-      "current_price": 177.14,
+      "current_price": 177.21,
       "stop_loss": 175.2512,
       "take_profit": 180.4163,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
-      "unrealized_pnl": -9.66,
-      "unrealized_pnl_pct": -0.51,
-      "market_value": 1890.65
+      "unrealized_pnl": -8.91,
+      "unrealized_pnl_pct": -0.47,
+      "market_value": 1891.4
     },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.5354,
       "avg_entry_price": 419.9838,
-      "current_price": 417.83,
+      "current_price": 418.27,
       "stop_loss": 413.3947,
       "take_profit": 422.8043,
       "opened_at": "2026-12-09T16:01:12Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
-      "unrealized_pnl": -9.76,
-      "unrealized_pnl_pct": -0.51,
-      "market_value": 1895.03
+      "unrealized_pnl": -7.77,
+      "unrealized_pnl_pct": -0.41,
+      "market_value": 1897.02
+    },
+    "WFC": {
+      "ticker": "WFC",
+      "shares": 24.033,
+      "avg_entry_price": 79.1554,
+      "current_price": 79.1,
+      "stop_loss": 77.9135,
+      "take_profit": 79.8579,
+      "opened_at": "2026-12-09T17:30:28Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1901.01
     }
   },
   "pending_orders": [],
@@ -1010,6 +1023,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $125.39 (intrabar high $125.46 >= target $125.39)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_a061a4464032",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "WFC",
+      "shares": 24.033,
+      "decision_timestamp": "2026-12-09T17:30:14Z",
+      "fill_timestamp": "2026-12-09T17:30:28Z",
+      "reference_price": 79.1,
+      "fill_price": 79.1554,
+      "spread_cost_dollars": 0.3797,
+      "slippage_cost_dollars": 0.9517,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1902.34,
+      "stop_loss": 77.9135,
+      "take_profit": 79.8579,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -4028,6 +4063,15 @@
       "positions_value": 3785.68,
       "drawdown_pct": -0.42,
       "daily_return_pct": 0.11
+    },
+    {
+      "timestamp": "2026-12-09T17:30:28Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 10006.73,
+      "cash": 4317.3,
+      "positions_value": 5689.43,
+      "drawdown_pct": -0.4,
+      "daily_return_pct": 0.12
     }
   ],
   "daily_journal": [
@@ -4186,21 +4230,22 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9994.69,
-      "end_equity": 10005.32,
-      "daily_pnl": 10.63,
-      "daily_pnl_pct": 0.11,
-      "trades_count": 6,
+      "end_equity": 10006.73,
+      "daily_pnl": 12.04,
+      "daily_pnl_pct": 0.12,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,005.32 (+$10.63, +0.11%). Executed 6 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,994.69 to $10,006.73 (+$12.04, +0.12%). Executed 7 trade(s) \u2014 Buys: CRM ($1,900), PANW ($1,900), WMT ($1,900), ISRG ($1,905), WFC ($1,902); Sells: PANW (TAKE_PROFIT, +$20.02), WMT (TAKE_PROFIT, +$10.03).",
       "highlights": [
         "BUY 10.6732 CRM @ $178.04 ($1900.31, stop $175.25) \u2014 ENTRY_VWAP_REV: z=-4.04\u03c3 below VWAP $180.42",
         "BUY 4.1792 PANW @ $454.70 ($1900.27, stop $447.56) \u2014 ENTRY_VWAP_REV: z=-3.82\u03c3 below VWAP $459.81",
         "BUY 15.2455 WMT @ $124.65 ($1900.31, stop $122.69) \u2014 ENTRY_VWAP_REV: z=-2.24\u03c3 below VWAP $125.39",
         "BUY 4.5354 ISRG @ $419.98 ($1904.79, stop $413.39) \u2014 ENTRY_VWAP_REV: z=-2.61\u03c3 below VWAP $422.80",
+        "BUY 24.0330 WFC @ $79.16 ($1902.34, stop $77.91) \u2014 ENTRY_VWAP_REV: z=-2.35\u03c3 below VWAP $79.86",
         "SELL 4.1792 PANW @ $459.49 [TAKE_PROFIT: +$20.02 (+1.05%)] \u2014 Take-profit triggered at $459.81 (intrabar high $460.33 >= target $459.81)",
         "SELL 15.2455 WMT @ $125.31 [TAKE_PROFIT: +$10.03 (+0.53%)] \u2014 Take-profit triggered at $125.39 (intrabar high $125.46 >= target $125.39)"
       ]
     }
   ],
-  "last_updated": "2026-12-09T17:25:09Z"
+  "last_updated": "2026-12-09T17:30:28Z"
 }
