@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5973.77,
-  "equity": 9958.11,
+  "cash": 7959.98,
+  "equity": 9953.65,
   "peak_equity": 10176.85,
-  "max_drawdown_pct": -2.18,
-  "current_drawdown_pct": -2.15,
+  "max_drawdown_pct": -2.19,
+  "current_drawdown_pct": -2.19,
   "current_trading_date_et": "2026-12-09",
   "day_start_equity": 9967.28,
-  "daily_pnl_pct": -0.09,
+  "daily_pnl_pct": -0.14,
   "positions": {
-    "XLRE": {
-      "ticker": "XLRE",
-      "shares": 45.1625,
-      "avg_entry_price": 44.1409,
-      "current_price": 44.065,
-      "stop_loss": 43.45,
-      "take_profit": 45.87,
-      "opened_at": "2026-12-09T17:04:26Z",
-      "entry_reasoning": "Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +1.44%, RS vs SPY +1.91%, 5d change +0.73%) trading at $44.11 above 20-SMA ($44.07). Stop at $43.45, target at $45.87.",
-      "unrealized_pnl": -3.42,
-      "unrealized_pnl_pct": -0.17,
-      "market_value": 1990.09
-    },
     "XLB": {
       "ticker": "XLB",
       "shares": 38.6633,
       "avg_entry_price": 51.5561,
-      "current_price": 51.58,
+      "current_price": 51.565,
       "stop_loss": 50.75,
       "take_profit": 53.58,
       "opened_at": "2026-12-09T17:30:28Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLB (rank #2 of 11, composite RS score +0.85%, RS vs SPY +1.59%, 5d change -0.27%) trading at $51.52 above 20-SMA ($51.25). Stop at $50.75, target at $53.58.",
-      "unrealized_pnl": 0.92,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1994.25
+      "unrealized_pnl": 0.34,
+      "unrealized_pnl_pct": 0.02,
+      "market_value": 1993.67
     }
   },
   "pending_orders": [],
@@ -1406,6 +1393,28 @@
       "exit_reason": "",
       "reasoning": "Rotating into top-ranked sector ETF XLB (rank #2 of 11, composite RS score +0.85%, RS vs SPY +1.59%, 5d change -0.27%) trading at $51.52 above 20-SMA ($51.25). Stop at $50.75, target at $53.58.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_20e02a1e1c3e",
+      "agent_id": "coded_sector",
+      "side": "SELL",
+      "ticker": "XLRE",
+      "shares": 45.1625,
+      "decision_timestamp": "2026-12-09T18:01:09Z",
+      "fill_timestamp": "2026-12-09T18:01:23Z",
+      "reference_price": 44.01,
+      "fill_price": 43.9792,
+      "spread_cost_dollars": 0.3974,
+      "slippage_cost_dollars": 0.9936,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1986.21,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -7.3,
+      "realized_pnl_pct": -0.37,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Rotating out of sector ETF XLRE: price ($44.01) broke below 20-SMA ($44.06).",
+      "confidence": 0.83
     }
   ],
   "rejections": [],
@@ -4435,13 +4444,22 @@
       "daily_return_pct": -0.07
     },
     {
-      "timestamp": "2026-12-09T17:51:00Z",
+      "timestamp": "2026-12-09T17:56:07Z",
       "trading_date_et": "2026-12-09",
-      "equity": 9958.11,
+      "equity": 9954.79,
       "cash": 5973.77,
-      "positions_value": 3984.34,
-      "drawdown_pct": -2.15,
-      "daily_return_pct": -0.09
+      "positions_value": 3981.02,
+      "drawdown_pct": -2.18,
+      "daily_return_pct": -0.13
+    },
+    {
+      "timestamp": "2026-12-09T18:01:23Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9953.65,
+      "cash": 7959.98,
+      "positions_value": 1993.67,
+      "drawdown_pct": -2.19,
+      "daily_return_pct": -0.14
     }
   ],
   "daily_journal": [
@@ -4621,12 +4639,12 @@
       "trading_date_et": "2026-12-09",
       "trading_day_number": 10,
       "start_equity": 9967.28,
-      "end_equity": 9958.11,
-      "daily_pnl": -9.17,
-      "daily_pnl_pct": -0.09,
-      "trades_count": 7,
+      "end_equity": 9953.65,
+      "daily_pnl": -13.63,
+      "daily_pnl_pct": -0.14,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,967.28 to $9,958.11 ($-9.17, -0.09%). Executed 7 trade(s) \u2014 Buys: XLC ($1,995), XLRE ($1,994), XLB ($1,993); Sells: XLV (AGENT_SIGNAL, $-7.03), XLE (AGENT_SIGNAL, +$7.69), XLC (AGENT_SIGNAL, $-1.54), XLC (AGENT_SIGNAL, $-5.38).",
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,967.28 to $9,953.65 ($-13.63, -0.14%). Executed 8 trade(s) \u2014 Buys: XLC ($1,995), XLRE ($1,994), XLB ($1,993); Sells: XLV (AGENT_SIGNAL, $-7.03), XLE (AGENT_SIGNAL, +$7.69), XLC (AGENT_SIGNAL, $-1.54), XLC (AGENT_SIGNAL, $-5.38), XLRE (AGENT_SIGNAL, $-7.30).",
       "highlights": [
         "BUY 17.8882 XLC @ $111.50 ($1994.59, stop $109.75) \u2014 Rotating into top-ranked sector ETF XLC (rank #1 of 11, composite RS score +1.10%, RS vs SPY +1.28%, 5d change +0.84%) trading at $111.42 above 20-SMA ($111.29). Stop at $109.75, target at $115.88.",
         "BUY 45.1625 XLRE @ $44.14 ($1993.51, stop $43.45) \u2014 Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +1.44%, RS vs SPY +1.91%, 5d change +0.73%) trading at $44.11 above 20-SMA ($44.07). Stop at $43.45, target at $45.87.",
@@ -4634,9 +4652,10 @@
         "SELL 10.7480 XLV @ $184.94 [AGENT_SIGNAL: $-7.03 (-0.35%)] \u2014 Rotating out of sector ETF XLV: price ($185.07) broke below 20-SMA ($185.35).",
         "SELL 31.8085 XLE @ $63.06 [AGENT_SIGNAL: +$7.69 (+0.39%)] \u2014 Rotating out of sector ETF XLE: relative-strength rank slipped to #8 of 11 (composite score -0.37%).",
         "SELL 17.9453 XLC @ $111.07 [AGENT_SIGNAL: $-1.54 (-0.08%)] \u2014 Rotating out of sector ETF XLC: price ($111.15) broke below 20-SMA ($111.21).",
-        "SELL 17.8882 XLC @ $111.20 [AGENT_SIGNAL: $-5.38 (-0.27%)] \u2014 Rotating out of sector ETF XLC: price ($111.28) broke below 20-SMA ($111.35)."
+        "SELL 17.8882 XLC @ $111.20 [AGENT_SIGNAL: $-5.38 (-0.27%)] \u2014 Rotating out of sector ETF XLC: price ($111.28) broke below 20-SMA ($111.35).",
+        "SELL 45.1625 XLRE @ $43.98 [AGENT_SIGNAL: $-7.30 (-0.37%)] \u2014 Rotating out of sector ETF XLRE: price ($44.01) broke below 20-SMA ($44.06)."
       ]
     }
   ],
-  "last_updated": "2026-12-09T17:51:00Z"
+  "last_updated": "2026-12-09T18:01:23Z"
 }
