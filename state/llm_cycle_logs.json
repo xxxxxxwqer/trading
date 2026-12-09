@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-04T19:01:26Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is RISK-OFF with SPY in a pullback/downtrend (RSI 22.8) and our existing AVGO position showing unrealized losses; waiting for stabilization and clear technical setups meeting the 2:1 reward-to-risk requirement before entering new trades."
-  },
-  {
-    "timestamp_utc": "2026-12-04T19:01:26Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The broader market is in a risk-off defensive posture with SPY down 1.46% and weak volume momentum on headlines. Open positions are performing well, and given the lack of strong, high-volume confirmed catalysts today, staying patient and holding current positions is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-04T19:01:26Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly RISK-OFF with SPY in a clear pullback/downtrend (RSI 22.8) and widespread weakness across equities; as an ultra-cautious trader prioritizing capital preservation, cash is maintained at 100% until an A+ setup with aligned technical trend and low volatility emerges."
-  },
-  {
-    "timestamp_utc": "2026-12-04T19:32:36Z",
-    "trading_date_et": "2026-12-04",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly risk-off with SPY and QQQ in strong downtrends, and no compelling setups in the universe currently offer the required 2:1 reward-to-risk ratio from structural support."
-  },
-  {
     "timestamp_utc": "2026-12-04T19:32:36Z",
     "trading_date_et": "2026-12-04",
     "agent_id": "llm_catalyst",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "As a cautious risk-first portfolio manager, capital preservation is my primary rule; current market conditions show conflicting signals with many leading stocks pulling back over 5 days, so I maintain 100% cash while waiting for an A+ low-volatility trend setup."
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:01:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Current open position in PANW is already active while market conditions and candidate setups show insufficient volume confirmation or fail to meet the strict 2:1 reward-to-risk ratio required for entry."
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:01:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:01:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-09T15:01:37Z",
+    "trading_date_et": "2026-12-09",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]
