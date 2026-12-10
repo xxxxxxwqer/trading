@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-07T20:28:38Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is defensive and risk-off with SPY and QQQ in a pullback/downtrend and low RSI levels, presenting no high-conviction long setups meeting the strict 2:1 reward-to-risk criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:28:38Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The market is currently in a risk-off defensive regime with SPY down 1.16% and low RSI, while our existing positions in CRM, PANW, and PLTR are stable. Although META and PANW have positive catalyst headlines, our current drawdown and risk limits advise holding existing positions and staying patient "
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:28:38Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the risk-off/defensive market regime with SPY in a pullback (RSI 27.6) and open positions already holding GLD defensively, holding current allocation is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:28:38Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 1.0,
-    "is_fallback": false,
-    "reasoning": "The market is in a pronounced RISK-OFF defensive regime with SPY declining and RSI deeply oversold at 27.6, presenting no A+ setups with clear uptrend support and low volatility. In accordance with strict capital preservation mandates, remaining 100% in cash."
-  },
-  {
     "timestamp_utc": "2026-12-08T14:30:32Z",
     "trading_date_et": "2026-12-08",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is firmly RISK-OFF with SPY in a clear pullback/downtrend and low RSI, violating our strict trend-alignment rule. Maintaining 100% cash in accordance with capital preservation and risk-first mandate."
+  },
+  {
+    "timestamp_utc": "2026-12-10T16:00:07Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market regime is strictly risk-off with SPY in a strong downtrend and near lower Bollinger Band support, preventing any long entries that satisfy the required 2:1 reward-to-risk ratio."
+  },
+  {
+    "timestamp_utc": "2026-12-10T16:00:07Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.7,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-OFF with SPY and QQQ down significantly, and existing open positions are fully utilizing risk capacity with negative daily momentum; staying patient and holding current positions."
+  },
+  {
+    "timestamp_utc": "2026-12-10T16:00:07Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-10T16:00:07Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]
