@@ -5,53 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3854.19,
-  "equity": 9610.47,
+  "cash": 3828.04,
+  "equity": 9596.02,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -5.62,
-  "current_drawdown_pct": -5.59,
+  "max_drawdown_pct": -5.73,
+  "current_drawdown_pct": -5.73,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9653.81,
-  "daily_pnl_pct": -0.45,
+  "daily_pnl_pct": -0.6,
   "positions": {
     "COST": {
       "ticker": "COST",
       "shares": 1.7814,
       "avg_entry_price": 1084.3536,
-      "current_price": 1077.55,
+      "current_price": 1073.395,
       "stop_loss": 1064.09,
       "take_profit": 1110.68,
       "opened_at": "2026-12-08T18:32:59Z",
       "entry_reasoning": "Buying oversold dip in COST: RSI(14) is 9.6 with price $1083.60 near lower Bollinger Band ($1078.98) while holding structural support above 94% of 30-SMA ($1099.24). Stop at $1064.09, mean-reversion target at $1110.68.",
-      "unrealized_pnl": -12.12,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1919.55
-    },
-    "UNP": {
-      "ticker": "UNP",
-      "shares": 6.5764,
-      "avg_entry_price": 294.2008,
-      "current_price": 289.16,
-      "stop_loss": 288.7,
-      "take_profit": 301.34,
-      "opened_at": "2026-12-09T14:30:46Z",
-      "entry_reasoning": "Buying oversold dip in UNP: RSI(14) is 20.4 with price $294.00 near lower Bollinger Band ($291.34) while holding structural support above 94% of 30-SMA ($298.19). Stop at $288.70, mean-reversion target at $301.34.",
-      "unrealized_pnl": -33.15,
-      "unrealized_pnl_pct": -1.71,
-      "market_value": 1901.63
+      "unrealized_pnl": -19.52,
+      "unrealized_pnl_pct": -1.01,
+      "market_value": 1912.15
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 67.7438,
       "avg_entry_price": 28.525,
-      "current_price": 28.565,
+      "current_price": 28.545,
       "stop_loss": 27.99,
       "take_profit": 29.22,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "Buying oversold dip in PFE: RSI(14) is 4.6 with price $28.50 near lower Bollinger Band ($28.51) while holding structural support above 94% of 30-SMA ($28.85). Stop at $27.99, mean-reversion target at $29.22.",
-      "unrealized_pnl": 2.71,
-      "unrealized_pnl_pct": 0.14,
-      "market_value": 1935.1
+      "unrealized_pnl": 1.36,
+      "unrealized_pnl_pct": 0.07,
+      "market_value": 1933.75
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "shares": 11.1148,
+      "avg_entry_price": 173.0511,
+      "current_price": 172.93,
+      "stop_loss": 169.82,
+      "take_profit": 178.13,
+      "opened_at": "2026-12-10T15:02:24Z",
+      "entry_reasoning": "Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1922.08
     }
   },
   "pending_orders": [],
@@ -1749,6 +1749,50 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $1392.79 (intrabar low $1387.63 <= stop $1392.79)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1579376463ba",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "UNP",
+      "shares": 6.5764,
+      "decision_timestamp": "2026-12-10T15:02:07Z",
+      "fill_timestamp": "2026-12-10T15:02:24Z",
+      "reference_price": 288.7,
+      "fill_price": 288.498,
+      "spread_cost_dollars": 0.3795,
+      "slippage_cost_dollars": 0.949,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1897.28,
+      "stop_loss": 288.7,
+      "take_profit": 301.34,
+      "realized_pnl": -37.5,
+      "realized_pnl_pct": -1.94,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $288.70 (intrabar low $288.39 <= stop $288.70)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_4eebe9a99d59",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "CRM",
+      "shares": 11.1148,
+      "decision_timestamp": "2026-12-10T15:02:07Z",
+      "fill_timestamp": "2026-12-10T15:02:24Z",
+      "reference_price": 172.93,
+      "fill_price": 173.0511,
+      "spread_cost_dollars": 0.3846,
+      "slippage_cost_dollars": 0.9614,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1923.43,
+      "stop_loss": 169.82,
+      "take_profit": 178.13,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -5010,6 +5054,15 @@
       "positions_value": 5756.28,
       "drawdown_pct": -5.59,
       "daily_return_pct": -0.45
+    },
+    {
+      "timestamp": "2026-12-10T15:02:24Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9596.02,
+      "cash": 3828.04,
+      "positions_value": 5767.98,
+      "drawdown_pct": -5.73,
+      "daily_return_pct": -0.6
     }
   ],
   "daily_journal": [
@@ -5222,17 +5275,19 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9653.81,
-      "end_equity": 9610.47,
-      "daily_pnl": -43.34,
-      "daily_pnl_pct": -0.45,
-      "trades_count": 2,
+      "end_equity": 9596.02,
+      "daily_pnl": -57.79,
+      "daily_pnl_pct": -0.6,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,653.81 to $9,610.47 ($-43.34, -0.45%). Executed 2 trade(s) \u2014 Buys: none; Sells: JNJ (AGENT_SIGNAL, +$16.55), LLY (STOP_LOSS, $-37.53).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,653.81 to $9,596.02 ($-57.79, -0.60%). Executed 4 trade(s) \u2014 Buys: CRM ($1,923); Sells: JNJ (AGENT_SIGNAL, +$16.55), LLY (STOP_LOSS, $-37.53), UNP (STOP_LOSS, $-37.50).",
       "highlights": [
+        "BUY 11.1148 CRM @ $173.05 ($1923.43, stop $169.82) \u2014 Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
         "SELL 7.2998 JNJ @ $266.58 [AGENT_SIGNAL: +$16.55 (+0.86%)] \u2014 Taking profit on JNJ mean-reversion bounce: price ($266.77) reached the 20-period Bollinger midline ($266.08).",
-        "SELL 1.3648 LLY @ $1391.82 [STOP_LOSS: $-37.53 (-1.94%)] \u2014 Stop-loss triggered at $1392.79 (intrabar low $1387.63 <= stop $1392.79)"
+        "SELL 1.3648 LLY @ $1391.82 [STOP_LOSS: $-37.53 (-1.94%)] \u2014 Stop-loss triggered at $1392.79 (intrabar low $1387.63 <= stop $1392.79)",
+        "SELL 6.5764 UNP @ $288.50 [STOP_LOSS: $-37.50 (-1.94%)] \u2014 Stop-loss triggered at $288.70 (intrabar low $288.39 <= stop $288.70)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T14:57:02Z"
+  "last_updated": "2026-12-10T15:02:24Z"
 }
