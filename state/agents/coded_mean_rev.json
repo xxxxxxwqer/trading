@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3828.04,
-  "equity": 9558.07,
+  "cash": 1917.23,
+  "equity": 9561.15,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -6.11,
-  "current_drawdown_pct": -6.11,
+  "current_drawdown_pct": -6.08,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9653.81,
-  "daily_pnl_pct": -0.99,
+  "daily_pnl_pct": -0.96,
   "positions": {
     "COST": {
       "ticker": "COST",
       "shares": 1.7814,
       "avg_entry_price": 1084.3536,
-      "current_price": 1069.75,
+      "current_price": 1070.225,
       "stop_loss": 1064.09,
       "take_profit": 1110.68,
       "opened_at": "2026-12-08T18:32:59Z",
       "entry_reasoning": "Buying oversold dip in COST: RSI(14) is 9.6 with price $1083.60 near lower Bollinger Band ($1078.98) while holding structural support above 94% of 30-SMA ($1099.24). Stop at $1064.09, mean-reversion target at $1110.68.",
-      "unrealized_pnl": -26.02,
-      "unrealized_pnl_pct": -1.35,
-      "market_value": 1905.65
+      "unrealized_pnl": -25.17,
+      "unrealized_pnl_pct": -1.3,
+      "market_value": 1906.5
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 67.7438,
       "avg_entry_price": 28.525,
-      "current_price": 28.55,
+      "current_price": 28.565,
       "stop_loss": 27.99,
       "take_profit": 29.22,
       "opened_at": "2026-12-09T15:34:18Z",
       "entry_reasoning": "Buying oversold dip in PFE: RSI(14) is 4.6 with price $28.50 near lower Bollinger Band ($28.51) while holding structural support above 94% of 30-SMA ($28.85). Stop at $27.99, mean-reversion target at $29.22.",
-      "unrealized_pnl": 1.7,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 1934.09
+      "unrealized_pnl": 2.71,
+      "unrealized_pnl_pct": 0.14,
+      "market_value": 1935.1
     },
     "CRM": {
       "ticker": "CRM",
       "shares": 11.1148,
       "avg_entry_price": 173.0511,
-      "current_price": 170.07,
+      "current_price": 170.3,
       "stop_loss": 169.82,
       "take_profit": 178.13,
       "opened_at": "2026-12-10T15:02:24Z",
       "entry_reasoning": "Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
-      "unrealized_pnl": -33.14,
-      "unrealized_pnl_pct": -1.72,
-      "market_value": 1890.29
+      "unrealized_pnl": -30.58,
+      "unrealized_pnl_pct": -1.59,
+      "market_value": 1892.85
+    },
+    "ADBE": {
+      "ticker": "ADBE",
+      "shares": 9.4817,
+      "avg_entry_price": 201.526,
+      "current_price": 201.385,
+      "stop_loss": 196.92,
+      "take_profit": 211.29,
+      "opened_at": "2026-12-10T15:34:16Z",
+      "entry_reasoning": "Buying oversold dip in ADBE: RSI(14) is 18.8 with price $201.61 near lower Bollinger Band ($200.07) while holding structural support above 94% of 30-SMA ($213.83). Stop at $196.92, mean-reversion target at $211.29.",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1909.47
     }
   },
   "pending_orders": [],
@@ -1792,6 +1805,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
+      "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_76f3f92b42e5",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "ADBE",
+      "shares": 9.4817,
+      "decision_timestamp": "2026-12-10T15:33:59Z",
+      "fill_timestamp": "2026-12-10T15:34:16Z",
+      "reference_price": 201.385,
+      "fill_price": 201.526,
+      "spread_cost_dollars": 0.3821,
+      "slippage_cost_dollars": 0.9548,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1910.81,
+      "stop_loss": 196.92,
+      "take_profit": 211.29,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in ADBE: RSI(14) is 18.8 with price $201.61 near lower Bollinger Band ($200.07) while holding structural support above 94% of 30-SMA ($213.83). Stop at $196.92, mean-reversion target at $211.29.",
       "confidence": 0.9
     }
   ],
@@ -5081,6 +5116,15 @@
       "positions_value": 5730.03,
       "drawdown_pct": -6.11,
       "daily_return_pct": -0.99
+    },
+    {
+      "timestamp": "2026-12-10T15:34:16Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9561.15,
+      "cash": 1917.23,
+      "positions_value": 7643.92,
+      "drawdown_pct": -6.08,
+      "daily_return_pct": -0.96
     }
   ],
   "daily_journal": [
@@ -5293,19 +5337,20 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9653.81,
-      "end_equity": 9558.07,
-      "daily_pnl": -95.74,
-      "daily_pnl_pct": -0.99,
-      "trades_count": 4,
+      "end_equity": 9561.15,
+      "daily_pnl": -92.66,
+      "daily_pnl_pct": -0.96,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,653.81 to $9,558.07 ($-95.74, -0.99%). Executed 4 trade(s) \u2014 Buys: CRM ($1,923); Sells: JNJ (AGENT_SIGNAL, +$16.55), LLY (STOP_LOSS, $-37.53), UNP (STOP_LOSS, $-37.50).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,653.81 to $9,561.15 ($-92.66, -0.96%). Executed 5 trade(s) \u2014 Buys: CRM ($1,923), ADBE ($1,911); Sells: JNJ (AGENT_SIGNAL, +$16.55), LLY (STOP_LOSS, $-37.53), UNP (STOP_LOSS, $-37.50).",
       "highlights": [
         "BUY 11.1148 CRM @ $173.05 ($1923.43, stop $169.82) \u2014 Buying oversold dip in CRM: RSI(14) is 12.9 with price $172.93 near lower Bollinger Band ($171.24) while holding structural support above 94% of 30-SMA ($179.44). Stop at $169.82, mean-reversion target at $178.13.",
+        "BUY 9.4817 ADBE @ $201.53 ($1910.81, stop $196.92) \u2014 Buying oversold dip in ADBE: RSI(14) is 18.8 with price $201.61 near lower Bollinger Band ($200.07) while holding structural support above 94% of 30-SMA ($213.83). Stop at $196.92, mean-reversion target at $211.29.",
         "SELL 7.2998 JNJ @ $266.58 [AGENT_SIGNAL: +$16.55 (+0.86%)] \u2014 Taking profit on JNJ mean-reversion bounce: price ($266.77) reached the 20-period Bollinger midline ($266.08).",
         "SELL 1.3648 LLY @ $1391.82 [STOP_LOSS: $-37.53 (-1.94%)] \u2014 Stop-loss triggered at $1392.79 (intrabar low $1387.63 <= stop $1392.79)",
         "SELL 6.5764 UNP @ $288.50 [STOP_LOSS: $-37.50 (-1.94%)] \u2014 Stop-loss triggered at $288.70 (intrabar low $288.39 <= stop $288.70)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T15:28:55Z"
+  "last_updated": "2026-12-10T15:34:16Z"
 }

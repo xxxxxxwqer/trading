@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-07T20:03:10Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market is currently in a strong RISK-OFF / DEFENSIVE regime with SPY RSI at 26.8 and major indices trending downward. No long setups satisfy the strict 2:1 reward-to-risk requirement with a high-probability technical confluence in this environment."
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:03:10Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "PANW",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Wedbush significantly raised its price target on Palo Alto Networks to $525 from $400, providing strong event-driven catalyst momentum despite a defensive market regime."
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:03:10Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the risk-off regime (SPY down -1.19% with RSI at 26.8 and QQQ down -1.90%), existing holdings in defensive assets like GLD are protected, and current daily losses (-2.72%) approach the intraday limit, warranting capital preservation and no new entries."
-  },
-  {
-    "timestamp_utc": "2026-12-07T20:03:10Z",
-    "trading_date_et": "2026-12-07",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 1.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is decisively RISK-OFF with SPY and QQQ in pullbacks and low RSI, presenting no clear A+ long setups aligned with my risk-averse mandate."
-  },
-  {
     "timestamp_utc": "2026-12-07T20:28:38Z",
     "trading_date_et": "2026-12-07",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "The market is in a RISK-OFF / DEFENSIVE regime with SPY in a pullback/downtrend and low RSI across the universe, offering no clear A+ setups with strong upward momentum and favorable risk-reward. Capital preservation is priority #1, so maintaining 100% cash is the prudent choice."
+  },
+  {
+    "timestamp_utc": "2026-12-10T15:33:59Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-10T15:33:59Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market is in a risk-off defensive posture with SPY and QQQ down significantly, and current news lacks explosive positive catalysts with strong volume confirmation to justify new entries while max positions are managed."
+  },
+  {
+    "timestamp_utc": "2026-12-10T15:33:59Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is clearly RISK-OFF with SPY and QQQ experiencing downward trends and weak RSI levels. Maintaining existing defensive positions (GLD, XLC) while holding current cash levels to navigate the ongoing pullback safely."
+  },
+  {
+    "timestamp_utc": "2026-12-10T15:33:59Z",
+    "trading_date_et": "2026-12-10",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is firmly RISK-OFF with SPY in a clear pullback/downtrend and low RSI, violating our strict trend-alignment rule. Maintaining 100% cash in accordance with capital preservation and risk-first mandate."
   }
 ]
