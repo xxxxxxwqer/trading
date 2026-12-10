@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5764.26,
-  "equity": 9569.45,
+  "cash": 7649.22,
+  "equity": 9563.27,
   "peak_equity": 10035.71,
-  "max_drawdown_pct": -4.65,
-  "current_drawdown_pct": -4.65,
+  "max_drawdown_pct": -4.71,
+  "current_drawdown_pct": -4.71,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9603.08,
-  "daily_pnl_pct": -0.35,
+  "daily_pnl_pct": -0.41,
   "positions": {
     "TLT": {
       "ticker": "TLT",
       "shares": 23.6448,
       "avg_entry_price": 81.3068,
-      "current_price": 81.03,
+      "current_price": 80.95,
       "stop_loss": 80.06,
       "take_profit": 83.71,
       "opened_at": "2026-12-09T20:01:07Z",
       "entry_reasoning": "Buying TLT on momentum breakout: price $81.28 is at/near 20-bar high ($81.19) with 10-SMA ($81.01) > 30-SMA ($80.80), RSI(14) at 70.6, and volume ratio 3.00x. Stop set at $80.06 and target at $83.71.",
-      "unrealized_pnl": -6.54,
-      "unrealized_pnl_pct": -0.34,
-      "market_value": 1915.94
-    },
-    "GE": {
-      "ticker": "GE",
-      "shares": 5.5487,
-      "avg_entry_price": 346.3773,
-      "current_price": 340.485,
-      "stop_loss": 339.95,
-      "take_profit": 356.96,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "Buying GE on momentum breakout: price $346.13 is at/near 20-bar high ($346.72) with 10-SMA ($344.02) > 30-SMA ($336.63), RSI(14) at 70.6, and volume ratio 5.70x. Stop set at $339.95 and target at $356.96.",
-      "unrealized_pnl": -32.69,
-      "unrealized_pnl_pct": -1.7,
-      "market_value": 1889.25
+      "unrealized_pnl": -8.43,
+      "unrealized_pnl_pct": -0.44,
+      "market_value": 1914.05
     }
   },
   "pending_orders": [],
@@ -1098,6 +1085,28 @@
       "exit_reason": "",
       "reasoning": "Buying GE on momentum breakout: price $346.13 is at/near 20-bar high ($346.72) with 10-SMA ($344.02) > 30-SMA ($336.63), RSI(14) at 70.6, and volume ratio 5.70x. Stop set at $339.95 and target at $356.96.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_78928717b545",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "GE",
+      "shares": 5.5487,
+      "decision_timestamp": "2026-12-10T14:41:40Z",
+      "fill_timestamp": "2026-12-10T14:41:43Z",
+      "reference_price": 339.95,
+      "fill_price": 339.7121,
+      "spread_cost_dollars": 0.3773,
+      "slippage_cost_dollars": 0.9427,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1884.96,
+      "stop_loss": 339.95,
+      "take_profit": 356.96,
+      "realized_pnl": -36.98,
+      "realized_pnl_pct": -1.92,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $339.95 (intrabar low $339.86 <= stop $339.95)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -4332,6 +4341,15 @@
       "positions_value": 3805.19,
       "drawdown_pct": -4.65,
       "daily_return_pct": -0.35
+    },
+    {
+      "timestamp": "2026-12-10T14:41:43Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9563.27,
+      "cash": 7649.22,
+      "positions_value": 1914.05,
+      "drawdown_pct": -4.71,
+      "daily_return_pct": -0.41
     }
   ],
   "daily_journal": [
@@ -4515,16 +4533,17 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9603.08,
-      "end_equity": 9569.45,
-      "daily_pnl": -33.63,
-      "daily_pnl_pct": -0.35,
-      "trades_count": 1,
+      "end_equity": 9563.27,
+      "daily_pnl": -39.81,
+      "daily_pnl_pct": -0.41,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,603.08 to $9,569.45 ($-33.63, -0.35%). Executed 1 trade(s) \u2014 Buys: GE ($1,922); Sells: none.",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,603.08 to $9,563.27 ($-39.81, -0.41%). Executed 2 trade(s) \u2014 Buys: GE ($1,922); Sells: GE (STOP_LOSS, $-36.98).",
       "highlights": [
-        "BUY 5.5487 GE @ $346.38 ($1921.94, stop $339.95) \u2014 Buying GE on momentum breakout: price $346.13 is at/near 20-bar high ($346.72) with 10-SMA ($344.02) > 30-SMA ($336.63), RSI(14) at 70.6, and volume ratio 5.70x. Stop set at $339.95 and target at $356.96."
+        "BUY 5.5487 GE @ $346.38 ($1921.94, stop $339.95) \u2014 Buying GE on momentum breakout: price $346.13 is at/near 20-bar high ($346.72) with 10-SMA ($344.02) > 30-SMA ($336.63), RSI(14) at 70.6, and volume ratio 5.70x. Stop set at $339.95 and target at $356.96.",
+        "SELL 5.5487 GE @ $339.71 [STOP_LOSS: $-36.98 (-1.92%)] \u2014 Stop-loss triggered at $339.95 (intrabar low $339.86 <= stop $339.95)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T14:36:36Z"
+  "last_updated": "2026-12-10T14:41:43Z"
 }
