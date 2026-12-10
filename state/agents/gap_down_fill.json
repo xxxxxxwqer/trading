@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6059.94,
-  "equity": 9772.33,
+  "cash": 7897.8,
+  "equity": 9755.01,
   "peak_equity": 10111.39,
-  "max_drawdown_pct": -3.5,
-  "current_drawdown_pct": -3.35,
+  "max_drawdown_pct": -3.52,
+  "current_drawdown_pct": -3.52,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9928.37,
-  "daily_pnl_pct": -1.57,
+  "daily_pnl_pct": -1.75,
   "positions": {
-    "PANW": {
-      "ticker": "PANW",
-      "shares": 4.1727,
-      "avg_entry_price": 447.7833,
-      "current_price": 443.385,
-      "stop_loss": 440.7579,
-      "take_profit": 455.76,
-      "opened_at": "2026-12-10T15:34:16Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.95%, target prev_close=$455.76",
-      "unrealized_pnl": -18.36,
-      "unrealized_pnl_pct": -0.98,
-      "market_value": 1850.11
-    },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 12.0786,
       "avg_entry_price": 154.6982,
-      "current_price": 154.18,
+      "current_price": 153.76,
       "stop_loss": 152.2712,
       "take_profit": 160.95,
       "opened_at": "2026-12-10T15:34:16Z",
       "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
-      "unrealized_pnl": -6.26,
-      "unrealized_pnl_pct": -0.33,
-      "market_value": 1862.28
+      "unrealized_pnl": -11.33,
+      "unrealized_pnl_pct": -0.61,
+      "market_value": 1857.21
     }
   },
   "pending_orders": [],
@@ -745,6 +732,28 @@
       "realized_pnl_pct": -1.64,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $413.30 (intrabar low $413.06 <= stop $413.30)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_98b896a1019b",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "PANW",
+      "shares": 4.1727,
+      "decision_timestamp": "2026-12-10T20:04:57Z",
+      "fill_timestamp": "2026-12-10T20:05:13Z",
+      "reference_price": 440.7579,
+      "fill_price": 440.4494,
+      "spread_cost_dollars": 0.368,
+      "slippage_cost_dollars": 0.9192,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1837.86,
+      "stop_loss": 440.7579,
+      "take_profit": 455.76,
+      "realized_pnl": -30.61,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $440.76 (intrabar low $440.46 <= stop $440.76)",
       "confidence": 1.0
     }
   ],
@@ -4270,13 +4279,22 @@
       "daily_return_pct": -1.63
     },
     {
-      "timestamp": "2026-12-10T19:54:49Z",
+      "timestamp": "2026-12-10T19:59:55Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9772.33,
+      "equity": 9762.35,
       "cash": 6059.94,
-      "positions_value": 3712.39,
-      "drawdown_pct": -3.35,
-      "daily_return_pct": -1.57
+      "positions_value": 3702.41,
+      "drawdown_pct": -3.45,
+      "daily_return_pct": -1.67
+    },
+    {
+      "timestamp": "2026-12-10T20:05:13Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9755.01,
+      "cash": 7897.8,
+      "positions_value": 1857.21,
+      "drawdown_pct": -3.52,
+      "daily_return_pct": -1.75
     }
   ],
   "daily_journal": [
@@ -4432,12 +4450,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9928.37,
-      "end_equity": 9772.33,
-      "daily_pnl": -156.04,
-      "daily_pnl_pct": -1.57,
-      "trades_count": 10,
+      "end_equity": 9755.01,
+      "daily_pnl": -173.36,
+      "daily_pnl_pct": -1.75,
+      "trades_count": 11,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,772.33 ($-156.04, -1.57%). Executed 10 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888), AMD ($1,869), PANW ($1,868), QCOM ($1,869); Sells: NVDA (STOP_LOSS, $-30.92), QCOM (STOP_LOSS, $-38.98), INTC (STOP_LOSS, $-30.92), AMD (STOP_LOSS, $-30.60).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,755.01 ($-173.36, -1.75%). Executed 11 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888), AMD ($1,869), PANW ($1,868), QCOM ($1,869); Sells: NVDA (STOP_LOSS, $-30.92), QCOM (STOP_LOSS, $-38.98), INTC (STOP_LOSS, $-30.92), AMD (STOP_LOSS, $-30.60), PANW (STOP_LOSS, $-30.61).",
       "highlights": [
         "BUY 11.9233 QCOM @ $158.32 ($1887.71, stop $155.16) \u2014 ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
         "BUY 33.8426 INTC @ $55.78 ($1887.71, stop $54.90) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
@@ -4448,9 +4466,10 @@
         "SELL 14.4550 NVDA @ $128.45 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)",
         "SELL 11.9233 QCOM @ $155.05 [STOP_LOSS: $-38.98 (-2.06%)] \u2014 Stop-loss triggered at $155.16 (intrabar low $155.16 <= stop $155.16)",
         "SELL 33.8426 INTC @ $54.87 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $54.90 (intrabar low $54.72 <= stop $54.90)",
-        "SELL 4.4501 AMD @ $413.01 [STOP_LOSS: $-30.60 (-1.64%)] \u2014 Stop-loss triggered at $413.30 (intrabar low $413.06 <= stop $413.30)"
+        "SELL 4.4501 AMD @ $413.01 [STOP_LOSS: $-30.60 (-1.64%)] \u2014 Stop-loss triggered at $413.30 (intrabar low $413.06 <= stop $413.30)",
+        "SELL 4.1727 PANW @ $440.45 [STOP_LOSS: $-30.61 (-1.64%)] \u2014 Stop-loss triggered at $440.76 (intrabar low $440.46 <= stop $440.76)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T19:54:49Z"
+  "last_updated": "2026-12-10T20:05:13Z"
 }
