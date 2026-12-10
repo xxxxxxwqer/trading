@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7977.51,
-  "equity": 9903.27,
+  "equity": 9904.84,
   "peak_equity": 10134.48,
   "max_drawdown_pct": -2.33,
-  "current_drawdown_pct": -2.28,
+  "current_drawdown_pct": -2.27,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 10005.5,
-  "daily_pnl_pct": -1.02,
+  "daily_pnl_pct": -1.01,
   "positions": {
     "MCD": {
       "ticker": "MCD",
       "shares": 6.8384,
       "avg_entry_price": 281.2217,
-      "current_price": 281.61,
+      "current_price": 281.84,
       "stop_loss": 272.1705,
       "take_profit": 297.8865,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.05%, vol_ratio=2.71x",
-      "unrealized_pnl": 2.65,
-      "unrealized_pnl_pct": 0.14,
-      "market_value": 1925.76
+      "unrealized_pnl": 4.22,
+      "unrealized_pnl_pct": 0.22,
+      "market_value": 1927.33
     }
   },
   "pending_orders": [],
@@ -3615,6 +3615,15 @@
       "positions_value": 1925.76,
       "drawdown_pct": -2.28,
       "daily_return_pct": -1.02
+    },
+    {
+      "timestamp": "2026-12-10T18:26:46Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9904.84,
+      "cash": 7977.51,
+      "positions_value": 1927.33,
+      "drawdown_pct": -2.27,
+      "daily_return_pct": -1.01
     }
   ],
   "daily_journal": [
@@ -3750,17 +3759,17 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 10005.5,
-      "end_equity": 9903.27,
-      "daily_pnl": -102.23,
-      "daily_pnl_pct": -1.02,
+      "end_equity": 9904.84,
+      "daily_pnl": -100.66,
+      "daily_pnl_pct": -1.01,
       "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,005.50 to $9,903.27 ($-102.23, -1.02%). Executed 2 trade(s) \u2014 Buys: INTC ($1,902); Sells: INTC (STOP_LOSS, $-97.65).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,005.50 to $9,904.84 ($-100.66, -1.01%). Executed 2 trade(s) \u2014 Buys: INTC ($1,902); Sells: INTC (STOP_LOSS, $-97.65).",
       "highlights": [
         "BUY 33.0357 INTC @ $57.59 ($1902.37, stop $54.67) \u2014 ENTRY_SQUEEZE_BO: BB squeeze breakout +0.37%, vol_ratio=2.92x",
         "SELL 33.0357 INTC @ $54.63 [STOP_LOSS: $-97.65 (-5.13%)] \u2014 Stop-loss triggered at $54.67 (intrabar low $54.60 <= stop $54.67)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T18:16:35Z"
+  "last_updated": "2026-12-10T18:26:46Z"
 }
