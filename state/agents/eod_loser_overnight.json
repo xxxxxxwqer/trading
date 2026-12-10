@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4142.5,
-  "equity": 9662.13,
+  "cash": 5877.16,
+  "equity": 9544.47,
   "peak_equity": 10011.23,
-  "max_drawdown_pct": -4.49,
-  "current_drawdown_pct": -3.49,
+  "max_drawdown_pct": -4.66,
+  "current_drawdown_pct": -4.66,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9656.39,
-  "daily_pnl_pct": 0.06,
+  "daily_pnl_pct": -1.16,
   "positions": {
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 8.7777,
-      "avg_entry_price": 208.8661,
-      "current_price": 208.19,
-      "stop_loss": 200.3712,
-      "take_profit": 217.0688,
-      "opened_at": "2026-12-09T20:31:54Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -5.93,
-      "unrealized_pnl_pct": -0.32,
-      "market_value": 1827.43
-    },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.5032,
       "avg_entry_price": 407.1199,
-      "current_price": 412.62,
+      "current_price": 405.57,
       "stop_loss": 390.5616,
       "take_profit": 423.1084,
       "opened_at": "2026-12-09T20:31:54Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 24.77,
-      "unrealized_pnl_pct": 1.35,
-      "market_value": 1858.11
+      "unrealized_pnl": -6.98,
+      "unrealized_pnl_pct": -0.38,
+      "market_value": 1826.36
     },
     "TSLA": {
       "ticker": "TSLA",
       "shares": 5.2386,
       "avg_entry_price": 349.9698,
-      "current_price": 350.11,
+      "current_price": 351.42,
       "stop_loss": 335.736,
       "take_profit": 363.714,
       "opened_at": "2026-12-09T20:31:54Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 0.74,
-      "unrealized_pnl_pct": 0.04,
-      "market_value": 1834.09
+      "unrealized_pnl": 7.6,
+      "unrealized_pnl_pct": 0.41,
+      "market_value": 1840.95
     }
   },
   "pending_orders": [],
@@ -737,6 +724,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_525e85993195",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 8.7777,
+      "decision_timestamp": "2026-12-10T14:36:33Z",
+      "fill_timestamp": "2026-12-10T14:36:36Z",
+      "reference_price": 197.76,
+      "fill_price": 197.6215,
+      "spread_cost_dollars": 0.3476,
+      "slippage_cost_dollars": 0.8681,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1734.66,
+      "stop_loss": 200.3712,
+      "take_profit": 217.0688,
+      "realized_pnl": -98.7,
+      "realized_pnl_pct": -5.38,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $197.76 (intrabar low $197.76 <= stop $200.37)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3953,6 +3962,15 @@
       "positions_value": 5519.63,
       "drawdown_pct": -3.49,
       "daily_return_pct": 0.06
+    },
+    {
+      "timestamp": "2026-12-10T14:36:36Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9544.47,
+      "cash": 5877.16,
+      "positions_value": 3667.31,
+      "drawdown_pct": -4.66,
+      "daily_return_pct": -1.16
     }
   ],
   "daily_journal": [
@@ -4119,14 +4137,16 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9656.39,
-      "end_equity": 9662.13,
-      "daily_pnl": 5.74,
-      "daily_pnl_pct": 0.06,
-      "trades_count": 0,
+      "end_equity": 9544.47,
+      "daily_pnl": -111.92,
+      "daily_pnl_pct": -1.16,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,656.39 to $9,662.13 (+$5.74, +0.06%). No new trades executed; held existing position(s): ADBE (8.78 sh, -0.32%), ISRG (4.50 sh, +1.35%), TSLA (5.24 sh, +0.04%).",
-      "highlights": []
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,656.39 to $9,544.47 ($-111.92, -1.16%). Executed 1 trade(s) \u2014 Buys: none; Sells: ADBE (STOP_LOSS, $-98.70).",
+      "highlights": [
+        "SELL 8.7777 ADBE @ $197.62 [STOP_LOSS: $-98.70 (-5.38%)] \u2014 Stop-loss triggered at $197.76 (intrabar low $197.76 <= stop $200.37)"
+      ]
     }
   ],
-  "last_updated": "2026-12-10T14:31:01Z"
+  "last_updated": "2026-12-10T14:36:36Z"
 }
