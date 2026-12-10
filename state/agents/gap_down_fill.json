@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4265.25,
-  "equity": 9924.41,
+  "cash": 6122.03,
+  "equity": 9862.26,
   "peak_equity": 10111.39,
-  "max_drawdown_pct": -1.85,
-  "current_drawdown_pct": -1.85,
+  "max_drawdown_pct": -2.46,
+  "current_drawdown_pct": -2.46,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9928.37,
-  "daily_pnl_pct": -0.04,
+  "daily_pnl_pct": -0.67,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.9233,
       "avg_entry_price": 158.3207,
-      "current_price": 158.21,
+      "current_price": 156.19,
       "stop_loss": 155.1603,
       "take_profit": 160.95,
       "opened_at": "2026-12-10T15:02:24Z",
       "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
-      "unrealized_pnl": -1.32,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1886.39
+      "unrealized_pnl": -25.41,
+      "unrealized_pnl_pct": -1.35,
+      "market_value": 1862.3
     },
     "INTC": {
       "ticker": "INTC",
       "shares": 33.8426,
       "avg_entry_price": 55.779,
-      "current_price": 55.74,
+      "current_price": 55.49,
       "stop_loss": 54.9039,
       "take_profit": 57.545,
       "opened_at": "2026-12-10T15:02:24Z",
       "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
-      "unrealized_pnl": -1.32,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1886.39
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "shares": 14.455,
-      "avg_entry_price": 130.5914,
-      "current_price": 130.5,
-      "stop_loss": 128.5425,
-      "take_profit": 132.89,
-      "opened_at": "2026-12-10T15:02:24Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$132.89",
-      "unrealized_pnl": -1.32,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1886.38
+      "unrealized_pnl": -9.78,
+      "unrealized_pnl_pct": -0.52,
+      "market_value": 1877.93
     }
   },
   "pending_orders": [],
@@ -605,6 +592,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$132.89",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_ce0958aebc95",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "NVDA",
+      "shares": 14.455,
+      "decision_timestamp": "2026-12-10T15:13:33Z",
+      "fill_timestamp": "2026-12-10T15:13:36Z",
+      "reference_price": 128.5425,
+      "fill_price": 128.4525,
+      "spread_cost_dollars": 0.3715,
+      "slippage_cost_dollars": 0.9295,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1856.78,
+      "stop_loss": 128.5425,
+      "take_profit": 132.89,
+      "realized_pnl": -30.92,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3859,13 +3868,22 @@
       "daily_return_pct": 0.0
     },
     {
-      "timestamp": "2026-12-10T15:02:24Z",
+      "timestamp": "2026-12-10T15:08:32Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9924.41,
+      "equity": 9875.08,
       "cash": 4265.25,
-      "positions_value": 5659.16,
-      "drawdown_pct": -1.85,
-      "daily_return_pct": -0.04
+      "positions_value": 5609.83,
+      "drawdown_pct": -2.34,
+      "daily_return_pct": -0.54
+    },
+    {
+      "timestamp": "2026-12-10T15:13:36Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9862.26,
+      "cash": 6122.03,
+      "positions_value": 3740.23,
+      "drawdown_pct": -2.46,
+      "daily_return_pct": -0.67
     }
   ],
   "daily_journal": [
@@ -4021,18 +4039,19 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9928.37,
-      "end_equity": 9924.41,
-      "daily_pnl": -3.96,
-      "daily_pnl_pct": -0.04,
-      "trades_count": 3,
+      "end_equity": 9862.26,
+      "daily_pnl": -66.11,
+      "daily_pnl_pct": -0.67,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,924.41 ($-3.96, -0.04%). Executed 3 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888); Sells: none.",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,862.26 ($-66.11, -0.67%). Executed 4 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888); Sells: NVDA (STOP_LOSS, $-30.92).",
       "highlights": [
         "BUY 11.9233 QCOM @ $158.32 ($1887.71, stop $155.16) \u2014 ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
         "BUY 33.8426 INTC @ $55.78 ($1887.71, stop $54.90) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
-        "BUY 14.4550 NVDA @ $130.59 ($1887.70, stop $128.54) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$132.89"
+        "BUY 14.4550 NVDA @ $130.59 ($1887.70, stop $128.54) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$132.89",
+        "SELL 14.4550 NVDA @ $128.45 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T15:02:24Z"
+  "last_updated": "2026-12-10T15:13:36Z"
 }
