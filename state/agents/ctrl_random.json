@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7705.69,
-  "equity": 9628.41,
+  "equity": 9627.4,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.56,
-  "current_drawdown_pct": -4.36,
+  "current_drawdown_pct": -4.37,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9650.7,
-  "daily_pnl_pct": -0.23,
+  "daily_pnl_pct": -0.24,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 800.065,
+      "current_price": 799.645,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": -3.59,
-      "unrealized_pnl_pct": -0.19,
-      "market_value": 1922.72
+      "unrealized_pnl": -4.6,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1921.71
     }
   },
   "pending_orders": [],
@@ -5257,6 +5257,15 @@
       "positions_value": 1922.72,
       "drawdown_pct": -4.36,
       "daily_return_pct": -0.23
+    },
+    {
+      "timestamp": "2026-12-10T19:23:42Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9627.4,
+      "cash": 7705.69,
+      "positions_value": 1921.71,
+      "drawdown_pct": -4.37,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -5476,12 +5485,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9650.7,
-      "end_equity": 9628.41,
-      "daily_pnl": -22.29,
-      "daily_pnl_pct": -0.23,
+      "end_equity": 9627.4,
+      "daily_pnl": -23.3,
+      "daily_pnl_pct": -0.24,
       "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,628.41 ($-22.29, -0.23%). Executed 6 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19), NVDA (AGENT_SIGNAL, +$5.95).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,627.40 ($-23.30, -0.24%). Executed 6 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19), NVDA (AGENT_SIGNAL, +$5.95).",
       "highlights": [
         "BUY 2.4032 GS @ $801.56 ($1926.31, stop $778.74) \u2014 Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
         "BUY 7.4039 JNJ @ $260.20 ($1926.47, stop $252.67) \u2014 Null-hypothesis random control: deterministic cycle seed (14b73bc2) rolled 0.278 to randomly buy JNJ at $260.01 with a 2.83% stop ($252.67) and 2R target ($274.70).",
@@ -5492,5 +5501,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-10T19:18:35Z"
+  "last_updated": "2026-12-10T19:23:42Z"
 }
