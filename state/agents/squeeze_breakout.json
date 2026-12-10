@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6172.79,
-  "equity": 9914.42,
+  "cash": 7977.51,
+  "equity": 9898.38,
   "peak_equity": 10134.48,
-  "max_drawdown_pct": -2.2,
-  "current_drawdown_pct": -2.17,
+  "max_drawdown_pct": -2.33,
+  "current_drawdown_pct": -2.33,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 10005.5,
-  "daily_pnl_pct": -0.91,
+  "daily_pnl_pct": -1.07,
   "positions": {
     "MCD": {
       "ticker": "MCD",
       "shares": 6.8384,
       "avg_entry_price": 281.2217,
-      "current_price": 281.16,
+      "current_price": 280.895,
       "stop_loss": 272.1705,
       "take_profit": 297.8865,
       "opened_at": "2026-12-04T14:30:31Z",
       "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.05%, vol_ratio=2.71x",
-      "unrealized_pnl": -0.43,
-      "unrealized_pnl_pct": -0.02,
-      "market_value": 1922.68
-    },
-    "INTC": {
-      "ticker": "INTC",
-      "shares": 33.0357,
-      "avg_entry_price": 57.5853,
-      "current_price": 55.06,
-      "stop_loss": 54.6677,
-      "take_profit": 60.9977,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.37%, vol_ratio=2.92x",
-      "unrealized_pnl": -83.42,
-      "unrealized_pnl_pct": -4.39,
-      "market_value": 1818.95
+      "unrealized_pnl": -2.24,
+      "unrealized_pnl_pct": -0.12,
+      "market_value": 1920.87
     }
   },
   "pending_orders": [],
@@ -174,6 +161,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.37%, vol_ratio=2.92x",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_1a48adf3a972",
+      "agent_id": "squeeze_breakout",
+      "side": "SELL",
+      "ticker": "INTC",
+      "shares": 33.0357,
+      "decision_timestamp": "2026-12-10T15:28:52Z",
+      "fill_timestamp": "2026-12-10T15:28:55Z",
+      "reference_price": 54.6677,
+      "fill_price": 54.6295,
+      "spread_cost_dollars": 0.3601,
+      "slippage_cost_dollars": 0.9019,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1804.72,
+      "stop_loss": 54.6677,
+      "take_profit": 60.9977,
+      "realized_pnl": -97.65,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $54.67 (intrabar low $54.60 <= stop $54.67)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3444,6 +3453,15 @@
       "positions_value": 3741.63,
       "drawdown_pct": -2.17,
       "daily_return_pct": -0.91
+    },
+    {
+      "timestamp": "2026-12-10T15:28:55Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9898.38,
+      "cash": 7977.51,
+      "positions_value": 1920.87,
+      "drawdown_pct": -2.33,
+      "daily_return_pct": -1.07
     }
   ],
   "daily_journal": [
@@ -3579,16 +3597,17 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 10005.5,
-      "end_equity": 9914.42,
-      "daily_pnl": -91.08,
-      "daily_pnl_pct": -0.91,
-      "trades_count": 1,
+      "end_equity": 9898.38,
+      "daily_pnl": -107.12,
+      "daily_pnl_pct": -1.07,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,005.50 to $9,914.42 ($-91.08, -0.91%). Executed 1 trade(s) \u2014 Buys: INTC ($1,902); Sells: none.",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,005.50 to $9,898.38 ($-107.12, -1.07%). Executed 2 trade(s) \u2014 Buys: INTC ($1,902); Sells: INTC (STOP_LOSS, $-97.65).",
       "highlights": [
-        "BUY 33.0357 INTC @ $57.59 ($1902.37, stop $54.67) \u2014 ENTRY_SQUEEZE_BO: BB squeeze breakout +0.37%, vol_ratio=2.92x"
+        "BUY 33.0357 INTC @ $57.59 ($1902.37, stop $54.67) \u2014 ENTRY_SQUEEZE_BO: BB squeeze breakout +0.37%, vol_ratio=2.92x",
+        "SELL 33.0357 INTC @ $54.63 [STOP_LOSS: $-97.65 (-5.13%)] \u2014 Stop-loss triggered at $54.67 (intrabar low $54.60 <= stop $54.67)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T15:23:47Z"
+  "last_updated": "2026-12-10T15:28:55Z"
 }
