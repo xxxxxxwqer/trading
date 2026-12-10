@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 3812.46,
-  "equity": 9523.33,
+  "cash": 5220.75,
+  "equity": 9497.98,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -7.69,
-  "current_drawdown_pct": -6.97,
-  "current_trading_date_et": "2026-12-09",
-  "day_start_equity": 9540.77,
-  "daily_pnl_pct": -0.18,
+  "current_drawdown_pct": -7.21,
+  "current_trading_date_et": "2026-12-10",
+  "day_start_equity": 9523.33,
+  "daily_pnl_pct": -0.27,
   "positions": {
     "GLD": {
       "ticker": "GLD",
@@ -44,27 +44,14 @@
       "ticker": "XLC",
       "shares": 12.7692,
       "avg_entry_price": 112.1284,
-      "current_price": 111.34,
+      "current_price": 110.84,
       "stop_loss": 110.0,
       "take_profit": 116.0,
       "opened_at": "2026-12-08T20:28:11Z",
       "entry_reasoning": "Regime is RISK-ON / BULLISH MOMENTUM with SPY and QQQ showing solid upside; XLC exhibits strong relative strength (+2.27 vs SPY) and bullish RSI momentum.",
-      "unrealized_pnl": -10.07,
-      "unrealized_pnl_pct": -0.7,
-      "market_value": 1421.72
-    },
-    "XLI": {
-      "ticker": "XLI",
-      "shares": 8.4674,
-      "avg_entry_price": 168.4629,
-      "current_price": 168.56,
-      "stop_loss": 166.5,
-      "take_profit": 172.0,
-      "opened_at": "2026-12-09T15:34:18Z",
-      "entry_reasoning": "In a risk-on regime with strong bullish momentum and easing bond yields, leading cyclical sectors like industrials show strong relative strength and high RSI. XLI is breaking out with solid volume support.",
-      "unrealized_pnl": 0.82,
-      "unrealized_pnl_pct": 0.06,
-      "market_value": 1427.26
+      "unrealized_pnl": -16.45,
+      "unrealized_pnl_pct": -1.15,
+      "market_value": 1415.34
     }
   },
   "pending_orders": [],
@@ -420,6 +407,28 @@
       "exit_reason": "",
       "reasoning": "In a risk-on regime with strong bullish momentum and easing bond yields, leading cyclical sectors like industrials show strong relative strength and high RSI. XLI is breaking out with solid volume support.",
       "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_dc76b9313ccc",
+      "agent_id": "llm_macro",
+      "side": "SELL",
+      "ticker": "XLI",
+      "shares": 8.4674,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 166.435,
+      "fill_price": 166.3185,
+      "spread_cost_dollars": 0.282,
+      "slippage_cost_dollars": 0.7045,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1408.29,
+      "stop_loss": 166.5,
+      "take_profit": 172.0,
+      "realized_pnl": -18.15,
+      "realized_pnl_pct": -1.27,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $166.44 (intrabar low $166.40 <= stop $166.50)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3627,6 +3636,15 @@
       "positions_value": 5710.87,
       "drawdown_pct": -6.97,
       "daily_return_pct": -0.18
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9497.98,
+      "cash": 5220.75,
+      "positions_value": 4277.23,
+      "drawdown_pct": -7.21,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -3773,7 +3791,21 @@
       "highlights": [
         "BUY 8.4674 XLI @ $168.46 ($1426.44, stop $166.50) \u2014 In a risk-on regime with strong bullish momentum and easing bond yields, leading cyclical sectors like industrials show strong relative strength and high RSI. XLI is breaking out with solid volume support."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9523.33,
+      "end_equity": 9497.98,
+      "daily_pnl": -25.35,
+      "daily_pnl_pct": -0.27,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,523.33 to $9,497.98 ($-25.35, -0.27%). Executed 1 trade(s) \u2014 Buys: none; Sells: XLI (STOP_LOSS, $-18.15).",
+      "highlights": [
+        "SELL 8.4674 XLI @ $166.32 [STOP_LOSS: $-18.15 (-1.27%)] \u2014 Stop-loss triggered at $166.44 (intrabar low $166.40 <= stop $166.50)"
+      ]
     }
   ],
-  "last_updated": "2026-12-09T21:02:49Z"
+  "last_updated": "2026-12-10T14:31:01Z"
 }

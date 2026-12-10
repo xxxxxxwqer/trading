@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2328.96,
-  "equity": 9979.12,
+  "cash": 441.05,
+  "equity": 9975.12,
   "peak_equity": 10073.71,
   "max_drawdown_pct": -2.13,
-  "current_drawdown_pct": -0.94,
-  "current_trading_date_et": "2026-12-09",
-  "day_start_equity": 10004.55,
-  "daily_pnl_pct": -0.25,
+  "current_drawdown_pct": -0.98,
+  "current_trading_date_et": "2026-12-10",
+  "day_start_equity": 9979.12,
+  "daily_pnl_pct": -0.04,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
@@ -53,18 +53,31 @@
       "unrealized_pnl_pct": 4.82,
       "market_value": 1993.0
     },
-    "MCD": {
-      "ticker": "MCD",
-      "shares": 6.7597,
-      "avg_entry_price": 278.9151,
-      "current_price": 282.28,
-      "stop_loss": 264.784,
+    "JNJ": {
+      "ticker": "JNJ",
+      "shares": 7.1073,
+      "avg_entry_price": 266.9568,
+      "current_price": 266.77,
+      "stop_loss": 253.4315,
       "take_profit": null,
-      "opened_at": "2026-12-03T14:30:49Z",
+      "opened_at": "2026-12-10T14:31:01Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 22.75,
-      "unrealized_pnl_pct": 1.21,
-      "market_value": 1908.13
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1896.01
+    },
+    "PFE": {
+      "ticker": "PFE",
+      "shares": 66.8087,
+      "avg_entry_price": 28.3999,
+      "current_price": 28.38,
+      "stop_loss": 26.961,
+      "take_profit": null,
+      "opened_at": "2026-12-10T14:31:01Z",
+      "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1896.03
     }
   },
   "pending_orders": [],
@@ -244,6 +257,72 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $125.24 (intrabar low $125.09 <= stop $125.40)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_ffe67fd9ab39",
+      "agent_id": "regime_beta_switch",
+      "side": "SELL",
+      "ticker": "MCD",
+      "shares": 6.7597,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 282.28,
+      "fill_price": 282.0824,
+      "spread_cost_dollars": 0.3819,
+      "slippage_cost_dollars": 0.9538,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1906.79,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 21.41,
+      "realized_pnl_pct": 1.14,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_BETA_RISK_OFF: rotated out of target portfolio",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_d3328528165a",
+      "agent_id": "regime_beta_switch",
+      "side": "BUY",
+      "ticker": "JNJ",
+      "shares": 7.1073,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 266.77,
+      "fill_price": 266.9568,
+      "spread_cost_dollars": 0.3795,
+      "slippage_cost_dollars": 0.9481,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1897.34,
+      "stop_loss": 253.4315,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_700e940b6829",
+      "agent_id": "regime_beta_switch",
+      "side": "BUY",
+      "ticker": "PFE",
+      "shares": 66.8087,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 28.38,
+      "fill_price": 28.3999,
+      "spread_cost_dollars": 0.3808,
+      "slippage_cost_dollars": 0.9487,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1897.36,
+      "stop_loss": 26.961,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -3451,6 +3530,15 @@
       "positions_value": 7650.16,
       "drawdown_pct": -0.94,
       "daily_return_pct": -0.25
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9975.12,
+      "cash": 441.05,
+      "positions_value": 9534.07,
+      "drawdown_pct": -0.98,
+      "daily_return_pct": -0.04
     }
   ],
   "daily_journal": [
@@ -3583,7 +3671,23 @@
       "rejections_count": 0,
       "summary_text": "Day 10 (2026-12-09): Equity moved from $10,004.55 to $9,979.12 ($-25.43, -0.25%). No new trades executed; held existing position(s): ABBV (6.40 sh, -1.82%), BRK.B (3.29 sh, -0.99%), LMT (3.21 sh, +4.82%), MCD (6.76 sh, +1.21%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9979.12,
+      "end_equity": 9975.12,
+      "daily_pnl": -4.0,
+      "daily_pnl_pct": -0.04,
+      "trades_count": 3,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,979.12 to $9,975.12 ($-4.00, -0.04%). Executed 3 trade(s) \u2014 Buys: JNJ ($1,897), PFE ($1,897); Sells: MCD (AGENT_SIGNAL, +$21.41).",
+      "highlights": [
+        "BUY 7.1073 JNJ @ $266.96 ($1897.34, stop $253.43) \u2014 ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+        "BUY 66.8087 PFE @ $28.40 ($1897.36, stop $26.96) \u2014 ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
+        "SELL 6.7597 MCD @ $282.08 [AGENT_SIGNAL: +$21.41 (+1.14%)] \u2014 EXIT_BETA_RISK_OFF: rotated out of target portfolio"
+      ]
     }
   ],
-  "last_updated": "2026-12-09T21:02:49Z"
+  "last_updated": "2026-12-10T14:31:01Z"
 }

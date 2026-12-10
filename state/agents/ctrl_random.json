@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7707.79,
-  "equity": 9650.7,
+  "cash": 9624.86,
+  "equity": 9624.86,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.42,
-  "current_drawdown_pct": -4.14,
-  "current_trading_date_et": "2026-12-09",
-  "day_start_equity": 9703.82,
-  "daily_pnl_pct": -0.55,
-  "positions": {
-    "XLI": {
-      "ticker": "XLI",
-      "shares": 11.5265,
-      "avg_entry_price": 167.6273,
-      "current_price": 168.56,
-      "stop_loss": 164.71,
-      "take_profit": 173.11,
-      "opened_at": "2026-12-09T19:03:49Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (66a7ddd6) rolled 0.319 to randomly buy XLI at $167.51 with a 1.67% stop ($164.71) and 2R target ($173.11).",
-      "unrealized_pnl": 10.75,
-      "unrealized_pnl_pct": 0.56,
-      "market_value": 1942.91
-    }
-  },
+  "current_drawdown_pct": -4.4,
+  "current_trading_date_et": "2026-12-10",
+  "day_start_equity": 9650.7,
+  "daily_pnl_pct": -0.27,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1502,6 +1488,28 @@
       "realized_pnl_pct": -0.75,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (3c413ab5) rolled 0.182 (< 0.25) to randomly exit held position COST.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_4bffdd3829d0",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLI",
+      "shares": 11.5265,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 166.435,
+      "fill_price": 166.3185,
+      "spread_cost_dollars": 0.3838,
+      "slippage_cost_dollars": 0.959,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1917.07,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -15.09,
+      "realized_pnl_pct": -0.78,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (806b825d) rolled 0.035 (< 0.25) to randomly exit held position XLI.",
       "confidence": 0.5
     }
   ],
@@ -4855,6 +4863,15 @@
       "positions_value": 1942.91,
       "drawdown_pct": -4.14,
       "daily_return_pct": -0.55
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9624.86,
+      "cash": 9624.86,
+      "positions_value": 0,
+      "drawdown_pct": -4.4,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -5069,7 +5086,21 @@
         "SELL 1.7552 COST @ $1080.33 [AGENT_SIGNAL: $-14.39 (-0.75%)] \u2014 Null-hypothesis random control: deterministic cycle seed (3c413ab5) rolled 0.182 (< 0.25) to randomly exit held position COST.",
         "REJECTED BUY MSFT: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9650.7,
+      "end_equity": 9624.86,
+      "daily_pnl": -25.84,
+      "daily_pnl_pct": -0.27,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,624.86 ($-25.84, -0.27%). Executed 1 trade(s) \u2014 Buys: none; Sells: XLI (AGENT_SIGNAL, $-15.09).",
+      "highlights": [
+        "SELL 11.5265 XLI @ $166.32 [AGENT_SIGNAL: $-15.09 (-0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (806b825d) rolled 0.035 (< 0.25) to randomly exit held position XLI."
+      ]
     }
   ],
-  "last_updated": "2026-12-09T21:02:49Z"
+  "last_updated": "2026-12-10T14:31:01Z"
 }

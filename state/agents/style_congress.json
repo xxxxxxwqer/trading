@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.01,
-  "equity": 9942.08,
+  "equity": 9916.5,
   "peak_equity": 10344.77,
   "max_drawdown_pct": -4.43,
-  "current_drawdown_pct": -3.89,
-  "current_trading_date_et": "2026-12-09",
-  "day_start_equity": 10048.23,
-  "daily_pnl_pct": -1.06,
+  "current_drawdown_pct": -4.14,
+  "current_trading_date_et": "2026-12-10",
+  "day_start_equity": 9942.08,
+  "daily_pnl_pct": -0.26,
   "positions": {
     "V": {
       "ticker": "V",
       "shares": 4.7732,
       "avg_entry_price": 419.2933,
-      "current_price": 439.745,
+      "current_price": 434.385,
       "stop_loss": 410.62,
       "take_profit": 446.23,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "Congress Style buy on V (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Financials' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $722.6B >= $50.0B floor; 30-day price move +2.9% within learned [-8.0%, +9.6%]. Stop at $410.62, target $446.23 (typical hold ~59d).",
-      "unrealized_pnl": 97.62,
-      "unrealized_pnl_pct": 4.88,
-      "market_value": 2098.99
+      "unrealized_pnl": 72.04,
+      "unrealized_pnl_pct": 3.6,
+      "market_value": 2073.41
     },
     "TMO": {
       "ticker": "TMO",
@@ -3618,6 +3618,15 @@
       "positions_value": 9942.07,
       "drawdown_pct": -3.89,
       "daily_return_pct": -1.06
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9916.5,
+      "cash": 0.01,
+      "positions_value": 9916.49,
+      "drawdown_pct": -4.14,
+      "daily_return_pct": -0.26
     }
   ],
   "daily_journal": [
@@ -3762,7 +3771,19 @@
         "BUY 9.7751 PLTR @ $186.99 ($1827.85, stop $183.12) \u2014 Congress Style buy on PLTR (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $431.0B >= $50.0B floor; 30-day price move -7.4% within learned [-8.0%, +9.6%]. Stop at $183.12, target $199.01 (typical hold ~59d).",
         "SELL 6.9342 JNJ @ $263.05 [STOP_LOSS: $-38.04 (-2.04%)] \u2014 Stop-loss triggered at $263.52 (intrabar low $263.22 <= stop $263.52)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9942.08,
+      "end_equity": 9916.5,
+      "daily_pnl": -25.58,
+      "daily_pnl_pct": -0.26,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,942.08 to $9,916.50 ($-25.58, -0.26%). No new trades executed; held existing position(s): V (4.77 sh, +3.60%), TMO (2.98 sh, +2.47%), PFE (69.44 sh, -0.53%), MRK (13.79 sh, -0.31%), PLTR (9.78 sh, +0.75%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-09T21:02:49Z"
+  "last_updated": "2026-12-10T14:31:01Z"
 }

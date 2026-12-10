@@ -5,13 +5,13 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8.64,
-  "equity": 9653.81,
+  "cash": 1954.64,
+  "equity": 9639.81,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -5.62,
-  "current_drawdown_pct": -5.17,
-  "current_trading_date_et": "2026-12-09",
-  "day_start_equity": 9667.29,
+  "current_drawdown_pct": -5.3,
+  "current_trading_date_et": "2026-12-10",
+  "day_start_equity": 9653.81,
   "daily_pnl_pct": -0.14,
   "positions": {
     "COST": {
@@ -31,14 +31,14 @@
       "ticker": "UNP",
       "shares": 6.5764,
       "avg_entry_price": 294.2008,
-      "current_price": 293.08,
+      "current_price": 291.16,
       "stop_loss": 288.7,
       "take_profit": 301.34,
       "opened_at": "2026-12-09T14:30:46Z",
       "entry_reasoning": "Buying oversold dip in UNP: RSI(14) is 20.4 with price $294.00 near lower Bollinger Band ($291.34) while holding structural support above 94% of 30-SMA ($298.19). Stop at $288.70, mean-reversion target at $301.34.",
-      "unrealized_pnl": -7.37,
-      "unrealized_pnl_pct": -0.38,
-      "market_value": 1927.41
+      "unrealized_pnl": -20.0,
+      "unrealized_pnl_pct": -1.03,
+      "market_value": 1914.78
     },
     "LLY": {
       "ticker": "LLY",
@@ -65,19 +65,6 @@
       "unrealized_pnl": -9.82,
       "unrealized_pnl_pct": -0.51,
       "market_value": 1922.57
-    },
-    "JNJ": {
-      "ticker": "JNJ",
-      "shares": 7.2998,
-      "avg_entry_price": 264.3149,
-      "current_price": 266.77,
-      "stop_loss": 259.38,
-      "take_profit": 270.73,
-      "opened_at": "2026-12-09T16:32:50Z",
-      "entry_reasoning": "Buying oversold dip in JNJ: RSI(14) is 11.2 with price $264.13 near lower Bollinger Band ($264.15) while holding structural support above 94% of 30-SMA ($267.79). Stop at $259.38, mean-reversion target at $270.73.",
-      "unrealized_pnl": 17.92,
-      "unrealized_pnl_pct": 0.93,
-      "market_value": 1947.37
     }
   },
   "pending_orders": [],
@@ -1731,6 +1718,28 @@
       "exit_reason": "",
       "reasoning": "Buying oversold dip in JNJ: RSI(14) is 11.2 with price $264.13 near lower Bollinger Band ($264.15) while holding structural support above 94% of 30-SMA ($267.79). Stop at $259.38, mean-reversion target at $270.73.",
       "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_e49305a769c3",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "JNJ",
+      "shares": 7.2998,
+      "decision_timestamp": "2026-12-10T14:30:41Z",
+      "fill_timestamp": "2026-12-10T14:31:01Z",
+      "reference_price": 266.77,
+      "fill_price": 266.5832,
+      "spread_cost_dollars": 0.3898,
+      "slippage_cost_dollars": 0.9738,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1946.0,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 16.55,
+      "realized_pnl_pct": 0.86,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on JNJ mean-reversion bounce: price ($266.77) reached the 20-period Bollinger midline ($266.08).",
+      "confidence": 0.84
     }
   ],
   "rejections": [],
@@ -4956,6 +4965,15 @@
       "positions_value": 9645.17,
       "drawdown_pct": -5.17,
       "daily_return_pct": -0.14
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9639.81,
+      "cash": 1954.64,
+      "positions_value": 7685.17,
+      "drawdown_pct": -5.3,
+      "daily_return_pct": -0.14
     }
   ],
   "daily_journal": [
@@ -5163,7 +5181,21 @@
         "BUY 7.2998 JNJ @ $264.31 ($1929.45, stop $259.38) \u2014 Buying oversold dip in JNJ: RSI(14) is 11.2 with price $264.13 near lower Bollinger Band ($264.15) while holding structural support above 94% of 30-SMA ($267.79). Stop at $259.38, mean-reversion target at $270.73.",
         "SELL 5.4973 HD @ $350.04 [AGENT_SIGNAL: $-16.23 (-0.84%)] \u2014 Taking profit on HD mean-reversion bounce: price ($350.29) reached the 20-period Bollinger midline ($349.95)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9653.81,
+      "end_equity": 9639.81,
+      "daily_pnl": -14.0,
+      "daily_pnl_pct": -0.15,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,653.81 to $9,639.81 ($-14.00, -0.15%). Executed 1 trade(s) \u2014 Buys: none; Sells: JNJ (AGENT_SIGNAL, +$16.55).",
+      "highlights": [
+        "SELL 7.2998 JNJ @ $266.58 [AGENT_SIGNAL: +$16.55 (+0.86%)] \u2014 Taking profit on JNJ mean-reversion bounce: price ($266.77) reached the 20-period Bollinger midline ($266.08)."
+      ]
     }
   ],
-  "last_updated": "2026-12-09T21:02:49Z"
+  "last_updated": "2026-12-10T14:31:01Z"
 }
