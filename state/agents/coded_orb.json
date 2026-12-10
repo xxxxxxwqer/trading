@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7960.2,
-  "equity": 9950.47,
+  "cash": 9948.47,
+  "equity": 9948.47,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.12,
-  "current_drawdown_pct": -1.0,
+  "current_drawdown_pct": -1.02,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9951.99,
-  "daily_pnl_pct": -0.02,
-  "positions": {
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 24.449,
-      "avg_entry_price": 81.467,
-      "current_price": 81.405,
-      "stop_loss": 81.0,
-      "take_profit": 82.23,
-      "opened_at": "2026-12-10T16:00:26Z",
-      "entry_reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.41 cleared ORH $81.12 (ORL $80.86) on 3.24x relative volume. Stop placed at opening range midpoint ($81.00) with 2R intraday target at $82.23.",
-      "unrealized_pnl": -1.52,
-      "unrealized_pnl_pct": -0.08,
-      "market_value": 1990.27
-    }
-  },
+  "daily_pnl_pct": -0.04,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -711,6 +697,28 @@
       "exit_reason": "",
       "reasoning": "Buying TLT on 30-min Opening Range Breakout: price $81.41 cleared ORH $81.12 (ORL $80.86) on 3.24x relative volume. Stop placed at opening range midpoint ($81.00) with 2R intraday target at $82.23.",
       "confidence": 0.89
+    },
+    {
+      "trade_id": "trd_8a656325386a",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 24.449,
+      "decision_timestamp": "2026-12-10T20:31:07Z",
+      "fill_timestamp": "2026-12-10T20:31:25Z",
+      "reference_price": 81.38,
+      "fill_price": 81.323,
+      "spread_cost_dollars": 0.3985,
+      "slippage_cost_dollars": 0.9951,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1988.27,
+      "stop_loss": 81.0,
+      "take_profit": 82.23,
+      "realized_pnl": -3.52,
+      "realized_pnl_pct": -0.18,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for TLT (24.4490 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -4260,6 +4268,15 @@
       "positions_value": 1990.27,
       "drawdown_pct": -1.0,
       "daily_return_pct": -0.02
+    },
+    {
+      "timestamp": "2026-12-10T20:31:25Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9948.47,
+      "cash": 9948.47,
+      "positions_value": 0,
+      "drawdown_pct": -1.02,
+      "daily_return_pct": -0.04
     }
   ],
   "daily_journal": [
@@ -4425,16 +4442,17 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9951.99,
-      "end_equity": 9950.47,
-      "daily_pnl": -1.52,
-      "daily_pnl_pct": -0.02,
-      "trades_count": 1,
+      "end_equity": 9948.47,
+      "daily_pnl": -3.52,
+      "daily_pnl_pct": -0.04,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,951.99 to $9,950.47 ($-1.52, -0.02%). Executed 1 trade(s) \u2014 Buys: TLT ($1,992); Sells: none.",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,951.99 to $9,948.47 ($-3.52, -0.04%). Executed 2 trade(s) \u2014 Buys: TLT ($1,992); Sells: TLT (EOD_FLAT, $-3.52).",
       "highlights": [
-        "BUY 24.4490 TLT @ $81.47 ($1991.79, stop $81.00) \u2014 Buying TLT on 30-min Opening Range Breakout: price $81.41 cleared ORH $81.12 (ORL $80.86) on 3.24x relative volume. Stop placed at opening range midpoint ($81.00) with 2R intraday target at $82.23."
+        "BUY 24.4490 TLT @ $81.47 ($1991.79, stop $81.00) \u2014 Buying TLT on 30-min Opening Range Breakout: price $81.41 cleared ORH $81.12 (ORL $80.86) on 3.24x relative volume. Stop placed at opening range midpoint ($81.00) with 2R intraday target at $82.23.",
+        "SELL 24.4490 TLT @ $81.32 [EOD_FLAT: $-3.52 (-0.18%)] \u2014 End-of-day mandatory flatten for TLT (24.4490 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T20:26:03Z"
+  "last_updated": "2026-12-10T20:31:25Z"
 }

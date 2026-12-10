@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7897.8,
-  "equity": 9761.65,
+  "cash": 9766.14,
+  "equity": 9766.14,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.52,
-  "current_drawdown_pct": -3.46,
+  "current_drawdown_pct": -3.41,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9928.37,
-  "daily_pnl_pct": -1.68,
-  "positions": {
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 12.0786,
-      "avg_entry_price": 154.6982,
-      "current_price": 154.31,
-      "stop_loss": 152.2712,
-      "take_profit": 160.95,
-      "opened_at": "2026-12-10T15:34:16Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
-      "unrealized_pnl": -4.69,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1863.85
-    }
-  },
+  "daily_pnl_pct": -1.63,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -754,6 +740,28 @@
       "realized_pnl_pct": -1.64,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $440.76 (intrabar low $440.46 <= stop $440.76)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_70b2da90554e",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 12.0786,
+      "decision_timestamp": "2026-12-10T20:31:07Z",
+      "fill_timestamp": "2026-12-10T20:31:25Z",
+      "reference_price": 154.79,
+      "fill_price": 154.6816,
+      "spread_cost_dollars": 0.3744,
+      "slippage_cost_dollars": 0.9349,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1868.34,
+      "stop_loss": 152.2712,
+      "take_profit": 160.95,
+      "realized_pnl": -0.2,
+      "realized_pnl_pct": -0.01,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for QCOM (12.0786 shares)",
       "confidence": 1.0
     }
   ],
@@ -4313,6 +4321,15 @@
       "positions_value": 1863.85,
       "drawdown_pct": -3.46,
       "daily_return_pct": -1.68
+    },
+    {
+      "timestamp": "2026-12-10T20:31:25Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9766.14,
+      "cash": 9766.14,
+      "positions_value": 0,
+      "drawdown_pct": -3.41,
+      "daily_return_pct": -1.63
     }
   ],
   "daily_journal": [
@@ -4468,12 +4485,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9928.37,
-      "end_equity": 9761.65,
-      "daily_pnl": -166.72,
-      "daily_pnl_pct": -1.68,
-      "trades_count": 11,
+      "end_equity": 9766.14,
+      "daily_pnl": -162.23,
+      "daily_pnl_pct": -1.63,
+      "trades_count": 12,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,761.65 ($-166.72, -1.68%). Executed 11 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888), AMD ($1,869), PANW ($1,868), QCOM ($1,869); Sells: NVDA (STOP_LOSS, $-30.92), QCOM (STOP_LOSS, $-38.98), INTC (STOP_LOSS, $-30.92), AMD (STOP_LOSS, $-30.60), PANW (STOP_LOSS, $-30.61).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,766.14 ($-162.23, -1.63%). Executed 12 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888), AMD ($1,869), PANW ($1,868), QCOM ($1,869); Sells: NVDA (STOP_LOSS, $-30.92), QCOM (STOP_LOSS, $-38.98), INTC (STOP_LOSS, $-30.92), AMD (STOP_LOSS, $-30.60), PANW (STOP_LOSS, $-30.61), QCOM (EOD_FLAT, $-0.20).",
       "highlights": [
         "BUY 11.9233 QCOM @ $158.32 ($1887.71, stop $155.16) \u2014 ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
         "BUY 33.8426 INTC @ $55.78 ($1887.71, stop $54.90) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
@@ -4485,9 +4502,10 @@
         "SELL 11.9233 QCOM @ $155.05 [STOP_LOSS: $-38.98 (-2.06%)] \u2014 Stop-loss triggered at $155.16 (intrabar low $155.16 <= stop $155.16)",
         "SELL 33.8426 INTC @ $54.87 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $54.90 (intrabar low $54.72 <= stop $54.90)",
         "SELL 4.4501 AMD @ $413.01 [STOP_LOSS: $-30.60 (-1.64%)] \u2014 Stop-loss triggered at $413.30 (intrabar low $413.06 <= stop $413.30)",
-        "SELL 4.1727 PANW @ $440.45 [STOP_LOSS: $-30.61 (-1.64%)] \u2014 Stop-loss triggered at $440.76 (intrabar low $440.46 <= stop $440.76)"
+        "SELL 4.1727 PANW @ $440.45 [STOP_LOSS: $-30.61 (-1.64%)] \u2014 Stop-loss triggered at $440.76 (intrabar low $440.46 <= stop $440.76)",
+        "SELL 12.0786 QCOM @ $154.68 [EOD_FLAT: $-0.20 (-0.01%)] \u2014 End-of-day mandatory flatten for QCOM (12.0786 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T20:26:03Z"
+  "last_updated": "2026-12-10T20:31:25Z"
 }
