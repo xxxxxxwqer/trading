@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 6593.0,
-  "equity": 9425.28,
+  "cash": 7996.63,
+  "equity": 9419.41,
   "peak_equity": 10236.49,
-  "max_drawdown_pct": -7.94,
-  "current_drawdown_pct": -7.92,
+  "max_drawdown_pct": -7.98,
+  "current_drawdown_pct": -7.98,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9523.33,
-  "daily_pnl_pct": -1.03,
+  "daily_pnl_pct": -1.09,
   "positions": {
     "GLD": {
       "ticker": "GLD",
       "shares": 4.1569,
       "avg_entry_price": 344.2258,
-      "current_price": 343.03,
+      "current_price": 342.27,
       "stop_loss": 339.0,
       "take_profit": 355.0,
       "opened_at": "2026-12-07T16:04:32Z",
       "entry_reasoning": "In a risk-off defensive regime with SPY in a pullback and declining RSI, capital rotates into safe havens like GLD which shows strong relative strength vs SPY.",
-      "unrealized_pnl": -4.97,
-      "unrealized_pnl_pct": -0.35,
-      "market_value": 1425.94
-    },
-    "XLC": {
-      "ticker": "XLC",
-      "shares": 12.7692,
-      "avg_entry_price": 112.1284,
-      "current_price": 110.135,
-      "stop_loss": 110.0,
-      "take_profit": 116.0,
-      "opened_at": "2026-12-08T20:28:11Z",
-      "entry_reasoning": "Regime is RISK-ON / BULLISH MOMENTUM with SPY and QQQ showing solid upside; XLC exhibits strong relative strength (+2.27 vs SPY) and bullish RSI momentum.",
-      "unrealized_pnl": -25.45,
-      "unrealized_pnl_pct": -1.78,
-      "market_value": 1406.34
+      "unrealized_pnl": -8.13,
+      "unrealized_pnl_pct": -0.57,
+      "market_value": 1422.78
     }
   },
   "pending_orders": [],
@@ -437,6 +424,28 @@
       "realized_pnl_pct": -4.12,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $448.47 (intrabar low $448.12 <= stop $450.00)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1aa7cce498bf",
+      "agent_id": "llm_macro",
+      "side": "SELL",
+      "ticker": "XLC",
+      "shares": 12.7692,
+      "decision_timestamp": "2026-12-10T16:26:18Z",
+      "fill_timestamp": "2026-12-10T16:26:20Z",
+      "reference_price": 110.0,
+      "fill_price": 109.923,
+      "spread_cost_dollars": 0.2809,
+      "slippage_cost_dollars": 0.7023,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1403.63,
+      "stop_loss": 110.0,
+      "take_profit": 116.0,
+      "realized_pnl": -28.16,
+      "realized_pnl_pct": -1.97,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $110.00 (intrabar low $109.96 <= stop $110.00)",
       "confidence": 1.0
     }
   ],
@@ -3762,6 +3771,15 @@
       "positions_value": 2832.28,
       "drawdown_pct": -7.92,
       "daily_return_pct": -1.03
+    },
+    {
+      "timestamp": "2026-12-10T16:26:20Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9419.41,
+      "cash": 7996.63,
+      "positions_value": 1422.78,
+      "drawdown_pct": -7.98,
+      "daily_return_pct": -1.09
     }
   ],
   "daily_journal": [
@@ -3913,17 +3931,18 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9523.33,
-      "end_equity": 9425.28,
-      "daily_pnl": -98.05,
-      "daily_pnl_pct": -1.03,
-      "trades_count": 2,
+      "end_equity": 9419.41,
+      "daily_pnl": -103.92,
+      "daily_pnl_pct": -1.09,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,523.33 to $9,425.28 ($-98.05, -1.03%). Executed 2 trade(s) \u2014 Buys: none; Sells: XLI (STOP_LOSS, $-18.15), PANW (STOP_LOSS, $-58.95).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,523.33 to $9,419.41 ($-103.92, -1.09%). Executed 3 trade(s) \u2014 Buys: none; Sells: XLI (STOP_LOSS, $-18.15), PANW (STOP_LOSS, $-58.95), XLC (STOP_LOSS, $-28.16).",
       "highlights": [
         "SELL 8.4674 XLI @ $166.32 [STOP_LOSS: $-18.15 (-1.27%)] \u2014 Stop-loss triggered at $166.44 (intrabar low $166.40 <= stop $166.50)",
-        "SELL 3.0620 PANW @ $448.16 [STOP_LOSS: $-58.95 (-4.12%)] \u2014 Stop-loss triggered at $448.47 (intrabar low $448.12 <= stop $450.00)"
+        "SELL 3.0620 PANW @ $448.16 [STOP_LOSS: $-58.95 (-4.12%)] \u2014 Stop-loss triggered at $448.47 (intrabar low $448.12 <= stop $450.00)",
+        "SELL 12.7692 XLC @ $109.92 [STOP_LOSS: $-28.16 (-1.97%)] \u2014 Stop-loss triggered at $110.00 (intrabar low $109.96 <= stop $110.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T16:21:13Z"
+  "last_updated": "2026-12-10T16:26:20Z"
 }
