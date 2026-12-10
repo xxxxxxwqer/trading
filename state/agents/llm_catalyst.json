@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4970.29,
-  "equity": 9868.62,
+  "cash": 6429.18,
+  "equity": 9861.56,
   "peak_equity": 10354.1,
-  "max_drawdown_pct": -4.73,
-  "current_drawdown_pct": -4.69,
+  "max_drawdown_pct": -4.76,
+  "current_drawdown_pct": -4.76,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 10048.47,
-  "daily_pnl_pct": -1.79,
+  "daily_pnl_pct": -1.86,
   "positions": {
     "PANW": {
       "ticker": "PANW",
       "shares": 4.4095,
       "avg_entry_price": 453.9828,
-      "current_price": 442.535,
+      "current_price": 442.095,
       "stop_loss": 440.0,
       "take_profit": 500.0,
       "opened_at": "2026-12-07T20:03:14Z",
       "entry_reasoning": "Truist recently raised its price target on Palo Alto Networks (PANW) to $500, providing a fresh positive catalyst confirmed by strong relative position setup.",
-      "unrealized_pnl": -50.48,
-      "unrealized_pnl_pct": -2.52,
-      "market_value": 1951.36
-    },
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 8.0215,
-      "avg_entry_price": 188.2117,
-      "current_price": 182.4,
-      "stop_loss": 182.0,
-      "take_profit": 200.0,
-      "opened_at": "2026-12-09T19:03:49Z",
-      "entry_reasoning": "Fresh positive catalyst with Oracle on NATO AI Defense Solutions, supported by strong relative strength and positive price/volume momentum.",
-      "unrealized_pnl": -46.62,
-      "unrealized_pnl_pct": -3.09,
-      "market_value": 1463.12
+      "unrealized_pnl": -52.42,
+      "unrealized_pnl_pct": -2.62,
+      "market_value": 1949.42
     },
     "MU": {
       "ticker": "MU",
       "shares": 2.0581,
       "avg_entry_price": 726.9286,
-      "current_price": 720.98,
+      "current_price": 720.55,
       "stop_loss": 705.0,
       "take_profit": 780.0,
       "opened_at": "2026-12-09T20:01:07Z",
       "entry_reasoning": "Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
-      "unrealized_pnl": -12.24,
-      "unrealized_pnl_pct": -0.82,
-      "market_value": 1483.85
+      "unrealized_pnl": -13.13,
+      "unrealized_pnl_pct": -0.88,
+      "market_value": 1482.96
     }
   },
   "pending_orders": [],
@@ -714,6 +701,28 @@
       "realized_pnl_pct": -2.5,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $97.00 (intrabar low $96.84 <= stop $97.00)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_3c047bc89acf",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 8.0215,
+      "decision_timestamp": "2026-12-10T19:18:33Z",
+      "fill_timestamp": "2026-12-10T19:18:35Z",
+      "reference_price": 182.0,
+      "fill_price": 181.8726,
+      "spread_cost_dollars": 0.292,
+      "slippage_cost_dollars": 0.73,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1458.89,
+      "stop_loss": 182.0,
+      "take_profit": 200.0,
+      "realized_pnl": -50.85,
+      "realized_pnl_pct": -3.37,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $182.00 (intrabar low $181.90 <= stop $182.00)",
       "confidence": 1.0
     }
   ],
@@ -4256,6 +4265,15 @@
       "positions_value": 4898.33,
       "drawdown_pct": -4.69,
       "daily_return_pct": -1.79
+    },
+    {
+      "timestamp": "2026-12-10T19:18:35Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9861.56,
+      "cash": 6429.18,
+      "positions_value": 3432.38,
+      "drawdown_pct": -4.76,
+      "daily_return_pct": -1.86
     }
   ],
   "daily_journal": [
@@ -4423,17 +4441,18 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 10048.47,
-      "end_equity": 9868.62,
-      "daily_pnl": -179.85,
-      "daily_pnl_pct": -1.79,
-      "trades_count": 2,
+      "end_equity": 9861.56,
+      "daily_pnl": -186.91,
+      "daily_pnl_pct": -1.86,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,048.47 to $9,868.62 ($-179.85, -1.79%). Executed 2 trade(s) \u2014 Buys: PANW ($498); Sells: ORCL (STOP_LOSS, $-37.69).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $10,048.47 to $9,861.56 ($-186.91, -1.86%). Executed 3 trade(s) \u2014 Buys: PANW ($498); Sells: ORCL (STOP_LOSS, $-37.69), PLTR (STOP_LOSS, $-50.85).",
       "highlights": [
         "BUY 1.0928 PANW @ $456.08 ($498.40, stop $440.00) \u2014 Truist recently raised its price target on Palo Alto Networks (PANW) to $500, providing a fresh positive catalyst confirmed by strong relative position setup.",
-        "SELL 15.1823 ORCL @ $96.93 [STOP_LOSS: $-37.69 (-2.50%)] \u2014 Stop-loss triggered at $97.00 (intrabar low $96.84 <= stop $97.00)"
+        "SELL 15.1823 ORCL @ $96.93 [STOP_LOSS: $-37.69 (-2.50%)] \u2014 Stop-loss triggered at $97.00 (intrabar low $96.84 <= stop $97.00)",
+        "SELL 8.0215 PLTR @ $181.87 [STOP_LOSS: $-50.85 (-3.37%)] \u2014 Stop-loss triggered at $182.00 (intrabar low $181.90 <= stop $182.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T19:13:28Z"
+  "last_updated": "2026-12-10T19:18:35Z"
 }
