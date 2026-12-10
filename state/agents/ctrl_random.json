@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5775.09,
-  "equity": 9615.25,
+  "equity": 9640.34,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.56,
-  "current_drawdown_pct": -4.49,
+  "current_drawdown_pct": -4.25,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9650.7,
-  "daily_pnl_pct": -0.37,
+  "daily_pnl_pct": -0.11,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 796.67,
+      "current_price": 800.42,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": -11.75,
-      "unrealized_pnl_pct": -0.61,
-      "market_value": 1914.56
+      "unrealized_pnl": -2.74,
+      "unrealized_pnl_pct": -0.14,
+      "market_value": 1923.57
     },
     "NVDA": {
       "ticker": "NVDA",
       "shares": 15.3117,
       "avg_entry_price": 125.6979,
-      "current_price": 125.76,
+      "current_price": 126.81,
       "stop_loss": 123.51,
       "take_profit": 129.72,
       "opened_at": "2026-12-10T18:32:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c6117be0) rolled 0.411 to randomly buy NVDA at $125.58 with a 1.65% stop ($123.51) and 2R target ($129.72).",
-      "unrealized_pnl": 0.95,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1925.6
+      "unrealized_pnl": 17.03,
+      "unrealized_pnl_pct": 0.88,
+      "market_value": 1941.68
     }
   },
   "pending_orders": [],
@@ -5214,13 +5214,22 @@
       "daily_return_pct": -0.32
     },
     {
-      "timestamp": "2026-12-10T18:42:33Z",
+      "timestamp": "2026-12-10T18:47:40Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9615.25,
+      "equity": 9623.14,
       "cash": 5775.09,
-      "positions_value": 3840.16,
-      "drawdown_pct": -4.49,
-      "daily_return_pct": -0.37
+      "positions_value": 3848.05,
+      "drawdown_pct": -4.42,
+      "daily_return_pct": -0.29
+    },
+    {
+      "timestamp": "2026-12-10T18:52:44Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9640.34,
+      "cash": 5775.09,
+      "positions_value": 3865.25,
+      "drawdown_pct": -4.25,
+      "daily_return_pct": -0.11
     }
   ],
   "daily_journal": [
@@ -5440,12 +5449,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9650.7,
-      "end_equity": 9615.25,
-      "daily_pnl": -35.45,
-      "daily_pnl_pct": -0.37,
+      "end_equity": 9640.34,
+      "daily_pnl": -10.36,
+      "daily_pnl_pct": -0.11,
       "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,615.25 ($-35.45, -0.37%). Executed 5 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,640.34 ($-10.36, -0.11%). Executed 5 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19).",
       "highlights": [
         "BUY 2.4032 GS @ $801.56 ($1926.31, stop $778.74) \u2014 Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
         "BUY 7.4039 JNJ @ $260.20 ($1926.47, stop $252.67) \u2014 Null-hypothesis random control: deterministic cycle seed (14b73bc2) rolled 0.278 to randomly buy JNJ at $260.01 with a 2.83% stop ($252.67) and 2R target ($274.70).",
@@ -5455,5 +5464,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-10T18:42:33Z"
+  "last_updated": "2026-12-10T18:52:44Z"
 }
