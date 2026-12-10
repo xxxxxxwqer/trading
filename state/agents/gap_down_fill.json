@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6122.03,
-  "equity": 9862.26,
+  "cash": 9827.55,
+  "equity": 9827.55,
   "peak_equity": 10111.39,
-  "max_drawdown_pct": -2.46,
-  "current_drawdown_pct": -2.46,
+  "max_drawdown_pct": -2.81,
+  "current_drawdown_pct": -2.81,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9928.37,
-  "daily_pnl_pct": -0.67,
-  "positions": {
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 11.9233,
-      "avg_entry_price": 158.3207,
-      "current_price": 156.19,
-      "stop_loss": 155.1603,
-      "take_profit": 160.95,
-      "opened_at": "2026-12-10T15:02:24Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
-      "unrealized_pnl": -25.41,
-      "unrealized_pnl_pct": -1.35,
-      "market_value": 1862.3
-    },
-    "INTC": {
-      "ticker": "INTC",
-      "shares": 33.8426,
-      "avg_entry_price": 55.779,
-      "current_price": 55.49,
-      "stop_loss": 54.9039,
-      "take_profit": 57.545,
-      "opened_at": "2026-12-10T15:02:24Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
-      "unrealized_pnl": -9.78,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1877.93
-    }
-  },
+  "daily_pnl_pct": -1.02,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -613,6 +586,50 @@
       "realized_pnl_pct": -1.64,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_9beac648f89f",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 11.9233,
+      "decision_timestamp": "2026-12-10T15:23:45Z",
+      "fill_timestamp": "2026-12-10T15:23:47Z",
+      "reference_price": 155.1603,
+      "fill_price": 155.0517,
+      "spread_cost_dollars": 0.3696,
+      "slippage_cost_dollars": 0.9252,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1848.73,
+      "stop_loss": 155.1603,
+      "take_profit": 160.95,
+      "realized_pnl": -38.98,
+      "realized_pnl_pct": -2.06,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $155.16 (intrabar low $155.16 <= stop $155.16)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_ff7dd28521ff",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "INTC",
+      "shares": 33.8426,
+      "decision_timestamp": "2026-12-10T15:23:45Z",
+      "fill_timestamp": "2026-12-10T15:23:47Z",
+      "reference_price": 54.9039,
+      "fill_price": 54.8655,
+      "spread_cost_dollars": 0.3723,
+      "slippage_cost_dollars": 0.9273,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1856.79,
+      "stop_loss": 54.9039,
+      "take_profit": 57.545,
+      "realized_pnl": -30.92,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $54.90 (intrabar low $54.72 <= stop $54.90)",
       "confidence": 1.0
     }
   ],
@@ -3877,13 +3894,22 @@
       "daily_return_pct": -0.54
     },
     {
-      "timestamp": "2026-12-10T15:13:36Z",
+      "timestamp": "2026-12-10T15:18:43Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9862.26,
+      "equity": 9842.93,
       "cash": 6122.03,
-      "positions_value": 3740.23,
-      "drawdown_pct": -2.46,
-      "daily_return_pct": -0.67
+      "positions_value": 3720.9,
+      "drawdown_pct": -2.65,
+      "daily_return_pct": -0.86
+    },
+    {
+      "timestamp": "2026-12-10T15:23:47Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9827.55,
+      "cash": 9827.55,
+      "positions_value": 0,
+      "drawdown_pct": -2.81,
+      "daily_return_pct": -1.02
     }
   ],
   "daily_journal": [
@@ -4039,19 +4065,21 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9928.37,
-      "end_equity": 9862.26,
-      "daily_pnl": -66.11,
-      "daily_pnl_pct": -0.67,
-      "trades_count": 4,
+      "end_equity": 9827.55,
+      "daily_pnl": -100.82,
+      "daily_pnl_pct": -1.02,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,862.26 ($-66.11, -0.67%). Executed 4 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888); Sells: NVDA (STOP_LOSS, $-30.92).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,928.37 to $9,827.55 ($-100.82, -1.02%). Executed 6 trade(s) \u2014 Buys: QCOM ($1,888), INTC ($1,888), NVDA ($1,888); Sells: NVDA (STOP_LOSS, $-30.92), QCOM (STOP_LOSS, $-38.98), INTC (STOP_LOSS, $-30.92).",
       "highlights": [
         "BUY 11.9233 QCOM @ $158.32 ($1887.71, stop $155.16) \u2014 ENTRY_GAP_FILL: gap bounce=1.47%, target prev_close=$160.95",
         "BUY 33.8426 INTC @ $55.78 ($1887.71, stop $54.90) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$57.55",
         "BUY 14.4550 NVDA @ $130.59 ($1887.70, stop $128.54) \u2014 ENTRY_GAP_FILL: gap bounce=0.62%, target prev_close=$132.89",
-        "SELL 14.4550 NVDA @ $128.45 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)"
+        "SELL 14.4550 NVDA @ $128.45 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $128.54 (intrabar low $128.23 <= stop $128.54)",
+        "SELL 11.9233 QCOM @ $155.05 [STOP_LOSS: $-38.98 (-2.06%)] \u2014 Stop-loss triggered at $155.16 (intrabar low $155.16 <= stop $155.16)",
+        "SELL 33.8426 INTC @ $54.87 [STOP_LOSS: $-30.92 (-1.64%)] \u2014 Stop-loss triggered at $54.90 (intrabar low $54.72 <= stop $54.90)"
       ]
     }
   ],
-  "last_updated": "2026-12-10T15:13:36Z"
+  "last_updated": "2026-12-10T15:23:47Z"
 }
