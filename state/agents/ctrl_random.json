@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5776.81,
-  "equity": 9630.91,
+  "equity": 9627.29,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.56,
-  "current_drawdown_pct": -4.34,
+  "current_drawdown_pct": -4.37,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9650.7,
-  "daily_pnl_pct": -0.21,
+  "daily_pnl_pct": -0.24,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 801.67,
+      "current_price": 801.23,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": 0.26,
-      "unrealized_pnl_pct": 0.01,
-      "market_value": 1926.57
+      "unrealized_pnl": -0.79,
+      "unrealized_pnl_pct": -0.04,
+      "market_value": 1925.52
     },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.8599,
       "avg_entry_price": 396.8976,
-      "current_price": 396.62,
+      "current_price": 396.09,
       "stop_loss": 390.21,
       "take_profit": 408.69,
       "opened_at": "2026-12-10T19:34:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (443957d7) rolled 0.529 to randomly buy ISRG at $396.37 with a 1.55% stop ($390.21) and 2R target ($408.69).",
-      "unrealized_pnl": -1.35,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1927.53
+      "unrealized_pnl": -3.92,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1924.96
     }
   },
   "pending_orders": [],
@@ -5303,13 +5303,22 @@
       "daily_return_pct": -0.2
     },
     {
-      "timestamp": "2026-12-10T19:34:05Z",
+      "timestamp": "2026-12-10T19:39:34Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9630.91,
+      "equity": 9631.15,
       "cash": 5776.81,
-      "positions_value": 3854.1,
+      "positions_value": 3854.34,
       "drawdown_pct": -4.34,
-      "daily_return_pct": -0.21
+      "daily_return_pct": -0.2
+    },
+    {
+      "timestamp": "2026-12-10T19:44:38Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9627.29,
+      "cash": 5776.81,
+      "positions_value": 3850.48,
+      "drawdown_pct": -4.37,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -5529,12 +5538,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9650.7,
-      "end_equity": 9630.91,
-      "daily_pnl": -19.79,
-      "daily_pnl_pct": -0.21,
+      "end_equity": 9627.29,
+      "daily_pnl": -23.41,
+      "daily_pnl_pct": -0.24,
       "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,630.91 ($-19.79, -0.21%). Executed 7 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925), ISRG ($1,929); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19), NVDA (AGENT_SIGNAL, +$5.95).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,627.29 ($-23.41, -0.24%). Executed 7 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926), NVDA ($1,925), ISRG ($1,929); Sells: XLI (AGENT_SIGNAL, $-15.09), JNJ (AGENT_SIGNAL, +$1.19), NVDA (AGENT_SIGNAL, +$5.95).",
       "highlights": [
         "BUY 2.4032 GS @ $801.56 ($1926.31, stop $778.74) \u2014 Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
         "BUY 7.4039 JNJ @ $260.20 ($1926.47, stop $252.67) \u2014 Null-hypothesis random control: deterministic cycle seed (14b73bc2) rolled 0.278 to randomly buy JNJ at $260.01 with a 2.83% stop ($252.67) and 2R target ($274.70).",
@@ -5546,5 +5555,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-10T19:34:05Z"
+  "last_updated": "2026-12-10T19:44:38Z"
 }
