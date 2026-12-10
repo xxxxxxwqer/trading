@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5772.08,
-  "equity": 9627.06,
+  "equity": 9624.22,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -4.42,
-  "current_drawdown_pct": -4.38,
+  "max_drawdown_pct": -4.43,
+  "current_drawdown_pct": -4.41,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9650.7,
-  "daily_pnl_pct": -0.24,
+  "daily_pnl_pct": -0.27,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 802.0,
+      "current_price": 800.5,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": 1.06,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1927.37
+      "unrealized_pnl": -2.55,
+      "unrealized_pnl_pct": -0.13,
+      "market_value": 1923.76
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.4039,
       "avg_entry_price": 260.197,
-      "current_price": 260.35,
+      "current_price": 260.455,
       "stop_loss": 252.67,
       "take_profit": 274.7,
       "opened_at": "2026-12-10T17:34:13Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (14b73bc2) rolled 0.278 to randomly buy JNJ at $260.01 with a 2.83% stop ($252.67) and 2R target ($274.70).",
-      "unrealized_pnl": 1.14,
-      "unrealized_pnl_pct": 0.06,
-      "market_value": 1927.61
+      "unrealized_pnl": 1.91,
+      "unrealized_pnl_pct": 0.1,
+      "market_value": 1928.38
     }
   },
   "pending_orders": [],
@@ -5116,13 +5116,22 @@
       "daily_return_pct": -0.24
     },
     {
-      "timestamp": "2026-12-10T17:44:50Z",
+      "timestamp": "2026-12-10T17:49:57Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9627.06,
+      "equity": 9622.09,
       "cash": 5772.08,
-      "positions_value": 3854.98,
-      "drawdown_pct": -4.38,
-      "daily_return_pct": -0.24
+      "positions_value": 3850.01,
+      "drawdown_pct": -4.43,
+      "daily_return_pct": -0.3
+    },
+    {
+      "timestamp": "2026-12-10T17:55:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9624.22,
+      "cash": 5772.08,
+      "positions_value": 3852.14,
+      "drawdown_pct": -4.41,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -5342,12 +5351,12 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9650.7,
-      "end_equity": 9627.06,
-      "daily_pnl": -23.64,
-      "daily_pnl_pct": -0.24,
+      "end_equity": 9624.22,
+      "daily_pnl": -26.48,
+      "daily_pnl_pct": -0.27,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,627.06 ($-23.64, -0.24%). Executed 3 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926); Sells: XLI (AGENT_SIGNAL, $-15.09).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,624.22 ($-26.48, -0.27%). Executed 3 trade(s) \u2014 Buys: GS ($1,926), JNJ ($1,926); Sells: XLI (AGENT_SIGNAL, $-15.09).",
       "highlights": [
         "BUY 2.4032 GS @ $801.56 ($1926.31, stop $778.74) \u2014 Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
         "BUY 7.4039 JNJ @ $260.20 ($1926.47, stop $252.67) \u2014 Null-hypothesis random control: deterministic cycle seed (14b73bc2) rolled 0.278 to randomly buy JNJ at $260.01 with a 2.83% stop ($252.67) and 2R target ($274.70).",
@@ -5355,5 +5364,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-10T17:44:50Z"
+  "last_updated": "2026-12-10T17:55:01Z"
 }
