@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7698.55,
-  "equity": 9623.51,
+  "equity": 9626.13,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.42,
-  "current_drawdown_pct": -4.41,
+  "current_drawdown_pct": -4.39,
   "current_trading_date_et": "2026-12-10",
   "day_start_equity": 9650.7,
-  "daily_pnl_pct": -0.28,
+  "daily_pnl_pct": -0.25,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 801.0,
+      "current_price": 802.09,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": -1.35,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1924.96
+      "unrealized_pnl": 1.27,
+      "unrealized_pnl_pct": 0.07,
+      "market_value": 1927.58
     }
   },
   "pending_orders": [],
@@ -5045,13 +5045,22 @@
       "daily_return_pct": -0.27
     },
     {
-      "timestamp": "2026-12-10T17:02:56Z",
+      "timestamp": "2026-12-10T17:08:27Z",
       "trading_date_et": "2026-12-10",
-      "equity": 9623.51,
+      "equity": 9626.9,
       "cash": 7698.55,
-      "positions_value": 1924.96,
-      "drawdown_pct": -4.41,
-      "daily_return_pct": -0.28
+      "positions_value": 1928.35,
+      "drawdown_pct": -4.38,
+      "daily_return_pct": -0.25
+    },
+    {
+      "timestamp": "2026-12-10T17:13:32Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9626.13,
+      "cash": 7698.55,
+      "positions_value": 1927.58,
+      "drawdown_pct": -4.39,
+      "daily_return_pct": -0.25
     }
   ],
   "daily_journal": [
@@ -5271,17 +5280,17 @@
       "trading_date_et": "2026-12-10",
       "trading_day_number": 11,
       "start_equity": 9650.7,
-      "end_equity": 9623.51,
-      "daily_pnl": -27.19,
-      "daily_pnl_pct": -0.28,
+      "end_equity": 9626.13,
+      "daily_pnl": -24.57,
+      "daily_pnl_pct": -0.25,
       "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,623.51 ($-27.19, -0.28%). Executed 2 trade(s) \u2014 Buys: GS ($1,926); Sells: XLI (AGENT_SIGNAL, $-15.09).",
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,650.70 to $9,626.13 ($-24.57, -0.25%). Executed 2 trade(s) \u2014 Buys: GS ($1,926); Sells: XLI (AGENT_SIGNAL, $-15.09).",
       "highlights": [
         "BUY 2.4032 GS @ $801.56 ($1926.31, stop $778.74) \u2014 Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
         "SELL 11.5265 XLI @ $166.32 [AGENT_SIGNAL: $-15.09 (-0.78%)] \u2014 Null-hypothesis random control: deterministic cycle seed (806b825d) rolled 0.035 (< 0.25) to randomly exit held position XLI."
       ]
     }
   ],
-  "last_updated": "2026-12-10T17:02:56Z"
+  "last_updated": "2026-12-10T17:13:32Z"
 }
