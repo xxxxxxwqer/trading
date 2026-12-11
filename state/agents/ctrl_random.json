@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.03,
-  "equity": 9617.44,
+  "cash": 1920.58,
+  "equity": 9612.85,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.8,
-  "current_drawdown_pct": -4.47,
+  "current_drawdown_pct": -4.52,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9598.19,
-  "daily_pnl_pct": 0.2,
+  "daily_pnl_pct": 0.15,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.8599,
       "avg_entry_price": 396.8976,
-      "current_price": 401.02,
+      "current_price": 400.55,
       "stop_loss": 390.21,
       "take_profit": 408.69,
       "opened_at": "2026-12-10T19:34:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (443957d7) rolled 0.529 to randomly buy ISRG at $396.37 with a 1.55% stop ($390.21) and 2R target ($408.69).",
-      "unrealized_pnl": 20.04,
-      "unrealized_pnl_pct": 1.04,
-      "market_value": 1948.92
-    },
-    "XLY": {
-      "ticker": "XLY",
-      "shares": 16.596,
-      "avg_entry_price": 115.781,
-      "current_price": 115.74,
-      "stop_loss": 113.27,
-      "take_profit": 120.56,
-      "opened_at": "2026-12-11T15:02:38Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
-      "unrealized_pnl": -0.68,
-      "unrealized_pnl_pct": -0.04,
-      "market_value": 1920.82
+      "unrealized_pnl": 17.75,
+      "unrealized_pnl_pct": 0.92,
+      "market_value": 1946.63
     },
     "SPY": {
       "ticker": "SPY",
       "shares": 2.7243,
       "avg_entry_price": 709.3663,
-      "current_price": 707.55,
+      "current_price": 708.27,
       "stop_loss": 695.28,
       "take_profit": 736.05,
       "opened_at": "2026-12-11T17:33:21Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7ac628a1) rolled 0.544 to randomly buy SPY at $708.87 with a 1.92% stop ($695.28) and 2R target ($736.05).",
-      "unrealized_pnl": -4.95,
-      "unrealized_pnl_pct": -0.26,
-      "market_value": 1927.58
+      "unrealized_pnl": -2.99,
+      "unrealized_pnl_pct": -0.15,
+      "market_value": 1929.54
     },
     "LMT": {
       "ticker": "LMT",
       "shares": 3.1329,
       "avg_entry_price": 615.8909,
-      "current_price": 613.09,
+      "current_price": 612.265,
       "stop_loss": 598.51,
       "take_profit": 649.36,
       "opened_at": "2026-12-11T18:31:34Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f08a84f8) rolled 0.260 to randomly buy LMT at $615.46 with a 2.75% stop ($598.51) and 2R target ($649.36).",
-      "unrealized_pnl": -8.77,
-      "unrealized_pnl_pct": -0.45,
-      "market_value": 1920.75
+      "unrealized_pnl": -11.35,
+      "unrealized_pnl_pct": -0.59,
+      "market_value": 1918.17
     },
     "V": {
       "ticker": "V",
       "shares": 4.4105,
       "avg_entry_price": 430.8014,
-      "current_price": 430.64,
+      "current_price": 430.32,
       "stop_loss": 420.79,
       "take_profit": 449.92,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (edeb6093) rolled 0.301 to randomly buy V at $430.50 with a 2.26% stop ($420.79) and 2R target ($449.92).",
-      "unrealized_pnl": -0.71,
-      "unrealized_pnl_pct": -0.04,
-      "market_value": 1899.34
+      "unrealized_pnl": -2.12,
+      "unrealized_pnl_pct": -0.11,
+      "market_value": 1897.93
     }
   },
   "pending_orders": [],
@@ -1906,6 +1893,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (edeb6093) rolled 0.301 to randomly buy V at $430.50 with a 2.26% stop ($420.79) and 2R target ($449.92).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_9e9f2aa544ec",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLY",
+      "shares": 16.596,
+      "decision_timestamp": "2026-12-11T19:34:35Z",
+      "fill_timestamp": "2026-12-11T19:34:54Z",
+      "reference_price": 115.805,
+      "fill_price": 115.7239,
+      "spread_cost_dollars": 0.385,
+      "slippage_cost_dollars": 0.9609,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1920.55,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -0.95,
+      "realized_pnl_pct": -0.05,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (249f7c3c) rolled 0.077 (< 0.25) to randomly exit held position XLY.",
       "confidence": 0.5
     }
   ],
@@ -5909,13 +5918,22 @@
       "daily_return_pct": 0.27
     },
     {
-      "timestamp": "2026-12-11T19:24:27Z",
+      "timestamp": "2026-12-11T19:29:33Z",
       "trading_date_et": "2026-12-11",
-      "equity": 9617.44,
+      "equity": 9616.62,
       "cash": 0.03,
-      "positions_value": 9617.41,
-      "drawdown_pct": -4.47,
-      "daily_return_pct": 0.2
+      "positions_value": 9616.59,
+      "drawdown_pct": -4.48,
+      "daily_return_pct": 0.19
+    },
+    {
+      "timestamp": "2026-12-11T19:34:54Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9612.85,
+      "cash": 1920.58,
+      "positions_value": 7692.27,
+      "drawdown_pct": -4.52,
+      "daily_return_pct": 0.15
     }
   ],
   "daily_journal": [
@@ -6156,12 +6174,12 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9598.19,
-      "end_equity": 9617.44,
-      "daily_pnl": 19.25,
-      "daily_pnl_pct": 0.2,
-      "trades_count": 8,
+      "end_equity": 9612.85,
+      "daily_pnl": 14.66,
+      "daily_pnl_pct": 0.15,
+      "trades_count": 9,
       "rejections_count": 1,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,617.44 (+$19.25, +0.20%). Executed 8 trade(s) \u2014 Buys: XLY ($1,922), AMZN ($1,926), SPY ($1,933), LMT ($1,930), V ($1,900); Sells: GS (AGENT_SIGNAL, +$1.58), TMO (AGENT_SIGNAL, $-6.21), AMZN (AGENT_SIGNAL, $-14.86). Risk Manager blocked 1 order(s) (CRM: Max open positions (5) reached).",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,612.85 (+$14.66, +0.15%). Executed 9 trade(s) \u2014 Buys: XLY ($1,922), AMZN ($1,926), SPY ($1,933), LMT ($1,930), V ($1,900); Sells: GS (AGENT_SIGNAL, +$1.58), TMO (AGENT_SIGNAL, $-6.21), AMZN (AGENT_SIGNAL, $-14.86), XLY (AGENT_SIGNAL, $-0.95). Risk Manager blocked 1 order(s) (CRM: Max open positions (5) reached).",
       "highlights": [
         "BUY 16.5960 XLY @ $115.78 ($1921.50, stop $113.27) \u2014 Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
         "BUY 7.5621 AMZN @ $254.75 ($1926.43, stop $250.23) \u2014 Null-hypothesis random control: deterministic cycle seed (3391f2e4) rolled 0.678 to randomly buy AMZN at $254.57 with a 1.70% stop ($250.23) and 2R target ($263.25).",
@@ -6171,9 +6189,10 @@
         "SELL 2.4032 GS @ $802.22 [AGENT_SIGNAL: +$1.58 (+0.08%)] \u2014 Null-hypothesis random control: deterministic cycle seed (65753330) rolled 0.022 (< 0.25) to randomly exit held position GS.",
         "SELL 2.8571 TMO @ $671.62 [AGENT_SIGNAL: $-6.21 (-0.32%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e2b4202e) rolled 0.136 (< 0.25) to randomly exit held position TMO.",
         "SELL 7.5621 AMZN @ $252.78 [AGENT_SIGNAL: $-14.86 (-0.77%)] \u2014 Null-hypothesis random control: deterministic cycle seed (0b198ab6) rolled 0.218 (< 0.25) to randomly exit held position AMZN.",
+        "SELL 16.5960 XLY @ $115.72 [AGENT_SIGNAL: $-0.95 (-0.05%)] \u2014 Null-hypothesis random control: deterministic cycle seed (249f7c3c) rolled 0.077 (< 0.25) to randomly exit held position XLY.",
         "REJECTED BUY CRM: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-11T19:24:27Z"
+  "last_updated": "2026-12-11T19:34:54Z"
 }
