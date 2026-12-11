@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-09T15:01:37Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Current open position in PANW is already active while market conditions and candidate setups show insufficient volume confirmation or fail to meet the strict 2:1 reward-to-risk ratio required for entry."
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:01:37Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:01:37Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:01:37Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-09T15:34:04Z",
     "trading_date_et": "2026-12-09",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Given the overall RISK-OFF market regime with SPY in a pullback/downtrend and strict capital preservation rules, no A+ low-volatility trend setups with favorable risk-reward are identified; remaining 100% in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:01:57Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with SPY in a pullback/downtrend and missing clear 2:1 risk-to-reward setups meeting CMT criteria across the universe."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:01:57Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Holding current winning positions MU and PANW as momentum remains intact; fresh news on PANW (Jefferies price target raise) confirms our thesis while overall market regime is defensive and cash preservation is prioritized."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:01:57Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Under a defensive risk-off regime, our current holding in GLD provides necessary capital preservation while broader equities remain in a pullback; maintaining position without new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:01:57Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-OFF / DEFENSIVE with SPY in a pullback/downtrend and high volatility. As an ultra-cautious risk-first manager, capital preservation is paramount, and no setup currently offers the required A+ alignment with low volatility and clear uptrend support."
   }
 ]
