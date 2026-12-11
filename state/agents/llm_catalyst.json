@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5392.32,
-  "equity": 9890.91,
+  "cash": 6838.77,
+  "equity": 9886.05,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -4.47,
+  "current_drawdown_pct": -4.52,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9829.17,
-  "daily_pnl_pct": 0.63,
+  "daily_pnl_pct": 0.58,
   "positions": {
     "MU": {
       "ticker": "MU",
       "shares": 2.0581,
       "avg_entry_price": 726.9286,
-      "current_price": 757.54,
+      "current_price": 758.65,
       "stop_loss": 705.0,
       "take_profit": 780.0,
       "opened_at": "2026-12-09T20:01:07Z",
       "entry_reasoning": "Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
-      "unrealized_pnl": 63.0,
-      "unrealized_pnl_pct": 4.21,
-      "market_value": 1559.09
-    },
-    "PANW": {
-      "ticker": "PANW",
-      "shares": 3.2748,
-      "avg_entry_price": 454.4679,
-      "current_price": 443.955,
-      "stop_loss": 442.0,
-      "take_profit": 475.0,
-      "opened_at": "2026-12-11T16:04:30Z",
-      "entry_reasoning": "Jefferies raised its price target on Palo Alto Networks (PANW) accompanied by solid positive momentum (+3.41% 1D) and strong relative strength, aligning with our catalyst strategy.",
-      "unrealized_pnl": -34.43,
-      "unrealized_pnl_pct": -2.31,
-      "market_value": 1453.86
+      "unrealized_pnl": 65.29,
+      "unrealized_pnl_pct": 4.36,
+      "market_value": 1561.38
     },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 400.55,
+      "current_price": 400.62,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": -1.75,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1485.64
+      "unrealized_pnl": -1.49,
+      "unrealized_pnl_pct": -0.1,
+      "market_value": 1485.9
     }
   },
   "pending_orders": [],
@@ -803,6 +790,28 @@
       "exit_reason": "",
       "reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_8957120d621b",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "PANW",
+      "shares": 3.2748,
+      "decision_timestamp": "2026-12-11T19:45:09Z",
+      "fill_timestamp": "2026-12-11T19:45:12Z",
+      "reference_price": 442.0,
+      "fill_price": 441.6906,
+      "spread_cost_dollars": 0.2895,
+      "slippage_cost_dollars": 0.7237,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1446.45,
+      "stop_loss": 442.0,
+      "take_profit": 475.0,
+      "realized_pnl": -41.84,
+      "realized_pnl_pct": -2.81,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $442.00 (intrabar low $441.31 <= stop $442.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -4733,13 +4742,22 @@
       "daily_return_pct": 0.65
     },
     {
-      "timestamp": "2026-12-11T19:34:54Z",
+      "timestamp": "2026-12-11T19:40:08Z",
       "trading_date_et": "2026-12-11",
-      "equity": 9890.91,
+      "equity": 9888.18,
       "cash": 5392.32,
-      "positions_value": 4498.59,
-      "drawdown_pct": -4.47,
-      "daily_return_pct": 0.63
+      "positions_value": 4495.86,
+      "drawdown_pct": -4.5,
+      "daily_return_pct": 0.6
+    },
+    {
+      "timestamp": "2026-12-11T19:45:12Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9886.05,
+      "cash": 6838.77,
+      "positions_value": 3047.28,
+      "drawdown_pct": -4.52,
+      "daily_return_pct": 0.58
     }
   ],
   "daily_journal": [
@@ -4924,17 +4942,18 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9829.17,
-      "end_equity": 9890.91,
-      "daily_pnl": 61.74,
-      "daily_pnl_pct": 0.63,
-      "trades_count": 2,
+      "end_equity": 9886.05,
+      "daily_pnl": 56.88,
+      "daily_pnl_pct": 0.58,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,829.17 to $9,890.91 (+$61.74, +0.63%). Executed 2 trade(s) \u2014 Buys: PANW ($1,488), ISRG ($1,487); Sells: none.",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,829.17 to $9,886.05 (+$56.88, +0.58%). Executed 3 trade(s) \u2014 Buys: PANW ($1,488), ISRG ($1,487); Sells: PANW (STOP_LOSS, $-41.84).",
       "highlights": [
         "BUY 3.2748 PANW @ $454.47 ($1488.29, stop $442.00) \u2014 Jefferies raised its price target on Palo Alto Networks (PANW) accompanied by solid positive momentum (+3.41% 1D) and strong relative strength, aligning with our catalyst strategy.",
-        "BUY 3.7090 ISRG @ $401.02 ($1487.39, stop $392.00) \u2014 ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D)."
+        "BUY 3.7090 ISRG @ $401.02 ($1487.39, stop $392.00) \u2014 ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
+        "SELL 3.2748 PANW @ $441.69 [STOP_LOSS: $-41.84 (-2.81%)] \u2014 Stop-loss triggered at $442.00 (intrabar low $441.31 <= stop $442.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-11T19:34:54Z"
+  "last_updated": "2026-12-11T19:45:12Z"
 }
