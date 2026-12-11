@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5967.88,
-  "equity": 9926.8,
+  "cash": 9924.84,
+  "equity": 9924.84,
   "peak_equity": 10051.26,
-  "max_drawdown_pct": -1.24,
-  "current_drawdown_pct": -1.24,
+  "max_drawdown_pct": -1.26,
+  "current_drawdown_pct": -1.26,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9948.47,
-  "daily_pnl_pct": -0.22,
-  "positions": {
-    "META": {
-      "ticker": "META",
-      "shares": 2.9076,
-      "avg_entry_price": 684.7791,
-      "current_price": 681.64,
-      "stop_loss": 669.09,
-      "take_profit": 714.72,
-      "opened_at": "2026-12-11T16:30:49Z",
-      "entry_reasoning": "Buying META on 30-min Opening Range Breakout: price $684.30 cleared ORH $677.27 (ORL $660.91) on 1.46x relative volume. Stop placed at opening range midpoint ($669.09) with 2R intraday target at $714.72.",
-      "unrealized_pnl": -9.12,
-      "unrealized_pnl_pct": -0.46,
-      "market_value": 1981.94
-    },
-    "GE": {
-      "ticker": "GE",
-      "shares": 5.7472,
-      "avg_entry_price": 346.173,
-      "current_price": 343.99,
-      "stop_loss": 342.64,
-      "take_profit": 352.61,
-      "opened_at": "2026-12-11T20:00:47Z",
-      "entry_reasoning": "Buying GE on 30-min Opening Range Breakout: price $345.96 cleared ORH $344.75 (ORL $340.54) on 1.10x relative volume. Stop placed at opening range midpoint ($342.64) with 2R intraday target at $352.61.",
-      "unrealized_pnl": -12.55,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1976.98
-    }
-  },
+  "daily_pnl_pct": -0.24,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -790,6 +763,50 @@
       "exit_reason": "",
       "reasoning": "Buying GE on 30-min Opening Range Breakout: price $345.96 cleared ORH $344.75 (ORL $340.54) on 1.10x relative volume. Stop placed at opening range midpoint ($342.64) with 2R intraday target at $352.61.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_f943ceb21bf9",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "META",
+      "shares": 2.9076,
+      "decision_timestamp": "2026-12-11T20:31:30Z",
+      "fill_timestamp": "2026-12-11T20:31:49Z",
+      "reference_price": 681.3,
+      "fill_price": 680.8231,
+      "spread_cost_dollars": 0.3963,
+      "slippage_cost_dollars": 0.9903,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1979.56,
+      "stop_loss": 669.09,
+      "take_profit": 714.72,
+      "realized_pnl": -11.5,
+      "realized_pnl_pct": -0.58,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for META (2.9076 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_8cf043571af8",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "GE",
+      "shares": 5.7472,
+      "decision_timestamp": "2026-12-11T20:31:30Z",
+      "fill_timestamp": "2026-12-11T20:31:49Z",
+      "reference_price": 344.305,
+      "fill_price": 344.064,
+      "spread_cost_dollars": 0.396,
+      "slippage_cost_dollars": 0.9891,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1977.4,
+      "stop_loss": 342.64,
+      "take_profit": 352.61,
+      "realized_pnl": -12.13,
+      "realized_pnl_pct": -0.61,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for GE (5.7472 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -4701,13 +4718,22 @@
       "daily_return_pct": -0.2
     },
     {
-      "timestamp": "2026-12-11T20:21:21Z",
+      "timestamp": "2026-12-11T20:26:28Z",
       "trading_date_et": "2026-12-11",
-      "equity": 9926.8,
+      "equity": 9929.76,
       "cash": 5967.88,
-      "positions_value": 3958.92,
-      "drawdown_pct": -1.24,
-      "daily_return_pct": -0.22
+      "positions_value": 3961.88,
+      "drawdown_pct": -1.21,
+      "daily_return_pct": -0.19
+    },
+    {
+      "timestamp": "2026-12-11T20:31:49Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9924.84,
+      "cash": 9924.84,
+      "positions_value": 0,
+      "drawdown_pct": -1.26,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -4888,17 +4914,19 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9948.47,
-      "end_equity": 9926.8,
-      "daily_pnl": -21.67,
-      "daily_pnl_pct": -0.22,
-      "trades_count": 2,
+      "end_equity": 9924.84,
+      "daily_pnl": -23.63,
+      "daily_pnl_pct": -0.24,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,948.47 to $9,926.80 ($-21.67, -0.22%). Executed 2 trade(s) \u2014 Buys: META ($1,991), GE ($1,990); Sells: none.",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,948.47 to $9,924.84 ($-23.63, -0.24%). Executed 4 trade(s) \u2014 Buys: META ($1,991), GE ($1,990); Sells: META (EOD_FLAT, $-11.50), GE (EOD_FLAT, $-12.13).",
       "highlights": [
         "BUY 2.9076 META @ $684.78 ($1991.06, stop $669.09) \u2014 Buying META on 30-min Opening Range Breakout: price $684.30 cleared ORH $677.27 (ORL $660.91) on 1.46x relative volume. Stop placed at opening range midpoint ($669.09) with 2R intraday target at $714.72.",
-        "BUY 5.7472 GE @ $346.17 ($1989.53, stop $342.64) \u2014 Buying GE on 30-min Opening Range Breakout: price $345.96 cleared ORH $344.75 (ORL $340.54) on 1.10x relative volume. Stop placed at opening range midpoint ($342.64) with 2R intraday target at $352.61."
+        "BUY 5.7472 GE @ $346.17 ($1989.53, stop $342.64) \u2014 Buying GE on 30-min Opening Range Breakout: price $345.96 cleared ORH $344.75 (ORL $340.54) on 1.10x relative volume. Stop placed at opening range midpoint ($342.64) with 2R intraday target at $352.61.",
+        "SELL 2.9076 META @ $680.82 [EOD_FLAT: $-11.50 (-0.58%)] \u2014 End-of-day mandatory flatten for META (2.9076 shares)",
+        "SELL 5.7472 GE @ $344.06 [EOD_FLAT: $-12.13 (-0.61%)] \u2014 End-of-day mandatory flatten for GE (5.7472 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-11T20:21:21Z"
+  "last_updated": "2026-12-11T20:31:49Z"
 }

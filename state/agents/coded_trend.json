@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3804.02,
-  "equity": 9602.95,
+  "cash": 5725.91,
+  "equity": 9595.56,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -4.31,
+  "current_drawdown_pct": -4.39,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9577.22,
-  "daily_pnl_pct": 0.27,
+  "daily_pnl_pct": 0.19,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -27,31 +27,18 @@
       "unrealized_pnl_pct": 0.7,
       "market_value": 1936.04
     },
-    "MCD": {
-      "ticker": "MCD",
-      "shares": 6.7603,
-      "avg_entry_price": 283.5334,
-      "current_price": 284.46,
-      "stop_loss": 279.08,
-      "take_profit": 291.84,
-      "opened_at": "2026-12-11T14:30:45Z",
-      "entry_reasoning": "Buying MCD on momentum breakout: price $283.33 is at/near 20-bar high ($283.82) with 10-SMA ($282.28) > 30-SMA ($282.27), RSI(14) at 58.3, and volume ratio 3.83x. Stop set at $279.08 and target at $291.84.",
-      "unrealized_pnl": 6.26,
-      "unrealized_pnl_pct": 0.33,
-      "market_value": 1923.03
-    },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 5.5862,
       "avg_entry_price": 345.2125,
-      "current_price": 347.26,
+      "current_price": 346.14,
       "stop_loss": 334.73,
       "take_profit": 360.58,
       "opened_at": "2026-12-11T16:30:49Z",
       "entry_reasoning": "Buying AVGO on momentum breakout: price $344.13 is at/near 20-bar high ($345.83) with 10-SMA ($330.67) > 30-SMA ($322.74), RSI(14) at 72.2, and volume ratio 1.78x. Stop set at $334.73 and target at $360.58.",
-      "unrealized_pnl": 11.43,
-      "unrealized_pnl_pct": 0.59,
-      "market_value": 1939.86
+      "unrealized_pnl": 5.18,
+      "unrealized_pnl_pct": 0.27,
+      "market_value": 1933.61
     }
   },
   "pending_orders": [],
@@ -1177,6 +1164,28 @@
       "exit_reason": "",
       "reasoning": "Buying AVGO on momentum breakout: price $344.13 is at/near 20-bar high ($345.83) with 10-SMA ($330.67) > 30-SMA ($322.74), RSI(14) at 72.2, and volume ratio 1.78x. Stop set at $334.73 and target at $360.58.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_22a66d43370d",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "MCD",
+      "shares": 6.7603,
+      "decision_timestamp": "2026-12-11T20:31:30Z",
+      "fill_timestamp": "2026-12-11T20:31:49Z",
+      "reference_price": 284.49,
+      "fill_price": 284.2909,
+      "spread_cost_dollars": 0.3847,
+      "slippage_cost_dollars": 0.9613,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1921.89,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 5.12,
+      "realized_pnl_pct": 0.27,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting MCD on trend breakdown: last price ($284.49) fell below 20-SMA ($284.90).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -5088,13 +5097,22 @@
       "daily_return_pct": 0.29
     },
     {
-      "timestamp": "2026-12-11T20:21:21Z",
+      "timestamp": "2026-12-11T20:26:28Z",
       "trading_date_et": "2026-12-11",
-      "equity": 9602.95,
+      "equity": 9598.32,
       "cash": 3804.02,
-      "positions_value": 5798.93,
-      "drawdown_pct": -4.31,
-      "daily_return_pct": 0.27
+      "positions_value": 5794.3,
+      "drawdown_pct": -4.36,
+      "daily_return_pct": 0.22
+    },
+    {
+      "timestamp": "2026-12-11T20:31:49Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9595.56,
+      "cash": 5725.91,
+      "positions_value": 3869.65,
+      "drawdown_pct": -4.39,
+      "daily_return_pct": 0.19
     }
   ],
   "daily_journal": [
@@ -5293,17 +5311,18 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9577.22,
-      "end_equity": 9602.95,
-      "daily_pnl": 25.73,
-      "daily_pnl_pct": 0.27,
-      "trades_count": 2,
+      "end_equity": 9595.56,
+      "daily_pnl": 18.34,
+      "daily_pnl_pct": 0.19,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,577.22 to $9,602.95 (+$25.73, +0.27%). Executed 2 trade(s) \u2014 Buys: MCD ($1,917), AVGO ($1,928); Sells: none.",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,577.22 to $9,595.56 (+$18.34, +0.19%). Executed 3 trade(s) \u2014 Buys: MCD ($1,917), AVGO ($1,928); Sells: MCD (AGENT_SIGNAL, +$5.12).",
       "highlights": [
         "BUY 6.7603 MCD @ $283.53 ($1916.77, stop $279.08) \u2014 Buying MCD on momentum breakout: price $283.33 is at/near 20-bar high ($283.82) with 10-SMA ($282.28) > 30-SMA ($282.27), RSI(14) at 58.3, and volume ratio 3.83x. Stop set at $279.08 and target at $291.84.",
-        "BUY 5.5862 AVGO @ $345.21 ($1928.43, stop $334.73) \u2014 Buying AVGO on momentum breakout: price $344.13 is at/near 20-bar high ($345.83) with 10-SMA ($330.67) > 30-SMA ($322.74), RSI(14) at 72.2, and volume ratio 1.78x. Stop set at $334.73 and target at $360.58."
+        "BUY 5.5862 AVGO @ $345.21 ($1928.43, stop $334.73) \u2014 Buying AVGO on momentum breakout: price $344.13 is at/near 20-bar high ($345.83) with 10-SMA ($330.67) > 30-SMA ($322.74), RSI(14) at 72.2, and volume ratio 1.78x. Stop set at $334.73 and target at $360.58.",
+        "SELL 6.7603 MCD @ $284.29 [AGENT_SIGNAL: +$5.12 (+0.27%)] \u2014 Exiting MCD on trend breakdown: last price ($284.49) fell below 20-SMA ($284.90)."
       ]
     }
   ],
-  "last_updated": "2026-12-11T20:21:21Z"
+  "last_updated": "2026-12-11T20:31:49Z"
 }
