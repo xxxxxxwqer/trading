@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7649.22,
-  "equity": 9577.22,
+  "cash": 5732.45,
+  "equity": 9575.88,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -4.57,
-  "current_trading_date_et": "2026-12-10",
-  "day_start_equity": 9603.08,
-  "daily_pnl_pct": -0.27,
+  "current_drawdown_pct": -4.58,
+  "current_trading_date_et": "2026-12-11",
+  "day_start_equity": 9577.22,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -26,6 +26,19 @@
       "unrealized_pnl": 5.52,
       "unrealized_pnl_pct": 0.29,
       "market_value": 1928.0
+    },
+    "MCD": {
+      "ticker": "MCD",
+      "shares": 6.7603,
+      "avg_entry_price": 283.5334,
+      "current_price": 283.335,
+      "stop_loss": 279.08,
+      "take_profit": 291.84,
+      "opened_at": "2026-12-11T14:30:45Z",
+      "entry_reasoning": "Buying MCD on momentum breakout: price $283.33 is at/near 20-bar high ($283.82) with 10-SMA ($282.28) > 30-SMA ($282.27), RSI(14) at 58.3, and volume ratio 3.83x. Stop set at $279.08 and target at $291.84.",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1915.43
     }
   },
   "pending_orders": [],
@@ -1107,6 +1120,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $339.95 (intrabar low $339.86 <= stop $339.95)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_357301ca2aaa",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "MCD",
+      "shares": 6.7603,
+      "decision_timestamp": "2026-12-11T14:30:32Z",
+      "fill_timestamp": "2026-12-11T14:30:45Z",
+      "reference_price": 283.335,
+      "fill_price": 283.5334,
+      "spread_cost_dollars": 0.3833,
+      "slippage_cost_dollars": 0.9579,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1916.77,
+      "stop_loss": 279.08,
+      "take_profit": 291.84,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying MCD on momentum breakout: price $283.33 is at/near 20-bar high ($283.82) with 10-SMA ($282.28) > 30-SMA ($282.27), RSI(14) at 58.3, and volume ratio 3.83x. Stop set at $279.08 and target at $291.84.",
+      "confidence": 0.92
     }
   ],
   "rejections": [],
@@ -4692,6 +4727,15 @@
       "positions_value": 1928.0,
       "drawdown_pct": -4.57,
       "daily_return_pct": -0.27
+    },
+    {
+      "timestamp": "2026-12-11T14:30:45Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9575.88,
+      "cash": 5732.45,
+      "positions_value": 3843.43,
+      "drawdown_pct": -4.58,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -4885,7 +4929,21 @@
         "BUY 5.5487 GE @ $346.38 ($1921.94, stop $339.95) \u2014 Buying GE on momentum breakout: price $346.13 is at/near 20-bar high ($346.72) with 10-SMA ($344.02) > 30-SMA ($336.63), RSI(14) at 70.6, and volume ratio 5.70x. Stop set at $339.95 and target at $356.96.",
         "SELL 5.5487 GE @ $339.71 [STOP_LOSS: $-36.98 (-1.92%)] \u2014 Stop-loss triggered at $339.95 (intrabar low $339.86 <= stop $339.95)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-11",
+      "trading_day_number": 12,
+      "start_equity": 9577.22,
+      "end_equity": 9575.88,
+      "daily_pnl": -1.34,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,577.22 to $9,575.88 ($-1.34, -0.01%). Executed 1 trade(s) \u2014 Buys: MCD ($1,917); Sells: none.",
+      "highlights": [
+        "BUY 6.7603 MCD @ $283.53 ($1916.77, stop $279.08) \u2014 Buying MCD on momentum breakout: price $283.33 is at/near 20-bar high ($283.82) with 10-SMA ($282.28) > 30-SMA ($282.27), RSI(14) at 58.3, and volume ratio 3.83x. Stop set at $279.08 and target at $291.84."
+      ]
     }
   ],
-  "last_updated": "2026-12-10T21:02:48Z"
+  "last_updated": "2026-12-11T14:30:45Z"
 }

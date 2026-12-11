@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1894.25,
-  "equity": 9524.48,
+  "cash": 3830.57,
+  "equity": 9523.12,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -7.11,
-  "current_drawdown_pct": -6.44,
-  "current_trading_date_et": "2026-12-10",
-  "day_start_equity": 9653.81,
-  "daily_pnl_pct": -1.34,
+  "current_drawdown_pct": -6.45,
+  "current_trading_date_et": "2026-12-11",
+  "day_start_equity": 9524.48,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "PFE": {
       "ticker": "PFE",
@@ -26,19 +26,6 @@
       "unrealized_pnl": -31.5,
       "unrealized_pnl_pct": -1.63,
       "market_value": 1900.89
-    },
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 9.4817,
-      "avg_entry_price": 201.526,
-      "current_price": 204.36,
-      "stop_loss": 196.92,
-      "take_profit": 211.29,
-      "opened_at": "2026-12-10T15:34:16Z",
-      "entry_reasoning": "Buying oversold dip in ADBE: RSI(14) is 18.8 with price $201.61 near lower Bollinger Band ($200.07) while holding structural support above 94% of 30-SMA ($213.83). Stop at $196.92, mean-reversion target at $211.29.",
-      "unrealized_pnl": 26.87,
-      "unrealized_pnl_pct": 1.41,
-      "market_value": 1937.68
     },
     "CRM": {
       "ticker": "CRM",
@@ -1916,6 +1903,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $1064.09 (intrabar low $1061.98 <= stop $1064.09)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_937d5c509420",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 9.4817,
+      "decision_timestamp": "2026-12-11T14:30:32Z",
+      "fill_timestamp": "2026-12-11T14:30:45Z",
+      "reference_price": 204.36,
+      "fill_price": 204.2169,
+      "spread_cost_dollars": 0.3878,
+      "slippage_cost_dollars": 0.969,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1936.32,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 25.51,
+      "realized_pnl_pct": 1.34,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on ADBE mean-reversion bounce: price ($204.36) reached the 20-period Bollinger midline ($204.12).",
+      "confidence": 0.84
     }
   ],
   "rejections": [],
@@ -5519,6 +5528,15 @@
       "positions_value": 7630.23,
       "drawdown_pct": -6.44,
       "daily_return_pct": -1.34
+    },
+    {
+      "timestamp": "2026-12-11T14:30:45Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9523.12,
+      "cash": 3830.57,
+      "positions_value": 5692.55,
+      "drawdown_pct": -6.45,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -5748,7 +5766,21 @@
         "SELL 11.1148 CRM @ $169.70 [STOP_LOSS: $-37.24 (-1.94%)] \u2014 Stop-loss triggered at $169.82 (intrabar low $169.74 <= stop $169.82)",
         "SELL 1.7814 COST @ $1063.35 [STOP_LOSS: $-37.43 (-1.94%)] \u2014 Stop-loss triggered at $1064.09 (intrabar low $1061.98 <= stop $1064.09)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-11",
+      "trading_day_number": 12,
+      "start_equity": 9524.48,
+      "end_equity": 9523.12,
+      "daily_pnl": -1.36,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,524.48 to $9,523.12 ($-1.36, -0.01%). Executed 1 trade(s) \u2014 Buys: none; Sells: ADBE (AGENT_SIGNAL, +$25.51).",
+      "highlights": [
+        "SELL 9.4817 ADBE @ $204.22 [AGENT_SIGNAL: +$25.51 (+1.34%)] \u2014 Taking profit on ADBE mean-reversion bounce: price ($204.36) reached the 20-period Bollinger midline ($204.12)."
+      ]
     }
   ],
-  "last_updated": "2026-12-10T21:02:48Z"
+  "last_updated": "2026-12-11T14:30:45Z"
 }
