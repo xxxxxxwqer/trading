@@ -5,79 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 386.67,
-  "equity": 9939.91,
+  "cash": 4043.54,
+  "equity": 9873.04,
   "peak_equity": 10189.62,
-  "max_drawdown_pct": -2.45,
-  "current_drawdown_pct": -2.45,
+  "max_drawdown_pct": -3.11,
+  "current_drawdown_pct": -3.11,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9939.91,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -0.67,
   "positions": {
     "HON": {
       "ticker": "HON",
       "shares": 8.5577,
       "avg_entry_price": 222.1754,
-      "current_price": 227.3,
+      "current_price": 229.0,
       "stop_loss": 210.919,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 43.86,
-      "unrealized_pnl_pct": 2.31,
-      "market_value": 1945.17
+      "unrealized_pnl": 58.4,
+      "unrealized_pnl_pct": 3.07,
+      "market_value": 1959.71
     },
     "PG": {
       "ticker": "PG",
       "shares": 10.9365,
       "avg_entry_price": 173.8516,
-      "current_price": 173.72,
+      "current_price": 174.935,
       "stop_loss": 165.0435,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -1.44,
-      "unrealized_pnl_pct": -0.08,
-      "market_value": 1899.89
+      "unrealized_pnl": 11.85,
+      "unrealized_pnl_pct": 0.62,
+      "market_value": 1913.18
     },
     "DIS": {
       "ticker": "DIS",
       "shares": 14.6766,
       "avg_entry_price": 131.427,
-      "current_price": 132.445,
+      "current_price": 133.315,
       "stop_loss": 124.7682,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 14.94,
-      "unrealized_pnl_pct": 0.77,
-      "market_value": 1943.84
-    },
-    "PANW": {
-      "ticker": "PANW",
-      "shares": 4.2365,
-      "avg_entry_price": 456.0791,
-      "current_price": 439.175,
-      "stop_loss": 432.972,
-      "take_profit": null,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -71.62,
-      "unrealized_pnl_pct": -3.71,
-      "market_value": 1860.56
-    },
-    "XOM": {
-      "ticker": "XOM",
-      "shares": 11.824,
-      "avg_entry_price": 162.874,
-      "current_price": 161.01,
-      "stop_loss": 155.135,
-      "take_profit": null,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -22.04,
-      "unrealized_pnl_pct": -1.14,
-      "market_value": 1903.78
+      "unrealized_pnl": 27.71,
+      "unrealized_pnl_pct": 1.44,
+      "market_value": 1956.61
     }
   },
   "pending_orders": [],
@@ -411,6 +385,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VOL_ACCUM: target_weight=19.0%, stop=-5.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_04f6cdf212f5",
+      "agent_id": "volume_accumulation",
+      "side": "SELL",
+      "ticker": "PANW",
+      "shares": 4.2365,
+      "decision_timestamp": "2026-12-11T14:37:04Z",
+      "fill_timestamp": "2026-12-11T14:37:05Z",
+      "reference_price": 432.972,
+      "fill_price": 432.669,
+      "spread_cost_dollars": 0.3669,
+      "slippage_cost_dollars": 0.9168,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1833.0,
+      "stop_loss": 432.972,
+      "take_profit": null,
+      "realized_pnl": -99.18,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $432.97 (intrabar low $432.91 <= stop $432.97)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_c879b98edeb7",
+      "agent_id": "volume_accumulation",
+      "side": "SELL",
+      "ticker": "XOM",
+      "shares": 11.824,
+      "decision_timestamp": "2026-12-11T14:37:04Z",
+      "fill_timestamp": "2026-12-11T14:37:05Z",
+      "reference_price": 154.36,
+      "fill_price": 154.2519,
+      "spread_cost_dollars": 0.3654,
+      "slippage_cost_dollars": 0.9128,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1823.87,
+      "stop_loss": 155.135,
+      "take_profit": null,
+      "realized_pnl": -101.95,
+      "realized_pnl_pct": -5.29,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $154.36 (intrabar low $152.97 <= stop $155.13)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -3996,6 +4014,15 @@
       "positions_value": 9553.24,
       "drawdown_pct": -2.45,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T14:37:05Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9873.04,
+      "cash": 4043.54,
+      "positions_value": 5829.5,
+      "drawdown_pct": -3.11,
+      "daily_return_pct": -0.67
     }
   ],
   "daily_journal": [
@@ -4153,14 +4180,17 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9939.91,
-      "end_equity": 9939.91,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9873.04,
+      "daily_pnl": -66.87,
+      "daily_pnl_pct": -0.67,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,939.91 to $9,939.91 (+$0.00, +0.00%). No new trades executed; held existing position(s): HON (8.56 sh, +2.31%), PG (10.94 sh, -0.08%), DIS (14.68 sh, +0.77%), PANW (4.24 sh, -3.71%), XOM (11.82 sh, -1.14%).",
-      "highlights": []
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,939.91 to $9,873.04 ($-66.87, -0.67%). Executed 2 trade(s) \u2014 Buys: none; Sells: PANW (STOP_LOSS, $-99.18), XOM (STOP_LOSS, $-101.95).",
+      "highlights": [
+        "SELL 4.2365 PANW @ $432.67 [STOP_LOSS: $-99.18 (-5.13%)] \u2014 Stop-loss triggered at $432.97 (intrabar low $432.91 <= stop $432.97)",
+        "SELL 11.8240 XOM @ $154.25 [STOP_LOSS: $-101.95 (-5.29%)] \u2014 Stop-loss triggered at $154.36 (intrabar low $152.97 <= stop $155.13)"
+      ]
     }
   ],
-  "last_updated": "2026-12-11T14:30:45Z"
+  "last_updated": "2026-12-11T14:37:05Z"
 }
