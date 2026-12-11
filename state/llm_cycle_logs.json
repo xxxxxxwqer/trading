@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-09T14:30:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_technical",
-    "action": "BUY",
-    "ticker": "PANW",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "PANW shows strong bullish momentum with a 19.66% 5D surge, aligning SMAs (10>20>30) and high relative strength, offering an attractive reward-to-risk ratio towards the upper Bollinger Band."
-  },
-  {
-    "timestamp_utc": "2026-12-09T14:30:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "MSFT",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Fresh major catalyst with Nvidia, OpenAI, and Microsoft forming a consortium for AI agents, backed by a strong volume ratio of 3.72 and clear bullish momentum."
-  },
-  {
-    "timestamp_utc": "2026-12-09T14:30:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "With open positions in GLD, PANW, and XLC during an ongoing recovery within a risk-on regime, portfolio risk rules limit further entries to protect against the current drawdown."
-  },
-  {
-    "timestamp_utc": "2026-12-09T14:30:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "As a cautious risk-first portfolio manager, capital preservation is my primary rule; current market conditions show conflicting signals with many leading stocks pulling back over 5 days, so I maintain 100% cash while waiting for an A+ low-volatility trend setup."
-  },
-  {
     "timestamp_utc": "2026-12-09T15:01:37Z",
     "trading_date_et": "2026-12-09",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:30:37Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with SPY in a pullback/downtrend and most candidates lacking a strict 2:1 reward-to-risk setup from clear support with confirming volume and momentum alignment. Maintaining cash preservation."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:30:37Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.7,
+    "is_fallback": false,
+    "reasoning": "Existing positions in MU and PANW are performing well with positive momentum, while fresh catalyst headlines across the universe lack overwhelming volume confirmation in this defensive regime. Staying patient and holding current positions."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:30:37Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the ongoing risk-off regime and portfolio drawdown, holding our existing GLD defensive position while maintaining cash preserves capital appropriately."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:30:37Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Given the overall RISK-OFF market regime with SPY in a pullback/downtrend and strict capital preservation rules, no A+ low-volatility trend setups with favorable risk-reward are identified; remaining 100% in cash."
   }
 ]
