@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3850.56,
-  "equity": 9672.02,
+  "equity": 9663.52,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.8,
-  "current_drawdown_pct": -3.93,
+  "current_drawdown_pct": -4.01,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9598.19,
-  "daily_pnl_pct": 0.77,
+  "daily_pnl_pct": 0.68,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.8599,
       "avg_entry_price": 396.8976,
-      "current_price": 405.065,
+      "current_price": 404.7,
       "stop_loss": 390.21,
       "take_profit": 408.69,
       "opened_at": "2026-12-10T19:34:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (443957d7) rolled 0.529 to randomly buy ISRG at $396.37 with a 1.55% stop ($390.21) and 2R target ($408.69).",
-      "unrealized_pnl": 39.7,
-      "unrealized_pnl_pct": 2.06,
-      "market_value": 1968.58
+      "unrealized_pnl": 37.92,
+      "unrealized_pnl_pct": 1.97,
+      "market_value": 1966.8
     },
     "XLY": {
       "ticker": "XLY",
       "shares": 16.596,
       "avg_entry_price": 115.781,
-      "current_price": 116.42,
+      "current_price": 116.17,
       "stop_loss": 113.27,
       "take_profit": 120.56,
       "opened_at": "2026-12-11T15:02:38Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
-      "unrealized_pnl": 10.61,
-      "unrealized_pnl_pct": 0.55,
-      "market_value": 1932.11
+      "unrealized_pnl": 6.46,
+      "unrealized_pnl_pct": 0.34,
+      "market_value": 1927.96
     },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.5621,
       "avg_entry_price": 254.7482,
-      "current_price": 254.0,
+      "current_price": 253.66,
       "stop_loss": 250.23,
       "take_profit": 263.25,
       "opened_at": "2026-12-11T15:33:37Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (3391f2e4) rolled 0.678 to randomly buy AMZN at $254.57 with a 1.70% stop ($250.23) and 2R target ($263.25).",
-      "unrealized_pnl": -5.66,
-      "unrealized_pnl_pct": -0.29,
-      "market_value": 1920.77
+      "unrealized_pnl": -8.23,
+      "unrealized_pnl_pct": -0.43,
+      "market_value": 1918.2
     }
   },
   "pending_orders": [],
@@ -5678,13 +5678,22 @@
       "daily_return_pct": 0.7
     },
     {
-      "timestamp": "2026-12-11T17:12:53Z",
+      "timestamp": "2026-12-11T17:17:59Z",
       "trading_date_et": "2026-12-11",
-      "equity": 9672.02,
+      "equity": 9665.08,
       "cash": 3850.56,
-      "positions_value": 5821.46,
-      "drawdown_pct": -3.93,
-      "daily_return_pct": 0.77
+      "positions_value": 5814.52,
+      "drawdown_pct": -4.0,
+      "daily_return_pct": 0.7
+    },
+    {
+      "timestamp": "2026-12-11T17:23:02Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9663.52,
+      "cash": 3850.56,
+      "positions_value": 5812.96,
+      "drawdown_pct": -4.01,
+      "daily_return_pct": 0.68
     }
   ],
   "daily_journal": [
@@ -5925,12 +5934,12 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9598.19,
-      "end_equity": 9672.02,
-      "daily_pnl": 73.83,
-      "daily_pnl_pct": 0.77,
+      "end_equity": 9663.52,
+      "daily_pnl": 65.33,
+      "daily_pnl_pct": 0.68,
       "trades_count": 4,
       "rejections_count": 1,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,672.02 (+$73.83, +0.77%). Executed 4 trade(s) \u2014 Buys: XLY ($1,922), AMZN ($1,926); Sells: GS (AGENT_SIGNAL, +$1.58), TMO (AGENT_SIGNAL, $-6.21). Risk Manager blocked 1 order(s) (CRM: Max open positions (5) reached).",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,663.52 (+$65.33, +0.68%). Executed 4 trade(s) \u2014 Buys: XLY ($1,922), AMZN ($1,926); Sells: GS (AGENT_SIGNAL, +$1.58), TMO (AGENT_SIGNAL, $-6.21). Risk Manager blocked 1 order(s) (CRM: Max open positions (5) reached).",
       "highlights": [
         "BUY 16.5960 XLY @ $115.78 ($1921.50, stop $113.27) \u2014 Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
         "BUY 7.5621 AMZN @ $254.75 ($1926.43, stop $250.23) \u2014 Null-hypothesis random control: deterministic cycle seed (3391f2e4) rolled 0.678 to randomly buy AMZN at $254.57 with a 1.70% stop ($250.23) and 2R target ($263.25).",
@@ -5940,5 +5949,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-11T17:12:53Z"
+  "last_updated": "2026-12-11T17:23:02Z"
 }
