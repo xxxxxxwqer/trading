@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-08T20:28:04Z",
-    "trading_date_et": "2026-12-08",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "No suitable setup meeting the strict 2:1 reward-to-risk ratio with required technical confluence (trend, RSI, volume) was identified among universe assets near market close."
-  },
-  {
-    "timestamp_utc": "2026-12-08T20:28:04Z",
-    "trading_date_et": "2026-12-08",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "No immediate high-conviction positive catalysts with strong volume confirmation to enter a new trade right before market close; maintaining existing winning positions in CRM and PANW."
-  },
-  {
-    "timestamp_utc": "2026-12-08T20:28:04Z",
-    "trading_date_et": "2026-12-08",
-    "agent_id": "llm_macro",
-    "action": "BUY",
-    "ticker": "XLC",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Regime is RISK-ON / BULLISH MOMENTUM with SPY and QQQ showing solid upside; XLC exhibits strong relative strength (+2.27 vs SPY) and bullish RSI momentum."
-  },
-  {
-    "timestamp_utc": "2026-12-08T20:28:04Z",
-    "trading_date_et": "2026-12-08",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Capital preservation is priority #1; currently, no setup meets our strict criteria of low volatility, clear uptrend support, and at least 2.5:1 reward-to-risk ratio amidst an elevated market RSI."
-  },
-  {
     "timestamp_utc": "2026-12-09T14:30:31Z",
     "trading_date_et": "2026-12-09",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is strictly RISK-OFF with SPY in a pullback/downtrend and low RSI, conflicting with my strict requirement for clear uptrend support and low volatility. Preserving 100% capital in cash until a high-conviction A+ setup appears."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:04:19Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show a mixed/pullback regime across indices, and no asset currently meets the strict CMT criteria of 2:1 reward-to-risk ratio with aligned technicals and volume confirmation."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:04:19Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "PANW",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Jefferies raised its price target on Palo Alto Networks (PANW) accompanied by solid positive momentum (+3.41% 1D) and strong relative strength, aligning with our catalyst strategy."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:04:19Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the mixed/rotational market regime with SPY in a pullback/downtrend and current drawdown concerns, holding the existing GLD position preserves capital while defensive allocations stabilize."
+  },
+  {
+    "timestamp_utc": "2026-12-11T16:04:19Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]
