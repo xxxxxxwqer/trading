@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-09T15:34:04Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:34:04Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "ORCL",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Oppenheimer adjusted its price target on Oracle to $225, confirming strong bullish sentiment with Oracle showing a solid 2.19% 1D gain and high RSI of 82.3."
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:34:04Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_macro",
-    "action": "BUY",
-    "ticker": "XLI",
-    "confidence": 0.8,
-    "is_fallback": false,
-    "reasoning": "In a risk-on regime with strong bullish momentum and easing bond yields, leading cyclical sectors like industrials show strong relative strength and high RSI. XLI is breaking out with solid volume support."
-  },
-  {
-    "timestamp_utc": "2026-12-09T15:34:04Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Capital preservation is my primary rule; current market conditions do not present an A+ setup with low volatility, clear uptrend support, and the required 2.5:1 reward-to-risk ratio. Remaining entirely in cash."
-  },
-  {
     "timestamp_utc": "2026-12-09T16:00:58Z",
     "trading_date_et": "2026-12-09",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market regime is RISK-OFF / DEFENSIVE with SPY in a pullback/downtrend and high volatility. As an ultra-cautious risk-first manager, capital preservation is paramount, and no setup currently offers the required A+ alignment with low volatility and clear uptrend support."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:33:09Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF/DEFENSIVE with mixed technical setups and low volume ratios across the universe, offering no high-conviction entries that meet the strict 2:1 reward-to-risk criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:33:09Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Holding current profitable positions in MU and PANW as recent news catalyst for PANW includes an analyst price target raise to $550 by Jefferies, while maintaining risk discipline in a defensive regime."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:33:09Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the current risk-off/defensive regime with SPY in a pullback and elevated drawdown (-8.06%), we maintain our existing defensive allocation in GLD and hold cash to preserve capital."
+  },
+  {
+    "timestamp_utc": "2026-12-11T17:33:09Z",
+    "trading_date_et": "2026-12-11",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is defensive with SPY pulling back and mixed technical signals across the universe, prompting strict adherence to capital preservation with zero open positions."
   }
 ]
