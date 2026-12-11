@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3851.72,
-  "equity": 9600.81,
+  "cash": 1930.22,
+  "equity": 9605.61,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.8,
-  "current_drawdown_pct": -4.64,
+  "current_drawdown_pct": -4.59,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9598.19,
-  "daily_pnl_pct": 0.03,
+  "daily_pnl_pct": 0.08,
   "positions": {
     "GS": {
       "ticker": "GS",
       "shares": 2.4032,
       "avg_entry_price": 801.5608,
-      "current_price": 792.715,
+      "current_price": 791.32,
       "stop_loss": 778.74,
       "take_profit": 845.52,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (db099fa9) rolled 0.116 to randomly buy GS at $801.00 with a 2.78% stop ($778.74) and 2R target ($845.52).",
-      "unrealized_pnl": -21.26,
-      "unrealized_pnl_pct": -1.1,
-      "market_value": 1905.05
+      "unrealized_pnl": -24.61,
+      "unrealized_pnl_pct": -1.28,
+      "market_value": 1901.7
     },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 4.8599,
       "avg_entry_price": 396.8976,
-      "current_price": 399.17,
+      "current_price": 400.26,
       "stop_loss": 390.21,
       "take_profit": 408.69,
       "opened_at": "2026-12-10T19:34:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (443957d7) rolled 0.529 to randomly buy ISRG at $396.37 with a 1.55% stop ($390.21) and 2R target ($408.69).",
-      "unrealized_pnl": 11.05,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 1939.93
+      "unrealized_pnl": 16.34,
+      "unrealized_pnl_pct": 0.85,
+      "market_value": 1945.22
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.8571,
       "avg_entry_price": 673.7914,
-      "current_price": 666.45,
+      "current_price": 667.92,
       "stop_loss": 653.18,
       "take_profit": 713.6,
       "opened_at": "2026-12-10T20:05:13Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (110ab9f0) rolled 0.501 to randomly buy TMO at $673.32 with a 2.99% stop ($653.18) and 2R target ($713.60).",
-      "unrealized_pnl": -20.98,
-      "unrealized_pnl_pct": -1.09,
-      "market_value": 1904.11
+      "unrealized_pnl": -16.78,
+      "unrealized_pnl_pct": -0.87,
+      "market_value": 1908.31
+    },
+    "XLY": {
+      "ticker": "XLY",
+      "shares": 16.596,
+      "avg_entry_price": 115.781,
+      "current_price": 115.7,
+      "stop_loss": 113.27,
+      "take_profit": 120.56,
+      "opened_at": "2026-12-11T15:02:38Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1920.16
     }
   },
   "pending_orders": [],
@@ -1704,6 +1717,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (110ab9f0) rolled 0.501 to randomly buy TMO at $673.32 with a 2.99% stop ($653.18) and 2R target ($713.60).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_707628ecd2b2",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "XLY",
+      "shares": 16.596,
+      "decision_timestamp": "2026-12-11T15:02:28Z",
+      "fill_timestamp": "2026-12-11T15:02:38Z",
+      "reference_price": 115.7,
+      "fill_price": 115.781,
+      "spread_cost_dollars": 0.3834,
+      "slippage_cost_dollars": 0.9609,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1921.5,
+      "stop_loss": 113.27,
+      "take_profit": 120.56,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56).",
       "confidence": 0.5
     }
   ],
@@ -5462,6 +5497,15 @@
       "positions_value": 5749.09,
       "drawdown_pct": -4.64,
       "daily_return_pct": 0.03
+    },
+    {
+      "timestamp": "2026-12-11T15:02:38Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9605.61,
+      "cash": 1930.22,
+      "positions_value": 7675.39,
+      "drawdown_pct": -4.59,
+      "daily_return_pct": 0.08
     }
   ],
   "daily_journal": [
@@ -5702,14 +5746,16 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9598.19,
-      "end_equity": 9600.81,
-      "daily_pnl": 2.62,
-      "daily_pnl_pct": 0.03,
-      "trades_count": 0,
+      "end_equity": 9605.61,
+      "daily_pnl": 7.42,
+      "daily_pnl_pct": 0.08,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,600.81 (+$2.62, +0.03%). No new trades executed; held existing position(s): GS (2.40 sh, -1.10%), ISRG (4.86 sh, +0.57%), TMO (2.86 sh, -1.09%).",
-      "highlights": []
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,598.19 to $9,605.61 (+$7.42, +0.08%). Executed 1 trade(s) \u2014 Buys: XLY ($1,922); Sells: none.",
+      "highlights": [
+        "BUY 16.5960 XLY @ $115.78 ($1921.50, stop $113.27) \u2014 Null-hypothesis random control: deterministic cycle seed (1bac0806) rolled 0.295 to randomly buy XLY at $115.70 with a 2.10% stop ($113.27) and 2R target ($120.56)."
+      ]
     }
   ],
-  "last_updated": "2026-12-11T14:57:24Z"
+  "last_updated": "2026-12-11T15:02:38Z"
 }

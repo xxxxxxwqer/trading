@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1980.12,
-  "equity": 9671.63,
+  "cash": 44.45,
+  "equity": 9678.72,
   "peak_equity": 10344.77,
   "max_drawdown_pct": -6.51,
-  "current_drawdown_pct": -6.51,
+  "current_drawdown_pct": -6.44,
   "current_trading_date_et": "2026-12-11",
   "day_start_equity": 9683.86,
-  "daily_pnl_pct": -0.13,
+  "daily_pnl_pct": -0.05,
   "positions": {
     "V": {
       "ticker": "V",
       "shares": 4.7732,
       "avg_entry_price": 419.2933,
-      "current_price": 430.67,
+      "current_price": 430.94,
       "stop_loss": 410.62,
       "take_profit": 446.23,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "Congress Style buy on V (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Financials' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $722.6B >= $50.0B floor; 30-day price move +2.9% within learned [-8.0%, +9.6%]. Stop at $410.62, target $446.23 (typical hold ~59d).",
-      "unrealized_pnl": 54.3,
-      "unrealized_pnl_pct": 2.71,
-      "market_value": 2055.67
+      "unrealized_pnl": 55.59,
+      "unrealized_pnl_pct": 2.78,
+      "market_value": 2056.96
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 69.4381,
       "avg_entry_price": 28.53,
-      "current_price": 28.03,
+      "current_price": 28.06,
       "stop_loss": 27.94,
       "take_profit": 30.36,
       "opened_at": "2026-12-01T14:30:52Z",
       "entry_reasoning": "Congress Style buy on PFE (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $162.5B >= $50.0B floor; 30-day price move -3.1% within learned [-8.0%, +9.6%]. Stop at $27.94, target $30.36 (typical hold ~59d).",
-      "unrealized_pnl": -34.72,
-      "unrealized_pnl_pct": -1.75,
-      "market_value": 1946.35
+      "unrealized_pnl": -32.64,
+      "unrealized_pnl_pct": -1.65,
+      "market_value": 1948.43
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 6.8574,
       "avg_entry_price": 260.8124,
-      "current_price": 258.81,
+      "current_price": 259.47,
       "stop_loss": 255.46,
       "take_profit": 277.61,
       "opened_at": "2026-12-10T18:32:05Z",
       "entry_reasoning": "Congress Style buy on JNJ (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $627.5B >= $50.0B floor; 30-day price move +1.1% within learned [-8.0%, +9.6%]. Stop at $255.46, target $277.61 (typical hold ~59d).",
-      "unrealized_pnl": -13.73,
-      "unrealized_pnl_pct": -0.77,
-      "market_value": 1774.76
+      "unrealized_pnl": -9.2,
+      "unrealized_pnl_pct": -0.51,
+      "market_value": 1779.29
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 13.7119,
       "avg_entry_price": 140.15,
-      "current_price": 139.64,
+      "current_price": 139.68,
       "stop_loss": 136.97,
       "take_profit": 148.85,
       "opened_at": "2026-12-10T19:34:05Z",
       "entry_reasoning": "Congress Style buy on MRK (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $344.6B >= $50.0B floor; 30-day price move -6.8% within learned [-8.0%, +9.6%]. Stop at $136.97, target $148.85 (typical hold ~59d).",
-      "unrealized_pnl": -6.99,
-      "unrealized_pnl_pct": -0.36,
-      "market_value": 1914.73
+      "unrealized_pnl": -6.44,
+      "unrealized_pnl_pct": -0.34,
+      "market_value": 1915.28
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "shares": 1.4045,
+      "avg_entry_price": 1378.1892,
+      "current_price": 1377.225,
+      "stop_loss": 1349.68,
+      "take_profit": 1466.74,
+      "opened_at": "2026-12-11T15:02:38Z",
+      "entry_reasoning": "Congress Style buy on LLY (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1226.8B >= $50.0B floor; 30-day price move +8.5% within learned [-8.0%, +9.6%]. Stop at $1349.68, target $1466.74 (typical hold ~59d).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1934.31
     }
   },
   "pending_orders": [],
@@ -508,6 +521,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $665.67 (intrabar low $665.58 <= stop $665.67)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_3a7275195456",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "LLY",
+      "shares": 1.4045,
+      "decision_timestamp": "2026-12-11T15:02:28Z",
+      "fill_timestamp": "2026-12-11T15:02:38Z",
+      "reference_price": 1377.225,
+      "fill_price": 1378.1892,
+      "spread_cost_dollars": 0.3868,
+      "slippage_cost_dollars": 0.9674,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1935.67,
+      "stop_loss": 1349.68,
+      "take_profit": 1466.74,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on LLY (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1226.8B >= $50.0B floor; 30-day price move +8.5% within learned [-8.0%, +9.6%]. Stop at $1349.68, target $1466.74 (typical hold ~59d).",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -4120,6 +4155,15 @@
       "positions_value": 7691.51,
       "drawdown_pct": -6.51,
       "daily_return_pct": -0.13
+    },
+    {
+      "timestamp": "2026-12-11T15:02:38Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9678.72,
+      "cash": 44.45,
+      "positions_value": 9634.27,
+      "drawdown_pct": -6.44,
+      "daily_return_pct": -0.05
     }
   ],
   "daily_journal": [
@@ -4286,16 +4330,17 @@
       "trading_date_et": "2026-12-11",
       "trading_day_number": 12,
       "start_equity": 9683.86,
-      "end_equity": 9671.63,
-      "daily_pnl": -12.23,
-      "daily_pnl_pct": -0.13,
-      "trades_count": 1,
+      "end_equity": 9678.72,
+      "daily_pnl": -5.14,
+      "daily_pnl_pct": -0.05,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,683.86 to $9,671.63 ($-12.23, -0.13%). Executed 1 trade(s) \u2014 Buys: none; Sells: TMO (STOP_LOSS, $-43.24).",
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,683.86 to $9,678.72 ($-5.14, -0.05%). Executed 2 trade(s) \u2014 Buys: LLY ($1,936); Sells: TMO (STOP_LOSS, $-43.24).",
       "highlights": [
+        "BUY 1.4045 LLY @ $1378.19 ($1935.67, stop $1349.68) \u2014 Congress Style buy on LLY (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1226.8B >= $50.0B floor; 30-day price move +8.5% within learned [-8.0%, +9.6%]. Stop at $1349.68, target $1466.74 (typical hold ~59d).",
         "SELL 2.9767 TMO @ $665.20 [STOP_LOSS: $-43.24 (-2.14%)] \u2014 Stop-loss triggered at $665.67 (intrabar low $665.58 <= stop $665.67)"
       ]
     }
   ],
-  "last_updated": "2026-12-11T14:57:24Z"
+  "last_updated": "2026-12-11T15:02:38Z"
 }
