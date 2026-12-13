@@ -280,6 +280,8 @@ def run_ensemble_engine(
 
     def sub(a: str, b: str) -> dict:
         ii = [i for i, x in enumerate(daily_dates) if a <= x <= b]
+        if len(ii) < 20:
+            return {"ret_pct": 0.0, "cagr_pct": 0.0, "ex_sr": 0.0, "mdd_pct": 0.0}
         v0, v1 = curve[ii[0]][1], curve[ii[-1]][1]
         sy = len(ii) / 252.0
         cg = ((v1 / v0) ** (1.0 / sy) - 1.0) * 100.0
@@ -288,7 +290,7 @@ def run_ensemble_engine(
             pk = max(pk, curve[i][1])
             md = min(md, curve[i][1] / pk - 1.0)
         se = [daily_rets[i] - ((bars[CASH_SYM][daily_dates[i]]["c"] / bars[CASH_SYM][daily_dates[i - 1]]["c"]) - 1.0) for i in ii if i > 0]
-        xs = ((sum(se) / len(se)) / statistics.stdev(se)) * math.sqrt(252.0)
+        xs = ((sum(se) / len(se)) / statistics.stdev(se)) * math.sqrt(252.0) if len(se) > 10 and statistics.stdev(se) > 1e-12 else 0.0
         return {"ret_pct": round((v1 / v0 - 1.0) * 100.0, 1), "cagr_pct": round(cg, 2), "ex_sr": round(xs, 2), "mdd_pct": round(md * 100.0, 2)}
 
     return {
@@ -309,17 +311,24 @@ def run_ensemble_engine(
         "2008_gfc": sub("2008-06-02", "2009-03-31"),
         "2022_shock": sub("2022-01-01", "2022-12-31"),
         "2022_2026": sub("2022-01-01", "2026-12-04"),
+        "_daily_dates": daily_dates,
         "_daily_rets": daily_rets,
     }
 
 
-def corr(a: List[float], b: List[float]) -> float:
-    n = min(len(a), len(b))
-    a, b = a[:n], b[:n]
-    ma, mb = sum(a) / n, sum(b) / n
-    num = sum((a[i] - ma) * (b[i] - mb) for i in range(n))
+def corr_by_date(dates_a: List[str], rets_a: List[float], dates_b: List[str], rets_b: List[float]) -> Tuple[float, int]:
+    """Compute Pearson correlation strictly on identical overlapping ISO dates (prevents off-by-one lag bugs)."""
+    map_a = dict(zip(dates_a, rets_a))
+    map_b = dict(zip(dates_b, rets_b))
+    common = sorted(set(map_a.keys()) & set(map_b.keys()))
+    if len(common) < 2:
+        return 0.0, len(common)
+    a = [map_a[d] for d in common]
+    b = [map_b[d] for d in common]
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    num = sum((a[i] - ma) * (b[i] - mb) for i in range(len(common)))
     den = math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
-    return num / den if den > 1e-12 else 0.0
+    return (num / den if den > 1e-12 else 0.0), len(common)
 
 
 def main() -> None:
@@ -327,11 +336,11 @@ def main() -> None:
     bars = load_bars(CACHE_DIR, syms)
     START, END = "2008-06-02", "2026-12-04"
 
-    # Compute correlation between Core v1.2 and Pod B Macro-TSMOM Cash
-    _, r_core, _ = run_core_daily_series(bars, START, END, 8.0)
+    # Compute date-aligned correlation between Core v1.2 and Pod B Macro-TSMOM Cash
+    ds_core, r_core, _ = run_core_daily_series(bars, START, END, 8.0)
     sat_only = run_ensemble_engine(bars, "sat_pod_b_macro_cash", 0.0, 1.0, START, END, cost_bps=8.0, no_hwm_trap=True, rebalance_days=21, no_trade_band=0.05)
-    c_val = corr(r_core, sat_only["_daily_rets"])
-    print(f"Correlation(Core v1.2, Pod B Macro-TSMOM Cash) = {c_val:+.3f}\n")
+    c_val, n_overlap = corr_by_date(ds_core, r_core, sat_only["_daily_dates"], sat_only["_daily_rets"])
+    print(f"Date-Aligned Correlation(Core v1.2, Pod B Macro-TSMOM Cash) = {c_val:+.3f} (overlap={n_overlap} days)\n")
 
     configs = [
         # 1. Exact Core v1.2 baseline (5d cadence, HWM -5/-10%)
@@ -355,7 +364,7 @@ def main() -> None:
         print(f"=== TRIAL #13 ENSEMBLE MATRIX ({label}/side, {START}..{END}, 18.5y) ===")
         for kw in configs:
             r = run_ensemble_engine(bars, start_date=START, end_date=END, cost_bps=bps, **kw)
-            r_clean = {k: v for k, v in r.items() if k != "_daily_rets"}
+            r_clean = {k: v for k, v in r.items() if not k.startswith("_")}
             saved[label].append(r_clean)
             print(
                 f"{r['name']:30s} | End=${r['end_equity_usd']:10,.0f} | CAGR={r['cagr_pct']:5.2f}% (Tax={r['after_tax_cagr_pct']:4.2f}%) | "

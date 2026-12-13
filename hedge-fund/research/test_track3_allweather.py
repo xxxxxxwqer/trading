@@ -29,7 +29,7 @@ CACHE_DIR = Path(
 class TestTrack3AllWeatherAlpha(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        syms = sorted(set(ALL_SECTORS) | set(GLOBAL_EQ) | set(MACRO_TSMOM_SYMS) | {CASH_SYM} | set(INVERSE_MAP.values()))
+        syms = sorted(set(ALL_SECTORS) | set(GLOBAL_EQ) | set(MACRO_TSMOM_SYMS) | {CASH_SYM, "QQQ"} | set(INVERSE_MAP.values()))
         cls.bars = load_bars(CACHE_DIR, syms)
 
     def test_zero_lookahead_future_mutation_cash_and_longshort(self) -> None:
@@ -67,6 +67,22 @@ class TestTrack3AllWeatherAlpha(unittest.TestCase):
 
         r_hi_fee = run_track3_backtest(self.bars, replace(sp_ls, cost_bps_per_side=26.0), start_date="2015-01-02", end_date="2026-12-04")
         self.assertLess(r_hi_fee["end_equity_usd"], r_base["end_equity_usd"])
+
+    def test_trial13_corr_by_date_handles_shifted_start_and_2010_sub_window(self) -> None:
+        from run_satellite_gate_trial13 import corr_by_date, run_ensemble_engine
+
+        # Off-by-one shifted identical series MUST yield +1.000 when aligned by date (not ~0.00!)
+        d1 = ["2020-01-02", "2020-01-03", "2020-01-06", "2020-01-07"]
+        r1 = [0.01, -0.02, 0.03, -0.01]
+        d2 = ["2020-01-03", "2020-01-06", "2020-01-07", "2020-01-08"]
+        r2 = [-0.02, 0.03, -0.01, 0.02]
+        c_val, n_ov = corr_by_date(d1, r1, d2, r2)
+        self.assertEqual(n_ov, 3)
+        self.assertAlmostEqual(c_val, 1.0, places=6)
+
+        # Post-2010 start date must NOT crash sub("2008-06-02", "2009-03-31")
+        r_post = run_ensemble_engine(self.bars, "t_2010", 0.7, 0.3, "2010-06-01", "2014-12-31", no_hwm_trap=True)
+        self.assertEqual(r_post["2008_gfc"]["ret_pct"], 0.0)
 
 
 if __name__ == "__main__":
