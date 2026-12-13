@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from hedge_fund.data import BarsBySymbol
 from hedge_fund.leveraged_dashboard import build_leveraged_dashboard
 from hedge_fund.leveraged_engine import (
+    compute_ibkr_margin_interest_usd,
     load_leveraged_config,
     reconcile_leveraged_ledger,
     required_leveraged_symbols,
@@ -178,7 +179,56 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
             text = html_path.read_text(encoding="utf-8")
             self.assertIn("Track #2 Leveraged 6-Sleeve Suite", text)
             self.assertIn("보수 증폭 1.5x (현금ETF)", text)
-            self.assertIn("공격형 3.0x (현금ETF 3x)", text)
+            self.assertIn("공격형 3.0x (현금ETF 3x", text)
+            self.assertIn("Reg T", text)
+
+    def test_ibkr_blended_tiered_actual_360_margin_accrual(self) -> None:
+        # $150,000 borrowed at 4.0% benchmark for 3 calendar days (Friday -> Monday)
+        # Tier 1: $100k * 5.5% * 3/360 = $45.8333; Tier 2: $50k * 5.0% * 3/360 = $20.8333 -> total $66.6667
+        int_3d = compute_ibkr_margin_interest_usd(150_000.0, 0.04, 3)
+        int_1d = compute_ibkr_margin_interest_usd(150_000.0, 0.04, 1)
+        self.assertAlmostEqual(int_3d, 66.6667, places=3)
+        self.assertAlmostEqual(int_3d, int_1d * 3.0, places=6)
+        # Negative benchmark floored at 0% per IBKR policy
+        int_neg = compute_ibkr_margin_interest_usd(100_000.0, -0.01, 360)
+        self.assertAlmostEqual(int_neg, 1_500.0, places=3)
+
+    def test_regt_initial_cap_never_exceeds_2x_on_ibkr_sleeves(self) -> None:
+        bars = make_synthetic_leveraged_bars(120)
+        all_dates = sorted(bars["SPY"].keys())
+        res = run_leveraged_suite_backtest(bars, self.cfg, start_date=all_dates[70])
+        for sid, stats in res.items():
+            if "ibkr_margin" in sid:
+                self.assertEqual(stats["regt_rebalance_breaches"], 0, sid)
+                self.assertGreaterEqual(stats["min_margin_equity_ratio"], 0.45, sid)
+
+    def test_intraday_low_below_25pct_triggers_forced_liquidation(self) -> None:
+        bars = make_synthetic_leveraged_bars(105)
+        all_dates = sorted(bars["SPY"].keys())
+        early = {s: {d: dict(b) for d, b in m.items() if d <= all_dates[-2]} for s, m in bars.items()}
+        st, _ = step_leveraged_fund(early, self.cfg, state=None)
+
+        # Force an aggressive IBKR margin sleeve into 1.95x leverage before the final day
+        sl = st["sleeves"]["ibkr_margin_aggressive_3_0x"]
+        eq_before = sl["equity_usd"]
+        sl["current_weights"] = {"SPY": 0.65, "QQQ": 0.45, "TLT": 0.45, "GLD": 0.40}
+        sl["last_rebalance_day_idx"] = st["trading_days_completed"]  # hold through open without rebalancing
+
+        # Inject a severe -42% intraday flash low across all risky ETFs (Open & Close stay normal so price guard passes!)
+        # At 1.95x leverage (debt=0.95), -42% low => mv=1.95*0.58=1.131, eq=0.181 => eq_ratio=0.160 < 0.25 -> LIQUIDATE!
+        last_d = all_dates[-1]
+        crash_bars = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        for sym in ("SPY", "QQQ", "TLT", "GLD"):
+            crash_bars[sym][last_d]["l"] = crash_bars[sym][last_d]["o"] * 0.58
+
+        st2, _ = step_leveraged_fund(crash_bars, self.cfg, state=st)
+        sl2 = st2["sleeves"]["ibkr_margin_aggressive_3_0x"]
+        self.assertEqual(sl2["forced_liquidations"], 1)
+        self.assertLess(sl2["worst_intraday_eq_ratio"], 0.25)
+        # Losing ~41% equity on the 50% distress sale shrinks equity to ~59%, leaving remaining 0.975/0.59 ~= 1.65x (<1.95x)
+        self.assertLess(sl2["equity_usd"], eq_before * 0.70)
+        self.assertLess(sl2["effective_leverage"], 1.80)
+        self.assertTrue(any(t["reason"] == "FORCED_LIQUIDATION_25PCT" for t in sl2["trade_log"]))
 
 
 if __name__ == "__main__":

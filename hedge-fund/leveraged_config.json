@@ -1,6 +1,6 @@
 {
   "fund_name": "Automated Multi-Asset Hedge Fund — Track #2 Leveraged Suite (Virtual Paper)",
-  "version": "1.0.0-leveraged-6sleeve",
+  "version": "1.1.0-regt-hardened",
   "mode": "VIRTUAL_PAPER_ONLY",
   "inception_capital_usd": 100000.0,
   "universe": ["SPY", "QQQ", "TLT", "GLD", "XLK"],
@@ -22,6 +22,17 @@
   },
   "cost_bps_per_side": 8.0,
   "margin_spread_ann": 0.015,
+  "margin_model": {
+    "source": "interactivebrokers.com (verified 2026-12-13): IBKR Pro USD blended tiers & Reg T 2:1 / FINRA 25%",
+    "tier1_limit_usd": 100000.0,
+    "tier1_spread_ann": 0.015,
+    "tier2_spread_ann": 0.010,
+    "day_count_basis": 360.0,
+    "regt_initial_max_gross": 2.0,
+    "maintenance_equity_floor": 0.25,
+    "forced_liquidation_cut_fraction": 0.50,
+    "forced_liquidation_slip_bps": 25.0
+  },
   "rebalance_every_n_days": 5,
   "history_closes_for_signals": 252,
   "cash_sweep_band": 0.03,
@@ -34,11 +45,12 @@
     "max_daily_return_cash_sweep_pct": 0.05
   },
   "disclosures": {
-    "cost_regime_note": "8bp/side models IBKR Pro / Korean brokerage promo (kr_event). Track A Balanced 2.0x degrades at 26bp retail fees due to 1x<->2x turnover.",
-    "margin_rate_note": "Track B IBKR Margin deducts daily dynamic borrowing cost = trailing 63d realized BIL T-Bill yield + 1.50% spread whenever gross exposure > 1.0x.",
-    "tax_note": "Pre-tax virtual paper simulation. Korean retail accounts incur 22% CGT above 2.5M KRW annual gain and 15% US dividend withholding on distributions.",
-    "tail_risk_note": "3x leveraged ETFs carry severe overnight gap risk (e.g. -15% index gap = -45% 3x ETF gap) before Open[t] rebalancing can execute.",
-    "universe_bias_note": "QQQ/XLK and their 2x/3x pairs carry ~1.9-3.5%p/yr historical big-tech selection tilt vs SPY/TLT/GLD-only."
+    "cost_regime_note": "8bp/side models IBKR Pro / Korean promo (kr_event). At 26bp Korean retail base fees, Track A Balanced 2.0x Cash ETF degrades sharply (10.95% -> 5.39%, SR 0.56, TO 14.66x) due to 1x<->2x boundary churn; Conservative 1.5x Cash ETF (+8.55%, SR 0.98) and Balanced IBKR (+9.11%, SR 0.82) survive 26bp.",
+    "margin_rate_note": "Official IBKR Pro USD blended tiered rates (interactivebrokers.com): $0-$100k Benchmark+1.50%, $100k-$1M Benchmark+1.00%, accrued on actual/360 calendar days (live uses D-1 63d BIL proxy). Enforces Reg T 50% initial (<=2.0x overnight; Portfolio Margin requires $110k initial/$100k maintenance) and FINRA 25% intraday-low maintenance with 50% forced liquidation.",
+    "tax_note": "Pre-tax paper simulation. Korean retail accounts pay 22% CGT above 2.5M KRW/yr and 15% US dividend withholding. Per Korean Income Tax Act Art. 97 & Enf. Decree Art. 163, margin interest is NOT tax-deductible as necessary expense (harsher after-tax drag on high-borrowing margin sleeves).",
+    "tail_risk_note": "3x leveraged ETFs (Track A Aggressive) carry severe overnight gap risk (e.g. -15% index gap = -45% 3x ETF gap) before Open[t] rebalancing can execute. Track B Aggressive is capped at 1.95x to comply strictly with Reg T 2:1.",
+    "universe_bias_note": "Measured QQQ/XLK big-tech selection tilt vs SPY/TLT/GLD-only (16.5y, 8bp, v1.1): Conservative Cash -2.51%p / IBKR -1.50%p, Balanced Cash -2.49%p / IBKR -2.72%p, Aggressive Cash 3.0x -7.24%p (15.24% -> 8.00%, SR 0.64), Aggressive IBKR Reg T 1.95x -4.08%p (13.44% -> 9.36%, SR 0.77).",
+    "verification_note": "QuantConnect Cloud free tier blocked by credit-card verification gate; cross-verified locally via independent share-based accounting + ^IRX actual/360 margin + 5y ADV liquidity stress (single price vendor: Yahoo Finance)."
   },
   "sleeves": [
     {
@@ -57,7 +69,7 @@
     },
     {
       "id": "ibkr_margin_conservative_1_5x",
-      "label": "보수 증폭 1.5x (IBKR마진)",
+      "label": "보수 증폭 1.5x (IBKR마진 · Reg T)",
       "tier": "CONSERVATIVE",
       "track": "ibkr_margin",
       "target_vol": 0.10,
@@ -71,7 +83,7 @@
     },
     {
       "id": "cash_etf_balanced_2_0x",
-      "label": "균형형 2.0x (현금ETF)",
+      "label": "균형형 2.0x (현금ETF · 8bp전용)",
       "tier": "BALANCED",
       "track": "cash_etf",
       "target_vol": 0.13,
@@ -85,11 +97,11 @@
     },
     {
       "id": "ibkr_margin_balanced_2_0x",
-      "label": "균형형 2.0x (IBKR마진)",
+      "label": "균형형 1.9x (IBKR마진 · Reg T)",
       "tier": "BALANCED",
       "track": "ibkr_margin",
       "target_vol": 0.13,
-      "max_leverage": 2.00,
+      "max_leverage": 1.90,
       "dd_warn": -0.11,
       "dd_warn_scale": 0.55,
       "dd_hard": -0.18,
@@ -99,7 +111,7 @@
     },
     {
       "id": "cash_etf_aggressive_3_0x",
-      "label": "공격형 3.0x (현금ETF 3x)",
+      "label": "공격형 3.0x (현금ETF 3x · 갭위험)",
       "tier": "AGGRESSIVE",
       "track": "cash_etf",
       "target_vol": 0.18,
@@ -113,11 +125,11 @@
     },
     {
       "id": "ibkr_margin_aggressive_3_0x",
-      "label": "공격형 3.0x (IBKR마진)",
+      "label": "공격형 1.95x (IBKR마진 · Reg T 상한)",
       "tier": "AGGRESSIVE",
       "track": "ibkr_margin",
-      "target_vol": 0.18,
-      "max_leverage": 3.00,
+      "target_vol": 0.16,
+      "max_leverage": 1.95,
       "dd_warn": -0.15,
       "dd_warn_scale": 0.50,
       "dd_hard": -0.24,

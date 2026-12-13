@@ -223,6 +223,24 @@ def _effective_leverage_of(w_map: Dict[str, float], cfg: Dict[str, Any]) -> floa
     return lev
 
 
+def compute_ibkr_margin_interest_usd(
+    borrowed_usd: float,
+    benchmark_ann: float,
+    calendar_days: int,
+    tier1_limit_usd: float = 100_000.0,
+    tier1_spread_ann: float = 0.0150,
+    tier2_spread_ann: float = 0.0100,
+    day_count_basis: float = 360.0,
+) -> float:
+    """Official IBKR Pro USD blended tiered margin accrual (actual/360 calendar days; interactivebrokers.com)."""
+    if borrowed_usd <= 0.0 or calendar_days <= 0:
+        return 0.0
+    rf = max(0.0, float(benchmark_ann))
+    t1 = min(borrowed_usd, tier1_limit_usd)
+    t2 = max(0.0, borrowed_usd - tier1_limit_usd)
+    return (t1 * (rf + tier1_spread_ann) + t2 * (rf + tier2_spread_ann)) * (calendar_days / day_count_basis)
+
+
 def _init_sleeve_state(sleeve_cfg: Dict[str, Any], cap: float) -> Dict[str, Any]:
     return {
         "id": sleeve_cfg["id"],
@@ -244,6 +262,9 @@ def _init_sleeve_state(sleeve_cfg: Dict[str, Any], cap: float) -> Dict[str, Any]
         "cumulative_margin_interest_usd": 0.0,
         "cumulative_turnover": 0.0,
         "min_margin_equity_ratio": 1.0,
+        "worst_intraday_eq_ratio": 1.0,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
         "backtest_reference_16_5y": None,
         "equity_history": [],
         "trade_log": [],
@@ -361,7 +382,16 @@ def _step_one_day_suite(
     etf_2x_map = cfg["etf_2x_map"]
     etf_3x_map = cfg["etf_3x_map"]
     cost_rate = float(cfg.get("cost_bps_per_side", 8.0)) * 1e-4
-    margin_spread = float(cfg.get("margin_spread_ann", 0.015))
+    m_cfg = cfg.get("margin_model") or {}
+    t1_limit = float(m_cfg.get("tier1_limit_usd", 100_000.0))
+    t1_spread = float(m_cfg.get("tier1_spread_ann", cfg.get("margin_spread_ann", 0.015)))
+    t2_spread = float(m_cfg.get("tier2_spread_ann", 0.010))
+    day_basis = float(m_cfg.get("day_count_basis", 360.0))
+    regt_cap = float(m_cfg.get("regt_initial_max_gross", 2.0))
+    maint_floor = float(m_cfg.get("maintenance_equity_floor", 0.25))
+    liq_cut = float(m_cfg.get("forced_liquidation_cut_fraction", 0.50))
+    liq_slip = float(m_cfg.get("forced_liquidation_slip_bps", 25.0)) * 1e-4
+    cal_days = max(1, (dt.date.fromisoformat(d) - dt.date.fromisoformat(d_prev)).days)
     reb_every = int(cfg.get("rebalance_every_n_days", 5))
     lookback = int(cfg.get("history_closes_for_signals", 252))
     cash_band = float(cfg.get("cash_sweep_band", 0.03))
@@ -454,6 +484,8 @@ def _step_one_day_suite(
         traded_to = 0.0
         if rebalance_due:
             max_lev = float(scfg["max_leverage"])
+            if scfg["track"] == "ibkr_margin":
+                max_lev = min(max_lev, regt_cap)
             t_vol = float(scfg["target_vol"])
             vol_mult = min(max_lev / max(core_gross, 0.25), max(0.35, t_vol / port_vol))
             stress_cap = 1.0 if regime == "HIGH_STRESS" else max_lev
@@ -487,6 +519,8 @@ def _step_one_day_suite(
                 sc = max_lev / risky_sum
                 new_w = {s: round(v * sc, 5) for s, v in new_w.items()}
                 risky_sum = sum(abs(v) for v in new_w.values())
+            if scfg["track"] == "ibkr_margin" and risky_sum > regt_cap + 1e-4:
+                sl["regt_rebalance_breaches"] = int(sl.get("regt_rebalance_breaches", 0)) + 1
 
             target_idle = max(0.0, 0.99 - risky_sum)
             cur_cash = cur_w_open.get(cash_sym, 0.0)
@@ -525,26 +559,75 @@ def _step_one_day_suite(
         else:
             new_w = dict(cur_w_open)
 
-        # 2. Intraday Open[d] -> Close[d]
+        # 2. Intraday-Low Maintenance Margin (FINRA 25%) check + Open[d] -> Close[d] return
+        gross_inv = sum(abs(v) for v in new_w.values())
+        borrowed_frac = max(0.0, gross_inv - 1.0)
+        liquidated_today = False
+        if scfg["track"] == "ibkr_margin" and borrowed_frac > 1e-5:
+            low_mv_factor = sum(
+                w * (bars[sym][d]["l"] / bars[sym][d]["o"])
+                for sym, w in new_w.items()
+                if bars[sym][d]["o"] > 0 and bars[sym][d]["l"] > 0
+            )
+            low_eq_factor = low_mv_factor - borrowed_frac
+            low_eq_ratio = (low_eq_factor / low_mv_factor) if low_mv_factor > 1e-6 else 0.0
+            sl["worst_intraday_eq_ratio"] = round(
+                min(float(sl.get("worst_intraday_eq_ratio", 1.0)), max(0.0, low_eq_ratio)), 3
+            )
+            if low_eq_ratio < maint_floor:
+                liquidated_today = True
+                sl["forced_liquidations"] = int(sl.get("forced_liquidations", 0)) + 1
+
         intra_r = 0.0
         end_raw: Dict[str, float] = {}
         for sym, w in new_w.items():
-            o1, c1 = bars[sym][d]["o"], bars[sym][d]["c"]
+            o1, l1, c1 = bars[sym][d]["o"], bars[sym][d]["l"], bars[sym][d]["c"]
             if o1 > 0 and c1 > 0:
-                ri = (c1 / o1) - 1.0
-                intra_r += w * ri
-                end_raw[sym] = w * (1.0 + ri)
+                ri_close = (c1 / o1) - 1.0
+                if liquidated_today and l1 > 0:
+                    ri_low = (l1 / o1) - 1.0
+                    liq_w = w * liq_cut
+                    keep_w = w * (1.0 - liq_cut)
+                    distress_cost_r = liq_w * (l1 / o1) * liq_slip
+                    intra_r += liq_w * ri_low + keep_w * ri_close
+                    day_cost_usd += eq_open * distress_cost_r
+                    traded_to += abs(liq_w)
+                    end_raw[sym] = keep_w * (1.0 + ri_close)
+                    if record_trades:
+                        sl["trade_log"].append(
+                            {
+                                "date": d,
+                                "symbol": sym,
+                                "action": "TRIM",
+                                "prev_w_pct": round(w * 100.0, 2),
+                                "new_w_pct": round(keep_w * 100.0, 2),
+                                "delta_w_pct": round(-liq_w * 100.0, 2),
+                                "notional_usd": round(abs(liq_w) * eq_open * (l1 / o1), 2),
+                                "cost_usd": round(eq_open * distress_cost_r, 2),
+                                "reason": "FORCED_LIQUIDATION_25PCT",
+                            }
+                        )
+                else:
+                    intra_r += w * ri_close
+                    end_raw[sym] = w * (1.0 + ri_close)
             else:
                 end_raw[sym] = w
 
-        # 3. Dynamic IBKR margin interest drag whenever gross > 1.0x
-        gross_inv = sum(abs(v) for v in new_w.values())
-        borrowed = max(0.0, gross_inv - 1.0)
+        # 3. Official IBKR Pro blended tiered actual/360 calendar-day margin interest whenever gross > 1.0x
         margin_drag = 0.0
         margin_usd = 0.0
-        if scfg["track"] == "ibkr_margin" and borrowed > 1e-5:
-            margin_drag = borrowed * ((rf_ann + margin_spread) / 252.0)
-            margin_usd = eq_open * margin_drag
+        if scfg["track"] == "ibkr_margin" and borrowed_frac > 1e-5:
+            borrowed_usd = borrowed_frac * eq_open
+            margin_usd = compute_ibkr_margin_interest_usd(
+                borrowed_usd=borrowed_usd,
+                benchmark_ann=rf_ann,
+                calendar_days=cal_days,
+                tier1_limit_usd=t1_limit,
+                tier1_spread_ann=t1_spread,
+                tier2_spread_ann=t2_spread,
+                day_count_basis=day_basis,
+            )
+            margin_drag = (margin_usd / eq_open) if eq_open > 0 else 0.0
 
         cost_ret = (day_cost_usd / eq_prev) if eq_prev > 0 else 0.0
         day_ret = (1.0 + gap_r) * (1.0 + intra_r) - 1.0 - cost_ret - margin_drag
@@ -687,5 +770,8 @@ def run_leveraged_suite_backtest(
             "total_cost_usd": round(float(sl["cumulative_cost_usd"]), 2),
             "total_margin_interest_usd": round(float(sl["cumulative_margin_interest_usd"]), 2),
             "min_margin_equity_ratio": float(sl["min_margin_equity_ratio"]),
+            "worst_intraday_eq_ratio": float(sl.get("worst_intraday_eq_ratio", 1.0)),
+            "forced_liquidations": int(sl.get("forced_liquidations", 0)),
+            "regt_rebalance_breaches": int(sl.get("regt_rebalance_breaches", 0)),
         }
     return out

@@ -330,8 +330,8 @@ def build_leveraged_dashboard(
       </div>
       <div class="kpi">
         <div class="lbl">Cost &amp; Margin Model</div>
-        <div class="num cyan">{cost_bps:.0f}bp / +{spread_pct:.1f}%</div>
-        <div class="sub2">Track B 차입금리: BIL + {spread_pct:.2f}%</div>
+        <div class="num cyan">{cost_bps:.0f}bp / Reg T ≤2x</div>
+        <div class="sub2">IBKR Pro: +{spread_pct:.1f}%(&le;$100k)/+1.0% · 360일 · FINRA 25%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Strategy Integrity</div>
@@ -378,8 +378,9 @@ def build_leveraged_dashboard(
     </section>
 
     <footer>
-      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax ({cost_bps:.0f}bp/side, IBKR Margin BIL+{spread_pct:.1f}%) ·
-      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Big-Tech Selection Bias ~1.9–3.5%p/yr Disclosed · Not Investment Advice
+      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax ({cost_bps:.0f}bp/side; Track A Balanced degrades at 26bp; KR Income Tax Act Art. 97: Margin Interest Non-Deductible) ·
+      IBKR Pro Actual/360 Blended Tiers + Reg T &le;2.0x + FINRA 25% Forced Liquidation ·
+      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Selection Tilt: Cons -1.5~2.5%p / Bal -2.5~3.5%p / Agg up to -7.4%p/yr · Not Investment Advice
     </footer>
   </div>
 </body>
