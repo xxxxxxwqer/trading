@@ -4,10 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Dict
 
-from .audit import evaluate_satellite_gate, run_full_audit
+from .audit import (
+    check_leveraged_locks,
+    check_locks,
+    evaluate_satellite_gate,
+    run_full_audit,
+    run_leveraged_audit,
+)
 from .dashboard import build_fund_dashboard
 from .data import BarsBySymbol, fetch_universe
 from .leveraged_dashboard import build_leveraged_dashboard
@@ -16,14 +23,13 @@ from .leveraged_engine import (
     DEFAULT_LEV_STATE_PATH,
     load_leveraged_config,
     load_leveraged_state,
-    read_latest_leveraged_lock_tag,
     reconcile_leveraged_ledger,
     required_leveraged_symbols,
     run_leveraged_suite_backtest,
     save_leveraged_state,
     step_leveraged_fund,
-    verify_leveraged_integrity,
 )
+from .letf_guards import pending_leveraged_dates, validate_letf_tracking
 from .engine import (
     DEFAULT_CONFIG_PATH,
     DEFAULT_STATE_PATH,
@@ -35,7 +41,6 @@ from .engine import (
     run_historical_backtest,
     save_state,
     step_live_fund,
-    verify_strategy_integrity,
 )
 
 REPO_ROOT = HEDGE_FUND_ROOT.parent
@@ -64,7 +69,20 @@ def _load_local_cache_bars(cache_dir: Path, universe: list[str]) -> BarsBySymbol
     return out
 
 
+def _harden_console_streams() -> None:
+    """Never crash on non-ASCII output when stdout/stderr is a cp949 pipe on Korean Windows."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="backslashreplace")  # type: ignore[union-attr]
+        except (AttributeError, ValueError):
+            pass
+
+
+REMOTE_HELP = "Also require the lock tag to exist byte-identical on this git remote (e.g. origin); needs network"
+
+
 def main() -> None:
+    _harden_console_streams()
     parser = argparse.ArgumentParser(prog="hedge_fund", description="Virtual Multi-Asset Automated Hedge Fund CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -86,13 +104,15 @@ def main() -> None:
     p_ren.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     p_ren.add_argument("--docs-dir", type=Path, default=DEFAULT_DOCS_DIR)
 
-    p_ver = sub.add_parser("verify", help="Verify SHA-256 strategy integrity hashes")
+    p_ver = sub.add_parser("verify", help="Verify Core SHA-256 lock (state + immutable git tag, fail-closed) and ledger NAV")
     p_ver.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
+    p_ver.add_argument("--remote", default=None, help=REMOTE_HELP)
 
     p_aud = sub.add_parser("audit", help="Run Stage-2 mechanical audit gate & emit Red-Team audit packet")
     p_aud.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     p_aud.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     p_aud.add_argument("--check-only", action="store_true", help="Run checks without overwriting LATEST_AUDIT_PACKET.md")
+    p_aud.add_argument("--remote", default=None, help=REMOTE_HELP)
     p_aud.add_argument("--record-trial", action="store_true", help="Evaluate satellite gate & append to audit/trials.jsonl")
     p_aud.add_argument("--name", default="", help="Satellite trial identifier")
     p_aud.add_argument("--sat-sharpe", type=float, default=None)
@@ -111,6 +131,13 @@ def main() -> None:
     p_lstep.add_argument("--docs-dir", type=Path, default=DEFAULT_LEV_DOCS_DIR)
     p_lstep.add_argument("--cache-dir", type=Path, default=None)
     p_lstep.add_argument("--allow-catchup", action="store_true")
+    p_lstep.add_argument(
+        "--ack-letf-residual",
+        action="append",
+        default=[],
+        metavar="YYYY-MM-DD",
+        help="Operator acknowledgement: skip the 2x/3x tracking-residual guard for this genuine extreme date",
+    )
 
     p_lbt = sub.add_parser("lev-backtest", help="Run exact 6-sleeve leveraged suite backtest & optionally save ref")
     p_lbt.add_argument("--config", type=Path, default=DEFAULT_LEV_CONFIG_PATH)
@@ -124,8 +151,13 @@ def main() -> None:
     p_lren.add_argument("--core-state", type=Path, default=DEFAULT_STATE_PATH)
     p_lren.add_argument("--docs-dir", type=Path, default=DEFAULT_LEV_DOCS_DIR)
 
-    p_lver = sub.add_parser("lev-verify", help="Verify Track #2 SHA-256 lock, git tag, and 6-sleeve ledger NAV")
+    p_lver = sub.add_parser("lev-verify", help="Verify Track #2 SHA-256 lock, git tag (fail-closed), and 6-sleeve ledger NAV")
     p_lver.add_argument("--state", type=Path, default=DEFAULT_LEV_STATE_PATH)
+    p_lver.add_argument("--remote", default=None, help=REMOTE_HELP)
+
+    p_laud = sub.add_parser("lev-audit", help="Track #2 Stage-2 gate (lock tag, ledger, static scan, Track #2 tests)")
+    p_laud.add_argument("--state", type=Path, default=DEFAULT_LEV_STATE_PATH)
+    p_laud.add_argument("--remote", default=None, help=REMOTE_HELP)
 
     args = parser.parse_args()
 
@@ -176,10 +208,10 @@ def main() -> None:
         st = load_state(args.state)
         if st is None:
             raise SystemExit(f"No state file found at {args.state}")
-        ok, hashes = verify_strategy_integrity(st)
+        lock = check_locks(state_path=args.state, remote=args.remote)
         ok_nav, nav_msg = reconcile_ledger_history(st)
-        print(f"integrity_verified={ok} ledger_ok={ok_nav} ({nav_msg}) hashes={hashes}")
-        if not ok or not ok_nav:
+        print(f"lock_ok={lock.passed} ({lock.detail}) ledger_ok={ok_nav} ({nav_msg})")
+        if not lock.passed or not ok_nav:
             raise SystemExit(1)
 
     elif args.cmd == "audit":
@@ -203,6 +235,7 @@ def main() -> None:
             state_path=args.state,
             write_packet=not args.check_only,
             sat_gate=sat_gate,
+            remote=args.remote,
         )
         for c in checks:
             print(f"[{'PASS' if c.passed else 'FAIL'}] {c.name}: {c.detail}")
@@ -221,6 +254,11 @@ def main() -> None:
         syms = required_leveraged_symbols(lcfg)
         bars = _load_local_cache_bars(args.cache_dir, syms) if args.cache_dir else fetch_universe(syms)
         existing = load_leveraged_state(args.state)
+        all_dates, todo = pending_leveraged_dates(bars, syms, existing)
+        n_checked = validate_letf_tracking(bars, todo, all_dates, lcfg, acknowledged=args.ack_letf_residual)
+        if args.ack_letf_residual:
+            print(f"[LEV-ACK] Operator acknowledged LETF residual guard skip for: {sorted(set(args.ack_letf_residual))}")
+        print(f"[LEV-GUARD] LETF tracking residual OK ({n_checked} date x ETF pairs over {len(todo)} pending day(s))")
         state, ran = step_leveraged_fund(bars, lcfg, state=existing, allow_catchup=args.allow_catchup)
         save_leveraged_state(state, args.state)
         core_st = load_state(args.core_state)
@@ -260,17 +298,17 @@ def main() -> None:
         st = load_leveraged_state(args.state)
         if st is None:
             raise SystemExit(f"No leveraged state file found at {args.state}")
-        ok, hashes = verify_leveraged_integrity(st)
+        lock = check_leveraged_locks(state_path=args.state, remote=args.remote)
         ok_nav, nav_msg = reconcile_leveraged_ledger(st)
-        tag_name, tag_hashes = read_latest_leveraged_lock_tag(REPO_ROOT)
-        tag_ok = True
-        tag_msg = "no fund-lev-lock-* tag yet"
-        if tag_hashes is not None:
-            mism = [k for k, v in hashes.items() if tag_hashes.get(k) != v]
-            tag_ok = len(mism) == 0
-            tag_msg = f"verified against immutable git tag '{tag_name}'" if tag_ok else f"MISMATCH vs '{tag_name}': {mism}"
-        print(f"lev_integrity={ok} tag_ok={tag_ok} ({tag_msg}) ledger_ok={ok_nav} ({nav_msg}) hashes={hashes}")
-        if not ok or not ok_nav or not tag_ok:
+        print(f"lev_lock_ok={lock.passed} ({lock.detail}) ledger_ok={ok_nav} ({nav_msg})")
+        if not lock.passed or not ok_nav:
+            raise SystemExit(1)
+
+    elif args.cmd == "lev-audit":
+        all_ok, checks = run_leveraged_audit(state_path=args.state, remote=args.remote)
+        for c in checks:
+            print(f"[{'PASS' if c.passed else 'FAIL'}] {c.name}: {c.detail}")
+        if not all_ok:
             raise SystemExit(1)
 
 

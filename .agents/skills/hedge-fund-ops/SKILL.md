@@ -25,9 +25,11 @@ description: >-
 1. Compile-check QuantConnect scripts: `python -m py_compile hedge-fund/quantconnect/*.py`.
 2. Re-render dashboards if state/UI changed: `python -m hedge_fund render` and `python -m hedge_fund lev-render`.
 3. Run full verification gates:
-   - `python -m hedge_fund audit --check-only`
+   - `python -m hedge_fund audit --check-only` (Core gate; Track #2 tests excluded)
+   - `python -m hedge_fund lev-audit` (Track #2 gate)
    - `python -m hedge_fund verify`
    - `python -m hedge_fund lev-verify`
+   - Lock checks are fail-closed (missing/unreadable/lightweight tag = FAIL). On a trusted network add `--remote origin` to reject forged or unpushed local tags.
 4. Remove `__pycache__` directories under `hedge-fund/` before staging.
 5. For intentional locked-file releases only: update `strategy_hashes` in state without altering historical NAV rows, commit, rebase onto `origin/main` first, then cut an annotated immutable git tag (`fund-lock-vX.Y` or `fund-lev-lock-vX.Y`) embedding the exact JSON hash manifest.
 6. Never push automatically if the user indicated they are on untrusted/open Wi-Fi — commit locally and wait for user confirmation.

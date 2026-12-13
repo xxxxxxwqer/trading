@@ -32,10 +32,11 @@ This repository (`https://github.com/xxxxxxwqer/trading`) hosts three coexisting
 
 ## 3. Essential Commands
 
-- **Run Hedge Fund Stage-2 Automated Audit Gate + All 27 Unit Tests (pure Python stdlib — zero pip installs):**
+- **Run Stage-2 Audit Gates (pure Python stdlib — zero pip installs). Core and Track #2 are separate gates so a Track #2 failure never blocks Core:**
   ```powershell
   $env:PYTHONPATH="hedge-fund/src"
   python -m hedge_fund audit --check-only
+  python -m hedge_fund lev-audit
   ```
 - **Verify Core v1.2 & Track #2 SHA-256 Locks, Immutable Git Tags, and Ledger NAV Reconciliation:**
   ```powershell
@@ -43,6 +44,7 @@ This repository (`https://github.com/xxxxxxwqer/trading`) hosts three coexisting
   python -m hedge_fund verify
   python -m hedge_fund lev-verify
   ```
+  Lock checks are **fail-closed**: a missing, unreadable or lightweight `fund-lock-*` / `fund-lev-lock-*` tag is a FAIL (run `git fetch --tags` in a fresh checkout). Add `--remote origin` (network) to also reject a forged or unpushed local tag; lock tags must be pushed together with their commits.
 - **Run Virtual Fund Backtest Locally (offline cache or Yahoo):**
   ```powershell
   $env:PYTHONPATH="hedge-fund/src"

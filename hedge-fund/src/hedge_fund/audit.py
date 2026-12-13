@@ -2,10 +2,12 @@
 
 Runs deterministic mechanical checks BEFORE any strategy or config change is handed to a
 Red-Team AI Auditor (Antigravity alternate model or Claude Code):
-  1. SHA-256 Strategy Integrity Lock check (virtual fund core files).
+  1. FAIL-CLOSED SHA-256 lock check: locked files must match the state hashes AND the JSON manifest of the
+     newest annotated `fund-lock-*` / `fund-lev-lock-*` tag (missing, unreadable or lightweight tag = FAIL;
+     optional `--remote origin` also requires the tag object to be identical on the remote).
   2. Config & CIO Risk Guardrail sanity check (budgets <= 1.0, RESEARCH pods == 0%, cost >= 3bp, DD throttle valid).
   3. Static AST / Regex Look-Ahead & Live-Order Safety scan across hedge-fund/src and hedge-fund/quantconnect.
-  4. Full pure-Python unit test runner (hedge-fund/tests + hedge-fund/lean_fund/tests).
+  4. Pure-Python unit test runner, split into Core (`audit`) and Track #2 (`lev-audit`) suites.
   5. Optional Satellite Deployment Gate evaluation + persistent trials.jsonl logger (prevents p-hacking).
   6. Emits `hedge-fund/audit/LATEST_AUDIT_PACKET.md` ready for instant Red-Team review.
 """
@@ -26,16 +28,28 @@ from .engine import (
     DEFAULT_CONFIG_PATH,
     DEFAULT_STATE_PATH,
     HEDGE_FUND_ROOT,
+    LOCKED_RELATIVE_PATHS,
     compute_strategy_hashes,
     load_config,
     load_state,
     reconcile_ledger_history,
     verify_strategy_integrity,
 )
+from .leveraged_engine import (
+    DEFAULT_LEV_STATE_PATH,
+    LEVERAGED_LOCKED_RELATIVE_PATHS,
+    compute_leveraged_hashes,
+    load_leveraged_state,
+    reconcile_leveraged_ledger,
+    verify_leveraged_integrity,
+)
 
 AUDIT_DIR = HEDGE_FUND_ROOT / "audit"
 TRIALS_LOG_PATH = AUDIT_DIR / "trials.jsonl"
 LATEST_PACKET_PATH = AUDIT_DIR / "LATEST_AUDIT_PACKET.md"
+
+# Track #2 tests run only in `lev-audit` so a Track #2 regression can never block the Core daily run.
+TRACK2_TEST_FILES = ("test_leveraged_fund.py", "test_letf_guards.py", "test_leveraged_lock_tag.py")
 
 
 @dataclass
@@ -125,73 +139,210 @@ def scan_code_safety_and_lookahead(root: Path = HEDGE_FUND_ROOT) -> CheckResult:
     return CheckResult("Static Look-Ahead & Safety Scan", True, f"Scanned {files_scanned} Python files — 0 violations")
 
 
-def read_latest_git_lock_tag(repo_root: Path) -> Tuple[Optional[str], Optional[Dict[str, str]]]:
-    """Read immutable SHA-256 lock manifest embedded in the latest annotated `fund-lock-*` git tag."""
+CORE_LOCK_TAG_PREFIX = "fund-lock-"
+LEV_LOCK_TAG_PREFIX = "fund-lev-lock-"
+
+
+@dataclass
+class LockTag:
+    """Parsed immutable lock tag. `error` is set whenever the manifest could not be trusted (fail-closed)."""
+
+    name: Optional[str]
+    manifest: Optional[Dict[str, str]]
+    commit: Optional[str]
+    error: Optional[str] = None
+
+    @property
+    def ok(self) -> bool:
+        return self.error is None and bool(self.manifest)
+
+
+def _run_git(repo_root: Path, args: List[str], timeout: float = 20.0) -> Tuple[int, str, str]:
+    """Run git and decode its output as UTF-8 explicitly.
+
+    Never rely on `text=True`: on Korean Windows the locale code page is cp949, which cannot decode the
+    UTF-8 em dash inside the lock tag messages and used to make the lock check silently pass.
+    """
     try:
         proc = subprocess.run(
-            ["git", "tag", "-l", "fund-lock-*", "--sort=-v:refname"],
+            ["git", *args],
             cwd=str(repo_root),
             capture_output=True,
-            text=True,
-            timeout=5,
+            timeout=timeout,
             check=False,
         )
-        tags = [t.strip() for t in (proc.stdout or "").splitlines() if t.strip()]
-        if not tags:
-            return None, None
-        latest = tags[0]
-        body_proc = subprocess.run(
-            ["git", "for-each-ref", "--format=%(contents)", f"refs/tags/{latest}"],
-            cwd=str(repo_root),
-            capture_output=True,
-            text=True,
-            timeout=5,
-            check=False,
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 127, "", f"{type(exc).__name__}: {exc}"
+    return (
+        proc.returncode,
+        proc.stdout.decode("utf-8", errors="replace"),
+        proc.stderr.decode("utf-8", errors="replace"),
+    )
+
+
+def read_lock_tag(repo_root: Path, prefix: str) -> LockTag:
+    """Read the JSON hash manifest from the newest annotated `<prefix>*` tag. Any doubt -> LockTag.error."""
+    rc, out, err = _run_git(repo_root, ["tag", "-l", f"{prefix}*", "--sort=-v:refname"])
+    if rc != 0:
+        return LockTag(None, None, None, f"git tag listing failed (rc={rc}): {err.strip()[:160]}")
+    tags = [t.strip() for t in out.splitlines() if t.strip()]
+    if not tags:
+        return LockTag(
+            None, None, None,
+            f"no '{prefix}*' git tag in this checkout (run `git fetch --tags`, or push the lock tag to origin)",
         )
-        body = (body_proc.stdout or "").strip()
-        m = re.search(r"(\{.*\})", body, re.S)
-        if not m:
-            return latest, None
-        return latest, json.loads(m.group(1))
-    except Exception:
-        return None, None
+    name = tags[0]
+
+    rc, out, err = _run_git(repo_root, ["cat-file", "-t", f"refs/tags/{name}"])
+    if rc != 0 or out.strip() != "tag":
+        kind = out.strip() or err.strip()[:80]
+        return LockTag(name, None, None, f"'{name}' is not an annotated tag object (type={kind})")
+
+    rc, body, err = _run_git(repo_root, ["for-each-ref", "--format=%(contents)", f"refs/tags/{name}"])
+    if rc != 0:
+        return LockTag(name, None, None, f"cannot read message of '{name}' (rc={rc}): {err.strip()[:160]}")
+    m = re.search(r"(\{.*\})", body, re.S)
+    if not m:
+        return LockTag(name, None, None, f"'{name}' message has no JSON hash manifest")
+    try:
+        manifest = json.loads(m.group(1))
+    except json.JSONDecodeError as exc:
+        return LockTag(name, None, None, f"'{name}' manifest is not valid JSON: {exc}")
+    if (
+        not isinstance(manifest, dict)
+        or not manifest
+        or not all(isinstance(k, str) and isinstance(v, str) for k, v in manifest.items())
+    ):
+        return LockTag(name, None, None, f"'{name}' manifest must be a non-empty {{file: hash}} map")
+
+    # No ancestry requirement: `git pull --rebase` before the first push rewrites the tagged commit, and the
+    # manifest (not the commit id) is what binds the locked files. Forged local tags are caught by --remote.
+    rc, out, err = _run_git(repo_root, ["rev-parse", f"refs/tags/{name}^{{commit}}"])
+    commit = out.strip()
+    if rc != 0 or not commit:
+        return LockTag(name, None, None, f"cannot resolve commit of '{name}': {err.strip()[:160]}")
+    return LockTag(name, manifest, commit)
+
+
+def verify_lock_tag_on_remote(repo_root: Path, tag_name: str, remote: str = "origin") -> Tuple[bool, str]:
+    """Require the local lock tag object to exist, byte-identical, on `remote` (defeats forged local tags)."""
+    rc, local_obj, err = _run_git(repo_root, ["rev-parse", f"refs/tags/{tag_name}"])
+    if rc != 0:
+        return False, f"cannot resolve local tag '{tag_name}': {err.strip()[:160]}"
+    rc, out, err = _run_git(repo_root, ["ls-remote", "--tags", remote, f"refs/tags/{tag_name}"], timeout=60.0)
+    if rc != 0:
+        return False, f"`git ls-remote --tags {remote}` failed (rc={rc}): {err.strip()[:160]}"
+    remote_obj = None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] == f"refs/tags/{tag_name}":
+            remote_obj = parts[0]
+    if remote_obj is None:
+        return False, f"'{tag_name}' does not exist on remote '{remote}' (unpublished or forged local tag)"
+    if remote_obj != local_obj.strip():
+        return False, f"'{tag_name}' differs from remote '{remote}' ({local_obj.strip()[:8]} vs {remote_obj[:8]})"
+    return True, f"identical on remote '{remote}'"
+
+
+def _check_files_against_lock_tag(
+    check_name: str,
+    current: Dict[str, str],
+    expected_files: Tuple[str, ...],
+    state: Optional[Dict[str, Any]],
+    state_ok: bool,
+    prefix: str,
+    repo_root: Path,
+    expected_tag_hashes: Optional[Dict[str, str]],
+    remote: Optional[str],
+) -> CheckResult:
+    """Fail-closed lock check: files == state hashes AND files == immutable annotated tag manifest."""
+    missing = [rel for rel in expected_files if rel not in current]
+    if missing:
+        return CheckResult(check_name, False, f"Locked files missing from disk: {missing}")
+    n = len(expected_files)
+
+    if state is not None:
+        if not state.get("strategy_hashes"):
+            return CheckResult(check_name, False, "State file has no strategy_hashes (cannot verify lock)")
+        if not state_ok:
+            return CheckResult(check_name, False, f"State lock mismatch! Current={current}")
+        state_detail = "state"
+    else:
+        state_detail = "no state file yet"
+
+    if expected_tag_hashes is not None:
+        tag = LockTag("injected-tag", dict(expected_tag_hashes), None)
+    else:
+        tag = read_lock_tag(repo_root, prefix)
+    if not tag.ok:
+        return CheckResult(check_name, False, f"FAIL-CLOSED: immutable lock tag not verified -> {tag.error}")
+
+    mismatches = sorted(k for k, v in current.items() if tag.manifest.get(k) != v)  # type: ignore[union-attr]
+    if mismatches:
+        return CheckResult(check_name, False, f"Locked files differ from immutable git tag '{tag.name}': {mismatches}")
+
+    remote_detail = ""
+    if remote and expected_tag_hashes is None:
+        ok_remote, msg = verify_lock_tag_on_remote(repo_root, str(tag.name), remote)
+        if not ok_remote:
+            return CheckResult(check_name, False, f"FAIL-CLOSED: {msg}")
+        remote_detail = f", {msg}"
+
+    commit_detail = f" @ {tag.commit[:8]}" if tag.commit else ""
+    return CheckResult(
+        check_name,
+        True,
+        f"{n}/{n} locked files match {state_detail} AND annotated git tag '{tag.name}'{commit_detail}{remote_detail}",
+    )
 
 
 def check_locks(
     state_path: Path = DEFAULT_STATE_PATH,
     root: Path = HEDGE_FUND_ROOT,
     expected_tag_hashes: Optional[Dict[str, str]] = None,
+    remote: Optional[str] = None,
 ) -> CheckResult:
+    """Core v1.2 lock: 4 files vs state AND newest annotated `fund-lock-*` tag (missing/unreadable tag = FAIL)."""
     st = load_state(state_path)
-    if st is None:
-        return CheckResult("SHA-256 Strategy Lock", True, "No live state file yet (pre-inception)")
-    ok_state, hashes = verify_strategy_integrity(st, root=root)
-    if not ok_state:
-        return CheckResult("SHA-256 Strategy Lock", False, f"State lock mismatch! Current={hashes}")
-
-    # Independent anti-self-signing check against latest immutable `fund-lock-*` annotated git tag
-    tag_name = "injected-tag" if expected_tag_hashes is not None else None
-    tag_hashes = expected_tag_hashes
-    if tag_hashes is None:
-        tag_name, tag_hashes = read_latest_git_lock_tag(root.parent)
-
-    if tag_hashes is not None:
-        mismatches = [k for k, v in hashes.items() if tag_hashes.get(k) != v]
-        if mismatches:
-            return CheckResult(
-                "SHA-256 Strategy Lock",
-                False,
-                f"Locked files differ from immutable git tag '{tag_name}': {mismatches}",
-            )
-        return CheckResult(
-            "SHA-256 Strategy Lock",
-            True,
-            f"{len(hashes)}/4 core files verified against state AND immutable git tag '{tag_name}'",
-        )
-    return CheckResult(
+    if st is not None:
+        ok_state, current = verify_strategy_integrity(st, root=root)
+    else:
+        ok_state, current = True, compute_strategy_hashes(root)
+    return _check_files_against_lock_tag(
         "SHA-256 Strategy Lock",
-        True,
-        f"{len(hashes)}/4 core files match state (no fund-lock-* git tag yet)",
+        current,
+        LOCKED_RELATIVE_PATHS,
+        st,
+        ok_state,
+        CORE_LOCK_TAG_PREFIX,
+        root.parent,
+        expected_tag_hashes,
+        remote,
+    )
+
+
+def check_leveraged_locks(
+    state_path: Path = DEFAULT_LEV_STATE_PATH,
+    root: Path = HEDGE_FUND_ROOT,
+    expected_tag_hashes: Optional[Dict[str, str]] = None,
+    remote: Optional[str] = None,
+) -> CheckResult:
+    """Track #2 lock: 3 files vs leveraged state AND newest annotated `fund-lev-lock-*` tag (fail-closed)."""
+    st = load_leveraged_state(state_path)
+    if st is not None:
+        ok_state, current = verify_leveraged_integrity(st, root=root)
+    else:
+        ok_state, current = True, compute_leveraged_hashes(root)
+    return _check_files_against_lock_tag(
+        "Track #2 SHA-256 Lock",
+        current,
+        LEVERAGED_LOCKED_RELATIVE_PATHS,
+        st,
+        ok_state,
+        LEV_LOCK_TAG_PREFIX,
+        root.parent,
+        expected_tag_hashes,
+        remote,
     )
 
 
@@ -203,24 +354,44 @@ def check_ledger_reconciliation(state_path: Path = DEFAULT_STATE_PATH) -> CheckR
     return CheckResult("Ledger NAV Reconciliation", ok, msg)
 
 
-def run_unit_test_suites(root: Path = HEDGE_FUND_ROOT) -> CheckResult:
+def check_leveraged_ledger(state_path: Path = DEFAULT_LEV_STATE_PATH) -> CheckResult:
+    st = load_leveraged_state(state_path)
+    if st is None:
+        return CheckResult("Track #2 Ledger NAV Reconciliation", True, "No leveraged state file yet")
+    ok, msg = reconcile_leveraged_ledger(st)
+    return CheckResult("Track #2 Ledger NAV Reconciliation", ok, msg)
+
+
+def run_unit_test_suites(
+    root: Path = HEDGE_FUND_ROOT,
+    include: Optional[Tuple[str, ...]] = None,
+    exclude: Tuple[str, ...] = (),
+    label: str = "Unit Tests",
+) -> CheckResult:
+    """Run test files under hedge-fund/tests and lean_fund/tests, filtered by exact file name."""
     test_dirs = [root / "tests", root / "lean_fund" / "tests"]
     total_run = 0
     failures: List[str] = []
     for tdir in test_dirs:
         if not tdir.exists():
             continue
-        loader = unittest.TestLoader()
-        suite = loader.discover(start_dir=str(tdir), pattern="test_*.py")
-        result = unittest.TestResult()
-        suite.run(result)
-        total_run += result.testsRun
-        for test, tb in result.failures + result.errors:
-            failures.append(f"{test.id()}: {tb.splitlines()[-1] if tb else 'error'}")
+        for test_file in sorted(tdir.glob("test_*.py")):
+            if include is not None and test_file.name not in include:
+                continue
+            if test_file.name in exclude:
+                continue
+            suite = unittest.TestLoader().discover(start_dir=str(tdir), pattern=test_file.name)
+            result = unittest.TestResult()
+            suite.run(result)
+            total_run += result.testsRun
+            for test, tb in result.failures + result.errors:
+                failures.append(f"{test.id()}: {tb.splitlines()[-1] if tb else 'error'}")
 
     if failures:
-        return CheckResult("Unit Tests", False, f"{len(failures)} failed / {total_run} run: {'; '.join(failures[:3])}")
-    return CheckResult("Unit Tests", True, f"{total_run}/{total_run} tests passed cleanly")
+        return CheckResult(label, False, f"{len(failures)} failed / {total_run} run: {'; '.join(failures[:3])}")
+    if total_run == 0:
+        return CheckResult(label, False, "0 tests discovered (fail-closed)")
+    return CheckResult(label, True, f"{total_run}/{total_run} tests passed cleanly")
 
 
 def evaluate_satellite_gate(
@@ -302,14 +473,15 @@ def run_full_audit(
     root: Path = HEDGE_FUND_ROOT,
     write_packet: bool = True,
     sat_gate: Optional[SatelliteGateResult] = None,
+    remote: Optional[str] = None,
 ) -> Tuple[bool, List[CheckResult], Optional[Path]]:
     cfg = load_config(config_path)
     checks = [
-        check_locks(state_path=state_path, root=root),
+        check_locks(state_path=state_path, root=root, remote=remote),
         check_ledger_reconciliation(state_path=state_path),
         check_config_guardrails(cfg),
         scan_code_safety_and_lookahead(root=root),
-        run_unit_test_suites(root=root),
+        run_unit_test_suites(root=root, exclude=TRACK2_TEST_FILES, label="Core Unit Tests"),
     ]
     all_ok = all(c.passed for c in checks) and (sat_gate.passed if sat_gate is not None else True)
 
@@ -378,3 +550,18 @@ def run_full_audit(
         packet_path = LATEST_PACKET_PATH
 
     return all_ok, checks, packet_path
+
+
+def run_leveraged_audit(
+    state_path: Path = DEFAULT_LEV_STATE_PATH,
+    root: Path = HEDGE_FUND_ROOT,
+    remote: Optional[str] = None,
+) -> Tuple[bool, List[CheckResult]]:
+    """Track #2 Stage-2 gate, independent of the Core gate (its failures never block the Core daily run)."""
+    checks = [
+        check_leveraged_locks(state_path=state_path, root=root, remote=remote),
+        check_leveraged_ledger(state_path=state_path),
+        scan_code_safety_and_lookahead(root=root),
+        run_unit_test_suites(root=root, include=TRACK2_TEST_FILES, label="Track #2 Unit Tests"),
+    ]
+    return all(c.passed for c in checks), checks

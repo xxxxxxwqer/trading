@@ -18,7 +18,13 @@ on:
         required: false
         default: "false"
         type: boolean
+      ack_letf_residual:
+        description: "Track #2 only: YYYY-MM-DD of a genuine extreme day to exempt from the 2x/3x tracking-residual guard (blank = none)"
+        required: false
+        default: ""
+        type: string
 
+# One run at a time; inside a run the Core job always commits first, then Track #2 (independent job, own commit).
 concurrency:
   group: automated-hedge-fund-daily
   cancel-in-progress: false
@@ -27,13 +33,17 @@ permissions:
   contents: write
 
 jobs:
-  daily-virtual-fund:
-    name: Test, Step Virtual $100k Fund & Rebuild docs/fund/
+  # ---------------------------------------------------------------------------------------------
+  # Core v1.2 (fund-lock-v1.2). Never depends on Track #2: Track #2 tests, symbols, state and
+  # dashboard are excluded from this job, so a Track #2 failure can no longer block the Core ledger.
+  # ---------------------------------------------------------------------------------------------
+  core-fund:
+    name: Core v1.2 — Audit Gate, Step $100k Fund & docs/fund/
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Repository (full history + lock tags)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -43,42 +53,112 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Hedge Fund Unit Tests & Stage-2 Audit Gate
+      - name: Core Stage-2 Audit Gate (fail-closed lock tag + Core unit tests)
         env:
           PYTHONPATH: hedge-fund/src
         run: |
           python -m hedge_fund audit --check-only
 
-      - name: Step Virtual $100k Hedge Fund Ledger & Rebuild Dashboard
+      - name: Step Core $100k Ledger, Verify Lock & Rebuild Core Dashboard
         if: inputs.run_tests_only != true
         env:
           PYTHONPATH: hedge-fund/src
+          ALLOW_CATCHUP: ${{ inputs.allow_catchup }}
         run: |
-          if [ "${{ inputs.allow_catchup }}" = "true" ]; then
+          if [ "${ALLOW_CATCHUP}" = "true" ]; then
             python -m hedge_fund step --allow-catchup
-            python -m hedge_fund lev-step --allow-catchup
           else
             python -m hedge_fund step
-            python -m hedge_fund lev-step
           fi
           python -m hedge_fund verify
-          python -m hedge_fund lev-verify
 
-      - name: Commit & Push Virtual Fund State & Dashboard Only (Never Touches Arena State)
+      - name: "Commit & Push Core State & Dashboard Only (Never Touches Arena or Track #2 Files)"
         if: inputs.run_tests_only != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hedge-fund/state/ docs/fund/
+          git add hedge-fund/state/fund_state.json docs/fund/index.html docs/fund/fund_data.json
           if git diff --staged --quiet; then
-            echo "No changes in hedge-fund/state/ or docs/fund/ (market holiday or already processed)."
+            echo "No Core changes (market holiday or already processed)."
             exit 0
           fi
           DATE_UTC=$(date -u +"%Y-%m-%d")
           git commit -m "chore(hedge-fund): daily virtual fund NAV & dashboard [${DATE_UTC}]"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "Pushed hedge-fund daily update on attempt ${attempt}."
+              echo "Pushed Core daily update on attempt ${attempt}."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 4))
+          done
+          exit 1
+
+  # ---------------------------------------------------------------------------------------------
+  # Track #2 Leveraged 6-Sleeve Suite (fund-lev-lock-v1.0). Runs after Core (even if Core failed),
+  # checks out the fresh main tip, and commits only its own files.
+  # ---------------------------------------------------------------------------------------------
+  track2-leveraged:
+    name: "Track #2 — Audit Gate, Step 6 Leveraged Sleeves & docs/fund/leveraged/"
+    needs: core-fund
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Latest main (includes the Core commit pushed above)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: "Track #2 Stage-2 Audit Gate (fail-closed lock tag + Track #2 unit tests)"
+        env:
+          PYTHONPATH: hedge-fund/src
+        run: |
+          python -m hedge_fund lev-audit
+
+      - name: Step 6 Leveraged Sleeves (LETF residual guard), Verify Lock & Rebuild Dashboard
+        if: inputs.run_tests_only != true
+        env:
+          PYTHONPATH: hedge-fund/src
+          ALLOW_CATCHUP: ${{ inputs.allow_catchup }}
+          ACK_LETF_RESIDUAL: ${{ inputs.ack_letf_residual }}
+        run: |
+          ARGS=()
+          if [ "${ALLOW_CATCHUP}" = "true" ]; then
+            ARGS+=(--allow-catchup)
+          fi
+          if [ -n "${ACK_LETF_RESIDUAL}" ]; then
+            if [[ ! "${ACK_LETF_RESIDUAL}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "ack_letf_residual must be YYYY-MM-DD" >&2
+              exit 1
+            fi
+            ARGS+=(--ack-letf-residual "${ACK_LETF_RESIDUAL}")
+          fi
+          python -m hedge_fund lev-step "${ARGS[@]}"
+          python -m hedge_fund lev-verify
+
+      - name: "Commit & Push Track #2 State & Dashboard Only"
+        if: inputs.run_tests_only != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hedge-fund/state/leveraged_state.json docs/fund/leveraged/
+          if git diff --staged --quiet; then
+            echo "No Track #2 changes (market holiday or already processed)."
+            exit 0
+          fi
+          DATE_UTC=$(date -u +"%Y-%m-%d")
+          git commit -m "chore(hedge-fund): daily Track #2 leveraged NAV & dashboard [${DATE_UTC}]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed Track #2 daily update on attempt ${attempt}."
               exit 0
             fi
             git rebase --abort 2>/dev/null || true
