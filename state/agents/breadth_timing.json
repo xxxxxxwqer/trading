@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5046.6,
-  "equity": 9972.75,
+  "cash": 9969.3,
+  "equity": 9969.3,
   "peak_equity": 10042.74,
   "max_drawdown_pct": -0.76,
-  "current_drawdown_pct": -0.7,
-  "current_trading_date_et": "2026-12-07",
-  "day_start_equity": 10003.51,
-  "daily_pnl_pct": -0.31,
-  "positions": {
-    "DIA": {
-      "ticker": "DIA",
-      "shares": 3.2401,
-      "avg_entry_price": 509.5865,
-      "current_price": 504.42,
-      "stop_loss": 486.3146,
-      "take_profit": null,
-      "opened_at": "2026-12-02T14:30:50Z",
-      "entry_reasoning": "ENTRY_BREADTH_HALF: target_weight=16.5%, stop=-4.5%",
-      "unrealized_pnl": -16.74,
-      "unrealized_pnl_pct": -1.01,
-      "market_value": 1634.37
-    },
-    "SPY": {
-      "ticker": "SPY",
-      "shares": 2.2289,
-      "avg_entry_price": 740.7883,
-      "current_price": 721.09,
-      "stop_loss": 706.9579,
-      "take_profit": null,
-      "opened_at": "2026-12-02T14:30:50Z",
-      "entry_reasoning": "ENTRY_BREADTH_HALF: target_weight=16.5%, stop=-4.5%",
-      "unrealized_pnl": -43.9,
-      "unrealized_pnl_pct": -2.66,
-      "market_value": 1607.24
-    },
-    "XLP": {
-      "ticker": "XLP",
-      "shares": 18.227,
-      "avg_entry_price": 90.5884,
-      "current_price": 92.42,
-      "stop_loss": 86.4514,
-      "take_profit": null,
-      "opened_at": "2026-12-02T14:30:50Z",
-      "entry_reasoning": "ENTRY_BREADTH_HALF: target_weight=16.5%, stop=-4.5%",
-      "unrealized_pnl": 33.39,
-      "unrealized_pnl_pct": 2.02,
-      "market_value": 1684.54
-    }
-  },
+  "current_drawdown_pct": -0.73,
+  "current_trading_date_et": "2026-12-11",
+  "day_start_equity": 9969.3,
+  "daily_pnl_pct": 0.0,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -121,6 +81,72 @@
       "exit_reason": "",
       "reasoning": "ENTRY_BREADTH_HALF: target_weight=16.5%, stop=-4.5%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_caaf78be3172",
+      "agent_id": "breadth_timing",
+      "side": "SELL",
+      "ticker": "DIA",
+      "shares": 3.2401,
+      "decision_timestamp": "2026-12-08T14:30:32Z",
+      "fill_timestamp": "2026-12-08T14:30:49Z",
+      "reference_price": 504.42,
+      "fill_price": 504.0669,
+      "spread_cost_dollars": 0.3269,
+      "slippage_cost_dollars": 0.8172,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1633.23,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -17.88,
+      "realized_pnl_pct": -1.08,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_BREADTH_CASH: rotated out of target portfolio",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_a6d23e4ce1fa",
+      "agent_id": "breadth_timing",
+      "side": "SELL",
+      "ticker": "SPY",
+      "shares": 2.2289,
+      "decision_timestamp": "2026-12-08T14:30:32Z",
+      "fill_timestamp": "2026-12-08T14:30:49Z",
+      "reference_price": 721.09,
+      "fill_price": 720.5853,
+      "spread_cost_dollars": 0.3214,
+      "slippage_cost_dollars": 0.8035,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1606.11,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -45.03,
+      "realized_pnl_pct": -2.73,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_BREADTH_CASH: rotated out of target portfolio",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_98f97e1d8110",
+      "agent_id": "breadth_timing",
+      "side": "SELL",
+      "ticker": "XLP",
+      "shares": 18.227,
+      "decision_timestamp": "2026-12-08T14:30:32Z",
+      "fill_timestamp": "2026-12-08T14:30:49Z",
+      "reference_price": 92.42,
+      "fill_price": 92.3553,
+      "spread_cost_dollars": 0.3372,
+      "slippage_cost_dollars": 0.8421,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1683.36,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 32.21,
+      "realized_pnl_pct": 1.95,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_BREADTH_CASH: rotated out of target portfolio",
+      "confidence": 0.8
     }
   ],
   "rejections": [],
@@ -2590,6 +2616,1482 @@
       "positions_value": 4926.15,
       "drawdown_pct": -0.7,
       "daily_return_pct": -0.31
+    },
+    {
+      "timestamp": "2026-12-08T14:30:49Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T14:41:47Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T14:51:57Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T14:57:09Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:08:31Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:18:42Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:28:53Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:40:12Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:50:24Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T15:55:27Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:06:21Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:16:31Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:26:41Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:38:06Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:48:17Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T16:58:26Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:09:31Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:19:40Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:29:52Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:41:14Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:51:23Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T17:56:27Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:07:39Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:17:45Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:27:52Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:39:49Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:49:55Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T18:54:57Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:05:35Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:15:42Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:25:48Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:36:53Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:47:00Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T19:57:07Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:07:51Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:17:58Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:23:00Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:35:36Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:45:43Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T20:55:50Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-08T21:00:52Z",
+      "trading_date_et": "2026-12-08",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-09T14:30:46Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T14:41:17Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T14:51:29Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T14:56:35Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:08:42Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:18:52Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:29:02Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:40:38Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:50:49Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T15:55:53Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:07:15Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:17:25Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:27:35Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:38:50Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:49:00Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T16:59:11Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:09:54Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:20:05Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:25:09Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:35:46Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:45:57Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T17:56:07Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:07:11Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:17:20Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:27:29Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:38:18Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:48:27Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T18:58:36Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:09:09Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:19:20Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:29:29Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:40:38Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:50:47Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T19:55:50Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:06:24Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:16:32Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:26:42Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:37:28Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:47:38Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T20:57:46Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-09T21:02:49Z",
+      "trading_date_et": "2026-12-09",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T14:31:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T14:41:43Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T14:51:55Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T14:57:02Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:08:32Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:18:43Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:28:55Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:39:46Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:49:57Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T15:55:05Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:05:57Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:16:09Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:26:20Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:37:11Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:47:23Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T16:57:34Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:08:27Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:18:39Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:28:50Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:39:45Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:49:57Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T17:55:01Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:06:24Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:16:35Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:26:46Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:37:30Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:47:40Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T18:57:50Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:08:24Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:18:35Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:28:48Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:39:34Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:49:45Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T19:59:55Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:10:48Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:20:58Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:26:03Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:37:22Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:47:32Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T20:57:42Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-10T21:02:48Z",
+      "trading_date_et": "2026-12-10",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T14:30:45Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T14:42:10Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T14:52:21Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T14:57:24Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:08:05Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:18:13Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:28:24Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:39:01Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:49:09Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T15:59:18Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:10:22Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:20:30Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:25:33Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:36:39Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:46:47Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T16:56:56Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:07:51Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:17:59Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:28:07Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:39:21Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:49:29Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T17:59:37Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:10:56Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:21:06Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:26:11Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:38:12Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:48:23Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T18:58:33Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:09:12Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:19:23Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:29:33Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:40:08Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:50:18Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T19:55:22Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:06:06Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:16:17Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:26:28Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:37:31Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:47:41Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T20:57:53Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-11T21:02:55Z",
+      "trading_date_et": "2026-12-11",
+      "equity": 9969.3,
+      "cash": 9969.3,
+      "positions_value": 0,
+      "drawdown_pct": -0.73,
+      "daily_return_pct": 0.0
     }
   ],
   "daily_journal": [
@@ -2692,7 +4194,59 @@
       "rejections_count": 0,
       "summary_text": "Day 8 (2026-12-07): Equity moved from $10,003.51 to $9,972.75 ($-30.76, -0.31%). No new trades executed; held existing position(s): DIA (3.24 sh, -1.01%), SPY (2.23 sh, -2.66%), XLP (18.23 sh, +2.02%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-08",
+      "trading_day_number": 9,
+      "start_equity": 9972.75,
+      "end_equity": 9969.3,
+      "daily_pnl": -3.45,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 3,
+      "rejections_count": 0,
+      "summary_text": "Day 9 (2026-12-08): Equity moved from $9,972.75 to $9,969.30 ($-3.45, -0.03%). Executed 3 trade(s) \u2014 Buys: none; Sells: DIA (AGENT_SIGNAL, $-17.88), SPY (AGENT_SIGNAL, $-45.03), XLP (AGENT_SIGNAL, +$32.21).",
+      "highlights": [
+        "SELL 3.2401 DIA @ $504.07 [AGENT_SIGNAL: $-17.88 (-1.08%)] \u2014 EXIT_BREADTH_CASH: rotated out of target portfolio",
+        "SELL 2.2289 SPY @ $720.59 [AGENT_SIGNAL: $-45.03 (-2.73%)] \u2014 EXIT_BREADTH_CASH: rotated out of target portfolio",
+        "SELL 18.2270 XLP @ $92.36 [AGENT_SIGNAL: +$32.21 (+1.95%)] \u2014 EXIT_BREADTH_CASH: rotated out of target portfolio"
+      ]
+    },
+    {
+      "trading_date_et": "2026-12-09",
+      "trading_day_number": 10,
+      "start_equity": 9969.3,
+      "end_equity": 9969.3,
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 10 (2026-12-09): Equity moved from $9,969.30 to $9,969.30 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
+      "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-10",
+      "trading_day_number": 11,
+      "start_equity": 9969.3,
+      "end_equity": 9969.3,
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 11 (2026-12-10): Equity moved from $9,969.30 to $9,969.30 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
+      "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-11",
+      "trading_day_number": 12,
+      "start_equity": 9969.3,
+      "end_equity": 9969.3,
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 12 (2026-12-11): Equity moved from $9,969.30 to $9,969.30 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-07T21:04:35Z"
+  "last_updated": "2026-12-11T21:02:55Z"
 }
