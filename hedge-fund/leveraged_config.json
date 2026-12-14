@@ -23,14 +23,14 @@
   "cost_bps_per_side": 8.0,
   "margin_spread_ann": 0.015,
   "margin_model": {
-    "source": "interactivebrokers.com (verified 2026-12-13): IBKR Pro USD blended tiers & Reg T 2:1 / FINRA 25%",
+    "source": "interactivebrokers.com (verified 2026-12-14): IBKR Pro USD blended tiers, 360-day basis; 12 CFR 220.12 Reg T 50% initial; FINRA Rule 4210 25% maintenance",
     "tier1_limit_usd": 100000.0,
     "tier1_spread_ann": 0.015,
     "tier2_spread_ann": 0.010,
     "day_count_basis": 360.0,
     "regt_initial_max_gross": 2.0,
     "maintenance_equity_floor": 0.25,
-    "forced_liquidation_cut_fraction": 0.50,
+    "liquidation_target_equity_ratio": 0.30,
     "forced_liquidation_slip_bps": 25.0
   },
   "rebalance_every_n_days": 5,
@@ -42,15 +42,19 @@
     "max_daily_return_1x_pct": 0.15,
     "max_daily_return_2x_pct": 0.30,
     "max_daily_return_3x_pct": 0.45,
-    "max_daily_return_cash_sweep_pct": 0.05
+    "max_daily_return_cash_sweep_pct": 0.05,
+    "max_low_intraday_drop_1x_pct": 0.20,
+    "max_low_intraday_drop_2x_pct": 0.55,
+    "max_low_intraday_drop_3x_pct": 0.65,
+    "max_low_intraday_drop_cash_sweep_pct": 0.05
   },
   "disclosures": {
-    "cost_regime_note": "8bp/side models IBKR Pro / Korean promo (kr_event). At 26bp Korean retail base fees, Track A Balanced 2.0x Cash ETF degrades sharply (10.95% -> 5.39%, SR 0.56, TO 14.66x) due to 1x<->2x boundary churn; Conservative 1.5x Cash ETF (+8.55%, SR 0.98) and Balanced IBKR (+9.11%, SR 0.82) survive 26bp.",
-    "margin_rate_note": "Official IBKR Pro USD blended tiered rates (interactivebrokers.com): $0-$100k Benchmark+1.50%, $100k-$1M Benchmark+1.00%, accrued on actual/360 calendar days (live uses D-1 63d BIL proxy). Enforces Reg T 50% initial (<=2.0x overnight; Portfolio Margin requires $110k initial/$100k maintenance) and FINRA 25% intraday-low maintenance with 50% forced liquidation.",
-    "tax_note": "Pre-tax paper simulation. Korean retail accounts pay 22% CGT above 2.5M KRW/yr and 15% US dividend withholding. Per Korean Income Tax Act Art. 97 & Enf. Decree Art. 163, margin interest is NOT tax-deductible as necessary expense (harsher after-tax drag on high-borrowing margin sleeves).",
-    "tail_risk_note": "3x leveraged ETFs (Track A Aggressive) carry severe overnight gap risk (e.g. -15% index gap = -45% 3x ETF gap) before Open[t] rebalancing can execute. Track B Aggressive is capped at 1.95x to comply strictly with Reg T 2:1.",
-    "universe_bias_note": "Measured QQQ/XLK big-tech selection tilt vs SPY/TLT/GLD-only (16.5y, 8bp, v1.1): Conservative Cash -2.51%p / IBKR -1.50%p, Balanced Cash -2.49%p / IBKR -2.72%p, Aggressive Cash 3.0x -7.24%p (15.24% -> 8.00%, SR 0.64), Aggressive IBKR Reg T 1.95x -4.08%p (13.44% -> 9.36%, SR 0.77).",
-    "verification_note": "QuantConnect Cloud free tier blocked by credit-card verification gate; cross-verified locally via independent share-based accounting + ^IRX actual/360 margin + 5y ADV liquidity stress (single price vendor: Yahoo Finance)."
+    "cost_regime_note": "8bp/side models IBKR Pro / Korean promo (kr_event). At 26bp Korean retail base fees (16.5y v1.1): Conservative Cash 8.39% (SR 0.96), Conservative IBKR 7.20% (SR 0.82), Balanced Cash 6.99% (SR 0.68, high 1x<->2x churn), Balanced IBKR 9.07% (SR 0.82), Aggressive Cash 3.0x 11.15% (SR 0.79), Aggressive IBKR 1.95x 9.32% (SR 0.72). Under Non-Tech (SPY/TLT/GLD) + 26bp, all 6 sleeves fall to CAGR 2.95%-6.92% (SR 0.38-0.61).",
+    "margin_rate_note": "Official IBKR Pro USD blended tiers (interactivebrokers.com, verified 2026-12-14): $0-$100k BM+1.50%, $100k-$1M BM+1.00%, 360-day basis, negative BM floored at 0 (calendar-day weekend accrual follows standard convention, not explicitly printed on IBKR summary page). Live uses D-1 21d ex-div-filtered BIL proxy (4.13% on 2026-12-04 vs IBKR 4.14% on 2026-12-10; still lags rapid hikes like 2022 by 0.34%p mean / 1.95%p peak and embeds BIL 0.135% ER). Enforces 12 CFR 220.12 Reg T 50% initial (<=2.0x at rebalance; passive close drift reached 2.0219x without new borrowing) and FINRA Rule 4210 25% intraday-low maintenance with dynamic 30%-target liquidation (>=max(25bp,cost_bps) slip) and insolvency zeroing. IBKR house margin / real-time liquidation rules and Portfolio Margin $110k/$100k remain unverified (behind country-selector gate).",
+    "tax_note": "Pre-tax paper simulation. Korean Income Tax Act Art. 94, 97 & Enf. Decree Art. 163 (law.go.kr, verified 2026-12-14) omit margin borrowing interest from statutory deductible expense categories (reasonable statutory interpretation that margin interest is non-deductible; no explicit NTS ruling located).",
+    "tail_risk_note": "3x leveraged ETFs (Track A Aggressive) carry severe overnight gap risk (e.g. -15% index gap = -45% 3x ETF gap) before Open[t] rebalancing can execute. Track B Aggressive retains v1.0 target_vol=0.18 and caps rebalance leverage at 1.95x for Reg T 2:1 compliance; a -20% overnight gap still causes ~-39% equity loss.",
+    "universe_bias_note": "Measured QQQ/XLK selection tilt vs SPY/TLT/GLD-only (16.5y, 8bp, v1.1): Cons Cash -2.55%p (7.19%, SR 0.86), Cons IBKR -1.90%p (7.56%, SR 0.89), Bal Cash -2.68%p (8.51%, SR 0.81), Bal IBKR -2.84%p (8.61%, SR 0.82), Agg Cash 3.0x -7.50%p (8.00%, SR 0.64), Agg IBKR 1.95x -2.83%p (9.59%, SR 0.75). All 6 Non-Tech 8bp sleeves trail monthly 60/40 SPY/IEF (9.59%, SR 0.98, MDD -21.21%), and 2022-2026 high-rate sleeves (5.32%-7.31%, SR 0.46-0.65) trail 1x SPY (10.52%, SR 0.66).",
+    "verification_note": "QuantConnect Cloud free tier deferred (credit-card verification gate); independently cross-verified locally via Track #2 share+cash accounting ledger (hedge-fund/research/track2_independent_verifier.py): Mode A exact-signal matches 0.00%p CAGR & <=0.001 worst_low_eq across all 6 sleeves; Mode B autonomous matches 0.00-0.01%p on 4/6 sleeves (aggressive sleeves diverge only at exact -15% dd_warn / 0.06 band cliff after 6.8y/13.1y); Mode C synthetic -35.05%/-45%/-55% liquidation & insolvency match to $0.00. Single price vendor: Yahoo Finance."
   },
   "sleeves": [
     {
@@ -128,7 +132,7 @@
       "label": "공격형 1.95x (IBKR마진 · Reg T 상한)",
       "tier": "AGGRESSIVE",
       "track": "ibkr_margin",
-      "target_vol": 0.16,
+      "target_vol": 0.18,
       "max_leverage": 1.95,
       "dd_warn": -0.15,
       "dd_warn_scale": 0.50,

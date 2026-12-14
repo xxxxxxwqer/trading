@@ -83,13 +83,19 @@ def validate_leveraged_daily_moves(
     d_prev: str,
     d: str,
     cfg: Dict[str, Any],
+    ack_price_anomaly: Optional[set[str]] = None,
 ) -> None:
-    """Halt immediately if a bad Yahoo bar or unadjusted split creates an implausible daily jump."""
+    """Halt immediately if a bad Yahoo bar, unadjusted split, or corrupt low tick creates an implausible jump."""
     guards = cfg.get("guards") or {}
     lim_1x = float(guards.get("max_daily_return_1x_pct", 0.15))
     lim_2x = float(guards.get("max_daily_return_2x_pct", 0.30))
     lim_3x = float(guards.get("max_daily_return_3x_pct", 0.45))
     lim_cash = float(guards.get("max_daily_return_cash_sweep_pct", 0.05))
+    low_lim_1x = float(guards.get("max_low_intraday_drop_1x_pct", 0.20))
+    low_lim_2x = float(guards.get("max_low_intraday_drop_2x_pct", 0.55))
+    low_lim_3x = float(guards.get("max_low_intraday_drop_3x_pct", 0.65))
+    low_lim_cash = float(guards.get("max_low_intraday_drop_cash_sweep_pct", 0.05))
+    acked = ack_price_anomaly is not None and d in ack_price_anomaly
 
     cash_sym = cfg.get("cash_sweep_symbol")
     set_2x = set((cfg.get("etf_2x_map") or {}).values())
@@ -101,21 +107,39 @@ def validate_leveraged_daily_moves(
         if not b0 or not b1:
             raise RuntimeError(f"MISSING_BAR_HALT: {sym} missing bar on {d_prev} or {d}")
         c0, o1, c1 = float(b0["c"]), float(b1["o"]), float(b1["c"])
-        if c0 <= 0 or o1 <= 0 or c1 <= 0:
-            raise RuntimeError(f"NON_POSITIVE_PRICE_HALT: {sym} on {d} (c0={c0}, o1={o1}, c1={c1})")
+        l1 = float(b1.get("l", 0.0))
+        if c0 <= 0 or o1 <= 0 or c1 <= 0 or l1 <= 0:
+            raise RuntimeError(
+                f"NON_POSITIVE_PRICE_HALT: {sym} on {d} (c0={c0}, o1={o1}, l1={l1}, c1={c1})"
+            )
+        if acked:
+            continue
         if sym == cash_sym:
-            lim = lim_cash
+            lim, low_lim = lim_cash, low_lim_cash
         elif sym in set_3x:
-            lim = lim_3x
+            lim, low_lim = lim_3x, low_lim_3x
         elif sym in set_2x:
-            lim = lim_2x
+            lim, low_lim = lim_2x, low_lim_2x
         else:
-            lim = lim_1x
+            lim, low_lim = lim_1x, low_lim_1x
         worst = max(abs((c1 / c0) - 1.0), abs((o1 / c0) - 1.0), abs((c1 / o1) - 1.0))
         if worst > lim:
             raise RuntimeError(
                 f"PRICE_ANOMALY_HALT: {sym} moved {worst*100:.2f}% on {d} (limit ±{lim*100:.1f}%; "
-                f"c0={c0:.4f}, o1={o1:.4f}, c1={c1:.4f}). Inspect Yahoo split/bar data before resuming."
+                f"c0={c0:.4f}, o1={o1:.4f}, c1={c1:.4f}). Inspect Yahoo split/bar data or pass --ack-price-anomaly {d}."
+            )
+        min_oc = min(o1, c1)
+        if l1 > min_oc * 1.001:
+            raise RuntimeError(
+                f"LOW_PRICE_ANOMALY_HALT: {sym} inverted low on {d} (l1={l1:.4f} > min(o1,c1)={min_oc:.4f}). "
+                f"Inspect Yahoo bar data or pass --ack-price-anomaly {d}."
+            )
+        low_drop = (min_oc - l1) / min_oc
+        if low_drop > low_lim:
+            raise RuntimeError(
+                f"LOW_PRICE_ANOMALY_HALT: {sym} intraday low dropped {low_drop*100:.2f}% below min(o,c) on {d} "
+                f"(limit {low_lim*100:.1f}%; o1={o1:.4f}, l1={l1:.4f}, c1={c1:.4f}). "
+                f"Inspect Yahoo bar data or pass --ack-price-anomaly {d}."
             )
 
 
@@ -148,9 +172,20 @@ def _realized_portfolio_vol_d1(
 
 
 def _estimate_tbill_annual_d1(bars: BarsBySymbol, dates: List[str], date_idx: int, cash_sym: str) -> float:
+    """Estimate D-1 annualized T-bill rate from 21d BIL returns while filtering unadjusted ex-div drops (<-0.10%)."""
     if cash_sym not in bars or date_idx < 25:
         return 0.02
-    w = min(63, date_idx - 1)
+    w = min(21, date_idx - 1)
+    rets: List[float] = []
+    for idx in range(date_idx - w, date_idx):
+        c0 = float(bars[cash_sym][dates[idx - 1]]["c"])
+        c1 = float(bars[cash_sym][dates[idx]]["c"])
+        if c0 > 0 and c1 > 0:
+            rets.append((c1 / c0) - 1.0)
+    clean = [r for r in rets if r > -0.001]
+    if len(clean) >= max(5, w // 2):
+        ann = (sum(clean) / len(clean)) * 252.0
+        return max(0.0, min(0.10, ann))
     d0, d1 = dates[date_idx - 1 - w], dates[date_idx - 1]
     c0, c1 = bars[cash_sym][d0]["c"], bars[cash_sym][d1]["c"]
     if c0 <= 0 or c1 <= 0:
@@ -265,10 +300,67 @@ def _init_sleeve_state(sleeve_cfg: Dict[str, Any], cap: float) -> Dict[str, Any]
         "worst_intraday_eq_ratio": 1.0,
         "forced_liquidations": 0,
         "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 0.0,
+        "max_observed_close_gross_leverage": 0.0,
+        "insolvent": False,
+        "margin_deficit_usd": 0.0,
         "backtest_reference_16_5y": None,
         "equity_history": [],
         "trade_log": [],
     }
+
+
+def sync_leveraged_state_metadata(
+    state: Dict[str, Any],
+    cfg: Dict[str, Any],
+    backtest_refs: Optional[Dict[str, Dict[str, Any]]] = None,
+    refresh_hashes: bool = False,
+    root: Path = HEDGE_FUND_ROOT,
+) -> Dict[str, Any]:
+    """Sync config display/parameter metadata into an existing state without altering historical ledger rows."""
+    prev_version = str(state.get("version") or "")
+    new_version = str(cfg.get("version") or prev_version)
+    state["fund_name"] = cfg.get("fund_name", state.get("fund_name", "Track #2 Leveraged Suite"))
+    state["version"] = new_version
+    if prev_version and new_version and prev_version != new_version:
+        hist = list(state.get("version_history") or [])
+        if not hist or hist[-1].get("to_version") != new_version:
+            hist.append(
+                {
+                    "from_version": prev_version,
+                    "to_version": new_version,
+                    "boundary_date": state.get("last_processed_date"),
+                    "boundary_day": int(state.get("trading_days_completed", 0)),
+                }
+            )
+        state["version_history"] = hist
+
+    sleeves = state.setdefault("sleeves", {})
+    cap = float(state.get("inception_capital_usd", cfg.get("inception_capital_usd", 100_000.0)))
+    for scfg in cfg.get("sleeves") or []:
+        sid = scfg["id"]
+        if sid not in sleeves:
+            sleeves[sid] = _init_sleeve_state(scfg, cap)
+        sl = sleeves[sid]
+        sl["label"] = scfg["label"]
+        sl["tier"] = scfg["tier"]
+        sl["track"] = scfg["track"]
+        sl["target_vol"] = float(scfg["target_vol"])
+        sl["max_leverage"] = float(scfg["max_leverage"])
+        sl.setdefault("worst_intraday_eq_ratio", 1.0)
+        sl.setdefault("forced_liquidations", 0)
+        sl.setdefault("regt_rebalance_breaches", 0)
+        sl.setdefault("max_rebalance_gross_leverage", 0.0)
+        sl.setdefault("max_observed_close_gross_leverage", 0.0)
+        sl.setdefault("insolvent", False)
+        sl.setdefault("margin_deficit_usd", 0.0)
+        if backtest_refs and sid in backtest_refs:
+            sl["backtest_reference_16_5y"] = backtest_refs[sid]
+
+    if refresh_hashes:
+        state["strategy_hashes"] = compute_leveraged_hashes(root)
+        state["strategy_integrity_verified"] = True
+    return state
 
 
 def init_empty_leveraged_state(cfg: Dict[str, Any], root: Path = HEDGE_FUND_ROOT) -> Dict[str, Any]:
@@ -355,7 +447,12 @@ def reconcile_leveraged_ledger(state: Dict[str, Any]) -> Tuple[bool, str]:
             prev_d = d_obj
             comp *= 1.0 + (float(row["daily_ret_pct"]) / 100.0)
         stored = float(sl.get("equity_usd", cap))
-        drift = abs((comp / stored) - 1.0) * 100.0 if stored > 0 else 100.0
+        if sl.get("insolvent") and stored == 0.0:
+            if comp > 1e-3:
+                return False, f"Sleeve '{sid}' marked insolvent ($0.00) but compounded NAV is ${comp:,.2f}"
+            drift = 0.0
+        else:
+            drift = abs((comp / stored) - 1.0) * 100.0 if stored > 0 else 100.0
         max_drift = max(max_drift, drift)
         if drift > 0.25:
             return False, f"Sleeve '{sid}' compounded NAV ${comp:,.2f} diverges from stored ${stored:,.2f} ({drift:.3f}%)"
@@ -371,10 +468,11 @@ def _step_one_day_suite(
     pod_etf: ETFVolParityPod,
     pod_rp3: RiskParity3Pod,
     record_trades: bool = True,
+    ack_price_anomaly: Optional[set[str]] = None,
 ) -> Dict[str, Any]:
     d = dates[date_idx]
     d_prev = dates[date_idx - 1]
-    validate_leveraged_daily_moves(bars, d_prev, d, cfg)
+    validate_leveraged_daily_moves(bars, d_prev, d, cfg, ack_price_anomaly=ack_price_anomaly)
 
     universe = list(cfg["universe"])
     cash_sym = str(cfg.get("cash_sweep_symbol", "BIL"))
@@ -389,8 +487,8 @@ def _step_one_day_suite(
     day_basis = float(m_cfg.get("day_count_basis", 360.0))
     regt_cap = float(m_cfg.get("regt_initial_max_gross", 2.0))
     maint_floor = float(m_cfg.get("maintenance_equity_floor", 0.25))
-    liq_cut = float(m_cfg.get("forced_liquidation_cut_fraction", 0.50))
-    liq_slip = float(m_cfg.get("forced_liquidation_slip_bps", 25.0)) * 1e-4
+    liq_target = max(maint_floor + 0.01, float(m_cfg.get("liquidation_target_equity_ratio", 0.30)))
+    liq_slip = max(cost_rate, float(m_cfg.get("forced_liquidation_slip_bps", 25.0)) * 1e-4)
     cal_days = max(1, (dt.date.fromisoformat(d) - dt.date.fromisoformat(d_prev)).days)
     reb_every = int(cfg.get("rebalance_every_n_days", 5))
     lookback = int(cfg.get("history_closes_for_signals", 252))
@@ -447,6 +545,27 @@ def _step_one_day_suite(
         sid = scfg["id"]
         sl = state["sleeves"][sid]
         eq_prev = float(sl["equity_usd"])
+        if sl.get("insolvent") or eq_prev <= 0.0:
+            sl["insolvent"] = True
+            sl["equity_usd"] = 0.0
+            sl["current_drawdown_pct"] = -100.0
+            sl["max_drawdown_pct"] = -100.0
+            sl["risk_state"] = "INSOLVENT"
+            sl["dd_scale"] = 0.0
+            sl["current_weights"] = {}
+            sl["effective_leverage"] = 0.0
+            sl["equity_history"].append(
+                {
+                    "date": d,
+                    "equity_usd": 0.0,
+                    "daily_ret_pct": 0.0,
+                    "dd_pct": -100.0,
+                    "eff_lev": 0.0,
+                    "risk_state": "INSOLVENT",
+                    "rebalanced": False,
+                }
+            )
+            continue
         held_w = {k: float(v) for k, v in (sl.get("current_weights") or {}).items() if abs(float(v)) > 1e-6}
 
         # 1. Overnight gap Close[d_prev] -> Open[d]
@@ -460,9 +579,53 @@ def _step_one_day_suite(
                 drifted[sym] = w * (1.0 + rg)
             else:
                 drifted[sym] = w
-        denom_open = max(1e-6, 1.0 + gap_r)
-        cur_w_open = {s: v / denom_open for s, v in drifted.items() if abs(v) > 1e-6}
         eq_open = eq_prev * (1.0 + gap_r)
+        if eq_open <= 0.0:
+            # Overnight gap wiped out equity before open -> immediate 100% forced liquidation & insolvency
+            mv_open = eq_prev * sum(abs(v) for v in drifted.values())
+            open_liq_cost = mv_open * liq_slip
+            deficit_usd = max(0.0, -eq_open + open_liq_cost)
+            sl["insolvent"] = True
+            sl["forced_liquidations"] = int(sl.get("forced_liquidations", 0)) + 1
+            sl["worst_intraday_eq_ratio"] = round(min(float(sl.get("worst_intraday_eq_ratio", 1.0)), -1.0), 3)
+            sl["margin_deficit_usd"] = round(float(sl.get("margin_deficit_usd", 0.0)) + deficit_usd, 2)
+            sl["cumulative_cost_usd"] = round(float(sl["cumulative_cost_usd"]) + open_liq_cost, 2)
+            sl["cumulative_turnover"] = round(float(sl["cumulative_turnover"]) + sum(abs(v) for v in held_w.values()), 4)
+            sl["equity_usd"] = 0.0
+            sl["current_drawdown_pct"] = -100.0
+            sl["max_drawdown_pct"] = -100.0
+            sl["risk_state"] = "INSOLVENT"
+            sl["dd_scale"] = 0.0
+            sl["current_weights"] = {}
+            sl["effective_leverage"] = 0.0
+            if record_trades:
+                for sym, w in held_w.items():
+                    sl["trade_log"].append(
+                        {
+                            "date": d,
+                            "symbol": sym,
+                            "action": "EXIT",
+                            "prev_w_pct": round(w * 100.0, 2),
+                            "new_w_pct": 0.0,
+                            "delta_w_pct": round(-w * 100.0, 2),
+                            "notional_usd": round(abs(drifted.get(sym, w)) * eq_prev, 2),
+                            "cost_usd": round(abs(drifted.get(sym, w)) * eq_prev * liq_slip, 2),
+                            "reason": "FORCED_LIQUIDATION_INSOLVENT",
+                        }
+                    )
+            sl["equity_history"].append(
+                {
+                    "date": d,
+                    "equity_usd": 0.0,
+                    "daily_ret_pct": -100.0,
+                    "dd_pct": -100.0,
+                    "eff_lev": 0.0,
+                    "risk_state": "INSOLVENT",
+                    "rebalanced": False,
+                }
+            )
+            continue
+        cur_w_open = {s: v / (1.0 + gap_r) for s, v in drifted.items() if abs(v) > 1e-6}
 
         peak_open = max(float(sl["peak_equity_usd"]), eq_open)
         open_dd = (eq_open / peak_open) - 1.0 if peak_open > 0 else 0.0
@@ -519,8 +682,12 @@ def _step_one_day_suite(
                 sc = max_lev / risky_sum
                 new_w = {s: round(v * sc, 5) for s, v in new_w.items()}
                 risky_sum = sum(abs(v) for v in new_w.values())
-            if scfg["track"] == "ibkr_margin" and risky_sum > regt_cap + 1e-4:
-                sl["regt_rebalance_breaches"] = int(sl.get("regt_rebalance_breaches", 0)) + 1
+            if scfg["track"] == "ibkr_margin":
+                sl["max_rebalance_gross_leverage"] = round(
+                    max(float(sl.get("max_rebalance_gross_leverage", 0.0)), risky_sum), 4
+                )
+                if risky_sum > regt_cap + 1e-4:
+                    sl["regt_rebalance_breaches"] = int(sl.get("regt_rebalance_breaches", 0)) + 1
 
             target_idle = max(0.0, 0.99 - risky_sum)
             cur_cash = cur_w_open.get(cash_sym, 0.0)
@@ -559,52 +726,64 @@ def _step_one_day_suite(
         else:
             new_w = dict(cur_w_open)
 
-        # 2. Intraday-Low Maintenance Margin (FINRA 25%) check + Open[d] -> Close[d] return
+        # 2. Intraday-Low Maintenance Margin (FINRA 25%) check + dynamic recovery liquidation + Open[d] -> Close[d] return
         gross_inv = sum(abs(v) for v in new_w.values())
         borrowed_frac = max(0.0, gross_inv - 1.0)
         liquidated_today = False
+        dyn_liq_cut = 0.0
         if scfg["track"] == "ibkr_margin" and borrowed_frac > 1e-5:
-            low_mv_factor = sum(
-                w * (bars[sym][d]["l"] / bars[sym][d]["o"])
-                for sym, w in new_w.items()
-                if bars[sym][d]["o"] > 0 and bars[sym][d]["l"] > 0
-            )
+            low_mv_factor = 0.0
+            for sym, w in new_w.items():
+                o1, l1, c1 = float(bars[sym][d]["o"]), float(bars[sym][d]["l"]), float(bars[sym][d]["c"])
+                eff_l1 = min(l1, o1, c1)
+                if o1 > 0 and eff_l1 > 0:
+                    low_mv_factor += w * (eff_l1 / o1)
             low_eq_factor = low_mv_factor - borrowed_frac
-            low_eq_ratio = (low_eq_factor / low_mv_factor) if low_mv_factor > 1e-6 else 0.0
+            low_eq_ratio = (low_eq_factor / low_mv_factor) if low_mv_factor > 1e-9 else -1.0
             sl["worst_intraday_eq_ratio"] = round(
-                min(float(sl.get("worst_intraday_eq_ratio", 1.0)), max(0.0, low_eq_ratio)), 3
+                min(float(sl.get("worst_intraday_eq_ratio", 1.0)), low_eq_ratio), 3
             )
             if low_eq_ratio < maint_floor:
                 liquidated_today = True
                 sl["forced_liquidations"] = int(sl.get("forced_liquidations", 0)) + 1
+                if low_eq_ratio <= liq_slip or (low_eq_factor - low_mv_factor * liq_slip) <= 0.0:
+                    dyn_liq_cut = 1.0
+                else:
+                    dyn_liq_cut = min(
+                        1.0,
+                        max(0.0, (liq_target - low_eq_ratio) / max(1e-6, liq_target - liq_slip)),
+                    )
 
         intra_r = 0.0
         end_raw: Dict[str, float] = {}
         for sym, w in new_w.items():
-            o1, l1, c1 = bars[sym][d]["o"], bars[sym][d]["l"], bars[sym][d]["c"]
+            o1, l1, c1 = float(bars[sym][d]["o"]), float(bars[sym][d]["l"]), float(bars[sym][d]["c"])
             if o1 > 0 and c1 > 0:
                 ri_close = (c1 / o1) - 1.0
                 if liquidated_today and l1 > 0:
-                    ri_low = (l1 / o1) - 1.0
-                    liq_w = w * liq_cut
-                    keep_w = w * (1.0 - liq_cut)
-                    distress_cost_r = liq_w * (l1 / o1) * liq_slip
+                    eff_l1 = min(l1, o1, c1)
+                    ri_low = (eff_l1 / o1) - 1.0
+                    liq_w = w * dyn_liq_cut
+                    keep_w = w * (1.0 - dyn_liq_cut)
+                    distress_cost_r = liq_w * (eff_l1 / o1) * liq_slip
                     intra_r += liq_w * ri_low + keep_w * ri_close
                     day_cost_usd += eq_open * distress_cost_r
                     traded_to += abs(liq_w)
-                    end_raw[sym] = keep_w * (1.0 + ri_close)
+                    if keep_w > 1e-6:
+                        end_raw[sym] = keep_w * (1.0 + ri_close)
                     if record_trades:
+                        is_full = dyn_liq_cut >= 0.9999
                         sl["trade_log"].append(
                             {
                                 "date": d,
                                 "symbol": sym,
-                                "action": "TRIM",
+                                "action": "EXIT" if is_full else "TRIM",
                                 "prev_w_pct": round(w * 100.0, 2),
                                 "new_w_pct": round(keep_w * 100.0, 2),
                                 "delta_w_pct": round(-liq_w * 100.0, 2),
-                                "notional_usd": round(abs(liq_w) * eq_open * (l1 / o1), 2),
+                                "notional_usd": round(abs(liq_w) * eq_open * (eff_l1 / o1), 2),
                                 "cost_usd": round(eq_open * distress_cost_r, 2),
-                                "reason": "FORCED_LIQUIDATION_25PCT",
+                                "reason": "FORCED_LIQUIDATION_INSOLVENT" if is_full else "FORCED_LIQUIDATION_25PCT",
                             }
                         )
                 else:
@@ -614,7 +793,6 @@ def _step_one_day_suite(
                 end_raw[sym] = w
 
         # 3. Official IBKR Pro blended tiered actual/360 calendar-day margin interest whenever gross > 1.0x
-        margin_drag = 0.0
         margin_usd = 0.0
         if scfg["track"] == "ibkr_margin" and borrowed_frac > 1e-5:
             borrowed_usd = borrowed_frac * eq_open
@@ -627,25 +805,37 @@ def _step_one_day_suite(
                 tier2_spread_ann=t2_spread,
                 day_count_basis=day_basis,
             )
-            margin_drag = (margin_usd / eq_open) if eq_open > 0 else 0.0
 
-        cost_ret = (day_cost_usd / eq_prev) if eq_prev > 0 else 0.0
-        day_ret = (1.0 + gap_r) * (1.0 + intra_r) - 1.0 - cost_ret - margin_drag
-        eq_close = max(1.0, eq_prev * (1.0 + day_ret))
+        eq_close_raw = eq_open * (1.0 + intra_r) - day_cost_usd - margin_usd
+        if eq_close_raw <= 0.0:
+            deficit_usd = max(0.0, -eq_close_raw)
+            sl["insolvent"] = True
+            sl["margin_deficit_usd"] = round(float(sl.get("margin_deficit_usd", 0.0)) + deficit_usd, 2)
+            eq_close = 0.0
+            day_ret = -1.0
+            dd_pct = -100.0
+            sl["max_drawdown_pct"] = -100.0
+            open_risk_state = "INSOLVENT"
+            dd_scale = 0.0
+            end_w: Dict[str, float] = {}
+            eff_lev = 0.0
+        else:
+            eq_close = eq_close_raw
+            day_ret = (eq_close / eq_prev) - 1.0
+            if eq_close > float(sl["peak_equity_usd"]):
+                sl["peak_equity_usd"] = round(eq_close, 2)
+            dd_pct = ((eq_close / float(sl["peak_equity_usd"])) - 1.0) * 100.0
+            if dd_pct < float(sl["max_drawdown_pct"]):
+                sl["max_drawdown_pct"] = round(dd_pct, 2)
 
-        if eq_close > float(sl["peak_equity_usd"]):
-            sl["peak_equity_usd"] = round(eq_close, 2)
-        dd_pct = ((eq_close / float(sl["peak_equity_usd"])) - 1.0) * 100.0
-        if dd_pct < float(sl["max_drawdown_pct"]):
-            sl["max_drawdown_pct"] = round(dd_pct, 2)
-
-        denom_end = max(1e-6, 1.0 + intra_r - margin_drag)
-        end_w = {s: round(v / denom_end, 5) for s, v in end_raw.items() if abs(v) > 1e-5}
-        end_gross = sum(abs(v) for v in end_w.values())
-        if scfg["track"] == "ibkr_margin" and end_gross > 1.0:
-            sl["min_margin_equity_ratio"] = round(min(float(sl["min_margin_equity_ratio"]), 1.0 / end_gross), 3)
-
-        eff_lev = round(_effective_leverage_of(end_w, cfg), 2)
+            end_w = {s: round((eq_open * v) / eq_close, 5) for s, v in end_raw.items() if abs(v) > 1e-6}
+            end_gross = sum(abs(v) for v in end_w.values())
+            sl["max_observed_close_gross_leverage"] = round(
+                max(float(sl.get("max_observed_close_gross_leverage", 0.0)), end_gross), 4
+            )
+            if scfg["track"] == "ibkr_margin" and end_gross > 1.0:
+                sl["min_margin_equity_ratio"] = round(min(float(sl["min_margin_equity_ratio"]), 1.0 / end_gross), 3)
+            eff_lev = round(_effective_leverage_of(end_w, cfg), 2)
         sl["equity_usd"] = round(eq_close, 2)
         sl["current_drawdown_pct"] = round(dd_pct, 2)
         sl["risk_state"] = open_risk_state
@@ -684,6 +874,7 @@ def step_leveraged_fund(
     state: Optional[Dict[str, Any]] = None,
     max_catchup_days: Optional[int] = None,
     allow_catchup: bool = False,
+    ack_price_anomaly: Optional[List[str]] = None,
     root: Path = HEDGE_FUND_ROOT,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Idempotently advance all 6 leveraged virtual sleeves to the latest completed US trading day."""
@@ -693,6 +884,7 @@ def step_leveraged_fund(
         raise ValueError(f"Need >=65 common trading days across {syms}; got {len(dates)}")
 
     st = state if state is not None else init_empty_leveraged_state(cfg, root=root)
+    sync_leveraged_state_metadata(st, cfg, refresh_hashes=False, root=root)
     ok_lock, hashes = verify_leveraged_integrity(st, root=root)
     st["strategy_integrity_verified"] = ok_lock
     if not st.get("strategy_hashes"):
@@ -717,11 +909,16 @@ def step_leveraged_fund(
     if not target_indices:
         return st, []
 
+    ack_set = set(ack_price_anomaly or [])
     pod_etf = ETFVolParityPod()
     pod_rp3 = RiskParity3Pod()
     summaries: List[Dict[str, Any]] = []
     for idx in target_indices:
-        summaries.append(_step_one_day_suite(st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=True))
+        summaries.append(
+            _step_one_day_suite(
+                st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=True, ack_price_anomaly=ack_set
+            )
+        )
     return st, summaries
 
 
@@ -729,6 +926,7 @@ def run_leveraged_suite_backtest(
     bars: BarsBySymbol,
     cfg: Dict[str, Any],
     start_date: str = "2010-06-01",
+    ack_price_anomaly: Optional[List[str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Run exact production leveraged engine over 100% real historical ETF bars for all 6 sleeves."""
     syms = required_leveraged_symbols(cfg)
@@ -738,10 +936,13 @@ def run_leveraged_suite_backtest(
         raise ValueError(f"Insufficient common dates from {start_date}")
 
     st = init_empty_leveraged_state(cfg)
+    ack_set = set(ack_price_anomaly or [])
     pod_etf = ETFVolParityPod()
     pod_rp3 = RiskParity3Pod()
     for idx in range(start_idx, len(dates)):
-        _step_one_day_suite(st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=False)
+        _step_one_day_suite(
+            st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=False, ack_price_anomaly=ack_set
+        )
 
     cap = float(cfg.get("inception_capital_usd", 100_000.0))
     n_days = int(st["trading_days_completed"])
@@ -751,7 +952,7 @@ def run_leveraged_suite_backtest(
         hist = sl["equity_history"]
         rets = [row["daily_ret_pct"] / 100.0 for row in hist]
         eq = float(sl["equity_usd"])
-        cagr = ((eq / cap) ** (1.0 / years) - 1.0) * 100.0 if years > 0 else 0.0
+        cagr = ((eq / cap) ** (1.0 / years) - 1.0) * 100.0 if (years > 0 and eq > 0) else -100.0
         std_r = statistics.stdev(rets) if len(rets) > 1 else 0.0
         sr = ((sum(rets) / len(rets)) / std_r) * math.sqrt(252.0) if std_r > 1e-12 else 0.0
         avg_lev = sum(row["eff_lev"] for row in hist) / len(hist)
@@ -773,5 +974,9 @@ def run_leveraged_suite_backtest(
             "worst_intraday_eq_ratio": float(sl.get("worst_intraday_eq_ratio", 1.0)),
             "forced_liquidations": int(sl.get("forced_liquidations", 0)),
             "regt_rebalance_breaches": int(sl.get("regt_rebalance_breaches", 0)),
+            "max_rebalance_gross_leverage": float(sl.get("max_rebalance_gross_leverage", 0.0)),
+            "max_observed_close_gross_leverage": float(sl.get("max_observed_close_gross_leverage", 0.0)),
+            "insolvent": bool(sl.get("insolvent", False)),
+            "margin_deficit_usd": float(sl.get("margin_deficit_usd", 0.0)),
         }
     return out

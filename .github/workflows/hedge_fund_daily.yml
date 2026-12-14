@@ -23,6 +23,11 @@ on:
         required: false
         default: ""
         type: string
+      ack_price_anomaly:
+        description: "Track #2 only: YYYY-MM-DD of a verified crash day to exempt from PRICE_ANOMALY_HALT / LOW_PRICE_ANOMALY_HALT (blank = none)"
+        required: false
+        default: ""
+        type: string
 
 # One run at a time; inside a run the Core job always commits first, then Track #2 (independent job, own commit).
 concurrency:
@@ -129,6 +134,7 @@ jobs:
           PYTHONPATH: hedge-fund/src
           ALLOW_CATCHUP: ${{ inputs.allow_catchup }}
           ACK_LETF_RESIDUAL: ${{ inputs.ack_letf_residual }}
+          ACK_PRICE_ANOMALY: ${{ inputs.ack_price_anomaly }}
         run: |
           ARGS=()
           if [ "${ALLOW_CATCHUP}" = "true" ]; then
@@ -140,6 +146,13 @@ jobs:
               exit 1
             fi
             ARGS+=(--ack-letf-residual "${ACK_LETF_RESIDUAL}")
+          fi
+          if [ -n "${ACK_PRICE_ANOMALY}" ]; then
+            if [[ ! "${ACK_PRICE_ANOMALY}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "ack_price_anomaly must be YYYY-MM-DD" >&2
+              exit 1
+            fi
+            ARGS+=(--ack-price-anomaly "${ACK_PRICE_ANOMALY}")
           fi
           python -m hedge_fund lev-step "${ARGS[@]}"
           python -m hedge_fund lev-verify
