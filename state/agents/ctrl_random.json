@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1975.29,
-  "equity": 9621.56,
+  "cash": 48.62,
+  "equity": 9629.95,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.8,
-  "current_drawdown_pct": -4.43,
+  "current_drawdown_pct": -4.35,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9600.57,
-  "daily_pnl_pct": 0.22,
+  "daily_pnl_pct": 0.31,
   "positions": {
     "SPY": {
       "ticker": "SPY",
       "shares": 2.7243,
       "avg_entry_price": 709.3663,
-      "current_price": 708.05,
+      "current_price": 707.95,
       "stop_loss": 695.28,
       "take_profit": 736.05,
       "opened_at": "2026-12-11T17:33:21Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7ac628a1) rolled 0.544 to randomly buy SPY at $708.87 with a 1.92% stop ($695.28) and 2R target ($736.05).",
-      "unrealized_pnl": -3.59,
-      "unrealized_pnl_pct": -0.19,
-      "market_value": 1928.94
+      "unrealized_pnl": -3.86,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1928.67
     },
     "LMT": {
       "ticker": "LMT",
       "shares": 3.1329,
       "avg_entry_price": 615.8909,
-      "current_price": 606.66,
+      "current_price": 608.15,
       "stop_loss": 598.51,
       "take_profit": 649.36,
       "opened_at": "2026-12-11T18:31:34Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f08a84f8) rolled 0.260 to randomly buy LMT at $615.46 with a 2.75% stop ($598.51) and 2R target ($649.36).",
-      "unrealized_pnl": -28.91,
-      "unrealized_pnl_pct": -1.5,
-      "market_value": 1900.61
+      "unrealized_pnl": -24.25,
+      "unrealized_pnl_pct": -1.26,
+      "market_value": 1905.27
     },
     "V": {
       "ticker": "V",
       "shares": 4.4105,
       "avg_entry_price": 430.8014,
-      "current_price": 429.925,
+      "current_price": 430.6,
       "stop_loss": 420.79,
       "take_profit": 449.92,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (edeb6093) rolled 0.301 to randomly buy V at $430.50 with a 2.26% stop ($420.79) and 2R target ($449.92).",
-      "unrealized_pnl": -3.87,
-      "unrealized_pnl_pct": -0.2,
-      "market_value": 1896.18
+      "unrealized_pnl": -0.89,
+      "unrealized_pnl_pct": -0.05,
+      "market_value": 1899.16
     },
     "GLD": {
       "ticker": "GLD",
       "shares": 5.7215,
       "avg_entry_price": 336.9007,
-      "current_price": 335.67,
+      "current_price": 336.085,
       "stop_loss": 330.69,
       "take_profit": 348.62,
       "opened_at": "2026-12-14T15:32:34Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (39e72ce9) rolled 0.504 to randomly buy GLD at $336.67 with a 1.77% stop ($330.69) and 2R target ($348.62).",
-      "unrealized_pnl": -7.04,
-      "unrealized_pnl_pct": -0.37,
-      "market_value": 1920.54
+      "unrealized_pnl": -4.67,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1922.91
+    },
+    "AAPL": {
+      "ticker": "AAPL",
+      "shares": 5.7166,
+      "avg_entry_price": 337.0308,
+      "current_price": 336.795,
+      "stop_loss": 330.13,
+      "take_profit": 350.13,
+      "opened_at": "2026-12-14T16:04:12Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (539b527b) rolled 0.627 to randomly buy AAPL at $336.80 with a 1.98% stop ($330.13) and 2R target ($350.13).",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1925.32
     }
   },
   "pending_orders": [],
@@ -2003,6 +2016,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (39e72ce9) rolled 0.504 to randomly buy GLD at $336.67 with a 1.77% stop ($330.69) and 2R target ($348.62).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_ca00045ee57d",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "AAPL",
+      "shares": 5.7166,
+      "decision_timestamp": "2026-12-14T16:04:09Z",
+      "fill_timestamp": "2026-12-14T16:04:12Z",
+      "reference_price": 336.795,
+      "fill_price": 337.0308,
+      "spread_cost_dollars": 0.3853,
+      "slippage_cost_dollars": 0.9627,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1926.67,
+      "stop_loss": 330.13,
+      "take_profit": 350.13,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (539b527b) rolled 0.627 to randomly buy AAPL at $336.80 with a 1.98% stop ($330.13) and 2R target ($350.13).",
       "confidence": 0.5
     }
   ],
@@ -6186,13 +6221,22 @@
       "daily_return_pct": 0.21
     },
     {
-      "timestamp": "2026-12-14T15:54:04Z",
+      "timestamp": "2026-12-14T15:59:09Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9621.56,
+      "equity": 9626.75,
       "cash": 1975.29,
-      "positions_value": 7646.27,
-      "drawdown_pct": -4.43,
-      "daily_return_pct": 0.22
+      "positions_value": 7651.46,
+      "drawdown_pct": -4.38,
+      "daily_return_pct": 0.27
+    },
+    {
+      "timestamp": "2026-12-14T16:04:12Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9629.95,
+      "cash": 48.62,
+      "positions_value": 9581.33,
+      "drawdown_pct": -4.35,
+      "daily_return_pct": 0.31
     }
   ],
   "daily_journal": [
@@ -6457,18 +6501,19 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9600.57,
-      "end_equity": 9621.56,
-      "daily_pnl": 20.99,
-      "daily_pnl_pct": 0.22,
-      "trades_count": 3,
+      "end_equity": 9629.95,
+      "daily_pnl": 29.38,
+      "daily_pnl_pct": 0.31,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,600.57 to $9,621.56 (+$20.99, +0.22%). Executed 3 trade(s) \u2014 Buys: GLD ($1,928); Sells: ISRG (TAKE_PROFIT, +$55.92), XLF (AGENT_SIGNAL, $-2.51).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,600.57 to $9,629.95 (+$29.38, +0.31%). Executed 4 trade(s) \u2014 Buys: GLD ($1,928), AAPL ($1,927); Sells: ISRG (TAKE_PROFIT, +$55.92), XLF (AGENT_SIGNAL, $-2.51).",
       "highlights": [
         "BUY 5.7215 GLD @ $336.90 ($1927.58, stop $330.69) \u2014 Null-hypothesis random control: deterministic cycle seed (39e72ce9) rolled 0.504 to randomly buy GLD at $336.67 with a 1.77% stop ($330.69) and 2R target ($348.62).",
+        "BUY 5.7166 AAPL @ $337.03 ($1926.67, stop $330.13) \u2014 Null-hypothesis random control: deterministic cycle seed (539b527b) rolled 0.627 to randomly buy AAPL at $336.80 with a 1.98% stop ($330.13) and 2R target ($350.13).",
         "SELL 4.8599 ISRG @ $408.40 [TAKE_PROFIT: +$55.92 (+2.90%)] \u2014 Take-profit triggered at $408.69 (intrabar high $411.97 >= target $408.69)",
         "SELL 35.2818 XLF @ $54.35 [AGENT_SIGNAL: $-2.51 (-0.13%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2944638d) rolled 0.150 (< 0.25) to randomly exit held position XLF."
       ]
     }
   ],
-  "last_updated": "2026-12-14T15:54:04Z"
+  "last_updated": "2026-12-14T16:04:12Z"
 }
