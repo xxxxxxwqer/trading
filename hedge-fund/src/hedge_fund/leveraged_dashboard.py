@@ -176,10 +176,15 @@ def build_leveraged_dashboard(
         track = str(_meta(sl, "track", ""))
         track_lbl = "현금ETF (마진콜 0%)" if track == "cash_etf" else "IBKR마진 (Reg T · 360일)"
         bt = sl.get("backtest_reference_16_5y") or {}
+        stale_ref = str(state.get("version") or "") != str(cfg.get("version") or "")
         bt_txt = (
-            f"{bt['cagr_pct']:+.2f}% / SR {bt['sharpe']:.2f} / {bt['mdd_pct']:.1f}%"
-            if bt and "cagr_pct" in bt
-            else "Pending"
+            "STALE REF (run lev-migrate)"
+            if stale_ref
+            else (
+                f"{bt['cagr_pct']:+.2f}% / SR {bt['sharpe']:.2f} / {bt['mdd_pct']:.1f}%"
+                if bt and "cagr_pct" in bt
+                else "Pending"
+            )
         )
         rows_html.append(
             f"""<tr>
@@ -253,6 +258,20 @@ def build_leveraged_dashboard(
     svg_html = _build_multi_svg(state, cfg_by_id=cfg_by_id, core_state=core_state)
     lock_txt = "LOCKED & VERIFIED" if lock_ok else "HASH MISMATCH"
     lock_cls = "pos" if lock_ok else "neg"
+    op_acks = list(state.get("operator_acks") or [])
+    acks_card_html = ""
+    if op_acks:
+        ack_rows = "".join(
+            f"<tr><td class='mono'>{_esc(a.get('date',''))}</td><td class='mono'><strong>{_esc(a.get('symbol','*'))}</strong></td>"
+            f"<td class='mono'>{_esc(a.get('guard',''))}</td><td class='muted'>{_esc(a.get('detail',''))}</td>"
+            f"<td class='muted'>{_esc(a.get('reason',''))}</td><td class='mono muted'>{_esc(a.get('run_id',''))}</td></tr>"
+            for a in op_acks[-20:]
+        )
+        acks_card_html = (
+            f'<section class="card"><h2>Operator Guard Acknowledgements ({len(op_acks)})</h2>'
+            '<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Symbol</th><th>Guard</th><th>Detail</th><th>Reason</th><th>Run ID</th></tr></thead>'
+            f'<tbody>{ack_rows}</tbody></table></div></section>'
+        )
     top_sl = ranked[0] if ranked else None
     top_lbl = str(_meta(top_sl, "label", top_sl["id"])) if top_sl else "-"
     top_ret = (((float(top_sl["equity_usd"]) / cap) - 1.0) * 100.0) if top_sl else 0.0
@@ -357,7 +376,7 @@ def build_leveraged_dashboard(
       <div class="kpi">
         <div class="lbl">Strategy Integrity</div>
         <div class="num {lock_cls}" style="font-size:15px;">{lock_txt}</div>
-        <div class="sub2">SHA-256 · fund-lev-lock-*</div>
+        <div class="sub2">SHA-256 · fund-lev-lock-* · Acks: {len(op_acks)}</div>
       </div>
     </section>
 
@@ -385,6 +404,8 @@ def build_leveraged_dashboard(
     <section class="pods-grid">
       {''.join(cards_html)}
     </section>
+
+    {acks_card_html}
 
     <section class="card">
       <h2>Recent Virtual Execution Log (Latest 30 across 6 Sleeves)</h2>

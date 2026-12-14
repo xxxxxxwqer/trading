@@ -19,6 +19,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 import subprocess
@@ -78,14 +79,46 @@ def required_leveraged_symbols(cfg: Dict[str, Any]) -> List[str]:
     return syms
 
 
+_SCOPED_ACK_RE = re.compile(r"^(?:(LOW):)?([A-Z0-9]+):(\d{4}-\d{2}-\d{2})$")
+
+
+def parse_scoped_price_acks(entries: Optional[List[str]]) -> Tuple[set[Tuple[str, str]], set[Tuple[str, str]]]:
+    """Parse strict scoped acks: 'SYM:YYYY-MM-DD' (open/close return) or 'LOW:SYM:YYYY-MM-DD' (intraday low drop).
+
+    Blanket date-only acks are rejected fail-closed so acking one symbol never disables guards on other symbols
+    or disables inverted-low sanity checks.
+    """
+    price_acks: set[Tuple[str, str]] = set()
+    low_acks: set[Tuple[str, str]] = set()
+    for raw in entries or []:
+        tok = str(raw).strip()
+        if not tok:
+            continue
+        m = _SCOPED_ACK_RE.match(tok.upper())
+        if not m:
+            raise ValueError(
+                f"INVALID_ACK_SCOPE: '{raw}'. Blanket date acks are forbidden; "
+                "use 'SYM:YYYY-MM-DD' (open/close jump) or 'LOW:SYM:YYYY-MM-DD' (intraday low drop)."
+            )
+        kind, sym, d_str = m.group(1), m.group(2), m.group(3)
+        if kind == "LOW":
+            low_acks.add((sym, d_str))
+        else:
+            price_acks.add((sym, d_str))
+    return price_acks, low_acks
+
+
 def validate_leveraged_daily_moves(
     bars: BarsBySymbol,
     d_prev: str,
     d: str,
     cfg: Dict[str, Any],
-    ack_price_anomaly: Optional[set[str]] = None,
-) -> None:
-    """Halt immediately if a bad Yahoo bar, unadjusted split, or corrupt low tick creates an implausible jump."""
+    ack_price_anomaly: Optional[List[str]] = None,
+) -> List[Dict[str, str]]:
+    """Halt immediately if a bad Yahoo bar, unadjusted split, or corrupt low tick creates an implausible jump.
+
+    Returns a list of scoped operator acks actually exercised on date `d` for ledger audit logging.
+    """
     guards = cfg.get("guards") or {}
     lim_1x = float(guards.get("max_daily_return_1x_pct", 0.15))
     lim_2x = float(guards.get("max_daily_return_2x_pct", 0.30))
@@ -95,11 +128,12 @@ def validate_leveraged_daily_moves(
     low_lim_2x = float(guards.get("max_low_intraday_drop_2x_pct", 0.55))
     low_lim_3x = float(guards.get("max_low_intraday_drop_3x_pct", 0.65))
     low_lim_cash = float(guards.get("max_low_intraday_drop_cash_sweep_pct", 0.05))
-    acked = ack_price_anomaly is not None and d in ack_price_anomaly
+    price_acks, low_acks = parse_scoped_price_acks(ack_price_anomaly)
 
     cash_sym = cfg.get("cash_sweep_symbol")
     set_2x = set((cfg.get("etf_2x_map") or {}).values())
     set_3x = set((cfg.get("etf_3x_map") or {}).values()) - set_2x
+    exercised: List[Dict[str, str]] = []
 
     for sym in required_leveraged_symbols(cfg):
         b0 = bars.get(sym, {}).get(d_prev)
@@ -112,8 +146,6 @@ def validate_leveraged_daily_moves(
             raise RuntimeError(
                 f"NON_POSITIVE_PRICE_HALT: {sym} on {d} (c0={c0}, o1={o1}, l1={l1}, c1={c1})"
             )
-        if acked:
-            continue
         if sym == cash_sym:
             lim, low_lim = lim_cash, low_lim_cash
         elif sym in set_3x:
@@ -122,25 +154,36 @@ def validate_leveraged_daily_moves(
             lim, low_lim = lim_2x, low_lim_2x
         else:
             lim, low_lim = lim_1x, low_lim_1x
-        worst = max(abs((c1 / c0) - 1.0), abs((o1 / c0) - 1.0), abs((c1 / o1) - 1.0))
-        if worst > lim:
-            raise RuntimeError(
-                f"PRICE_ANOMALY_HALT: {sym} moved {worst*100:.2f}% on {d} (limit ±{lim*100:.1f}%; "
-                f"c0={c0:.4f}, o1={o1:.4f}, c1={c1:.4f}). Inspect Yahoo split/bar data or pass --ack-price-anomaly {d}."
-            )
+
+        # Inverted low is physically impossible and is NEVER bypassed by any ack.
         min_oc = min(o1, c1)
         if l1 > min_oc * 1.001:
             raise RuntimeError(
                 f"LOW_PRICE_ANOMALY_HALT: {sym} inverted low on {d} (l1={l1:.4f} > min(o1,c1)={min_oc:.4f}). "
-                f"Inspect Yahoo bar data or pass --ack-price-anomaly {d}."
+                f"Inspect Yahoo bar data before resuming."
             )
+
+        worst = max(abs((c1 / c0) - 1.0), abs((o1 / c0) - 1.0), abs((c1 / o1) - 1.0))
+        if worst > lim:
+            if (sym.upper(), d) in price_acks:
+                exercised.append({"date": d, "symbol": sym, "guard": "PRICE_ANOMALY", "detail": f"move={worst*100:.2f}%"})
+            else:
+                raise RuntimeError(
+                    f"PRICE_ANOMALY_HALT: {sym} moved {worst*100:.2f}% on {d} (limit ±{lim*100:.1f}%; "
+                    f"c0={c0:.4f}, o1={o1:.4f}, c1={c1:.4f}). Inspect Yahoo split/bar data or pass --ack-price-anomaly {sym}:{d}."
+                )
+
         low_drop = (min_oc - l1) / min_oc
         if low_drop > low_lim:
-            raise RuntimeError(
-                f"LOW_PRICE_ANOMALY_HALT: {sym} intraday low dropped {low_drop*100:.2f}% below min(o,c) on {d} "
-                f"(limit {low_lim*100:.1f}%; o1={o1:.4f}, l1={l1:.4f}, c1={c1:.4f}). "
-                f"Inspect Yahoo bar data or pass --ack-price-anomaly {d}."
-            )
+            if (sym.upper(), d) in low_acks:
+                exercised.append({"date": d, "symbol": sym, "guard": "LOW_PRICE_ANOMALY", "detail": f"low_drop={low_drop*100:.2f}%"})
+            else:
+                raise RuntimeError(
+                    f"LOW_PRICE_ANOMALY_HALT: {sym} intraday low dropped {low_drop*100:.2f}% below min(o,c) on {d} "
+                    f"(limit {low_lim*100:.1f}%; o1={o1:.4f}, l1={l1:.4f}, c1={c1:.4f}). "
+                    f"Inspect Yahoo bar data or pass --ack-price-anomaly LOW:{sym}:{d}."
+                )
+    return exercised
 
 
 def _realized_portfolio_vol_d1(
@@ -468,11 +511,31 @@ def _step_one_day_suite(
     pod_etf: ETFVolParityPod,
     pod_rp3: RiskParity3Pod,
     record_trades: bool = True,
-    ack_price_anomaly: Optional[set[str]] = None,
+    ack_price_anomaly: Optional[List[str]] = None,
+    ack_reason: str = "operator_verified",
+    ack_run_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     d = dates[date_idx]
     d_prev = dates[date_idx - 1]
-    validate_leveraged_daily_moves(bars, d_prev, d, cfg, ack_price_anomaly=ack_price_anomaly)
+    exercised_acks = validate_leveraged_daily_moves(bars, d_prev, d, cfg, ack_price_anomaly=ack_price_anomaly)
+    if exercised_acks:
+        run_id = ack_run_id or os.environ.get("GITHUB_RUN_ID") or "local"
+        acks_log = state.setdefault("operator_acks", [])
+        existing_keys = {(a.get("date"), a.get("symbol"), a.get("guard")) for a in acks_log}
+        for item in exercised_acks:
+            key = (item["date"], item["symbol"], item["guard"])
+            if key not in existing_keys:
+                acks_log.append(
+                    {
+                        "date": item["date"],
+                        "symbol": item["symbol"],
+                        "guard": item["guard"],
+                        "detail": item["detail"],
+                        "reason": ack_reason,
+                        "run_id": str(run_id),
+                    }
+                )
+                existing_keys.add(key)
 
     universe = list(cfg["universe"])
     cash_sym = str(cfg.get("cash_sweep_symbol", "BIL"))
@@ -875,6 +938,8 @@ def step_leveraged_fund(
     max_catchup_days: Optional[int] = None,
     allow_catchup: bool = False,
     ack_price_anomaly: Optional[List[str]] = None,
+    ack_reason: str = "operator_verified",
+    ack_run_id: Optional[str] = None,
     root: Path = HEDGE_FUND_ROOT,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Idempotently advance all 6 leveraged virtual sleeves to the latest completed US trading day."""
@@ -882,6 +947,9 @@ def step_leveraged_fund(
     dates = common_trading_dates(bars, syms)
     if len(dates) < 65:
         raise ValueError(f"Need >=65 common trading days across {syms}; got {len(dates)}")
+
+    # Validate scoped ack syntax fail-closed even when no pending dates exist
+    parse_scoped_price_acks(ack_price_anomaly)
 
     st = state if state is not None else init_empty_leveraged_state(cfg, root=root)
     sync_leveraged_state_metadata(st, cfg, refresh_hashes=False, root=root)
@@ -909,14 +977,23 @@ def step_leveraged_fund(
     if not target_indices:
         return st, []
 
-    ack_set = set(ack_price_anomaly or [])
     pod_etf = ETFVolParityPod()
     pod_rp3 = RiskParity3Pod()
     summaries: List[Dict[str, Any]] = []
     for idx in target_indices:
         summaries.append(
             _step_one_day_suite(
-                st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=True, ack_price_anomaly=ack_set
+                st,
+                cfg,
+                bars,
+                dates,
+                idx,
+                pod_etf,
+                pod_rp3,
+                record_trades=True,
+                ack_price_anomaly=ack_price_anomaly,
+                ack_reason=ack_reason,
+                ack_run_id=ack_run_id,
             )
         )
     return st, summaries
@@ -935,13 +1012,13 @@ def run_leveraged_suite_backtest(
     if start_idx >= len(dates) - 2:
         raise ValueError(f"Insufficient common dates from {start_date}")
 
+    parse_scoped_price_acks(ack_price_anomaly)
     st = init_empty_leveraged_state(cfg)
-    ack_set = set(ack_price_anomaly or [])
     pod_etf = ETFVolParityPod()
     pod_rp3 = RiskParity3Pod()
     for idx in range(start_idx, len(dates)):
         _step_one_day_suite(
-            st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=False, ack_price_anomaly=ack_set
+            st, cfg, bars, dates, idx, pod_etf, pod_rp3, record_trades=False, ack_price_anomaly=ack_price_anomaly
         )
 
     cap = float(cfg.get("inception_capital_usd", 100_000.0))

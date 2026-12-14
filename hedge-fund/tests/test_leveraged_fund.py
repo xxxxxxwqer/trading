@@ -253,7 +253,10 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
             crash_bars[sym][last_d]["l"] = o1 * 0.55
             crash_bars[sym][last_d]["c"] = o1 * 0.55
 
-        st2, _ = step_leveraged_fund(crash_bars, self.cfg, state=st, ack_price_anomaly=[last_d])
+        acks = [f"LOW:{s}:{last_d}" for s in ("SPY", "QQQ", "TLT", "GLD")] + [
+            f"{s}:{last_d}" for s in ("SPY", "QQQ", "TLT", "GLD")
+        ]
+        st2, _ = step_leveraged_fund(crash_bars, self.cfg, state=st, ack_price_anomaly=acks)
         sl2 = st2["sleeves"]["ibkr_margin_aggressive_3_0x"]
         self.assertEqual(sl2["forced_liquidations"], 1)
         self.assertFalse(sl2["insolvent"])
@@ -286,11 +289,14 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
                 crash_bars[sym][d_crash]["l"] = o1 * 0.45
                 crash_bars[sym][d_crash]["c"] = o1 * 0.45 if close_at_low else o1
 
+            acks_crash = [f"LOW:{s}:{d_crash}" for s in ("SPY", "QQQ", "TLT", "GLD")] + (
+                [f"{s}:{d_crash}" for s in ("SPY", "QQQ", "TLT", "GLD")] if close_at_low else []
+            )
             st2, _ = step_leveraged_fund(
                 {s: {d: b for d, b in m.items() if d <= d_crash} for s, m in crash_bars.items()},
                 self.cfg,
                 state=st,
-                ack_price_anomaly=[d_crash],
+                ack_price_anomaly=acks_crash,
             )
             sl2 = st2["sleeves"]["ibkr_margin_aggressive_3_0x"]
             self.assertTrue(sl2["insolvent"])
@@ -302,7 +308,8 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
             self.assertTrue(any(t["reason"] == "FORCED_LIQUIDATION_INSOLVENT" for t in sl2["trade_log"]))
 
             # Subsequent trading day stays cleanly insolvent at $0.00 / 0.0x and passes ledger reconciliation
-            st3, _ = step_leveraged_fund(crash_bars, self.cfg, state=st2, ack_price_anomaly=[d_crash, d_next])
+            acks_next = [f"{s}:{d_next}" for s in ("SPY", "QQQ", "TLT", "GLD")] if close_at_low else []
+            st3, _ = step_leveraged_fund(crash_bars, self.cfg, state=st2, ack_price_anomaly=acks_next)
             sl3 = st3["sleeves"]["ibkr_margin_aggressive_3_0x"]
             self.assertEqual(sl3["equity_usd"], 0.0)
             self.assertEqual(sl3["effective_leverage"], 0.0)
@@ -369,7 +376,8 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
             crash_bars[sym][last_d]["l"] = o1 * 0.64
             crash_bars[sym][last_d]["c"] = o1
 
-        st2, _ = step_leveraged_fund(crash_bars, cfg_26, state=st, ack_price_anomaly=[last_d])
+        acks_26 = [f"LOW:{s}:{last_d}" for s in ("SPY", "QQQ", "TLT", "GLD")]
+        st2, _ = step_leveraged_fund(crash_bars, cfg_26, state=st, ack_price_anomaly=acks_26)
         liq_trades = [t for t in st2["sleeves"]["ibkr_margin_aggressive_3_0x"]["trade_log"] if t["reason"] == "FORCED_LIQUIDATION_25PCT"]
         self.assertTrue(liq_trades)
         tot_not = sum(t["notional_usd"] for t in liq_trades)
@@ -401,6 +409,7 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
             text = html_path.read_text(encoding="utf-8")
             self.assertIn("공격형 1.95x (IBKR마진 · Reg T 상한)", text)
             self.assertIn("AGGRESSIVE 1.95x", text)
+            self.assertIn("STALE REF (run lev-migrate)", text)
             self.assertNotIn("공격형 3.0x (IBKR마진)", text)
 
         sync_leveraged_state_metadata(st, self.cfg, refresh_hashes=False)
@@ -408,6 +417,68 @@ class TestLeveragedTrack2Engine(unittest.TestCase):
         self.assertEqual(st["sleeves"]["ibkr_margin_aggressive_3_0x"]["max_leverage"], 1.95)
         self.assertEqual(st["sleeves"]["ibkr_margin_aggressive_3_0x"]["target_vol"], 0.18)
         self.assertEqual(st["version_history"][-1]["to_version"], self.cfg["version"])
+
+    def test_a8b_scoped_ack_for_xlk_never_disables_tlt_low_guard_and_records_acks(self) -> None:
+        bars = make_synthetic_leveraged_bars(105)
+        all_dates = sorted(bars["SPY"].keys())
+        last_d = all_dates[-1]
+        early = {s: {d: dict(b) for d, b in m.items() if d <= all_dates[-2]} for s, m in bars.items()}
+        st, _ = step_leveraged_fund(early, self.cfg, state=None)
+
+        # Live-like TLT-heavy Aggressive IBKR 1.95x allocation (TLT ~0.90)
+        sl = st["sleeves"]["ibkr_margin_aggressive_3_0x"]
+        sl["equity_usd"] = 100_000.0
+        sl["peak_equity_usd"] = 100_000.0
+        sl["current_weights"] = {"TLT": 0.90, "SPY": 0.45, "GLD": 0.35, "QQQ": 0.25}
+        sl["last_rebalance_day_idx"] = st["trading_days_completed"]
+
+        # 1. Blanket date-only ack MUST fail closed with INVALID_ACK_SCOPE
+        with self.assertRaises(ValueError) as ctx_bad:
+            step_leveraged_fund(bars, self.cfg, state=st, ack_price_anomaly=[last_d])
+        self.assertIn("INVALID_ACK_SCOPE", str(ctx_bad.exception))
+
+        # 2. A8b: XLK moves -16% (acked via XLK:DATE), while TLT has a corrupt low tick (open * 0.01) -> MUST HALT on TLT!
+        a8b_bars = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        a8b_bars["XLK"][last_d]["c"] = a8b_bars["XLK"][last_d]["o"] * 0.84
+        a8b_bars["XLK"][last_d]["l"] = a8b_bars["XLK"][last_d]["c"] * 0.99
+        a8b_bars["TLT"][last_d]["l"] = a8b_bars["TLT"][last_d]["o"] * 0.01
+        with self.assertRaises(RuntimeError) as ctx_a8b:
+            step_leveraged_fund(a8b_bars, self.cfg, state=st, ack_price_anomaly=[f"XLK:{last_d}"])
+        self.assertIn("LOW_PRICE_ANOMALY_HALT", str(ctx_a8b.exception))
+        self.assertIn("TLT", str(ctx_a8b.exception))
+        self.assertEqual(st["sleeves"]["ibkr_margin_aggressive_3_0x"]["forced_liquidations"], 0)
+
+        # 3. Inverted low is NEVER bypassed even with LOW:TLT:DATE
+        inv_bars = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        inv_bars["TLT"][last_d]["l"] = max(inv_bars["TLT"][last_d]["o"], inv_bars["TLT"][last_d]["c"]) * 1.05
+        with self.assertRaises(RuntimeError) as ctx_inv:
+            step_leveraged_fund(inv_bars, self.cfg, state=st, ack_price_anomaly=[f"LOW:TLT:{last_d}"])
+        self.assertIn("LOW_PRICE_ANOMALY_HALT", str(ctx_inv.exception))
+
+        # 4. Valid scoped XLK:DATE ack on genuine -16% XLK day (with clean TLT) passes, logs operator_acks, renders on dashboard
+        ok_bars = {s: {d: dict(b) for d, b in m.items()} for s, m in bars.items()}
+        ok_bars["XLK"][last_d]["c"] = ok_bars["XLK"][last_d]["o"] * 0.84
+        ok_bars["XLK"][last_d]["l"] = ok_bars["XLK"][last_d]["c"] * 0.99
+        st2, _ = step_leveraged_fund(
+            ok_bars,
+            self.cfg,
+            state=st,
+            ack_price_anomaly=[f"XLK:{last_d}"],
+            ack_reason="verified_xlk_crash",
+            ack_run_id="run-999",
+        )
+        acks = st2.get("operator_acks") or []
+        self.assertEqual(len(acks), 1)
+        self.assertEqual(acks[0]["symbol"], "XLK")
+        self.assertEqual(acks[0]["guard"], "PRICE_ANOMALY")
+        self.assertEqual(acks[0]["reason"], "verified_xlk_crash")
+        self.assertEqual(acks[0]["run_id"], "run-999")
+        with tempfile.TemporaryDirectory() as tmp:
+            html_path = build_leveraged_dashboard(st2, self.cfg, Path(tmp))
+            text = html_path.read_text(encoding="utf-8")
+            self.assertIn("Operator Guard Acknowledgements (1)", text)
+            self.assertIn("verified_xlk_crash", text)
+            self.assertIn("run-999", text)
 
 
 if __name__ == "__main__":

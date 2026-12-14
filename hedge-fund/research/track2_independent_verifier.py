@@ -582,7 +582,8 @@ def run_mode_c_liquidation_crosscheck(cfg: Dict[str, Any]) -> bool:
         sl_p["peak_equity_usd"] = 100_000.0
         sl_p["current_weights"] = dict(init_w)
         sl_p["last_rebalance_day_idx"] = st_p["trading_days_completed"]
-        st_p2, _ = step_leveraged_fund(b_test, cfg, state=st_p, ack_price_anomaly=[last_d])
+        acks = [f"LOW:{s}:{last_d}" for s in init_w] + ([f"{s}:{last_d}" for s in init_w] if close_at_low else [])
+        st_p2, _ = step_leveraged_fund(b_test, cfg, state=st_p, ack_price_anomaly=acks)
         sl_p2 = st_p2["sleeves"]["ibkr_margin_aggressive_3_0x"]
 
         # Independent share ledger starting from identical $100,000 close-of-d_prev portfolio
