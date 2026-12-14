@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-10T17:02:39Z",
-    "trading_date_et": "2026-12-10",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-10T17:02:39Z",
-    "trading_date_et": "2026-12-10",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market is in a RISK-OFF downtrend (SPY -1.85%) with weak volume ratios across the universe, offering no clear momentum confirmation on recent news headlines."
-  },
-  {
-    "timestamp_utc": "2026-12-10T17:02:39Z",
-    "trading_date_et": "2026-12-10",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is RISK-OFF with SPY down 1.85% and breaking lower, while our open position in GLD provides defensive alignment; maintaining current allocation and holding cash."
-  },
-  {
-    "timestamp_utc": "2026-12-10T17:02:39Z",
-    "trading_date_et": "2026-12-10",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly risk-off with SPY and QQQ in a clear downtrend and negative breadth, failing to meet our core rules of entering during an uptrend with low volatility; maintaining 100% cash preservation."
-  },
-  {
     "timestamp_utc": "2026-12-10T17:33:55Z",
     "trading_date_et": "2026-12-10",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "The market is in a mixed/rotational pullback with SPY below its short-term moving average and low RSI readings across the board. Adhering to strict capital preservation rules, no A+ setups currently offer clear uptrend support with the required 2.5:1 reward-to-risk ratio, so remaining 100% in cash i"
+  },
+  {
+    "timestamp_utc": "2026-12-14T19:01:37Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is mixed and in a pullback/downtrend with SPY RSI at 35.7. No setups meet the strict 2:1 reward-to-risk criteria or trend structure requirements in the universe."
+  },
+  {
+    "timestamp_utc": "2026-12-14T19:01:37Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Holding current positions including ABBV which has a positive Phase 3 catalyst, while monitoring the mixed/rotational market regime without forcing new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-14T19:01:37Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "The market regime is mixed and rotational with SPY in a pullback/downtrend (RSI 35.7), warranting caution while our defensive GLD position is held."
+  },
+  {
+    "timestamp_utc": "2026-12-14T19:01:37Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is mixed/pullback with SPY and QQQ sliding and low RSI levels indicating cautious conditions. Adhering to strict capital preservation rules, no A+ setups with clear uptrend support and favorable 2.5:1 reward-to-risk are present, so remaining 100% in cash."
   }
 ]

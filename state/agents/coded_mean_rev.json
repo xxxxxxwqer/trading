@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1894.74,
-  "equity": 9425.73,
+  "cash": 3796.4,
+  "equity": 9415.05,
   "peak_equity": 10179.74,
   "max_drawdown_pct": -7.77,
-  "current_drawdown_pct": -7.41,
+  "current_drawdown_pct": -7.51,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9442.25,
-  "daily_pnl_pct": -0.17,
+  "daily_pnl_pct": -0.29,
   "positions": {
-    "UNH": {
-      "ticker": "UNH",
-      "shares": 5.5775,
-      "avg_entry_price": 341.5907,
-      "current_price": 340.89,
-      "stop_loss": 334.75,
-      "take_profit": 350.76,
-      "opened_at": "2026-12-11T15:33:37Z",
-      "entry_reasoning": "Buying oversold dip in UNH: RSI(14) is 8.1 with price $340.89 near lower Bollinger Band ($340.06) while holding structural support above 94% of 30-SMA ($353.73). Stop at $334.75, mean-reversion target at $350.76.",
-      "unrealized_pnl": -3.91,
-      "unrealized_pnl_pct": -0.21,
-      "market_value": 1901.31
-    },
     "XOM": {
       "ticker": "XOM",
       "shares": 12.465,
       "avg_entry_price": 152.7668,
-      "current_price": 152.095,
+      "current_price": 151.82,
       "stop_loss": 149.91,
       "take_profit": 159.7,
       "opened_at": "2026-12-11T16:04:30Z",
       "entry_reasoning": "Buying oversold dip in XOM: RSI(14) is 10.6 with price $152.66 near lower Bollinger Band ($152.58) while holding structural support above 94% of 30-SMA ($160.93). Stop at $149.91, mean-reversion target at $159.70.",
-      "unrealized_pnl": -8.38,
-      "unrealized_pnl_pct": -0.44,
-      "market_value": 1895.86
+      "unrealized_pnl": -11.8,
+      "unrealized_pnl_pct": -0.62,
+      "market_value": 1892.44
     },
     "XLE": {
       "ticker": "XLE",
       "shares": 31.7642,
       "avg_entry_price": 59.1864,
-      "current_price": 58.72,
+      "current_price": 58.64,
       "stop_loss": 58.08,
       "take_profit": 60.93,
       "opened_at": "2026-12-11T17:33:21Z",
       "entry_reasoning": "Buying oversold dip in XLE: RSI(14) is 11.4 with price $59.15 near lower Bollinger Band ($58.17) while holding structural support above 94% of 30-SMA ($61.52). Stop at $58.08, mean-reversion target at $60.93.",
-      "unrealized_pnl": -14.82,
-      "unrealized_pnl_pct": -0.79,
-      "market_value": 1865.19
+      "unrealized_pnl": -17.36,
+      "unrealized_pnl_pct": -0.92,
+      "market_value": 1862.65
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4955,
       "avg_entry_price": 288.0616,
-      "current_price": 287.68,
+      "current_price": 286.9,
       "stop_loss": 282.68,
       "take_profit": 295.06,
       "opened_at": "2026-12-14T17:32:37Z",
       "entry_reasoning": "Buying oversold dip in ABBV: RSI(14) is 1.6 with price $287.86 near lower Bollinger Band ($287.59) while holding structural support above 94% of 30-SMA ($291.39). Stop at $282.68, mean-reversion target at $295.06.",
-      "unrealized_pnl": -2.47,
-      "unrealized_pnl_pct": -0.13,
-      "market_value": 1868.63
+      "unrealized_pnl": -7.54,
+      "unrealized_pnl_pct": -0.4,
+      "market_value": 1863.56
     }
   },
   "pending_orders": [],
@@ -2223,6 +2210,28 @@
       "realized_pnl_pct": -0.53,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Taking profit on XLU mean-reversion bounce: price ($42.37) reached the 20-period Bollinger midline ($42.33).",
+      "confidence": 0.84
+    },
+    {
+      "trade_id": "trd_7f169707037b",
+      "agent_id": "coded_mean_rev",
+      "side": "SELL",
+      "ticker": "UNH",
+      "shares": 5.5775,
+      "decision_timestamp": "2026-12-14T19:01:37Z",
+      "fill_timestamp": "2026-12-14T19:01:50Z",
+      "reference_price": 341.19,
+      "fill_price": 340.9512,
+      "spread_cost_dollars": 0.3804,
+      "slippage_cost_dollars": 0.9515,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.66,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -3.56,
+      "realized_pnl_pct": -0.19,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Taking profit on UNH mean-reversion bounce: price ($341.19) reached the 20-period Bollinger midline ($341.06).",
       "confidence": 0.84
     }
   ],
@@ -6450,13 +6459,22 @@
       "daily_return_pct": -0.14
     },
     {
-      "timestamp": "2026-12-14T18:51:30Z",
+      "timestamp": "2026-12-14T18:56:35Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9425.73,
+      "equity": 9418.14,
       "cash": 1894.74,
-      "positions_value": 7530.99,
-      "drawdown_pct": -7.41,
-      "daily_return_pct": -0.17
+      "positions_value": 7523.4,
+      "drawdown_pct": -7.48,
+      "daily_return_pct": -0.26
+    },
+    {
+      "timestamp": "2026-12-14T19:01:50Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9415.05,
+      "cash": 3796.4,
+      "positions_value": 5618.65,
+      "drawdown_pct": -7.51,
+      "daily_return_pct": -0.29
     }
   ],
   "daily_journal": [
@@ -6713,20 +6731,21 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9442.25,
-      "end_equity": 9425.73,
-      "daily_pnl": -16.52,
-      "daily_pnl_pct": -0.17,
-      "trades_count": 5,
+      "end_equity": 9415.05,
+      "daily_pnl": -27.2,
+      "daily_pnl_pct": -0.29,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,442.25 to $9,425.73 ($-16.52, -0.17%). Executed 5 trade(s) \u2014 Buys: JPM ($1,896), ABBV ($1,871); Sells: BLK (AGENT_SIGNAL, +$8.81), JPM (STOP_LOSS, $-36.53), XLU (AGENT_SIGNAL, $-10.05).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,442.25 to $9,415.05 ($-27.20, -0.29%). Executed 6 trade(s) \u2014 Buys: JPM ($1,896), ABBV ($1,871); Sells: BLK (AGENT_SIGNAL, +$8.81), JPM (STOP_LOSS, $-36.53), XLU (AGENT_SIGNAL, $-10.05), UNH (AGENT_SIGNAL, $-3.56).",
       "highlights": [
         "BUY 6.3370 JPM @ $299.15 ($1895.71, stop $293.59) \u2014 Buying oversold dip in JPM: RSI(14) is 12.1 with price $298.97 near lower Bollinger Band ($299.62) while holding structural support above 94% of 30-SMA ($304.87). Stop at $293.59, mean-reversion target at $306.44.",
         "BUY 6.4955 ABBV @ $288.06 ($1871.10, stop $282.68) \u2014 Buying oversold dip in ABBV: RSI(14) is 1.6 with price $287.86 near lower Bollinger Band ($287.59) while holding structural support above 94% of 30-SMA ($291.39). Stop at $282.68, mean-reversion target at $295.06.",
         "SELL 1.7440 BLK @ $1093.84 [AGENT_SIGNAL: +$8.81 (+0.46%)] \u2014 Taking profit on BLK mean-reversion bounce: RSI(14) rebounded to 58.7 (>= 58).",
         "SELL 6.3370 JPM @ $293.38 [STOP_LOSS: $-36.53 (-1.93%)] \u2014 Stop-loss triggered at $293.59 (intrabar low $292.95 <= stop $293.59)",
-        "SELL 44.7548 XLU @ $42.34 [AGENT_SIGNAL: $-10.05 (-0.53%)] \u2014 Taking profit on XLU mean-reversion bounce: price ($42.37) reached the 20-period Bollinger midline ($42.33)."
+        "SELL 44.7548 XLU @ $42.34 [AGENT_SIGNAL: $-10.05 (-0.53%)] \u2014 Taking profit on XLU mean-reversion bounce: price ($42.37) reached the 20-period Bollinger midline ($42.33).",
+        "SELL 5.5775 UNH @ $340.95 [AGENT_SIGNAL: $-3.56 (-0.19%)] \u2014 Taking profit on UNH mean-reversion bounce: price ($341.19) reached the 20-period Bollinger midline ($341.06)."
       ]
     }
   ],
-  "last_updated": "2026-12-14T18:51:30Z"
+  "last_updated": "2026-12-14T19:01:50Z"
 }

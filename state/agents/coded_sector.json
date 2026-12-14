@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9810.05,
-  "equity": 9810.05,
+  "cash": 7846.68,
+  "equity": 9808.68,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -3.62,
-  "current_drawdown_pct": -3.6,
+  "current_drawdown_pct": -3.62,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9849.25,
-  "daily_pnl_pct": -0.4,
-  "positions": {},
+  "daily_pnl_pct": -0.41,
+  "positions": {
+    "XLY": {
+      "ticker": "XLY",
+      "shares": 16.9189,
+      "avg_entry_price": 116.0462,
+      "current_price": 115.965,
+      "stop_loss": 114.23,
+      "take_profit": 120.6,
+      "opened_at": "2026-12-14T19:01:50Z",
+      "entry_reasoning": "Rotating into top-ranked sector ETF XLY (rank #3 of 11, composite RS score +0.09%, RS vs SPY +0.97%, 5d change -1.23%) trading at $115.97 above 20-SMA ($115.89). Stop at $114.23, target at $120.60.",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1962.0
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -1863,6 +1877,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Rotating out of sector ETF XLY: price ($115.47) broke below 20-SMA ($115.91).",
       "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_113b31ecac56",
+      "agent_id": "coded_sector",
+      "side": "BUY",
+      "ticker": "XLY",
+      "shares": 16.9189,
+      "decision_timestamp": "2026-12-14T19:01:37Z",
+      "fill_timestamp": "2026-12-14T19:01:50Z",
+      "reference_price": 115.965,
+      "fill_price": 116.0462,
+      "spread_cost_dollars": 0.3925,
+      "slippage_cost_dollars": 0.9813,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1963.37,
+      "stop_loss": 114.23,
+      "take_profit": 120.6,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Rotating into top-ranked sector ETF XLY (rank #3 of 11, composite RS score +0.09%, RS vs SPY +0.97%, 5d change -1.23%) trading at $115.97 above 20-SMA ($115.89). Stop at $114.23, target at $120.60.",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -6053,13 +6089,22 @@
       "daily_return_pct": -0.4
     },
     {
-      "timestamp": "2026-12-14T18:51:30Z",
+      "timestamp": "2026-12-14T18:56:35Z",
       "trading_date_et": "2026-12-14",
       "equity": 9810.05,
       "cash": 9810.05,
       "positions_value": 0,
       "drawdown_pct": -3.6,
       "daily_return_pct": -0.4
+    },
+    {
+      "timestamp": "2026-12-14T19:01:50Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9808.68,
+      "cash": 7846.68,
+      "positions_value": 1962.0,
+      "drawdown_pct": -3.62,
+      "daily_return_pct": -0.41
     }
   ],
   "daily_journal": [
@@ -6300,15 +6345,16 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9849.25,
-      "end_equity": 9810.05,
-      "daily_pnl": -39.2,
-      "daily_pnl_pct": -0.4,
-      "trades_count": 7,
+      "end_equity": 9808.68,
+      "daily_pnl": -40.57,
+      "daily_pnl_pct": -0.41,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,849.25 to $9,810.05 ($-39.20, -0.40%). Executed 7 trade(s) \u2014 Buys: XLRE ($1,979), XLY ($1,977); Sells: XLRE (AGENT_SIGNAL, $-17.87), XLC (AGENT_SIGNAL, $-5.71), XLK (AGENT_SIGNAL, $-6.42), XLRE (AGENT_SIGNAL, $-11.32), XLY (AGENT_SIGNAL, $-16.10).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,849.25 to $9,808.68 ($-40.57, -0.41%). Executed 8 trade(s) \u2014 Buys: XLRE ($1,979), XLY ($1,977), XLY ($1,963); Sells: XLRE (AGENT_SIGNAL, $-17.87), XLC (AGENT_SIGNAL, $-5.71), XLK (AGENT_SIGNAL, $-6.42), XLRE (AGENT_SIGNAL, $-11.32), XLY (AGENT_SIGNAL, $-16.10).",
       "highlights": [
         "BUY 45.0498 XLRE @ $43.92 ($1978.62, stop $43.23) \u2014 Rotating into top-ranked sector ETF XLRE (rank #3 of 11, composite RS score -0.24%, RS vs SPY +0.37%, 5d change -1.15%) trading at $43.89 above 20-SMA ($43.80). Stop at $43.23, target at $45.65.",
         "BUY 16.9984 XLY @ $116.33 ($1977.45, stop $114.51) \u2014 Rotating into top-ranked sector ETF XLY (rank #4 of 11, composite RS score -0.32%, RS vs SPY +0.25%, 5d change -1.18%) trading at $116.25 above 20-SMA ($115.66). Stop at $114.51, target at $120.90.",
+        "BUY 16.9189 XLY @ $116.05 ($1963.37, stop $114.23) \u2014 Rotating into top-ranked sector ETF XLY (rank #3 of 11, composite RS score +0.09%, RS vs SPY +0.97%, 5d change -1.23%) trading at $115.97 above 20-SMA ($115.89). Stop at $114.23, target at $120.60.",
         "SELL 45.0973 XLRE @ $43.53 [AGENT_SIGNAL: $-17.87 (-0.90%)] \u2014 Rotating out of sector ETF XLRE: price ($43.56) broke below 20-SMA ($43.77).",
         "SELL 17.8641 XLC @ $110.52 [AGENT_SIGNAL: $-5.71 (-0.29%)] \u2014 Rotating out of sector ETF XLC: price ($110.59) broke below 20-SMA ($110.77).",
         "SELL 12.6279 XLK @ $155.91 [AGENT_SIGNAL: $-6.42 (-0.33%)] \u2014 Rotating out of sector ETF XLK: price ($156.02) broke below 20-SMA ($156.33).",
@@ -6317,5 +6363,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-14T18:51:30Z"
+  "last_updated": "2026-12-14T19:01:50Z"
 }
