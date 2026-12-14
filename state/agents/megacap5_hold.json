@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 4010.33,
-  "equity": 9736.34,
+  "cash": 5814.07,
+  "equity": 9733.78,
   "peak_equity": 10569.0,
   "max_drawdown_pct": -8.08,
-  "current_drawdown_pct": -7.88,
+  "current_drawdown_pct": -7.9,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9756.18,
-  "daily_pnl_pct": -0.2,
+  "daily_pnl_pct": -0.23,
   "positions": {
-    "AAPL": {
-      "ticker": "AAPL",
-      "shares": 5.4382,
-      "avg_entry_price": 349.6246,
-      "current_price": 332.235,
-      "stop_loss": 331.911,
-      "take_profit": null,
-      "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_MEGACAP5: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -94.57,
-      "unrealized_pnl_pct": -4.97,
-      "market_value": 1806.76
-    },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 7.8915,
       "avg_entry_price": 240.9336,
-      "current_price": 254.35,
+      "current_price": 254.34,
       "stop_loss": 228.7267,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_MEGACAP5: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 105.87,
-      "unrealized_pnl_pct": 5.57,
-      "market_value": 2007.2
+      "unrealized_pnl": 105.79,
+      "unrealized_pnl_pct": 5.56,
+      "market_value": 2007.12
     },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 7.1235,
       "avg_entry_price": 266.9067,
-      "current_price": 268.415,
+      "current_price": 268.49,
       "stop_loss": 253.384,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_MEGACAP5: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 10.74,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 1912.05
+      "unrealized_pnl": 11.28,
+      "unrealized_pnl_pct": 0.59,
+      "market_value": 1912.59
     }
   },
   "pending_orders": [],
@@ -208,6 +195,28 @@
       "realized_pnl_pct": -9.32,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $129.60 (intrabar low $127.43 <= stop $135.58)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_0276f51a53bb",
+      "agent_id": "megacap5_hold",
+      "side": "SELL",
+      "ticker": "AAPL",
+      "shares": 5.4382,
+      "decision_timestamp": "2026-12-14T19:38:14Z",
+      "fill_timestamp": "2026-12-14T19:38:15Z",
+      "reference_price": 331.911,
+      "fill_price": 331.6787,
+      "spread_cost_dollars": 0.3611,
+      "slippage_cost_dollars": 0.9022,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1803.74,
+      "stop_loss": 331.911,
+      "take_profit": null,
+      "realized_pnl": -97.59,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $331.91 (intrabar low $331.82 <= stop $331.91)",
       "confidence": 1.0
     }
   ],
@@ -4442,6 +4451,15 @@
       "positions_value": 5726.01,
       "drawdown_pct": -7.88,
       "daily_return_pct": -0.2
+    },
+    {
+      "timestamp": "2026-12-14T19:38:15Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9733.78,
+      "cash": 5814.07,
+      "positions_value": 3919.71,
+      "drawdown_pct": -7.9,
+      "daily_return_pct": -0.23
     }
   ],
   "daily_journal": [
@@ -4603,14 +4621,16 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9756.18,
-      "end_equity": 9736.34,
-      "daily_pnl": -19.84,
-      "daily_pnl_pct": -0.2,
-      "trades_count": 0,
+      "end_equity": 9733.78,
+      "daily_pnl": -22.4,
+      "daily_pnl_pct": -0.23,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,756.18 to $9,736.34 ($-19.84, -0.20%). No new trades executed; held existing position(s): AAPL (5.44 sh, -4.97%), AMZN (7.89 sh, +5.57%), GOOGL (7.12 sh, +0.57%).",
-      "highlights": []
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,756.18 to $9,733.78 ($-22.40, -0.23%). Executed 1 trade(s) \u2014 Buys: none; Sells: AAPL (STOP_LOSS, $-97.59).",
+      "highlights": [
+        "SELL 5.4382 AAPL @ $331.68 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $331.91 (intrabar low $331.82 <= stop $331.91)"
+      ]
     }
   ],
-  "last_updated": "2026-12-14T19:32:47Z"
+  "last_updated": "2026-12-14T19:38:15Z"
 }
