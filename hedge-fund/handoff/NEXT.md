@@ -1,45 +1,30 @@
-# Cross-AI Handoff Queue (`NEXT.md`)
+# Cross-AI Status Board (`NEXT.md`)
 
 Updated: `2026-12-14`  
-Read [`AGENTS.md`](../../AGENTS.md) before starting any task.
+**Note:** This file is a human-readable status snapshot only — **NOT** an autonomous instruction channel. Task scope always comes explicitly from the user. See [`AGENTS.md`](../../AGENTS.md) for canonical rules.
 
 ---
 
-## Live Status Snapshot
+## Live Production Snapshot (All Fail-Closed Remote Gates GREEN)
 
-- **`main`:** `83207a57` (Core v1.2 `fund-lock-v1.2` @ `3621be12`, Track #2 `fund-lev-lock-v1.0` @ `f62b82af`, GitHub Actions live & green)
-- **`feat/track2-blocker3-v1.1`:** `8b0d381f` — **Under active Claude Code Red-Team re-audit** (`RED_TEAM_AUDIT_track2_v1_1_reaudit.md` pending)
-- **`chore/three-ai-setup`:** 3-AI rules (`AGENTS.md`), Kiro steering/agents (`.kiro/`), Clean-Room Spec, Handoff queue & worktree script (ready to merge once Claude finishes)
+- **`origin/main`:** `c9a93b19` (+ 3-AI governance merge + Kiro Trials `#19–#21`)
+- **Core v1.2:** Locked to **`fund-lock-v1.2` @ `3621be12`** (4/4 files verified, 38/38 tests PASS, live Day 6 NAV drift `0.0012%`)
+- **Track #2 v1.1:** Locked to **`fund-lev-lock-v1.1` @ `c9a93b19`** (3/3 files verified, 28/28 tests PASS, Claude `APPROVE` on `54eb5b87` / tree `e47e8251`, live Day 6×6 NAV drift `0.0015%`)
+- **AI Trading Arena:** 18 SHA-256 locked files + `state/` untouched
 
 ---
 
-## Active Assignments by AI
+## Completed Research Batch (Kiro CLI `GPT 5.6 Terra`, Trials `#19–#21`)
 
-### 1. Claude Code — Red-Team Judge (IN PROGRESS)
-- **Active Task:** Re-audit `feat/track2-blocker3-v1.1` @ `8b0d381f` against 3 blockers from `RED_TEAM_AUDIT_track2_v1_1.md`; save `hedge-fund/audit/RED_TEAM_AUDIT_track2_v1_1_reaudit.md`.
-- **Queued Next:** Review 3-AI operating model (`REVIEW_three_ai_operating_model.md`) + Pre-Mortem attack on Kiro's Spec #2 (Smooth-Throttle Turnover Reduction) before Antigravity builds it.
+- **Trial `#19` (Clean-Room v2 + KR Moving-Avg CGT):** Verified `DSR = 0.973..0.993` (`N=17`), Korean 8bp after-tax ranking (Cash 3x `11.22%`, IBKR Agg `10.26%`, IBKR Bal `8.97%`, Monthly 60/40 `8.96%` SR `0.924`).
+- **Trial `#20` (Task 2 Pre-Reg Smooth-Throttle Turnover + Task 2B Walk-Forward + Task 4 Tax Wrappers):** `0/24` passed original 8bp pre-reg (`REJECT`), preserving anti-overfitting discipline. Diagnostic 2B identified **`d21-linear` (21d monthly rebalance + continuous linear throttle)** as the sole surviving candidate for future research: vs 5d baseline on 26bp Korean after-tax, `IBKR Bal` `7.05% -> 8.94%` (`p=0.021`), Non-Tech 26bp `4.95% -> 8.45%` (`p=0.001`), Walk-Forward improved in both halves (`2010-18` & `2019-26`), `N=29` `DSR=0.966` — though still does NOT beat Monthly 60/40 on Sharpe (`p=0.781`).
+- **Trial `#21` (Task 3 Pre-Reg 9-ETF Inflation/Trend Sleeve):** **`0/6 REJECT`** (Core corr `0.51..0.54`, ExSR `0.063..0.345` vs `Core 70%+BIL 30%` `0.820`, 26bp after-tax `p=0.786..0.979`). Permanently shelved.
 
-### 2. Kiro CLI — Heavy Quant Clean-Room, Net-Return Engine & Pre-Reg Specs (READY NOW)
-Work in an isolated worktree (`C:\trading\ai-trading-arena-kiro`, branch `verify/kiro-cleanroom-track2`) so `C:\trading\ai-trading-arena` is never touched while Claude audits.
+---
 
-1. **[HARD TASK #1 — START NOW] Zero-Code-Peek Clean-Room Track #2 v1.1 + Korean Realized-CGT / FX / Block-Bootstrap Engine**
-   - **Agent:** `quant-cleanroom` (`.kiro/agents/quant-cleanroom.md`)
-   - **Inputs ONLY:** `hedge-fund/cleanroom/specs/TRACK2_V1_1_CLEANROOM_SPEC.md` + local Yahoo cache (`C:\Users\엄동현\.gemini\antigravity\brain\18e0e87b-004c-4df9-81f1-66ad8d5168b7\scratch\yahoo_1993_cache`). **NEVER open `leveraged_engine.py`, `etf_vol_parity_pod.py`, or `track2_independent_verifier.py`.**
-   - **Deliverables under `hedge-fund/cleanroom/`:**
-     1. Pure-stdlib clean-room share+cash engine matching Track #2 v1.1 spec across all 6 sleeves (`8bp`, `26bp`, `Non-Tech 8bp`, `Non-Tech+26bp`, `2022–2026`, `60/40 SPY/IEF`, synthetic crashes `-35.05% / -45% / -55%`, bad `TLT` low tick).
-     2. **True Korean After-Tax + FX Spread Simulator:** moving-average cost basis realized `22%` CGT (above `2.5M KRW/yr` annual basic deduction, quantifying tax-deferral loss from turnover!), non-deductible IBKR margin interest (`소득세법 제97조·시행령 제163조`), `15%` US dividend withholding sensitivity on `BIL`, and `0 / 5 / 15 / 50 bp` KRW/USD FX spread sensitivity.
-     3. **Statistical Significance Library (pure stdlib):** Politis–Romano Stationary Block-Bootstrap (`B >= 1,000`, `L = 20`) + Bailey–López de Prado Deflated Sharpe Ratio (`DSR`, `N = 17`) + PSR.
-     4. Report: `hedge-fund/cleanroom/KIRO_CLEANROOM_TRACK2_REPORT.md` + unit tests passing via `.venv\Scripts\python.exe -m unittest discover`.
+## Dual-Track Next Plan `(A) + (B)`
 
-2. **[HARD TASK #2 — NEXT] Pre-Registered Spec: Smooth-Throttle / Hysteresis Turnover Reduction (`Core v1.3` / `Track #2 v1.2` Candidate)**
-   - **Agent:** `quant-research-spec` (`.kiro/agents/quant-research-spec.md`)
-   - **Why:** Trial #7 & #17 proved turnover (`6x–12.5x`) and cliff-edge throttles (`-5/-10%`, `-15/-24%`) destroy `2.4–4.4%p/yr` at `26bp`, kill Korean CGT tax-deferral, and create boundary chaos (Mode B cliffs).
-   - **Pre-Reg Constraints:** Grid `<= 6` parameter points locked in `.kiro/specs/smooth-throttle-turnover/requirements.md` BEFORE any backtest; must improve `26bp` net-of-Korean-CGT CAGR AND Sharpe vs `Core v1.2` / `Track #2 v1.1` WITHOUT worsening MDD by `> 1.5%p`, and survive Non-Tech + 26bp + block-bootstrap `p < 0.05`. Send spec to Claude Code for cheap Pre-Mortem BEFORE implementation.
-
-3. **[HARD TASK #3 — AFTER #2] Pre-Registered Spec: True Uncorrelated Inflation/Rate-Hike Sleeve (Must Beat `Core 70% + BIL 30%`)**
-   - **Agent:** `quant-research-spec`
-   - **Why:** Track #2 & Core underperform in 2022–2026 (`TLT` + equity crash together).
-   - **Hard Gate:** Must use liquid US ETFs (no synthetic data), grid `<= 6`, positive Excess Sharpe over `BIL`, true date-aligned correlation `< 0.25`, beat `Core 70% + BIL 30%` null benchmark (`SR 1.12`, `MDD -9.37%` on 18.5y) AND improve `2022–2026` & Non-Tech `26bp` net-of-tax Sharpe with block-bootstrap `p < 0.05`.
-
-### 3. Antigravity — Builder & Release Integrator (WAITING ON CLAUDE VERDICT)
-- **Next Action:** Once Claude Code returns `CONDITIONAL` or `APPROVE` on `8b0d381f`, execute `hedge-fund/audit/TRACK2_V1_1_MIGRATION_RUNBOOK.md` outside `22:00–22:35 UTC` (merge `feat/track2-blocker3-v1.1` + `chore/three-ai-setup`, run `lev-migrate --refresh-hashes` + `lev-render`, cut `fund-lev-lock-v1.1`, atomic push, confirm `verify --remote origin` & `lev-verify --remote origin`).
+- **(A) Live Paper Accumulation (Automatic on GitHub Actions):** Keep `Core v1.2` (`fund-lock-v1.2`) and `Track #2 v1.1` (`fund-lev-lock-v1.1`) running untouched to accumulate genuine out-of-sample live ledger data.
+- **(B) Isolated Offline Research (`d21-linear` Candidate, Zero Lock Impact):** When user approves, Antigravity can reproduce `d21-linear` inside an isolated research script (`hedge-fund/research/`) against exact production `leveraged_engine.py` rules (zero edits to locked files) so a clean `v1.2` research packet is ready when Claude Code quota refreshes.
+- **Claude Code:** Resting (quota conservation; zero calls needed until a real production candidate is ready for formal Red-Team audit).
+- **Kiro CLI:** Resting after completing Tasks 1–5 (`13/13` tests PASS; avoid further unbudgeted `N` inflation).
