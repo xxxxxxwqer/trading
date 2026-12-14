@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-09T19:34:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market conditions are currently RISK-OFF with SPY declining and near key supports, and no setup in the universe meets the strict CMT requirement of a confirmed 2:1 reward-to-risk ratio with optimal technical confluence."
-  },
-  {
-    "timestamp_utc": "2026-12-09T19:34:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": false,
-    "reasoning": "Market is in a risk-off defensive regime with SPY down, and our existing positions are adequately managed while awaiting stronger volume confirmation on news catalysts."
-  },
-  {
-    "timestamp_utc": "2026-12-09T19:34:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is currently risk-off and defensive (SPY down 0.77%, RSI 36.2), with portfolio holding 4 active defensive/diversified positions (GLD, PANW, XLC, XLI) and sufficient cash. Maintaining current allocations under defensive posture without opening new risk."
-  },
-  {
-    "timestamp_utc": "2026-12-09T19:34:31Z",
-    "trading_date_et": "2026-12-09",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is RISK-OFF / DEFENSIVE with SPY in a pullback and low RSI across the board; maintaining 100% cash as no A+ low-volatility uptrend setups meet our strict 2.5:1 reward-to-risk criteria."
-  },
-  {
     "timestamp_utc": "2026-12-09T20:00:54Z",
     "trading_date_et": "2026-12-09",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Current market regime is mixed and rotational with SPY experiencing a pullback, failing to align with our strict risk-first requirements for an A+ setup; maintaining 100% cash preservation."
+  },
+  {
+    "timestamp_utc": "2026-12-14T15:01:59Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show mixed rotational setups with several leaders extended near upper Bollinger Bands and overbought RSI levels, failing to offer the strict >=2:1 reward-to-risk ratio from clear swing support."
+  },
+  {
+    "timestamp_utc": "2026-12-14T15:01:59Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "ABBV",
+    "confidence": 0.8,
+    "is_fallback": false,
+    "reasoning": "AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength."
+  },
+  {
+    "timestamp_utc": "2026-12-14T15:01:59Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "The market regime is mixed and rotational with SPY showing pullback characteristics despite a positive 1D return, while our current GLD position provides tactical defensive coverage amid mixed macro signals."
+  },
+  {
+    "timestamp_utc": "2026-12-14T15:01:59Z",
+    "trading_date_et": "2026-12-14",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market regime is mixed and rotational with SPY experiencing a pullback/downtrend despite a 1D gain. Adhering to strict capital preservation rules, no setups currently display the low volatility, clear support, and 2.5:1 reward-to-risk required to deploy capital."
   }
 ]

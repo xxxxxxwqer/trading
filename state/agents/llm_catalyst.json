@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6958.41,
-  "equity": 9975.54,
+  "cash": 5461.03,
+  "equity": 9977.4,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -3.66,
+  "current_drawdown_pct": -3.64,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9890.08,
-  "daily_pnl_pct": 0.86,
+  "daily_pnl_pct": 0.88,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 411.33,
+      "current_price": 413.29,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 38.23,
-      "unrealized_pnl_pct": 2.57,
-      "market_value": 1525.62
+      "unrealized_pnl": 45.5,
+      "unrealized_pnl_pct": 3.06,
+      "market_value": 1532.89
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 4.3826,
       "avg_entry_price": 338.737,
-      "current_price": 340.325,
+      "current_price": 339.33,
       "stop_loss": 334.0,
       "take_profit": 355.0,
       "opened_at": "2026-12-14T14:30:38Z",
       "entry_reasoning": "Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
-      "unrealized_pnl": 6.96,
-      "unrealized_pnl_pct": 0.47,
-      "market_value": 1491.51
+      "unrealized_pnl": 2.6,
+      "unrealized_pnl_pct": 0.18,
+      "market_value": 1487.15
+    },
+    "ABBV": {
+      "ticker": "ABBV",
+      "shares": 5.1547,
+      "avg_entry_price": 290.4883,
+      "current_price": 290.285,
+      "stop_loss": 286.0,
+      "take_profit": 298.0,
+      "opened_at": "2026-12-14T15:02:04Z",
+      "entry_reasoning": "AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
+      "unrealized_pnl": -1.05,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1496.33
     }
   },
   "pending_orders": [],
@@ -856,6 +869,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_5758f2a99a60",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "ABBV",
+      "shares": 5.1547,
+      "decision_timestamp": "2026-12-14T15:01:59Z",
+      "fill_timestamp": "2026-12-14T15:02:04Z",
+      "reference_price": 290.285,
+      "fill_price": 290.4883,
+      "spread_cost_dollars": 0.2995,
+      "slippage_cost_dollars": 0.7485,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1497.38,
+      "stop_loss": 286.0,
+      "take_profit": 298.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
+      "confidence": 0.8
     }
   ],
   "rejections": [
@@ -4910,6 +4945,15 @@
       "positions_value": 3017.13,
       "drawdown_pct": -3.66,
       "daily_return_pct": 0.86
+    },
+    {
+      "timestamp": "2026-12-14T15:02:04Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9977.4,
+      "cash": 5461.03,
+      "positions_value": 4516.37,
+      "drawdown_pct": -3.64,
+      "daily_return_pct": 0.88
     }
   ],
   "daily_journal": [
@@ -5110,17 +5154,18 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9890.08,
-      "end_equity": 9975.54,
-      "daily_pnl": 85.46,
-      "daily_pnl_pct": 0.86,
-      "trades_count": 2,
+      "end_equity": 9977.4,
+      "daily_pnl": 87.32,
+      "daily_pnl_pct": 0.88,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,975.54 (+$85.46, +0.86%). Executed 2 trade(s) \u2014 Buys: AAPL ($1,485); Sells: MU (TAKE_PROFIT, +$108.10).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,977.40 (+$87.32, +0.88%). Executed 3 trade(s) \u2014 Buys: AAPL ($1,485), ABBV ($1,497); Sells: MU (TAKE_PROFIT, +$108.10).",
       "highlights": [
         "BUY 4.3826 AAPL @ $338.74 ($1484.55, stop $334.00) \u2014 Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
+        "BUY 5.1547 ABBV @ $290.49 ($1497.38, stop $286.00) \u2014 AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
         "SELL 2.0581 MU @ $779.45 [TAKE_PROFIT: +$108.10 (+7.23%)] \u2014 Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T14:56:57Z"
+  "last_updated": "2026-12-14T15:02:04Z"
 }
