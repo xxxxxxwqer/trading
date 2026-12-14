@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7735.33,
-  "equity": 9651.19,
+  "equity": 9655.66,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -3.83,
+  "current_drawdown_pct": -3.79,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9617.37,
-  "daily_pnl_pct": 0.35,
+  "daily_pnl_pct": 0.4,
   "positions": {
     "PEP": {
       "ticker": "PEP",
       "shares": 13.9681,
       "avg_entry_price": 138.5669,
-      "current_price": 137.16,
+      "current_price": 137.48,
       "stop_loss": 136.39,
       "take_profit": 142.62,
       "opened_at": "2026-12-14T16:30:44Z",
       "entry_reasoning": "Buying PEP on momentum breakout: price $138.47 is at/near 20-bar high ($139.16) with 10-SMA ($136.17) > 30-SMA ($134.79), RSI(14) at 74.4, and volume ratio 1.21x. Stop set at $136.39 and target at $142.62.",
-      "unrealized_pnl": -19.66,
-      "unrealized_pnl_pct": -1.02,
-      "market_value": 1915.86
+      "unrealized_pnl": -15.19,
+      "unrealized_pnl_pct": -0.78,
+      "market_value": 1920.33
     }
   },
   "pending_orders": [],
@@ -5382,6 +5382,15 @@
       "positions_value": 1915.86,
       "drawdown_pct": -3.83,
       "daily_return_pct": 0.35
+    },
+    {
+      "timestamp": "2026-12-14T17:58:52Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9655.66,
+      "cash": 7735.33,
+      "positions_value": 1920.33,
+      "drawdown_pct": -3.79,
+      "daily_return_pct": 0.4
     }
   ],
   "daily_journal": [
@@ -5596,12 +5605,12 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9617.37,
-      "end_equity": 9651.19,
-      "daily_pnl": 33.82,
-      "daily_pnl_pct": 0.35,
+      "end_equity": 9655.66,
+      "daily_pnl": 38.29,
+      "daily_pnl_pct": 0.4,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,617.37 to $9,651.19 (+$33.82, +0.35%). Executed 3 trade(s) \u2014 Buys: PEP ($1,936); Sells: TLT (AGENT_SIGNAL, +$9.60), AVGO (TAKE_PROFIT, +$84.43).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,617.37 to $9,655.66 (+$38.29, +0.40%). Executed 3 trade(s) \u2014 Buys: PEP ($1,936); Sells: TLT (AGENT_SIGNAL, +$9.60), AVGO (TAKE_PROFIT, +$84.43).",
       "highlights": [
         "BUY 13.9681 PEP @ $138.57 ($1935.52, stop $136.39) \u2014 Buying PEP on momentum breakout: price $138.47 is at/near 20-bar high ($139.16) with 10-SMA ($136.17) > 30-SMA ($134.79), RSI(14) at 74.4, and volume ratio 1.21x. Stop set at $136.39 and target at $142.62.",
         "SELL 23.6448 TLT @ $81.71 [AGENT_SIGNAL: +$9.60 (+0.50%)] \u2014 Exiting TLT on trend breakdown: last price ($81.77) fell below 20-SMA ($81.78).",
@@ -5609,5 +5618,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-14T17:48:46Z"
+  "last_updated": "2026-12-14T17:58:52Z"
 }
