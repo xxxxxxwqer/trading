@@ -29,7 +29,15 @@ def _fmt_pct(v: float, signed: bool = True) -> str:
     return f"{v:+.2f}%" if signed else f"{v:.2f}%"
 
 
-def _build_multi_svg(state: Dict[str, Any], core_state: Optional[Dict[str, Any]] = None) -> str:
+def _fmt_lev_badge(v: float) -> str:
+    return f"{v:.2f}x" if abs(v * 10 - round(v * 10)) > 1e-4 else f"{v:.1f}x"
+
+
+def _build_multi_svg(
+    state: Dict[str, Any],
+    cfg_by_id: Optional[Dict[str, Dict[str, Any]]] = None,
+    core_state: Optional[Dict[str, Any]] = None,
+) -> str:
     w, h = 920, 290
     pad_l, pad_r, pad_t, pad_b = 72, 24, 18, 32
     pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
@@ -58,7 +66,8 @@ def _build_multi_svg(state: Dict[str, Any], core_state: Optional[Dict[str, Any]]
         vals = [cap] + [float(r["equity_usd"]) for r in (sl.get("equity_history") or [])]
         while len(vals) < n:
             vals.append(vals[-1])
-        series.append((sl.get("label", sid), SLEEVE_COLORS.get(sid, "#38bdf8"), vals[:n], False))
+        lbl = (cfg_by_id or {}).get(sid, {}).get("label") or sl.get("label", sid)
+        series.append((lbl, SLEEVE_COLORS.get(sid, "#38bdf8"), vals[:n], False))
 
     all_v = [v for _, _, vs, _ in series for v in vs]
     vmin, vmax = min(all_v), max(all_v)
@@ -124,6 +133,12 @@ def build_leveraged_dashboard(
     # Save machine-readable JSON
     (out_dir / "leveraged_data.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    cfg_by_id: Dict[str, Dict[str, Any]] = {s["id"]: s for s in (cfg.get("sleeves") or [])}
+
+    def _meta(sl: Dict[str, Any], key: str, default: Any) -> Any:
+        sc = cfg_by_id.get(sl["id"], {})
+        return sc.get(key, sl.get(key, default))
+
     # Sort sleeves by live equity descending for leaderboard
     sleeves_list = list((state.get("sleeves") or {}).values())
     ranked = sorted(sleeves_list, key=lambda s: float(s.get("equity_usd", cap)), reverse=True)
@@ -155,18 +170,26 @@ def build_leveraged_dashboard(
         eq = float(sl.get("equity_usd", cap))
         ret = ((eq / cap) - 1.0) * 100.0
         col = SLEEVE_COLORS.get(sid, "#38bdf8")
-        tier = str(sl.get("tier", ""))
-        track_lbl = "현금ETF (마진콜 0%)" if sl.get("track") == "cash_etf" else "IBKR마진 (BIL+1.5%)"
+        lbl = str(_meta(sl, "label", sid))
+        tier = str(_meta(sl, "tier", ""))
+        max_lev = float(_meta(sl, "max_leverage", 1.0))
+        track = str(_meta(sl, "track", ""))
+        track_lbl = "현금ETF (마진콜 0%)" if track == "cash_etf" else "IBKR마진 (Reg T · 360일)"
         bt = sl.get("backtest_reference_16_5y") or {}
+        stale_ref = str(state.get("version") or "") != str(cfg.get("version") or "")
         bt_txt = (
-            f"{bt['cagr_pct']:+.2f}% / SR {bt['sharpe']:.2f} / {bt['mdd_pct']:.1f}%"
-            if bt and "cagr_pct" in bt
-            else "Pending"
+            "STALE REF (run lev-migrate)"
+            if stale_ref
+            else (
+                f"{bt['cagr_pct']:+.2f}% / SR {bt['sharpe']:.2f} / {bt['mdd_pct']:.1f}%"
+                if bt and "cagr_pct" in bt
+                else "Pending"
+            )
         )
         rows_html.append(
             f"""<tr>
-              <td><span class="dot" style="background:{col}"></span><strong>#{idx} {_esc(sl.get('label', sid))}</strong></td>
-              <td><span class="badge badge-{tier.lower()}">{_esc(tier)} {float(sl.get('max_leverage', 1.0)):.1f}x</span></td>
+              <td><span class="dot" style="background:{col}"></span><strong>#{idx} {_esc(lbl)}</strong></td>
+              <td><span class="badge badge-{tier.lower()}">{_esc(tier)} {_fmt_lev_badge(max_lev)}</span></td>
               <td class="muted">{_esc(track_lbl)}</td>
               <td class="mono"><strong>{_fmt_usd(eq)}</strong></td>
               <td class="mono {'pos' if ret >= 0 else 'neg'}"><strong>{_fmt_pct(ret)}</strong></td>
@@ -183,13 +206,14 @@ def build_leveraged_dashboard(
     for sl in sleeves_list:
         sid = sl["id"]
         col = SLEEVE_COLORS.get(sid, "#38bdf8")
+        lbl = str(_meta(sl, "label", sid))
         w_map = sl.get("current_weights") or {}
         w_str = ", ".join(f"{s} {v*100:.1f}%" for s, v in sorted(w_map.items(), key=lambda kv: -abs(kv[1]))) or "100% Cash"
         gross_sum = sum(abs(v) for v in w_map.values()) * 100.0
         cards_html.append(
             f"""<div class="pod-card" style="border-top:2px solid {col};">
               <div class="pod-head">
-                <strong>{_esc(sl.get('label', sid))}</strong>
+                <strong>{_esc(lbl)}</strong>
                 <span class="mono cyan">{float(sl.get('effective_leverage', 0.0)):.2f}x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -204,16 +228,17 @@ def build_leveraged_dashboard(
         '<span class="leg"><span class="dot" style="background:#94a3b8"></span>SPY (점선)</span>',
         '<span class="leg"><span class="dot" style="background:#e2e8f0"></span>Core v1.2 1.0x (점선)</span>',
     ] + [
-        f'<span class="leg"><span class="dot" style="background:{SLEEVE_COLORS.get(sl["id"], "#38bdf8")}"></span>{_esc(sl["label"])}</span>'
+        f'<span class="leg"><span class="dot" style="background:{SLEEVE_COLORS.get(sl["id"], "#38bdf8")}"></span>{_esc(_meta(sl, "label", sl["id"]))}</span>'
         for sl in sleeves_list
     ]
 
     # Collect latest trades across all 6 sleeves
     all_trades: List[Dict[str, Any]] = []
     for sl in sleeves_list:
+        sl_lbl = str(_meta(sl, "label", sl["id"]))
         for tr in (sl.get("trade_log") or [])[-8:]:
             item = dict(tr)
-            item["sleeve_label"] = sl.get("label", sl["id"])
+            item["sleeve_label"] = sl_lbl
             all_trades.append(item)
     all_trades.sort(key=lambda r: (r.get("date", ""), r.get("sleeve_label", "")), reverse=True)
     trade_rows = "".join(
@@ -230,10 +255,25 @@ def build_leveraged_dashboard(
         for t in all_trades[:30]
     ) or '<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">No trades logged yet.</td></tr>'
 
-    svg_html = _build_multi_svg(state, core_state=core_state)
+    svg_html = _build_multi_svg(state, cfg_by_id=cfg_by_id, core_state=core_state)
     lock_txt = "LOCKED & VERIFIED" if lock_ok else "HASH MISMATCH"
     lock_cls = "pos" if lock_ok else "neg"
+    op_acks = list(state.get("operator_acks") or [])
+    acks_card_html = ""
+    if op_acks:
+        ack_rows = "".join(
+            f"<tr><td class='mono'>{_esc(a.get('date',''))}</td><td class='mono'><strong>{_esc(a.get('symbol','*'))}</strong></td>"
+            f"<td class='mono'>{_esc(a.get('guard',''))}</td><td class='muted'>{_esc(a.get('detail',''))}</td>"
+            f"<td class='muted'>{_esc(a.get('reason',''))}</td><td class='mono muted'>{_esc(a.get('run_id',''))}</td></tr>"
+            for a in op_acks[-20:]
+        )
+        acks_card_html = (
+            f'<section class="card"><h2>Operator Guard Acknowledgements ({len(op_acks)})</h2>'
+            '<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Symbol</th><th>Guard</th><th>Detail</th><th>Reason</th><th>Run ID</th></tr></thead>'
+            f'<tbody>{ack_rows}</tbody></table></div></section>'
+        )
     top_sl = ranked[0] if ranked else None
+    top_lbl = str(_meta(top_sl, "label", top_sl["id"])) if top_sl else "-"
     top_ret = (((float(top_sl["equity_usd"]) / cap) - 1.0) * 100.0) if top_sl else 0.0
 
     html_doc = f"""<!DOCTYPE html>
@@ -316,7 +356,7 @@ def build_leveraged_dashboard(
       <div class="kpi">
         <div class="lbl">Live Leader (6 Sleeves)</div>
         <div class="num {'pos' if top_ret >= 0 else 'neg'}">{_fmt_pct(top_ret)}</div>
-        <div class="sub2">{_esc(top_sl['label'] if top_sl else '-')} ({_fmt_usd(float(top_sl['equity_usd'])) if top_sl else '-'})</div>
+        <div class="sub2">{_esc(top_lbl)} ({_fmt_usd(float(top_sl['equity_usd'])) if top_sl else '-'})</div>
       </div>
       <div class="kpi">
         <div class="lbl">SPY Benchmark</div>
@@ -330,13 +370,13 @@ def build_leveraged_dashboard(
       </div>
       <div class="kpi">
         <div class="lbl">Cost &amp; Margin Model</div>
-        <div class="num cyan">{cost_bps:.0f}bp / +{spread_pct:.1f}%</div>
-        <div class="sub2">Track B 차입금리: BIL + {spread_pct:.2f}%</div>
+        <div class="num cyan">{cost_bps:.0f}bp / Reg T &le;2x Init</div>
+        <div class="sub2">IBKR Pro: +{spread_pct:.1f}%(&le;$100k)/+1.0% · 360d · FINRA 25%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Strategy Integrity</div>
         <div class="num {lock_cls}" style="font-size:15px;">{lock_txt}</div>
-        <div class="sub2">SHA-256 · fund-lev-lock-*</div>
+        <div class="sub2">SHA-256 · fund-lev-lock-* · Acks: {len(op_acks)}</div>
       </div>
     </section>
 
@@ -365,6 +405,8 @@ def build_leveraged_dashboard(
       {''.join(cards_html)}
     </section>
 
+    {acks_card_html}
+
     <section class="card">
       <h2>Recent Virtual Execution Log (Latest 30 across 6 Sleeves)</h2>
       <div class="tbl-wrap">
@@ -378,8 +420,9 @@ def build_leveraged_dashboard(
     </section>
 
     <footer>
-      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax ({cost_bps:.0f}bp/side, IBKR Margin BIL+{spread_pct:.1f}%) ·
-      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Big-Tech Selection Bias ~1.9–3.5%p/yr Disclosed · Not Investment Advice
+      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax ({cost_bps:.0f}bp/side; 26bp Bal Cash 6.99% SR 0.68; Non-Tech+26bp SR 0.38–0.61; KR Income Tax Act Art. 97: Margin Interest Non-Deductible) ·
+      IBKR Pro Actual/360 Blended Tiers + Reg T &le;2.0x Init + FINRA 25% &rarr; 30% Dynamic Liquidation ·
+      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Tilt: Cons -1.9~2.6%p / Bal -2.7~2.8%p / Agg -2.8~7.5%p/yr · Single Vendor: Yahoo Finance · Not Investment Advice
     </footer>
   </div>
 </body>

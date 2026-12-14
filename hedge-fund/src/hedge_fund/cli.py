@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict
@@ -28,6 +29,7 @@ from .leveraged_engine import (
     run_leveraged_suite_backtest,
     save_leveraged_state,
     step_leveraged_fund,
+    sync_leveraged_state_metadata,
 )
 from .letf_guards import pending_leveraged_dates, validate_letf_tracking
 from .engine import (
@@ -138,6 +140,29 @@ def main() -> None:
         metavar="YYYY-MM-DD",
         help="Operator acknowledgement: skip the 2x/3x tracking-residual guard for this genuine extreme date",
     )
+    p_lstep.add_argument(
+        "--ack-price-anomaly",
+        action="append",
+        default=[],
+        metavar="SYM:YYYY-MM-DD|LOW:SYM:YYYY-MM-DD",
+        help="Scoped operator ack: 'SYM:YYYY-MM-DD' (open/close jump) or 'LOW:SYM:YYYY-MM-DD' (intraday low drop)",
+    )
+    p_lstep.add_argument(
+        "--ack-reason",
+        default="operator_verified",
+        help="Audit reason persisted into state['operator_acks'] whenever an ack is exercised",
+    )
+
+    p_lmig = sub.add_parser(
+        "lev-migrate",
+        help="Sync config metadata (label, max_leverage, target_vol, backtest refs, optional lock hashes) into leveraged_state.json without altering ledger rows",
+    )
+    p_lmig.add_argument("--config", type=Path, default=DEFAULT_LEV_CONFIG_PATH)
+    p_lmig.add_argument("--state", type=Path, default=DEFAULT_LEV_STATE_PATH)
+    p_lmig.add_argument("--cache-dir", type=Path, default=None, help="Cache dir to refresh 16.5y backtest_reference_16_5y (required unless --keep-existing-refs)")
+    p_lmig.add_argument("--keep-existing-refs", action="store_true", help="Explicitly keep existing backtest_reference_16_5y without --cache-dir")
+    p_lmig.add_argument("--start", default="2010-06-01")
+    p_lmig.add_argument("--refresh-hashes", action="store_true", help="Refresh strategy_hashes in state (use ONLY in atomic release commit before tagging)")
 
     p_lbt = sub.add_parser("lev-backtest", help="Run exact 6-sleeve leveraged suite backtest & optionally save ref")
     p_lbt.add_argument("--config", type=Path, default=DEFAULT_LEV_CONFIG_PATH)
@@ -259,7 +284,32 @@ def main() -> None:
         if args.ack_letf_residual:
             print(f"[LEV-ACK] Operator acknowledged LETF residual guard skip for: {sorted(set(args.ack_letf_residual))}")
         print(f"[LEV-GUARD] LETF tracking residual OK ({n_checked} date x ETF pairs over {len(todo)} pending day(s))")
-        state, ran = step_leveraged_fund(bars, lcfg, state=existing, allow_catchup=args.allow_catchup)
+        if args.ack_price_anomaly:
+            print(f"[LEV-ACK] Scoped price/low anomaly acks provided: {sorted(set(args.ack_price_anomaly))} (reason={args.ack_reason})")
+        state, ran = step_leveraged_fund(
+            bars,
+            lcfg,
+            state=existing,
+            allow_catchup=args.allow_catchup,
+            ack_price_anomaly=args.ack_price_anomaly,
+            ack_reason=args.ack_reason,
+        )
+        if args.ack_letf_residual:
+            run_id = os.environ.get("GITHUB_RUN_ID") or "local"
+            acks_log = state.setdefault("operator_acks", [])
+            seen = {(a.get("date"), a.get("symbol"), a.get("guard")) for a in acks_log}
+            for d_ack in sorted(set(args.ack_letf_residual)):
+                if (d_ack, "LETF", "LETF_TRACKING") not in seen:
+                    acks_log.append(
+                        {
+                            "date": d_ack,
+                            "symbol": "LETF",
+                            "guard": "LETF_TRACKING",
+                            "detail": "operator_ack_letf_residual",
+                            "reason": args.ack_reason,
+                            "run_id": str(run_id),
+                        }
+                    )
         save_leveraged_state(state, args.state)
         core_st = load_state(args.core_state)
         out_html = build_leveraged_dashboard(state, lcfg, args.docs_dir, core_state=core_st)
@@ -269,6 +319,31 @@ def main() -> None:
         else:
             print(f"[LEV-NOOP] Already up to date through {state.get('last_processed_date')}; dashboard refreshed.")
         print(f"[LEV-DASH] Built {out_html}")
+
+    elif args.cmd == "lev-migrate":
+        lcfg = load_leveraged_config(args.config)
+        st = load_leveraged_state(args.state)
+        if st is None:
+            raise SystemExit(f"No leveraged state file found at {args.state}")
+        if args.cache_dir is None and not args.keep_existing_refs:
+            raise SystemExit(
+                "Migration aborted (fail-closed): --cache-dir is required to refresh 16.5y backtest references "
+                "and prevent stale v1.0 numbers next to v1.1 labels (pass --keep-existing-refs only if intentional)."
+            )
+        refs = None
+        if args.cache_dir is not None:
+            syms = required_leveraged_symbols(lcfg)
+            bars = _load_local_cache_bars(args.cache_dir, syms)
+            refs = run_leveraged_suite_backtest(bars, lcfg, start_date=args.start)
+        sync_leveraged_state_metadata(st, lcfg, backtest_refs=refs, refresh_hashes=args.refresh_hashes)
+        ok_nav, nav_msg = reconcile_leveraged_ledger(st)
+        if not ok_nav:
+            raise SystemExit(f"Migration aborted: ledger reconciliation failed ({nav_msg})")
+        save_leveraged_state(st, args.state)
+        print(
+            f"[LEV-MIGRATE] Synced metadata to version={st['version']} "
+            f"(refs={'updated' if refs else 'kept'}, hashes={'refreshed' if args.refresh_hashes else 'kept'}) | {nav_msg}"
+        )
 
     elif args.cmd == "lev-backtest":
         lcfg = load_leveraged_config(args.config)

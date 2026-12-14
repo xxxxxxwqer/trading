@@ -23,6 +23,16 @@ on:
         required: false
         default: ""
         type: string
+      ack_price_anomaly:
+        description: "Track #2 only: comma-separated scoped acks ('SYM:YYYY-MM-DD' or 'LOW:SYM:YYYY-MM-DD', blank = none)"
+        required: false
+        default: ""
+        type: string
+      ack_reason:
+        description: "Track #2 only: audit reason recorded in leveraged_state.json when an ack is used"
+        required: false
+        default: "workflow_dispatch_verified"
+        type: string
 
 # One run at a time; inside a run the Core job always commits first, then Track #2 (independent job, own commit).
 concurrency:
@@ -129,6 +139,8 @@ jobs:
           PYTHONPATH: hedge-fund/src
           ALLOW_CATCHUP: ${{ inputs.allow_catchup }}
           ACK_LETF_RESIDUAL: ${{ inputs.ack_letf_residual }}
+          ACK_PRICE_ANOMALY: ${{ inputs.ack_price_anomaly }}
+          ACK_REASON: ${{ inputs.ack_reason }}
         run: |
           ARGS=()
           if [ "${ALLOW_CATCHUP}" = "true" ]; then
@@ -140,6 +152,20 @@ jobs:
               exit 1
             fi
             ARGS+=(--ack-letf-residual "${ACK_LETF_RESIDUAL}")
+          fi
+          if [ -n "${ACK_PRICE_ANOMALY}" ]; then
+            IFS=',' read -ra ACK_LIST <<< "${ACK_PRICE_ANOMALY}"
+            for tok in "${ACK_LIST[@]}"; do
+              tok="$(echo "${tok}" | xargs)"
+              if [[ ! "${tok}" =~ ^(LOW:)?[A-Z0-9]+:[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+                echo "ack_price_anomaly token '${tok}' must be SYM:YYYY-MM-DD or LOW:SYM:YYYY-MM-DD" >&2
+                exit 1
+              fi
+              ARGS+=(--ack-price-anomaly "${tok}")
+            done
+          fi
+          if [ -n "${ACK_REASON}" ]; then
+            ARGS+=(--ack-reason "${ACK_REASON}")
           fi
           python -m hedge_fund lev-step "${ARGS[@]}"
           python -m hedge_fund lev-verify
