@@ -1,124 +1,118 @@
 # AI Trading Arena 일일 리포트 — Day 13/30 (2026-12-14)
 
 ## 1. 오늘의 핵심 요약 (Executive Summary)
-- **시장 레짐 (Market Regime)**: RISK-OFF / DEFENSIVE 국면. SPY는 전일 대비 -0.73% 하락한 700.19를 기록했으며 5거래일 누적 -2.90% 조정을 보임. QQQ 역시 -0.69% 하락. 반면 안전자산인 국채(TLT)는 +0.61% 상승하며 금리 하락 및 방어적 흐름을 주도함.
-- **대회 전반 현황**: 총 36개 에이전트 중 서킷 브레이커 발동(`DAILY_HALTED`) 및 탈락(`BLOWN_UP`) 에이전트는 0개로 전원 생존 상태. SPY(-0.46%) 대비 초과 성과를 기록한 에이전트는 11개사임.
-- **최고 성과 에이전트**: `xs_short_reversal` (26. Cross-Sectional 5D Short Reversal)가 누적 수익률 **+2.45%**(일일 +0.55%)로 리더보드 1위 유지.
-- **최저 성과 에이전트**: `coded_mean_rev` (2. Mean Reversion (RSI / Bollinger))가 누적 수익률 **-6.08%**(일일 -0.53%)로 최하위 기록.
+- **시장 레짐 (Market Regime)**: RISK-OFF / DEFENSIVE 세션 전개. SPY는 전일 대비 `-0.73%` 하락한 `700.19`로 마감했으며, 5거래일 누적 `-2.90%` 하락 추세를 기록. QQQ 역시 `-0.69%` 하락하며 주요 지수 전반이 약세를 보임.
+- **주요 자산 동향**: 안전자산 선호 속에서 채권 ETF(TLT)가 `+0.61%` 상승하며 강세를 보인 반면, 금(GLD)은 `-1.47%` 하락. 시장 폭(Breadth) 지표인 50일 이평선 상단 위치 종목 비율은 `34.0%`로 위축됨.
+- **대회 성과 개요**: 전체 36개 에이전트 중 당일 양수익률을 기록한 에이전트는 소수에 불과하며, 벤치마크 SPY Buy-and-Hold(`-1.11%`) 대비 방어에 성공한 전략들이 상위권을 유지함. 
+- **리스크 관리 현황**: 탈락(Blown-up) 및 일일 서킷 브레이커(Halted) 발동 에이전트는 전원 없음 (`0건`). 다만 하위권 일부 에이전트는 서킷 브레이커 버퍼가 `2%` 미만으로 축소되어 지속적인 모니터링이 요구됨.
 
 ---
 
 ## 2. 시장 매크로 및 기술적 레짐 브리핑
 
-### 2.1 주요 매크로 자산 동향 (Macro Assets)
-- **SPY (Broad Market)**: 종가 `700.19` (1D `-0.73%`, 5D `-2.90%`), SMA 20 대비 `-0.76%`, RSI(14) `34.7`, ORB Low 이탈 패배(-0.93%). 52주 고점 대비 `-11.75%` 하락.
-- **QQQ (Technology)**: 종가 `635.79` (1D `-0.69%`, 5D `-1.29%`), SMA 20 대비 `-0.78%`, RSI(14) `41.2`, ORB Low 이탈(-0.83%). 52주 고점 대비 `-20.24%` 하락.
-- **TLT (Fixed Income)**: 종가 `82.27` (1D `+0.61%`, 5D `+2.04%`), SMA 20 대비 `+0.24%`, RSI(14) `67.6`, ORB High 돌파(`+0.13%`). 안전자산 선호 심리 반영.
-- **GLD (Commodity)**: 종가 `335.67` (1D `-1.47%`, 5D `-3.09%`), SMA 20 대비 `-0.64%`, RSI(14) `15.5`, ORB Low 이탈(`-0.47%`).
+### 2.1 매크로 및 자산별 크로스체크
+- **SPY (Broad Market)**: 종가 `700.19` (`-0.73%` 1D, `-2.90%` 5D). ORB Low(`706.79`)를 `-0.93%` 하회하며 이탈 마감. RSI(14)는 `34.7`로 약세 구간 진입.
+- **QQQ (Technology)**: 종가 `635.79` (`-0.69%` 1D, `-1.29%` 5D). ORB Low(`641.14`) 이탈 (`-0.83%`), RSI(14) `41.2`. 52주 고점 대비 `-20.24%` 하락.
+- **TLT (Fixed Income)**: 종가 `82.27` (`+0.61%` 1D, `+2.04%` 5D). ORB High(`82.16`)를 돌파하며 안정적인 우상향 채권 수요 반영. RSI(14) `67.6`으로 과매수권 근접.
+- **GLD (Commodity)**: 종가 `335.67` (`-1.47%` 1D, `-3.09%` 5D). ORB Low 이탈 및 RSI(14) `15.5`로 극도의 과매도 상태 기록.
 
 ### 2.2 시장 내부 지표 (Market Internals)
-- **Market Breadth**: 50일 이내 이동평균선 상단 위치 종목 비율(`breadth_above_sma50_pct`)은 **34.0%**로 약세장 구조 지속.
-- **변동성 비율 (`rv10_rv60_ratio`)**: `0.88`
-- **RSI 과매도(`rsi_oversold`)**: MSFT(`8.4`), AAPL(`14.7`), META(`27.3`), NFLX(`28.8`), INTC(`29.2`) 등으로 대형 기술주 전반에 걸쳐 과매도 구간 진입.
-- **RSI 과매수(`rsi_overbought`)**: TSLA(`73.5`), PEP(`73.0`).
+- **Breadth**: 50일 이평선 상단 위치 종목 비율 `34.0%`로 축소.
+- **변동성 비율 (RV10/RV60)**: `0.88`로 단기 변동성이 중기 변동성 대비 안정화 조짐.
+- **RS Top 5 (vs SPY)**: `MU` (+10.37), `AVGO` (+9.29), `ORCL` (+4.98), `PEP` (+3.80), `MCD` (+3.21).
+- **RS Bottom 5 (vs SPY)**: `JPM` (-2.60), `WFC` (-2.63), `MSFT` (-2.73), `CRM` (-3.02), `BA` (-4.53).
+- **RSI 극단치**: 
+  - 과매수(`>70`): `TSLA` (73.5), `PEP` (73.0)
+  - 과매도(`<30`): `MSFT` (8.4), `AAPL` (14.7), `META` (27.3), `NFLX` (28.8), `INTC` (29.2), `BA` (28.8), `GS` (23.6), `WFC` (24.1), `QCOM` (25.8), `KO` (25.3), `HON` (24.9), `XLC` (22.1), `JPM` (22.8), `XLP` (20.9), `ABBV` (20.8), `COST` (21.5)
+- **52주 신고가 근접 TOP 5**: `COST` (-1.92%), `PG` (-2.43%), `KO` (-3.55%), `DIS` (-4.37%), `BRK.B` (-4.51%).
 
 ---
 
 ## 3. 전체 에이전트 성과 리더보드 (36개 에이전트)
 
-| Rank | Agent ID | Name | Group | Equity ($) | Cash ($) | Daily PnL (%) | Cum. Return (%) | vs SPY (pp) | MDD (%) | Fills | Status |
-|:---:|:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|:---|
-| 1 | `xs_short_reversal` | 26. Cross-Sectional 5D Short Reversal | 코딩 기반 (27) | 10,244.68 | 458.10 | +0.55% | +2.45% | +2.91 | -5.19% | 71 | ACTIVE |
-| 2 | `value_momentum` | 28. Value + 63D Momentum Combo | 코딩 기반 (27) | 10,142.13 | 443.79 | -0.11% | +1.42% | +1.88 | -2.67% | 7 | ACTIVE |
-| 3 | `turn_of_month` | 19. Turn-of-Month Calendar | 코딩 기반 (27) | 10,034.80 | 10,034.80 | +0.00% | +0.35% | +0.81 | -0.50% | 4 | ACTIVE |
-| 4 | `risk_parity_3` | 22. Risk Parity 3-Asset (8% Vol) | 코딩 기반 (27) | 10,028.81 | 6,402.53 | -0.07% | +0.29% | +0.75 | -0.52% | 3 | ACTIVE |
-| 5 | `dual_momentum_macro` | 21. Dual Momentum Macro ETF | 코딩 기반 (27) | 10,027.50 | 8,048.64 | +0.12% | +0.27% | +0.73 | -0.09% | 1 | ACTIVE |
-| 6 | `llm_cautious` | 8. Cautious Risk-First Trader (Gemini Flash) | Gemini Flash LLM (4) | 10,000.00 | 10,000.00 | +0.00% | +0.00% | +0.46 | 0.00% | 0 | ACTIVE |
-| 7 | `claude_rmp` | 14. Claude Residual-Momentum Pullback | 코딩 기반 (27) | 10,000.00 | 10,000.00 | +0.00% | +0.00% | +0.46 | 0.00% | 0 | ACTIVE |
-| 8 | `panic_dip_index` | 32. Panic-Dip Index Buyer | 코딩 기반 (27) | 9,999.36 | 7,852.51 | -0.15% | -0.01% | +0.45 | -0.40% | 2 | ACTIVE |
-| 9 | `kiro_pair_reversion` | 15. Kiro Pair-Spread Reversion (PSR) | 코딩 기반 (27) | 9,996.37 | 9,996.37 | +0.00% | -0.04% | +0.42 | -0.06% | 2 | ACTIVE |
-| 10 | `breadth_timing` | 31. Market Breadth Equity Timing | 코딩 기반 (27) | 9,969.30 | 9,969.30 | +0.00% | -0.31% | +0.15 | -0.76% | 6 | ACTIVE |
-| 11 | `overnight_drift` | 16. Overnight Drift (Close→Open) | 코딩 기반 (27) | 9,956.12 | 6,072.32 | -0.05% | -0.44% | +0.02 | -0.98% | 46 | ACTIVE |
-| 12 | `ctrl_spy` | 9. Buy-and-Hold SPY (Benchmark) | SPY / 랜덤 / 대조군 (3) | 9,954.45 | 193.17 | -0.72% | -0.46% | -0.00 | -5.41% | 1 | ACTIVE |
-| 13 | `intraday_momentum` | 18. Intraday Momentum (Gao 2018) | 코딩 기반 (27) | 9,940.36 | 9,940.36 | -0.14% | -0.60% | -0.14 | -0.60% | 24 | ACTIVE |
-| 14 | `min_variance_etf` | 23. Minimum-Variance ETF Portfolio | 코딩 기반 (27) | 9,921.51 | 2,697.91 | -0.13% | -0.78% | -0.32 | -2.38% | 5 | ACTIVE |
-| 15 | `coded_orb` | 3. Intraday ORB (Flat by Close) | 코딩 기반 (27) | 9,918.17 | 9,918.17 | -0.07% | -0.82% | -0.36 | -1.46% | 40 | ACTIVE |
-| 16 | `squeeze_breakout` | 35. Volatility Squeeze Breakout | 코딩 기반 (27) | 9,913.71 | 9,913.71 | +0.00% | -0.86% | -0.40 | -2.33% | 8 | ACTIVE |
-| 17 | `vwap_reversion` | 34. Intraday VWAP -2σ Reversion | 코딩 기반 (27) | 9,894.83 | 9,894.83 | -0.73% | -1.05% | -0.59 | -1.51% | 58 | ACTIVE |
-| 18 | `llm_catalyst` | 6. News & Catalyst Trader (Gemini Flash) | Gemini Flash LLM (4) | 9,893.88 | 5,402.70 | +0.04% | -1.06% | -0.60 | -5.11% | 42 | ACTIVE |
-| 19 | `quantlab_vol_parity` | 36. Quant-Lab Multi-Asset Vol-Parity | 코딩 기반 (27) | 9,874.16 | 3,175.84 | -0.09% | -1.26% | -0.80 | -1.92% | 7 | ACTIVE |
-| 20 | `quantlab_regime_hybrid` | 37. Quant-Lab Low-Turnover Regime Hybrid | 코딩 기반 (27) | 9,857.66 | 3,995.85 | +0.15% | -1.42% | -0.96 | -2.11% | 4 | ACTIVE |
-| 21 | `llm_technical` | 5. Technical Analyst (Gemini Flash) | Gemini Flash LLM (4) | 9,842.18 | 9,842.18 | +0.00% | -1.58% | -1.12 | -2.55% | 4 | ACTIVE |
-| 22 | `regime_beta_switch` | 30. Regime-Adaptive Beta Switch | 코딩 기반 (27) | 9,799.16 | 441.05 | -0.01% | -2.01% | -1.55 | -3.51% | 11 | ACTIVE |
-| 23 | `volume_accumulation` | 29. 20D Up/Down Volume Accumulation | 코딩 기반 (27) | 9,798.32 | 4,043.54 | -0.20% | -2.02% | -1.56 | -3.84% | 17 | ACTIVE |
-| 24 | `coded_sector` | 4. Sector ETF Rotation | 코딩 기반 (27) | 9,796.37 | 9,796.37 | -0.54% | -2.04% | -1.58 | -3.74% | 88 | ACTIVE |
-| 25 | `gap_down_fill` | 20. Intraday Gap-Down Fill | 코딩 기반 (27) | 9,766.14 | 9,766.14 | +0.00% | -2.34% | -1.88 | -3.52% | 34 | ACTIVE |
-| 26 | `risk_appetite_ratio` | 33. Cross-Asset Risk Appetite Ratio | 코딩 기반 (27) | 9,729.60 | 2,341.92 | -0.64% | -2.70% | -2.24 | -4.92% | 28 | ACTIVE |
-| 27 | `megacap5_hold` | 25. Mega-Cap Top-5 Buy & Hold (Control) | SPY / 랜덤 / 대조군 (3) | 9,724.38 | 5,814.07 | -0.33% | -2.76% | -2.30 | -8.08% | 8 | ACTIVE |
-| 28 | `coded_trend` | 1. Trend Follower (MA / Breakout) | 코딩 기반 (27) | 9,665.69 | 3,866.89 | +0.50% | -3.34% | -2.88 | -4.72% | 57 | ACTIVE |
-| 29 | `style_berkshire` | 11. Berkshire Style (13F Pattern) | 공시 스타일 학습 (2) | 9,604.73 | 0.00 | +0.35% | -3.95% | -3.49 | -6.08% | 23 | ACTIVE |
-| 30 | `low_vol_anomaly` | 24. Low-Volatility Stock Anomaly | 코딩 기반 (27) | 9,603.37 | 5,911.04 | -0.81% | -3.97% | -3.51 | -4.52% | 10 | ACTIVE |
-| 31 | `style_congress` | 12. Congress Style (House PTR Pattern) | 공시 스타일 학습 (2) | 9,598.77 | 0.00 | -0.50% | -4.01% | -3.55 | -7.73% | 27 | ACTIVE |
-| 32 | `ctrl_random` | 10. Random Trader (Luck Control) | SPY / 랜덤 / 대조군 (3) | 9,573.70 | 3,869.13 | -0.28% | -4.26% | -3.80 | -4.98% | 93 | ACTIVE |
-| 33 | `high52_anchor` | 27. 70D High Anchoring (George-Hwang) | 코딩 기반 (27) | 9,549.30 | 171.06 | -0.38% | -4.51% | -4.05 | -4.84% | 15 | ACTIVE |
-| 34 | `eod_loser_overnight` | 17. EOD Loser Overnight Reversal | 코딩 기반 (27) | 9,506.74 | 4,085.8, | +0.28% | -4.93% | -4.47 | -5.93% | 47 | ACTIVE |
-| 35 | `llm_macro` | 7. Macro & Sector Strategist (Gemini Flash) | Gemini Flash LLM (4) | 9,393.22 | 7,993.13 | -0.22% | -6.07% | -5.61 | -8.27% | 21 | ACTIVE |
-| 36 | `coded_mean_rev` | 2. Mean Reversion (RSI / Bollinger) | 코딩 기반 (27) | 9,392.46 | 31.22 | -0.53% | -6.08% | -5.62 | -7.81% | 101 | ACTIVE |
+| 순위 | 에이전트 ID | 에이전트 이름 | 전략 그룹 | 평가금액 ($) | 현금 ($) | 일일 PnL ($) | 일일 PnL (%) | 누적 PnL (%) | vs SPY (pp) | MDD (%) | 승률 (%) | 총 체결 | 상태 |
+|:---:|:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 1 | xs_short_reversal | 26. Cross-Sectional 5D Short Reversal | 코딩 기반 (27) | 10,217.14 | 458.10 | +28.31 | +0.28% | +2.17% | +3.01 | -5.19% | 48.5% | 71 | ACTIVE |
+| 2 | value_momentum | 28. Value + 63D Momentum Combo | 코딩 기반 (27) | 10,142.41 | 443.79 | -10.86 | -0.11% | +1.42% | +2.26 | -2.67% | 100.0% | 7 | ACTIVE |
+| 3 | turn_of_month | 19. Turn-of-Month Calendar | 코딩 기반 (27) | 10,034.80 | 10,034.80 | +0.00 | +0.00% | +0.35% | +1.19 | -0.50% | 100.0% | 4 | ACTIVE |
+| 4 | dual_momentum_macro | 21. Dual Momentum Macro ETF | 코딩 기반 (27) | 10,029.42 | 8,048.64 | +13.95 | +0.14% | +0.29% | +1.13 | -0.09% | N/A | 1 | ACTIVE |
+| 5 | risk_parity_3 | 22. Risk Parity 3-Asset (8% Vol) | 코딩 기반 (27) | 10,026.66 | 6,402.53 | -9.07 | -0.09% | +0.27% | +1.11 | -0.52% | N/A | 3 | ACTIVE |
+| 6 | llm_cautious | 8. Cautious Risk-First Trader (Gemini Flash) | Gemini Flash LLM (4) | 10,000.00 | 10,000.00 | +0.00 | +0.00% | +0.00% | +0.84 | 0.00% | N/A | 0 | ACTIVE |
+| 7 | claude_rmp | 14. Claude Residual-Momentum Pullback | 코딩 기반 (27) | 10,000.00 | 10,000.00 | +0.00 | +0.00% | +0.00% | +0.84 | 0.00% | N/A | 0 | ACTIVE |
+| 8 | kiro_pair_reversion | 15. Kiro Pair-Spread Reversion (PSR) | 코딩 기반 (27) | 9,996.37 | 9,996.37 | +0.00 | +0.00% | -0.04% | +0.80 | -0.06% | 0.0% | 2 | ACTIVE |
+| 9 | panic_dip_index | 32. Panic-Dip Index Buyer | 코딩 기반 (27) | 9,988.28 | 7,852.51 | -26.42 | -0.26% | -0.12% | +0.72 | -0.51% | N/A | 2 | ACTIVE |
+| 10 | breadth_timing | 31. Market Breadth Equity Timing | 코딩 기반 (27) | 9,969.30 | 9,969.30 | +0.00 | +0.00% | -0.31% | +0.53 | -0.76% | 33.3% | 6 | ACTIVE |
+| 11 | intraday_momentum | 18. Intraday Momentum (Gao 2018) | 코딩 기반 (27) | 9,940.36 | 9,940.36 | -13.86 | -0.14% | -0.60% | +0.24 | -0.60% | 0.0% | 24 | ACTIVE |
+| 12 | overnight_drift | 16. Overnight Drift (Close→Open) | 코딩 기반 (27) | 9,936.11 | 6,072.32 | -25.45 | -0.26% | -0.64% | +0.20 | -1.00% | 54.5% | 46 | ACTIVE |
+| 13 | coded_orb | 3. Intraday ORB (Flat by Close) | 코딩 기반 (27) | 9,918.17 | 9,918.17 | -6.67 | -0.07% | -0.82% | +0.02 | -1.46% | 20.0% | 40 | ACTIVE |
+| 14 | ctrl_spy | 9. Buy-and-Hold SPY (Benchmark) | SPY / 랜덤 / 대조군 (3) | 9,915.55 | 193.17 | -110.83 | -1.11% | -0.84% | +0.00 | -5.78% | N/A | 1 | ACTIVE |
+| 15 | squeeze_breakout | 35. Volatility Squeeze Breakout | 코딩 기반 (27) | 9,913.71 | 9,913.71 | +0.00 | +0.00% | -0.86% | -0.02 | -2.33% | 50.0% | 8 | ACTIVE |
+| 16 | min_variance_etf | 23. Minimum-Variance ETF Portfolio | 코딩 기반 (27) | 9,910.78 | 2,697.91 | -24.10 | -0.24% | -0.89% | -0.05 | -2.48% | N/A | 5 | ACTIVE |
+| 17 | vwap_reversion | 34. Intraday VWAP -2σ Reversion | 코딩 기반 (27) | 9,894.83 | 9,894.83 | -72.53 | -0.73% | -1.05% | -0.21 | -1.51% | 51.7% | 58 | ACTIVE |
+| 18 | llm_catalyst | 6. News & Catalyst Trader (Gemini Flash) | Gemini Flash LLM (4) | 9,889.05 | 5,402.70 | -1.03 | -0.01% | -1.11% | -0.27 | -5.11% | 31.6% | 42 | ACTIVE |
+| 19 | quantlab_vol_parity | 36. Quant-Lab Multi-Asset Vol-Parity | 코딩 기반 (27) | 9,866.00 | 3,175.84 | -16.97 | -0.17% | -1.34% | -0.50 | -1.98% | 0.0% | 7 | ACTIVE |
+| 20 | quantlab_regime_hybrid | 37. Quant-Lab Low-Turnover Regime Hybrid | 코딩 기반 (27) | 9,852.86 | 3,995.85 | +9.86 | +0.10% | -1.47% | -0.63 | -2.11% | N/A | 4 | ACTIVE |
+| 21 | llm_technical | 5. Technical Analyst (Gemini Flash) | Gemini Flash LLM (4) | 9,842.18 | 9,842.18 | +0.00 | +0.00% | -1.58% | -0.74 | -2.55% | 0.0% | 4 | ACTIVE |
+| 22 | coded_sector | 4. Sector ETF Rotation | 코딩 기반 (27) | 9,796.37 | 9,796.37 | -52.88 | -0.54% | -2.04% | -1.20 | -3.74% | 20.5% | 88 | ACTIVE |
+| 23 | regime_beta_switch | 30. Regime-Adaptive Beta Switch | 코딩 기반 (27) | 9,792.85 | 441.05 | -7.68 | -0.08% | -2.07% | -1.23 | -3.51% | 66.7% | 11 | ACTIVE |
+| 24 | volume_accumulation | 29. 20D Up/Down Volume Accumulation | 코딩 기반 (27) | 9,791.01 | 4,043.54 | -26.71 | -0.27% | -2.09% | -1.25 | -3.91% | 28.6% | 17 | ACTIVE |
+| 25 | gap_down_fill | 20. Intraday Gap-Down Fill | 코딩 기반 (27) | 9,766.14 | 9,766.14 | +0.00 | +0.00% | -2.34% | -1.50 | -3.52% | 29.4% | 34 | ACTIVE |
+| 26 | megacap5_hold | 25. Mega-Cap Top-5 Buy & Hold (Control) | SPY / 랜덤 / 대조군 (3) | 9,712.35 | 5,814.07 | -43.83 | -0.45% | -2.88% | -2.04 | -8.11% | 0.0% | 8 | ACTIVE |
+| 27 | risk_appetite_ratio | 33. Cross-Asset Risk Appetite Ratio | 코딩 기반 (27) | 9,674.17 | 2,341.92 | -118.17 | -1.21% | -3.26% | -2.42 | -5.36% | 25.0% | 28 | ACTIVE |
+| 28 | coded_trend | 1. Trend Follower (MA / Breakout) | 코딩 기반 (27) | 9,659.45 | 3,866.89 | +42.08 | +0.44% | -3.41% | -2.57 | -4.72% | 33.3% | 57 | ACTIVE |
+| 29 | style_berkshire | 11. Berkshire Style (13F Pattern) | 공시 스타일 학습 (2) | 9,599.94 | 0.00 | +28.44 | +0.30% | -4.00% | -3.16 | -6.08% | 0.0% | 23 | ACTIVE |
+| 30 | low_vol_anomaly | 24. Low-Volatility Stock Anomaly | 코딩 기반 (27) | 9,595.35 | 5,911.04 | -86.69 | -0.90% | -4.05% | -3.21 | -4.53% | 25.0% | 10 | ACTIVE |
+| 31 | ctrl_random | 10. Random Trader (Luck Control) | SPY / 랜덤 / 대조군 (3) | 9,572.28 | 3,869.13 | -28.29 | -0.29% | -4.28% | -3.44 | -4.98% | 33.3% | 93 | ACTIVE |
+| 32 | style_congress | 12. Congress Style (House PTR Pattern) | 공시 스타일 학습 (2) | 9,568.58 | 0.00 | -78.66 | -0.82% | -4.31% | -3.47 | -7.73% | 9.1% | 27 | ACTIVE |
+| 33 | high52_anchor | 27. 70D High Anchoring (George-Hwang) | 코딩 기반 (27) | 9,534.12 | 171.06 | -51.50 | -0.54% | -4.66% | -3.82 | -4.84% | 0.0% | 15 | ACTIVE |
+| 34 | eod_loser_overnight | 17. EOD Loser Overnight Reversal | 코딩 기반 (27) | 9,468.76 | 4,085.80 | -11.46 | -0.12% | -5.31% | -4.47 | -5.93% | 36.4% | 47 | ACTIVE |
+| 35 | llm_macro | 7. Macro & Sector Strategist (Gemini Flash) | Gemini Flash LLM (4) | 9,392.12 | 7,993.13 | -21.98 | -0.23% | -6.08% | -5.24 | -8.27% | 0.0% | 21 | ACTIVE |
+| 36 | coded_mean_rev | 2. Mean Reversion (RSI / Bollinger) | 코딩 기반 (27) | 9,377.75 | 31.22 | -64.50 | -0.68% | -6.22% | -5.38 | -7.88% | 35.4% | 101 | ACTIVE |
 
 ---
 
 ## 4. 전략군별 성과 비교
 
-| 전략군 (Group) | 에이전트 수 | 평균 일일 수익률 (%) | 평균 누적 수익률 (%) | 중위수 누적 수익률 (%) | 총 체결 건수 | 평균 거래 마찰비용 ($) |
-|:---|---:|---:|---:|---:|---:|---:|
-| **코딩 기반 (27)** | 27 | -0.11% | -1.36% | -0.86% | 696 | 35.78 |
-| **Gemini Flash LLM (4)** | 4 | -0.04% | -2.18% | -1.32% | 67 | 18.09 |
-| **공시 스타일 학습 (2)** | 2 | -0.08% | -3.98% | -3.98% | 50 | 39.91 |
-| **SPY / 랜덤 / 대조군 (3)** | 3 | -0.44% | -2.49% | -2.76% | 102 | 50.45 |
-
-- **코딩 기반 그룹**: 광범위한 유니버스를 대상으로 분산되어 있으나, 단기 반전 및 트렌드 추종 전략 간 희비가 엇갈림.
-- **Gemini Flash LLM 그룹**: 방어적 포지션 유지를 통해 상대적으로 안정적인 일일 변동성(`-0.04%`)을 보였으나 누적 수익률은 소폭 하락세.
+| 전략 그룹 | 에이전트 수 | 평균 일일 수익률 (%) | 평균 누적 수익률 (%) | 그룹 내 최고 에이전트 | 그룹 내 최저 에이전트 | 총 체결 횟수 | 평균 거래 마찰 ($) |
+|:---|---:|---:|---:|:---|:---|---:|---:|
+| 코딩 기반 (27) | 27 | -0.20% | -1.45% | 26. Cross-Sectional 5D Short Reversal (+2.17%) | 2. Mean Reversion (RSI / Bollinger) (-6.22%) | 696 | 35.78 |
+| Gemini Flash LLM (4) | 4 | -0.06% | -2.19% | 8. Cautious Risk-First Trader (+0.00%) | 7. Macro & Sector Strategist (-6.08%) | 67 | 18.09 |
+| 공시 스타일 학습 (2) | 2 | -0.26% | -4.15% | 11. Berkshire Style (-4.00%) | 12. Congress Style (-4.31%) | 50 | 39.91 |
+| SPY / 랜덤 / 대조군 (3) | 3 | -0.62% | -2.67% | 9. Buy-and-Hold SPY (-0.84%) | 10. Random Trader (-4.28%) | 102 | 50.45 |
 
 ---
 
 ## 5. 스페셜 분석: 14번 `claude_rmp` 텔레메트리 및 가설 검증
 
-- **레짐 점수 (Regime Score)**: `1`
-- **레짐 플래그 (Regime Flags)**: `C1: false, C2: false, C3: false, C4: true`
-- **포지션 슬롯 및 노출도**: 슬롯 `0개`, 자본 대비 노출도 `0.0%` (Heat Cap: `3.5%`)
-- **금일 행동 패턴 (`today_action_codes`)**: `SKIP_REGIME_OFF` (13개 사이클 모두 RISK-OFF 필터로 인해 신규 진입 보류)
-- **상위 모멘텀 리스트 (`leaders_top10`)**: COST, HON, DIS, PG, LLLY, BRK.B, MA, V, WMT, HD
-- **분석 코멘트**: `claude_rmp` 에이전트는 시장 전반의 RISK-OFF 국면(`C4: true`)과 방어적 지표 조건에 따라 방어 기제(Risk-Off Filter)를 완벽히 작동시켜 금일 무리한 신규 포지션 진입을 회피하고 현금 자산을 100% 보존(`$10,000.00`)함.
+- **레짐 스코어 및 플래그**: 레짐 스코어 `1` 기록. 레짐 플래그 `C1`(false), `C2`(false), `C3`(false), `C4`(true)로 위험 회피 및 방어적 기조 확인.
+- **슬롯 및 자금 집행 (Heat)**: 활성 슬롯 `0개`, 현재 투입 자금 `0.0 달러` (`0.0%` of Equity). 최대 허용치(`$350.0`, `3.5%`) 이내에서 철저한 현금 보유 유지.
+- **성과 및 거래 내역**: 청산된 거래 없음 (`0건`, 평균 R `N/A`).
+- **상위 모멘텀 후보군 (Top 10)**: `COST` (점수 2.02, 베타 -0.08), `HON` (점수 1.97, 베타 0.88), `DIS` (점수 1.82, 베타 0.40), `PG` (점수 1.81, 베타 -0.02), `LLY` (점수 1.70, 베타 0.36), `BRK.B` (1.69), `MA` (1.58), `V` (1.54), `WMT` (1.33), `HD` (1.08).
+- **행동 코드 및 노출도**: 당일 전체 사이클(13회) 동안 `SKIP_REGIME_OFF` 코드를 반환하며 리스크-오프 레짐 감지에 따라 신규 진입을 전면 차단함. SPY 상승/하락 시 평균 노출도는 모두 `0.0%`를 유지하여 시장 하락 구간에서의 철저한 자본 보존 원칙을 입증함.
 
 ---
 
 ## 6. 당일 매매 복기, 리스크 거부 및 마찰 감사
 
-### 6.1 주요 체결 내역 (Notable Trades)
-- **`coded_trend` (1. Trend Follower)**: AVGO 종목에서 Take-profit 발동으로 `+84.43 (+4.38%)` 수익 실현. 반면 TLT 추세 이탈로 일부 매도(`+9.60`).
-- **`llm_catalyst` (6. News & Catalyst)**: MU 실적 관련 호재 반영으로 Take-profit 체결 (`+108.10, +7.23%`). AAPL 및 NVDA는 손절(-1.47%, -2.37%) 처리.
-- **`coded_mean_rev` (2. Mean Reversion)**: JPM 저가 매수 후 손절(-1.93%) 발생, 블록버스터급 변동성 속에서 다수 종목 매매(총 101회 체결로 최고 수준의 마찰 비용 발생).
+### 6.1 주요 매매 복기
+- **성공적 익절 사례**: `1. Trend Follower` 에이전트가 `AVGO` 매매에서 타겟가 도달로 `+4.38%` (`+$84.43`) 수익을 실현하였고, `6. News & Catalyst Trader`가 `MU`에서 `+7.23%` (`+$108.10`) 수익을 기록함.
+- **손절 및 청산 사례**: `2. Mean Reversion` 에이전트는 `JPM` 매수 후 손절가 도달로 `-1.93%` 손실을 기록했으며, 다수의 코딩 기반 전략들이 장 마감 전 동적 필터 및 EOD 평탄화 규칙에 따라 포지션을 정리함.
 
-### 6.2 리스크 거부 및 주문 거절 (Rejections)
-- **`ctrl_random` (10. Random Trader)**: 총 3건의 주문 거절 발생 (`Max open positions (5) reached`).
-  - `2026-12-14T16:30:41Z` - BUY `PANW` (사유: 최대 오픈 포지션 5개 도달)
-  - `2026-12-14T17:01:22Z` - BUY `META` (사유: 최대 오픈 포지션 5개 도달)
-  - `2026-12-14T18:03:55Z` - BUY `PLTR` (사유: 최대 오픈 포지션 5개 도달)
+### 6.2 리스크 거부 (Rejections) 감사
+- **`ctrl_random` (10번 에이전트)**: 총 3건의 매수 주문 거부 발생 (`PANW`, `META`, `PLTR`). 거부 사유는 모두 **"Max open positions (5) reached"**로 포트폴리오 동시 보유 한도(5개 종목) 초과에 기인함.
 
-### 6.3 마찰 비용 상위 에이전트 (Friction Top 3)
-1. **`coded_mean_rev` (2. Mean Reversion)**: 총 마찰비용 `$150.52` (초기 자금 대비 `1.51%`, 총 101회 체결)
-2. **`ctrl_random` (10. Random Trader)**: 총 마찰비용 `$134.11` (초기 자금 대비 `1.34%`, 총 93회 체결)
-3. **`coded_sector` (4. Sector ETF Rotation)**: 총 마찰비용 `$123.18` (초기 자금 대비 `1.23%`, 총 88회 체결)
+### 6.3 마찰 비용 (Friction) 상위 에이전트
+1. `2. Mean Reversion (RSI / Bollinger)`: 총 마찰 비용 `$150.52` (초기 자금 대비 `1.51%`, 총 101회 체결).
+2. `10. Random Trader (Luck Control)`: 총 마찰 비용 `$134.11` (초기 자금 대비 `1.34%`, 총 93회 체결).
+3. `4. Sector ETF Rotation`: 총 마찰 비용 `$123.18` (초기 자금 대비 `1.23%`, 총 88회 체결).
 
 ---
 
 ## 7. 다음 거래일 관전 포인트 (모니터링 전용 · 전략 수정 금지)
 
-### 7.1 주요 모니터링 대상 에이전트 (Circuit Breaker Watch)
-- **`llm_macro` (7. Macro & Sector Strategist)**: 누적 수익률 `-6.07%`, MDD `-8.27%`, 서킷 브레이커 버퍼 **`1.76 pp`** 남음.
-- **`megacap5_hold` (25. Mega-Cap Top-5 Control)**: 누적 수익률 `-2.76%`, MDD `-8.08%`, 서킷 브레이커 버퍼 **`2.01 pp`** 남음.
-- **`coded_mean_rev` (2. Mean Reversion)**: 누적 수익률 `-6.08%`, MDD `-7.81%`, 서킷 브레이커 버퍼 **`2.27 pp`** 남음.
+### 7.1 시장 레짐 및 변동성 모니터링 포인트
+- SPY의 `700`선 지지 여부 및 QQQ의 추가 하락 압력 관찰.
+- 50일 이평선 상단 종목 비율(`34.0%`)의 반등 여부와 채권(TLT) 강세 지속성에 따른 방어적 자금 흐름 점검.
 
-### 7.2 시장 변동성 관전 포인트
-- SPY의 700선 지지 여부 및 QQQ 과매도 구간(RSI 41.2)에서의 기술적 반발 매수세 유입 여부 모니터링.
-- 방어적 섹터(XLU, XLP) 및 채권(TLT)의 자금 유입 지속성 관찰.
+### 7.2 서킷 브레이커 근접 에이전트 모니터링
+- **`7. Macro & Sector Strategist`** (자산 `9,392.12`, 버퍼 `1.75pp`), **`25. Mega-Cap Top-5 Hold`** (자산 `9,712.35`, 버퍼 `1.89pp`), **`2. Mean Reversion`** (자산 `9,377.75`, 버퍼 `2.12pp`), **`12. Congress Style`** (자산 `9,568.58`, 버퍼 `2.50pp`)의 누적 낙폭 및 일일 변동성 추이 집중 주시.
