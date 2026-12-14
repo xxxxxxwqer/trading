@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "fund_name": "Automated Multi-Asset Hedge Fund — Track #2 Leveraged Suite (Virtual Paper)",
-  "version": "1.0.0-leveraged-6sleeve",
+  "version": "1.1.0-regt-hardened",
   "mode": "VIRTUAL_PAPER_ONLY",
   "inception_capital_usd": 100000.0,
   "inception_date": "2026-12-04",
@@ -45,8 +45,8 @@
     }
   ],
   "strategy_hashes": {
-    "leveraged_config.json": "9667b183ba5846c4",
-    "src/hedge_fund/leveraged_engine.py": "e73cc85f02d8eacd",
+    "leveraged_config.json": "6c1ee278c23ae39c",
+    "src/hedge_fund/leveraged_engine.py": "f328990da88e74a5",
     "src/hedge_fund/pods/etf_vol_parity_pod.py": "50a844d5b9e08e39"
   },
   "strategy_integrity_verified": true,
@@ -83,16 +83,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 459457.44,
-        "cagr_pct": 9.69,
-        "ann_vol_pct": 8.84,
-        "sharpe": 1.09,
-        "mdd_pct": -15.35,
+        "end_equity_usd": 462942.94,
+        "cagr_pct": 9.74,
+        "ann_vol_pct": 8.85,
+        "sharpe": 1.1,
+        "mdd_pct": -15.36,
         "avg_eff_leverage": 1.01,
-        "avg_annual_turnover_x": 6.26,
-        "total_cost_usd": 20104.5,
+        "avg_annual_turnover_x": 6.33,
+        "total_cost_usd": 20396.68,
         "total_margin_interest_usd": 0.0,
-        "min_margin_equity_ratio": 1.0
+        "min_margin_equity_ratio": 1.0,
+        "worst_intraday_eq_ratio": 1.0,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 0.0,
+        "max_observed_close_gross_leverage": 0.9959,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -217,11 +224,18 @@
           "cost_usd": 2.6,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     },
     "ibkr_margin_conservative_1_5x": {
       "id": "ibkr_margin_conservative_1_5x",
-      "label": "보수 증폭 1.5x (IBKR마진)",
+      "label": "보수 증폭 1.5x (IBKR마진 · Reg T)",
       "tier": "CONSERVATIVE",
       "track": "ibkr_margin",
       "target_vol": 0.1,
@@ -251,16 +265,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 421317.05,
-        "cagr_pct": 9.11,
-        "ann_vol_pct": 9.09,
-        "sharpe": 1.01,
+        "end_equity_usd": 443957.74,
+        "cagr_pct": 9.46,
+        "ann_vol_pct": 9.08,
+        "sharpe": 1.04,
         "mdd_pct": -16.05,
         "avg_eff_leverage": 1.03,
-        "avg_annual_turnover_x": 6.29,
-        "total_cost_usd": 19218.23,
-        "total_margin_interest_usd": 13456.85,
-        "min_margin_equity_ratio": 0.657
+        "avg_annual_turnover_x": 5.87,
+        "total_cost_usd": 18169.26,
+        "total_margin_interest_usd": 13405.25,
+        "min_margin_equity_ratio": 0.66,
+        "worst_intraday_eq_ratio": 0.659,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 1.5,
+        "max_observed_close_gross_leverage": 1.5148,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -385,11 +406,18 @@
           "cost_usd": 2.6,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     },
     "cash_etf_balanced_2_0x": {
       "id": "cash_etf_balanced_2_0x",
-      "label": "균형형 2.0x (현금ETF)",
+      "label": "균형형 2.0x (현금ETF · 8bp전용)",
       "tier": "BALANCED",
       "track": "cash_etf",
       "target_vol": 0.13,
@@ -419,16 +447,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 554958.63,
-        "cagr_pct": 10.95,
-        "ann_vol_pct": 11.24,
-        "sharpe": 0.98,
-        "mdd_pct": -19.7,
-        "avg_eff_leverage": 1.28,
-        "avg_annual_turnover_x": 8.58,
-        "total_cost_usd": 30858.59,
+        "end_equity_usd": 574440.9,
+        "cagr_pct": 11.19,
+        "ann_vol_pct": 11.29,
+        "sharpe": 1.0,
+        "mdd_pct": -19.61,
+        "avg_eff_leverage": 1.29,
+        "avg_annual_turnover_x": 8.43,
+        "total_cost_usd": 30470.29,
         "total_margin_interest_usd": 0.0,
-        "min_margin_equity_ratio": 1.0
+        "min_margin_equity_ratio": 1.0,
+        "worst_intraday_eq_ratio": 1.0,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 0.0,
+        "max_observed_close_gross_leverage": 0.9966,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -553,15 +588,22 @@
           "cost_usd": 3.38,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     },
     "ibkr_margin_balanced_2_0x": {
       "id": "ibkr_margin_balanced_2_0x",
-      "label": "균형형 2.0x (IBKR마진)",
+      "label": "균형형 1.9x (IBKR마진 · Reg T)",
       "tier": "BALANCED",
       "track": "ibkr_margin",
       "target_vol": 0.13,
-      "max_leverage": 2.0,
+      "max_leverage": 1.9,
       "equity_usd": 99736.27,
       "peak_equity_usd": 100641.93,
       "max_drawdown_pct": -1.29,
@@ -587,16 +629,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 587479.13,
-        "cagr_pct": 11.34,
-        "ann_vol_pct": 11.66,
-        "sharpe": 0.98,
-        "mdd_pct": -19.74,
-        "avg_eff_leverage": 1.31,
-        "avg_annual_turnover_x": 6.69,
-        "total_cost_usd": 24400.14,
-        "total_margin_interest_usd": 48500.49,
-        "min_margin_equity_ratio": 0.49
+        "end_equity_usd": 596979.2,
+        "cagr_pct": 11.45,
+        "ann_vol_pct": 11.54,
+        "sharpe": 1.0,
+        "mdd_pct": -19.75,
+        "avg_eff_leverage": 1.3,
+        "avg_annual_turnover_x": 6.47,
+        "total_cost_usd": 24145.29,
+        "total_margin_interest_usd": 45215.69,
+        "min_margin_equity_ratio": 0.513,
+        "worst_intraday_eq_ratio": 0.512,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 1.9,
+        "max_observed_close_gross_leverage": 1.9504,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -721,11 +770,18 @@
           "cost_usd": 3.38,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     },
     "cash_etf_aggressive_3_0x": {
       "id": "cash_etf_aggressive_3_0x",
-      "label": "공격형 3.0x (현금ETF 3x)",
+      "label": "공격형 3.0x (현금ETF 3x · 갭위험)",
       "tier": "AGGRESSIVE",
       "track": "cash_etf",
       "target_vol": 0.18,
@@ -754,16 +810,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 1037258.0,
-        "cagr_pct": 15.24,
-        "ann_vol_pct": 14.9,
-        "sharpe": 1.03,
-        "mdd_pct": -25.19,
-        "avg_eff_leverage": 1.72,
-        "avg_annual_turnover_x": 12.27,
-        "total_cost_usd": 70090.41,
+        "end_equity_usd": 1075432.32,
+        "cagr_pct": 15.5,
+        "ann_vol_pct": 14.92,
+        "sharpe": 1.04,
+        "mdd_pct": -25.2,
+        "avg_eff_leverage": 1.73,
+        "avg_annual_turnover_x": 12.52,
+        "total_cost_usd": 73233.41,
         "total_margin_interest_usd": 0.0,
-        "min_margin_equity_ratio": 1.0
+        "min_margin_equity_ratio": 1.0,
+        "worst_intraday_eq_ratio": 1.0,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 0.0,
+        "max_observed_close_gross_leverage": 0.9967,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -877,15 +940,22 @@
           "cost_usd": 4.48,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     },
     "ibkr_margin_aggressive_3_0x": {
       "id": "ibkr_margin_aggressive_3_0x",
-      "label": "공격형 3.0x (IBKR마진)",
+      "label": "공격형 1.95x (IBKR마진 · Reg T 상한)",
       "tier": "AGGRESSIVE",
       "track": "ibkr_margin",
       "target_vol": 0.18,
-      "max_leverage": 3.0,
+      "max_leverage": 1.95,
       "equity_usd": 99649.72,
       "peak_equity_usd": 100870.51,
       "max_drawdown_pct": -1.72,
@@ -910,16 +980,23 @@
         "end_date": "2026-12-04",
         "trading_days": 4155,
         "years": 16.49,
-        "end_equity_usd": 899503.42,
-        "cagr_pct": 14.25,
-        "ann_vol_pct": 15.92,
-        "sharpe": 0.92,
-        "mdd_pct": -25.99,
-        "avg_eff_leverage": 1.79,
-        "avg_annual_turnover_x": 9.51,
-        "total_cost_usd": 41816.86,
-        "total_margin_interest_usd": 155982.83,
-        "min_margin_equity_ratio": 0.316
+        "end_equity_usd": 688978.04,
+        "cagr_pct": 12.42,
+        "ann_vol_pct": 14.07,
+        "sharpe": 0.9,
+        "mdd_pct": -26.01,
+        "avg_eff_leverage": 1.56,
+        "avg_annual_turnover_x": 7.46,
+        "total_cost_usd": 31088.82,
+        "total_margin_interest_usd": 93751.22,
+        "min_margin_equity_ratio": 0.495,
+        "worst_intraday_eq_ratio": 0.493,
+        "forced_liquidations": 0,
+        "regt_rebalance_breaches": 0,
+        "max_rebalance_gross_leverage": 1.95,
+        "max_observed_close_gross_leverage": 2.0219,
+        "insolvent": false,
+        "margin_deficit_usd": 0.0
       },
       "equity_history": [
         {
@@ -1033,7 +1110,22 @@
           "cost_usd": 4.5,
           "reason": "INCEPTION"
         }
-      ]
+      ],
+      "worst_intraday_eq_ratio": 1.0,
+      "forced_liquidations": 0,
+      "regt_rebalance_breaches": 0,
+      "max_rebalance_gross_leverage": 0.0,
+      "max_observed_close_gross_leverage": 0.0,
+      "insolvent": false,
+      "margin_deficit_usd": 0.0
     }
-  }
+  },
+  "version_history": [
+    {
+      "from_version": "1.0.0-leveraged-6sleeve",
+      "to_version": "1.1.0-regt-hardened",
+      "boundary_date": "2026-12-11",
+      "boundary_day": 6
+    }
+  ]
 }

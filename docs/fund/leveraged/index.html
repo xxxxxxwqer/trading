@@ -92,19 +92,19 @@
       </div>
       <div class="kpi">
         <div class="lbl">Cost &amp; Margin Model</div>
-        <div class="num cyan">8bp / +1.5%</div>
-        <div class="sub2">Track B 차입금리: BIL + 1.50%</div>
+        <div class="num cyan">8bp / Reg T &le;2x Init</div>
+        <div class="sub2">IBKR Pro: +1.5%(&le;$100k)/+1.0% · 360d · FINRA 25%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Strategy Integrity</div>
         <div class="num pos" style="font-size:15px;">LOCKED & VERIFIED</div>
-        <div class="sub2">SHA-256 · fund-lev-lock-*</div>
+        <div class="sub2">SHA-256 · fund-lev-lock-* · Acks: 0</div>
       </div>
     </section>
 
     <section class="card">
       <h2>Live Multi-Sleeve Equity Curve ($100k Start vs Core v1.2 &amp; SPY)</h2>
-      <div class="legend"><span class="leg"><span class="dot" style="background:#94a3b8"></span>SPY (점선)</span><span class="leg"><span class="dot" style="background:#e2e8f0"></span>Core v1.2 1.0x (점선)</span><span class="leg"><span class="dot" style="background:#34d399"></span>보수 증폭 1.5x (현금ETF)</span><span class="leg"><span class="dot" style="background:#2dd4bf"></span>보수 증폭 1.5x (IBKR마진)</span><span class="leg"><span class="dot" style="background:#38bdf8"></span>균형형 2.0x (현금ETF)</span><span class="leg"><span class="dot" style="background:#818cf8"></span>균형형 2.0x (IBKR마진)</span><span class="leg"><span class="dot" style="background:#f59e0b"></span>공격형 3.0x (현금ETF 3x)</span><span class="leg"><span class="dot" style="background:#fb7185"></span>공격형 3.0x (IBKR마진)</span></div>
+      <div class="legend"><span class="leg"><span class="dot" style="background:#94a3b8"></span>SPY (점선)</span><span class="leg"><span class="dot" style="background:#e2e8f0"></span>Core v1.2 1.0x (점선)</span><span class="leg"><span class="dot" style="background:#34d399"></span>보수 증폭 1.5x (현금ETF)</span><span class="leg"><span class="dot" style="background:#2dd4bf"></span>보수 증폭 1.5x (IBKR마진 · Reg T)</span><span class="leg"><span class="dot" style="background:#38bdf8"></span>균형형 2.0x (현금ETF · 8bp전용)</span><span class="leg"><span class="dot" style="background:#818cf8"></span>균형형 1.9x (IBKR마진 · Reg T)</span><span class="leg"><span class="dot" style="background:#f59e0b"></span>공격형 3.0x (현금ETF 3x · 갭위험)</span><span class="leg"><span class="dot" style="background:#fb7185"></span>공격형 1.95x (IBKR마진 · Reg T 상한)</span></div>
       <svg viewBox="0 0 920 290" width="100%" height="290" role="img" aria-label="Track 2 Leveraged 6-Sleeve Equity Curves">
       <line x1="72" y1="258.0" x2="896" y2="258.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="262.0" fill="#8a9bb5" font-size="10" text-anchor="end">$95,125</text><line x1="72" y1="198.0" x2="896" y2="198.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="202.0" fill="#8a9bb5" font-size="10" text-anchor="end">$96,738</text><line x1="72" y1="138.0" x2="896" y2="138.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="142.0" fill="#8a9bb5" font-size="10" text-anchor="end">$98,350</text><line x1="72" y1="78.0" x2="896" y2="78.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="82.0" fill="#8a9bb5" font-size="10" text-anchor="end">$99,963</text><line x1="72" y1="18.0" x2="896" y2="18.0" stroke="#1e293b" stroke-width="1"/><text x="64" y="22.0" fill="#8a9bb5" font-size="10" text-anchor="end">$101,576</text>
       <line x1="72" y1="76.6" x2="896" y2="76.6" stroke="#334155" stroke-dasharray="3 3" stroke-width="1"/>
@@ -144,20 +144,20 @@
               <td class="mono cyan">0.58x</td>
               <td class="mono">$79.20</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+9.69% / SR 1.09 / -15.3%</td>
+              <td class="mono muted">+9.74% / SR 1.10 / -15.4%</td>
             </tr><tr>
-              <td><span class="dot" style="background:#2dd4bf"></span><strong>#2 보수 증폭 1.5x (IBKR마진)</strong></td>
+              <td><span class="dot" style="background:#2dd4bf"></span><strong>#2 보수 증폭 1.5x (IBKR마진 · Reg T)</strong></td>
               <td><span class="badge badge-conservative">CONSERVATIVE 1.5x</span></td>
-              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td class="muted">IBKR마진 (Reg T · 360일)</td>
               <td class="mono"><strong>$99,796.33</strong></td>
               <td class="mono neg"><strong>-0.20%</strong></td>
               <td class="mono neg">-0.99%</td>
               <td class="mono cyan">0.58x</td>
               <td class="mono">$79.20</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+9.11% / SR 1.01 / -16.1%</td>
+              <td class="mono muted">+9.46% / SR 1.04 / -16.1%</td>
             </tr><tr>
-              <td><span class="dot" style="background:#38bdf8"></span><strong>#3 균형형 2.0x (현금ETF)</strong></td>
+              <td><span class="dot" style="background:#38bdf8"></span><strong>#3 균형형 2.0x (현금ETF · 8bp전용)</strong></td>
               <td><span class="badge badge-balanced">BALANCED 2.0x</span></td>
               <td class="muted">현금ETF (마진콜 0%)</td>
               <td class="mono"><strong>$99,736.27</strong></td>
@@ -166,20 +166,20 @@
               <td class="mono cyan">0.75x</td>
               <td class="mono">$79.20</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+10.95% / SR 0.98 / -19.7%</td>
+              <td class="mono muted">+11.19% / SR 1.00 / -19.6%</td>
             </tr><tr>
-              <td><span class="dot" style="background:#818cf8"></span><strong>#4 균형형 2.0x (IBKR마진)</strong></td>
-              <td><span class="badge badge-balanced">BALANCED 2.0x</span></td>
-              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td><span class="dot" style="background:#818cf8"></span><strong>#4 균형형 1.9x (IBKR마진 · Reg T)</strong></td>
+              <td><span class="badge badge-balanced">BALANCED 1.9x</span></td>
+              <td class="muted">IBKR마진 (Reg T · 360일)</td>
               <td class="mono"><strong>$99,736.27</strong></td>
               <td class="mono neg"><strong>-0.26%</strong></td>
               <td class="mono neg">-1.29%</td>
               <td class="mono cyan">0.75x</td>
               <td class="mono">$79.20</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+11.34% / SR 0.98 / -19.7%</td>
+              <td class="mono muted">+11.45% / SR 1.00 / -19.8%</td>
             </tr><tr>
-              <td><span class="dot" style="background:#f59e0b"></span><strong>#5 공격형 3.0x (현금ETF 3x)</strong></td>
+              <td><span class="dot" style="background:#f59e0b"></span><strong>#5 공격형 3.0x (현금ETF 3x · 갭위험)</strong></td>
               <td><span class="badge badge-aggressive">AGGRESSIVE 3.0x</span></td>
               <td class="muted">현금ETF (마진콜 0%)</td>
               <td class="mono"><strong>$99,651.50</strong></td>
@@ -188,18 +188,18 @@
               <td class="mono cyan">0.99x</td>
               <td class="mono">$79.60</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+15.24% / SR 1.03 / -25.2%</td>
+              <td class="mono muted">+15.50% / SR 1.04 / -25.2%</td>
             </tr><tr>
-              <td><span class="dot" style="background:#fb7185"></span><strong>#6 공격형 3.0x (IBKR마진)</strong></td>
-              <td><span class="badge badge-aggressive">AGGRESSIVE 3.0x</span></td>
-              <td class="muted">IBKR마진 (BIL+1.5%)</td>
+              <td><span class="dot" style="background:#fb7185"></span><strong>#6 공격형 1.95x (IBKR마진 · Reg T 상한)</strong></td>
+              <td><span class="badge badge-aggressive">AGGRESSIVE 1.95x</span></td>
+              <td class="muted">IBKR마진 (Reg T · 360일)</td>
               <td class="mono"><strong>$99,649.72</strong></td>
               <td class="mono neg"><strong>-0.35%</strong></td>
               <td class="mono neg">-1.72%</td>
               <td class="mono cyan">1.00x</td>
               <td class="mono">$80.00</td>
               <td class="mono">$0.00</td>
-              <td class="mono muted">+14.25% / SR 0.92 / -26.0%</td>
+              <td class="mono muted">+12.42% / SR 0.90 / -26.0%</td>
             </tr></tbody>
         </table>
       </div>
@@ -217,7 +217,7 @@
               <div class="pod-targets mono">BIL 41.4%, TLT 26.7%, GLD 14.0%, SPY 9.8%, QQQ 4.1%, XLK 3.1%</div>
             </div><div class="pod-card" style="border-top:2px solid #2dd4bf;">
               <div class="pod-head">
-                <strong>보수 증폭 1.5x (IBKR마진)</strong>
+                <strong>보수 증폭 1.5x (IBKR마진 · Reg T)</strong>
                 <span class="mono cyan">0.58x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -226,7 +226,7 @@
               <div class="pod-targets mono">BIL 41.4%, TLT 26.7%, GLD 14.0%, SPY 9.8%, QQQ 4.1%, XLK 3.1%</div>
             </div><div class="pod-card" style="border-top:2px solid #38bdf8;">
               <div class="pod-head">
-                <strong>균형형 2.0x (현금ETF)</strong>
+                <strong>균형형 2.0x (현금ETF · 8bp전용)</strong>
                 <span class="mono cyan">0.75x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -235,7 +235,7 @@
               <div class="pod-targets mono">TLT 34.7%, BIL 24.0%, GLD 18.2%, SPY 12.7%, QQQ 5.3%, XLK 4.1%</div>
             </div><div class="pod-card" style="border-top:2px solid #818cf8;">
               <div class="pod-head">
-                <strong>균형형 2.0x (IBKR마진)</strong>
+                <strong>균형형 1.9x (IBKR마진 · Reg T)</strong>
                 <span class="mono cyan">0.75x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -244,7 +244,7 @@
               <div class="pod-targets mono">TLT 34.7%, BIL 24.0%, GLD 18.2%, SPY 12.7%, QQQ 5.3%, XLK 4.1%</div>
             </div><div class="pod-card" style="border-top:2px solid #f59e0b;">
               <div class="pod-head">
-                <strong>공격형 3.0x (현금ETF 3x)</strong>
+                <strong>공격형 3.0x (현금ETF 3x · 갭위험)</strong>
                 <span class="mono cyan">0.99x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -253,7 +253,7 @@
               <div class="pod-targets mono">TLT 46.1%, GLD 24.1%, SPY 16.9%, QQQ 7.0%, XLK 5.4%</div>
             </div><div class="pod-card" style="border-top:2px solid #fb7185;">
               <div class="pod-head">
-                <strong>공격형 3.0x (IBKR마진)</strong>
+                <strong>공격형 1.95x (IBKR마진 · Reg T 상한)</strong>
                 <span class="mono cyan">1.00x eff</span>
               </div>
               <div class="pod-desc mono">
@@ -262,6 +262,8 @@
               <div class="pod-targets mono">TLT 46.3%, GLD 24.2%, SPY 17.0%, QQQ 7.0%, XLK 5.4%</div>
             </div>
     </section>
+
+    
 
     <section class="card">
       <h2>Recent Virtual Execution Log (Latest 30 across 6 Sleeves)</h2>
@@ -326,7 +328,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>BIL</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 41.3%</td>
@@ -335,7 +337,7 @@
           <td class="muted">TBILL_SWEEP</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>GLD</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 13.9%</td>
@@ -344,7 +346,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>QQQ</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 4.2%</td>
@@ -353,7 +355,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>SPY</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 10.2%</td>
@@ -362,7 +364,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>TLT</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 26.2%</td>
@@ -371,7 +373,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>보수 증폭 1.5x (IBKR마진)</td>
+          <td>보수 증폭 1.5x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>XLK</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 3.2%</td>
@@ -380,7 +382,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>BIL</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 24.0%</td>
@@ -389,7 +391,7 @@
           <td class="muted">TBILL_SWEEP</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>GLD</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 18.1%</td>
@@ -398,7 +400,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>QQQ</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 5.4%</td>
@@ -407,7 +409,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>SPY</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 13.2%</td>
@@ -416,7 +418,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>TLT</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 34.0%</td>
@@ -425,7 +427,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (현금ETF)</td>
+          <td>균형형 2.0x (현금ETF · 8bp전용)</td>
           <td class="mono"><strong>XLK</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 4.2%</td>
@@ -434,7 +436,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>BIL</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 24.0%</td>
@@ -443,7 +445,7 @@
           <td class="muted">TBILL_SWEEP</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>GLD</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 18.1%</td>
@@ -452,7 +454,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>QQQ</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 5.4%</td>
@@ -461,7 +463,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>SPY</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 13.2%</td>
@@ -470,7 +472,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>TLT</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 34.0%</td>
@@ -479,7 +481,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>균형형 2.0x (IBKR마진)</td>
+          <td>균형형 1.9x (IBKR마진 · Reg T)</td>
           <td class="mono"><strong>XLK</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 4.2%</td>
@@ -488,7 +490,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td>공격형 3.0x (현금ETF 3x · 갭위험)</td>
           <td class="mono"><strong>GLD</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 24.0%</td>
@@ -497,7 +499,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td>공격형 3.0x (현금ETF 3x · 갭위험)</td>
           <td class="mono"><strong>QQQ</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 7.2%</td>
@@ -506,7 +508,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td>공격형 3.0x (현금ETF 3x · 갭위험)</td>
           <td class="mono"><strong>SPY</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 17.6%</td>
@@ -515,7 +517,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td>공격형 3.0x (현금ETF 3x · 갭위험)</td>
           <td class="mono"><strong>TLT</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 45.1%</td>
@@ -524,7 +526,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (현금ETF 3x)</td>
+          <td>공격형 3.0x (현금ETF 3x · 갭위험)</td>
           <td class="mono"><strong>XLK</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 5.6%</td>
@@ -533,7 +535,7 @@
           <td class="muted">INCEPTION</td>
         </tr><tr>
           <td class="mono">2026-12-04</td>
-          <td>공격형 3.0x (IBKR마진)</td>
+          <td>공격형 1.95x (IBKR마진 · Reg T 상한)</td>
           <td class="mono"><strong>GLD</strong></td>
           <td><span class="act act-BUY">BUY</span></td>
           <td class="mono">0.0% → 24.1%</td>
@@ -546,8 +548,9 @@
     </section>
 
     <footer>
-      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax (8bp/side, IBKR Margin BIL+1.5%) ·
-      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Big-Tech Selection Bias ~1.9–3.5%p/yr Disclosed · Not Investment Advice
+      100% Virtual Paper Simulation · Zero Live Orders · Pre-Tax (8bp/side; 26bp Bal Cash 6.99% SR 0.68; Non-Tech+26bp SR 0.38–0.61; KR Income Tax Act Art. 97: Margin Interest Non-Deductible) ·
+      IBKR Pro Actual/360 Blended Tiers + Reg T &le;2.0x Init + FINRA 25% &rarr; 30% Dynamic Liquidation ·
+      3x ETFs Carry Severe Overnight Gap Risk · QQQ/XLK Tilt: Cons -1.9~2.6%p / Bal -2.7~2.8%p / Agg -2.8~7.5%p/yr · Single Vendor: Yahoo Finance · Not Investment Advice
     </footer>
   </div>
 </body>
