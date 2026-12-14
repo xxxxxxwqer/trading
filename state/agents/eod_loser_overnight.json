@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5884.69,
-  "equity": 9520.55,
+  "cash": 9510.54,
+  "equity": 9510.54,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -5.93,
-  "current_drawdown_pct": -4.9,
+  "current_drawdown_pct": -5.0,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9480.22,
-  "daily_pnl_pct": 0.43,
-  "positions": {
-    "CRM": {
-      "ticker": "CRM",
-      "shares": 10.9315,
-      "avg_entry_price": 165.1555,
-      "current_price": 168.09,
-      "stop_loss": 158.4384,
-      "take_profit": 171.6416,
-      "opened_at": "2026-12-11T20:31:49Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 32.08,
-      "unrealized_pnl_pct": 1.78,
-      "market_value": 1837.48
-    },
-    "CVX": {
-      "ticker": "CVX",
-      "shares": 9.0487,
-      "avg_entry_price": 199.5196,
-      "current_price": 198.745,
-      "stop_loss": 191.4048,
-      "take_profit": 207.3552,
-      "opened_at": "2026-12-11T20:31:49Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -7.01,
-      "unrealized_pnl_pct": -0.39,
-      "market_value": 1798.38
-    }
-  },
+  "daily_pnl_pct": 0.32,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -966,6 +939,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_c646c65b8a03",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "CRM",
+      "shares": 10.9315,
+      "decision_timestamp": "2026-12-14T15:32:30Z",
+      "fill_timestamp": "2026-12-14T15:32:34Z",
+      "reference_price": 167.56,
+      "fill_price": 167.4427,
+      "spread_cost_dollars": 0.3662,
+      "slippage_cost_dollars": 0.9161,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1830.4,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 25.0,
+      "realized_pnl_pct": 1.38,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_c18d5a01f22d",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "CVX",
+      "shares": 9.0487,
+      "decision_timestamp": "2026-12-14T15:32:30Z",
+      "fill_timestamp": "2026-12-14T15:32:34Z",
+      "reference_price": 198.56,
+      "fill_price": 198.421,
+      "spread_cost_dollars": 0.3592,
+      "slippage_cost_dollars": 0.8985,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1795.45,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -9.94,
+      "realized_pnl_pct": -0.55,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -4967,13 +4984,22 @@
       "daily_return_pct": 0.34
     },
     {
-      "timestamp": "2026-12-14T15:22:25Z",
+      "timestamp": "2026-12-14T15:27:29Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9520.55,
+      "equity": 9518.11,
       "cash": 5884.69,
-      "positions_value": 3635.86,
-      "drawdown_pct": -4.9,
-      "daily_return_pct": 0.43
+      "positions_value": 3633.42,
+      "drawdown_pct": -4.93,
+      "daily_return_pct": 0.4
+    },
+    {
+      "timestamp": "2026-12-14T15:32:34Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9510.54,
+      "cash": 9510.54,
+      "positions_value": 0,
+      "drawdown_pct": -5.0,
+      "daily_return_pct": 0.32
     }
   ],
   "daily_journal": [
@@ -5177,14 +5203,17 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9480.22,
-      "end_equity": 9520.55,
-      "daily_pnl": 40.33,
-      "daily_pnl_pct": 0.43,
-      "trades_count": 0,
+      "end_equity": 9510.54,
+      "daily_pnl": 30.32,
+      "daily_pnl_pct": 0.32,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,480.22 to $9,520.55 (+$40.33, +0.43%). No new trades executed; held existing position(s): CRM (10.93 sh, +1.78%), CVX (9.05 sh, -0.39%).",
-      "highlights": []
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,480.22 to $9,510.54 (+$30.32, +0.32%). Executed 2 trade(s) \u2014 Buys: none; Sells: CRM (AGENT_SIGNAL, +$25.00), CVX (AGENT_SIGNAL, $-9.94).",
+      "highlights": [
+        "SELL 10.9315 CRM @ $167.44 [AGENT_SIGNAL: +$25.00 (+1.38%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 9.0487 CVX @ $198.42 [AGENT_SIGNAL: $-9.94 (-0.55%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-14T15:22:25Z"
+  "last_updated": "2026-12-14T15:32:34Z"
 }

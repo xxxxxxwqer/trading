@@ -6496,5 +6496,59 @@
         "code": "SKIP_OUT_OF_WINDOW"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-14T15:32:30Z",
+    "trading_date_et": "2026-12-14",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": 0.66,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.3596,
+      "P02": 1.0238,
+      "P03": 0.2264,
+      "P04": -0.6012,
+      "P05": -0.7287,
+      "P06": 0.5374,
+      "P07": -0.7939,
+      "P08": -0.0832,
+      "P09": -1.3968,
+      "P10": 1.5121,
+      "P11": -1.5038,
+      "P12": 0.7138
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -1.5038,
+        "score": 1.0168,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 1.0238,
+        "score": 0.9793,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P07",
+        "ticker": "WMT",
+        "z_live": -0.7939,
+        "score": 0.5314,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": 0.66
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
