@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5954.72,
-  "equity": 9924.58,
+  "cash": 9918.17,
+  "equity": 9918.17,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.46,
-  "current_drawdown_pct": -1.26,
+  "current_drawdown_pct": -1.32,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9924.84,
-  "daily_pnl_pct": -0.0,
-  "positions": {
-    "PEP": {
-      "ticker": "PEP",
-      "shares": 14.335,
-      "avg_entry_price": 138.5669,
-      "current_price": 138.78,
-      "stop_loss": 136.77,
-      "take_profit": 141.87,
-      "opened_at": "2026-12-14T16:30:44Z",
-      "entry_reasoning": "Buying PEP on 30-min Opening Range Breakout: price $138.47 cleared ORH $138.27 (ORL $135.28) on 1.21x relative volume. Stop placed at opening range midpoint ($136.77) with 2R intraday target at $141.87.",
-      "unrealized_pnl": 3.05,
-      "unrealized_pnl_pct": 0.15,
-      "market_value": 1989.41
-    },
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 24.0711,
-      "avg_entry_price": 82.4127,
-      "current_price": 82.275,
-      "stop_loss": 81.96,
-      "take_profit": 83.15,
-      "opened_at": "2026-12-14T18:30:22Z",
-      "entry_reasoning": "Buying TLT on 30-min Opening Range Breakout: price $82.36 cleared ORH $82.16 (ORL $81.76) on 1.33x relative volume. Stop placed at opening range midpoint ($81.96) with 2R intraday target at $83.15.",
-      "unrealized_pnl": -3.31,
-      "unrealized_pnl_pct": -0.17,
-      "market_value": 1980.45
-    }
-  },
+  "daily_pnl_pct": -0.07,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -878,6 +851,50 @@
       "exit_reason": "",
       "reasoning": "Buying TLT on 30-min Opening Range Breakout: price $82.36 cleared ORH $82.16 (ORL $81.76) on 1.33x relative volume. Stop placed at opening range midpoint ($81.96) with 2R intraday target at $83.15.",
       "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_0fb0b5fecb92",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "PEP",
+      "shares": 14.335,
+      "decision_timestamp": "2026-12-14T20:29:40Z",
+      "fill_timestamp": "2026-12-14T20:29:53Z",
+      "reference_price": 138.535,
+      "fill_price": 138.438,
+      "spread_cost_dollars": 0.3971,
+      "slippage_cost_dollars": 0.9934,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1984.51,
+      "stop_loss": 136.77,
+      "take_profit": 141.87,
+      "realized_pnl": -1.85,
+      "realized_pnl_pct": -0.09,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for PEP (14.3350 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_bf58443b42cc",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 24.0711,
+      "decision_timestamp": "2026-12-14T20:29:40Z",
+      "fill_timestamp": "2026-12-14T20:29:53Z",
+      "reference_price": 82.27,
+      "fill_price": 82.2124,
+      "spread_cost_dollars": 0.3972,
+      "slippage_cost_dollars": 0.9893,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1978.94,
+      "stop_loss": 81.96,
+      "take_profit": 83.15,
+      "realized_pnl": -4.82,
+      "realized_pnl_pct": -0.24,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for TLT (24.0711 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5165,6 +5182,15 @@
       "positions_value": 3969.86,
       "drawdown_pct": -1.26,
       "daily_return_pct": -0.0
+    },
+    {
+      "timestamp": "2026-12-14T20:29:53Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9918.17,
+      "cash": 9918.17,
+      "positions_value": 0,
+      "drawdown_pct": -1.32,
+      "daily_return_pct": -0.07
     }
   ],
   "daily_journal": [
@@ -5362,17 +5388,19 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9924.84,
-      "end_equity": 9924.58,
-      "daily_pnl": -0.26,
-      "daily_pnl_pct": -0.0,
-      "trades_count": 2,
+      "end_equity": 9918.17,
+      "daily_pnl": -6.67,
+      "daily_pnl_pct": -0.07,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,924.84 to $9,924.58 ($-0.26, -0.00%). Executed 2 trade(s) \u2014 Buys: PEP ($1,986), TLT ($1,984); Sells: none.",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,924.84 to $9,918.17 ($-6.67, -0.07%). Executed 4 trade(s) \u2014 Buys: PEP ($1,986), TLT ($1,984); Sells: PEP (EOD_FLAT, $-1.85), TLT (EOD_FLAT, $-4.82).",
       "highlights": [
         "BUY 14.3350 PEP @ $138.57 ($1986.36, stop $136.77) \u2014 Buying PEP on 30-min Opening Range Breakout: price $138.47 cleared ORH $138.27 (ORL $135.28) on 1.21x relative volume. Stop placed at opening range midpoint ($136.77) with 2R intraday target at $141.87.",
-        "BUY 24.0711 TLT @ $82.41 ($1983.76, stop $81.96) \u2014 Buying TLT on 30-min Opening Range Breakout: price $82.36 cleared ORH $82.16 (ORL $81.76) on 1.33x relative volume. Stop placed at opening range midpoint ($81.96) with 2R intraday target at $83.15."
+        "BUY 24.0711 TLT @ $82.41 ($1983.76, stop $81.96) \u2014 Buying TLT on 30-min Opening Range Breakout: price $82.36 cleared ORH $82.16 (ORL $81.76) on 1.33x relative volume. Stop placed at opening range midpoint ($81.96) with 2R intraday target at $83.15.",
+        "SELL 14.3350 PEP @ $138.44 [EOD_FLAT: $-1.85 (-0.09%)] \u2014 End-of-day mandatory flatten for PEP (14.3350 shares)",
+        "SELL 24.0711 TLT @ $82.21 [EOD_FLAT: $-4.82 (-0.24%)] \u2014 End-of-day mandatory flatten for TLT (24.0711 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T20:24:36Z"
+  "last_updated": "2026-12-14T20:29:53Z"
 }
