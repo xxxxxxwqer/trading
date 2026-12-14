@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5354.22,
-  "equity": 9889.04,
+  "cash": 6958.41,
+  "equity": 9953.46,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -4.49,
+  "current_drawdown_pct": -3.87,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9890.08,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": 0.64,
   "positions": {
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.0581,
-      "avg_entry_price": 726.9286,
-      "current_price": 756.7,
-      "stop_loss": 705.0,
-      "take_profit": 780.0,
-      "opened_at": "2026-12-09T20:01:07Z",
-      "entry_reasoning": "Micron Technology has fresh positive catalyst news regarding share repurchase restrictions expiring, combined with massive 1D momentum of +9.77% and strong RSI of 76.2.",
-      "unrealized_pnl": 61.27,
-      "unrealized_pnl_pct": 4.1,
-      "market_value": 1557.36
-    },
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 402.79,
+      "current_price": 408.1,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 6.56,
-      "unrealized_pnl_pct": 0.44,
-      "market_value": 1493.95
+      "unrealized_pnl": 26.25,
+      "unrealized_pnl_pct": 1.77,
+      "market_value": 1513.64
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 4.3826,
       "avg_entry_price": 338.737,
-      "current_price": 338.5,
+      "current_price": 338.02,
       "stop_loss": 334.0,
       "take_profit": 355.0,
       "opened_at": "2026-12-14T14:30:38Z",
       "entry_reasoning": "Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
-      "unrealized_pnl": -1.04,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1483.51
+      "unrealized_pnl": -3.14,
+      "unrealized_pnl_pct": -0.21,
+      "market_value": 1481.41
     }
   },
   "pending_orders": [],
@@ -847,6 +834,28 @@
       "exit_reason": "",
       "reasoning": "Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_8c0b9a2e4d37",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.0581,
+      "decision_timestamp": "2026-12-14T14:36:45Z",
+      "fill_timestamp": "2026-12-14T14:36:46Z",
+      "reference_price": 780.0,
+      "fill_price": 779.4541,
+      "spread_cost_dollars": 0.3211,
+      "slippage_cost_dollars": 0.8025,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1604.19,
+      "stop_loss": 705.0,
+      "take_profit": 780.0,
+      "realized_pnl": 108.1,
+      "realized_pnl_pct": 7.23,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -4874,6 +4883,15 @@
       "positions_value": 4534.82,
       "drawdown_pct": -4.49,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-14T14:36:46Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9953.46,
+      "cash": 6958.41,
+      "positions_value": 2995.05,
+      "drawdown_pct": -3.87,
+      "daily_return_pct": 0.64
     }
   ],
   "daily_journal": [
@@ -5074,16 +5092,17 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9890.08,
-      "end_equity": 9889.04,
-      "daily_pnl": -1.04,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 1,
+      "end_equity": 9953.46,
+      "daily_pnl": 63.38,
+      "daily_pnl_pct": 0.64,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,889.04 ($-1.04, -0.01%). Executed 1 trade(s) \u2014 Buys: AAPL ($1,485); Sells: none.",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,953.46 (+$63.38, +0.64%). Executed 2 trade(s) \u2014 Buys: AAPL ($1,485); Sells: MU (TAKE_PROFIT, +$108.10).",
       "highlights": [
-        "BUY 4.3826 AAPL @ $338.74 ($1484.55, stop $334.00) \u2014 Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91)."
+        "BUY 4.3826 AAPL @ $338.74 ($1484.55, stop $334.00) \u2014 Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
+        "SELL 2.0581 MU @ $779.45 [TAKE_PROFIT: +$108.10 (+7.23%)] \u2014 Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T14:30:38Z"
+  "last_updated": "2026-12-14T14:36:46Z"
 }
