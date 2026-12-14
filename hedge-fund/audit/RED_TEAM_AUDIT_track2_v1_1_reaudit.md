@@ -408,3 +408,136 @@
 | `b5_verifier.py` | 검증기 변이 시험(M1~M3), Mode B 괴리일 | 4-2, 4-3 |
 
 `git status --short` 최종 확인 결과(리포트 저장 후): `?? hedge-fund/audit/REVIEW_three_ai_operating_model.md`, `?? hedge-fund/audit/RED_TEAM_AUDIT_track2_v1_1_reaudit.md` 두 줄뿐입니다. HEAD `8b0d381f`, 태그 `fund-lock-v1.2`와 `fund-lev-lock-v1.0` 그대로, push 없음.
+
+---
+
+## 부록 B: 조건 종료 스팟체크 및 최종 판정 (2026-12-14)
+
+- **최종 판정: APPROVE.** 범위는 아래 커밋·트리 하나로 한정합니다.
+- 확인한 커밋: `54eb5b877f82baec6009a74dd07e4ce6159e3c46` (short `54eb5b87`)
+- 확인한 tree SHA: `e47e8251db0a1307c2aba406a45439ed4115c32b`
+- 확인 범위: `git diff 8dea098b..54eb5b87`. 9개 파일 +298/−62이며 엔진·CLI·대시보드·워크플로·검증기·테스트·설정·런북·trials가 포함됩니다.
+- 16.5년 매트릭스는 다시 돌리지 않았습니다. 사용자가 "안 바뀌었다"고 했고, 이번 diff의 엔진 변경도 가드·ack 경로에만 있습니다. 다만 독립 검증기는 다시 돌렸고 PASS입니다(아래 B-1).
+- 본문(1~9장)은 `8dea098b`와 바이트 단위로 같습니다(`git diff 8dea098b 54eb5b87 -- <이 파일>` 결과 비어 있음). 이 부록은 그 뒤에 덧붙인 것입니다.
+- **승인 범위:** tree `e47e8251…`의 코드·설정·런북·trials입니다. 이 부록을 담는 후속 커밋처럼 `hedge-fund/audit/*.md`만 바꾸는 커밋은 승인을 바꾸지 않습니다. 그 외 파일이 바뀌면 승인은 무효입니다. 병합 전에 `git diff --name-only 54eb5b87..<병합 대상>`으로 확인하십시오.
+- 투자 권유가 아닙니다.
+
+### B-1. 완료 기준 명령
+
+| # | 명령 | 결과 |
+|---|---|---|
+| 1 | `git rev-parse --short HEAD` / `git rev-parse HEAD^{tree}` | `54eb5b87` / `e47e8251db0a1307c2aba406a45439ed4115c32b` ✓ |
+| 2 | `cd hedge-fund && ../.venv/Scripts/python.exe -m unittest discover -s tests -p "test_leveraged_fund.py" -v` | Ran 16, OK, exit 0 ✓ (새 테스트: `test_a8b_scoped_ack_for_xlk_never_disables_tlt_low_guard_and_records_acks`) |
+| 3 | `… -p "test_letf_guards.py" -v` | Ran 8, OK, exit 0 ✓ |
+| 4 | `PYTHONPATH=hedge-fund/src .venv/Scripts/python.exe -m hedge_fund verify --remote origin` | exit 0. 4/4가 `fund-lock-v1.2`(@3621be12)와 일치, origin 동일. 장부 6세션, 드리프트 0.0012% ✓ |
+| 5 | `… audit --check-only --remote origin` | exit 0. lock/ledger/guardrails PASS, 정적 검사 21파일 위반 0, Core 38/38 ✓ |
+| 참고 | `.venv/Scripts/python.exe hedge-fund/research/track2_independent_verifier.py --skip-grid` | exit 0, `OVERALL_INDEPENDENT_VERIFICATION=PASS (ModeA=True, ModeC=True)`. Mode C가 종목 단위 ack로 바뀐 뒤에도 PASS |
+
+`lev-verify`와 `lev-audit`는 이번에 실행하지 않았습니다. `fund-lev-lock-v1.0` 기준 FAIL은 이미 예고된 상태입니다.
+
+### B-2. 조건 1: 종목 단위 ack와 기록 — **종료**
+
+생산 `step_leveraged_fund`와 실제 v1.1 설정으로 합성 봉을 돌렸습니다. 공격형 IBKR 비중은 라이브와 비슷한 TLT .90 / SPY .45 / QQQ .20 / GLD .40입니다.
+
+| 시나리오 | 결과 |
+|---|---|
+| 날짜만 준 블랭킷 ack `["2025-05-28"]` | `ValueError: INVALID_ACK_SCOPE` ✓ |
+| **A8b:** `XLK:DATE` ack + TLT 저가 0.01×min(o,c) | `LOW_PRICE_ANOMALY_HALT` (TLT) ✓. 이전 −59.3% 거짓 청산 경로가 차단됨 |
+| A8b 변형: XLK가 실제로 −20%(ack 실제 사용) + TLT 불량 저가 | `LOW_PRICE_ANOMALY_HALT` ✓ |
+| TLT 역전 저가 +0.5%에 `LOW:TLT:DATE`와 `TLT:DATE`를 모두 줌 | `LOW_PRICE_ANOMALY_HALT` ✓ (어떤 ack로도 우회 불가) |
+| 전 종목 저가 −45%(종가 = 시가)에 `LOW:SYM:DATE` 4개 | 청산 1회, $45,069.33. 이전 리포트 A3 및 제 폐형식과 일치 ✓. `operator_acks` 4건 기록 |
+| 같은 조건에서 LOW ack 3개만 줌(GLD 누락) | `LOW_PRICE_ANOMALY_HALT` ✓ |
+| 형식 오류 `TLT:2025-5-28`, `TLT`, `*:DATE`, `TLT:DATE:x`, `BRK.B:DATE` | 모두 `INVALID_ACK_SCOPE` ✓ |
+| `TLT:DATE` ack를 줬지만 TLT가 평온한 날 | 통과, `operator_acks` 0건(실제로 쓰인 ack만 기록) ✓ |
+| 대시보드 | "Operator Guard Acknowledgements (4)" 카드, KPI의 "Acks: 4", 각 행에 날짜·종목·가드·상세·사유·run_id ✓ |
+
+- 워크플로: 쉼표로 구분된 토큰마다 `^(LOW:)?[A-Z0-9]+:YYYY-MM-DD$`로 검증하고, 형식이 틀리면 exit 1입니다. `ack_reason`은 환경변수를 거쳐 따옴표로 감싼 인자로 전달됩니다(셸 주입 없음). 대시보드 출력은 `_esc`를 거칩니다.
+- `--ack-letf-residual`도 CLI에서 `operator_acks`에 기록됩니다.
+
+### B-3. 조건 2: 마이그레이션 fail-closed와 런북 — **종료**
+
+live `leveraged_state.json` **사본**으로 실험했습니다. 원본 SHA-256은 변하지 않았습니다.
+
+| 절차 | 결과 |
+|---|---|
+| `lev-migrate`, 캐시 없음 | **exit 1**, "Migration aborted (fail-closed)…". 사본도 바이트 단위로 그대로 ✓ |
+| `lev-render`만 (v1.0 state) | index.html에 `STALE REF (run lev-migrate)` 6곳, 14.25/11.34는 0건 ✓ (JSON 내보내기에는 14.25가 1건 남음, B-5) |
+| `lev-migrate --cache-dir` → `lev-render` | STALE REF 0, 14.25/11.34 0, `+12.42%` 표시 ✓ |
+| `lev-migrate --keep-existing-refs` → `lev-render` | STALE REF 0, **14.25/11.34가 2건씩 표시됨**(B-5) |
+
+| 런북 항목 | 상태 |
+|---|---|
+| R1 "주말·시간창이면 안전" 전제 | 삭제됨. "no clock window or weekend guarantees" 문장과 `1ce6e5fb` 일요일 사례가 명시됨 ✓ |
+| R2 SHA 고정 | 1단계가 `git rev-parse` 일치를 확인하고, 2단계는 `git merge --no-ff "${AUDITED_SHA}"` ✓ |
+| R3 non-ff 복구 | 복구 A: 태그 삭제 → `reset --hard origin/main` → 2~9단계 재실행. migrated JSON에 rebase 금지 명시 ✓ |
+| R4 push 이후 결함 | 복구 C: 태그는 불변, 새 감사 + `fund-lev-lock-v1.1.1` ✓ |
+| R5 전제조건 | 조건이 열려 있으면 실행 금지, 서명된 SHA 기준으로 바뀜 ✓ |
+| R6 캐시 의존 | `lev-migrate`가 fail-closed로 바뀜 ✓. 캐시 경로가 이 PC에만 있다는 의존은 남음 |
+| R7 "identical" 과장 | "≤ $1/day (max $0.99; $0.08 …)"로 정정 ✓ |
+
+### B-4. 조건 3: 공시와 Trial #18 — **종료**
+
+- `trials.jsonl`은 append-only입니다. `8dea098b` 파일 전체가 새 파일의 바이트 접두사와 같고, Trial #17 줄도 바이트 단위로 같습니다. 2,310바이트가 추가됐고, 빈 줄을 제외하면 18줄입니다.
+- Trial #18의 수치는 제 재감사 측정과 전부 일치합니다.
+  - BIL 추정 창 21d / 63d: 9.46 / 9.04, 11.45 / 11.46, 12.42 / 12.80
+  - 2022–26 26bp:
+
+    | 슬리브 | CAGR | SR |
+    |---|---|---|
+    | 현금 1.5x | 4.87 | 0.56 |
+    | IBKR 1.5x | 4.06 | 0.48 |
+    | 현금 2x | 5.02 | 0.49 |
+    | IBKR 1.9x | 4.54 | 0.44 |
+    | 현금 3x | 4.29 | 0.36 |
+    | IBKR 1.95x | 3.05 | 0.28 |
+
+  - 비기술+26bp: 1.17~2.26%
+  - 경로 민감도: ±0.3~0.5%p
+- Trial #18의 기록 항목:
+  - `correction_to_trial17`: Trial #17의 "all resolved"가 성급했다는 정정
+  - `passed: null`, `decision: PENDING …`
+  - 모델명: `built_by_model`, `audited_by_model`
+- `leveraged_config.json` 공시 정정을 대조했습니다.
+  - `universe_bias_note`: SR 0.64~0.89 vs 0.98, "tie-to-trail on CAGR (7.19%–9.5937% vs 9.5902%)" ✓
+  - `margin_rate_note`: 12-04 종가 기준 4.13%를 12-07 세션에 적용, 12-04 세션은 3.72%, 2022 지연 0.31~0.34 / 1.95~1.96%p, 21d/63d 민감도 ✓
+  - `tail_risk_note`: 0.5%p 미만 차이는 순위를 매길 수 없음 ✓
+  - `verification_note`: Mode A ±0.10%p로는 360/365 일수 차이를 못 잡는다는 한계 ✓
+  - `cost_regime_note`: 2022–26 26bp 수치 추가 ✓
+
+### B-5. 남은 약점 (모두 비차단, 맞춰 주지 않고 적음)
+
+1. **유니버스 밖 ack가 조용히 통과합니다.** `ZZZ:DATE`도 받아들이고, `LOW:DATE`는 정규식이 종목명 "LOW"로 해석해 오류 없이 통과합니다. 우회되는 가드는 없지만(이상치가 있으면 여전히 HALT), 운영자의 입력 실수가 알림 없이 묻힙니다. 유니버스 밖 종목을 거부하면 완결됩니다.
+2. **명시적 `LOW:TLT:DATE` ack는 0.01×시가 같은 터무니없는 저가도 받아들입니다.** 그러면 강제청산(−59.3%, $40,680.27)이 일어납니다. 설계상 운영자 책임이고, `detail=low_drop=99.00%`로 기록·표시됩니다. LOW ack에 상한(예: 90% 초과 하락은 거부)을 두는 방안이 있습니다.
+3. **역전 저가는 ack로 넘길 방법이 없습니다.** Yahoo가 역전 저가를 고치지 않으면 Track #2 CI가 계속 멈춥니다. 해결하려면 잠긴 엔진을 고치고 새 태그를 찍어야 합니다. 2010~2026년 16종목에서 0.1% 넘는 역전 저가는 0건이었으니 확률은 낮습니다. 회계는 이미 `min(l,o,c)`를 쓰므로, 정합성이 아니라 가용성 문제입니다.
+4. **STALE REF는 버전 문자열만 비교합니다.**
+   - `--keep-existing-refs`를 쓰거나 로컬 `lev-step`이 동기화하면 state 버전이 v1.1로 바뀝니다. 그러면 v1.0 참조(14.25/11.34)가 경고 없이 표시됩니다.
+   - `leveraged_data.json` 내보내기에는 경고 플래그가 없습니다.
+   - 1차 방어선(`lev-migrate` fail-closed)은 작동합니다. 참조값에 버전 스탬프를 넣으면 완결됩니다.
+   - CI에서는 `lev-audit` 해시 검사가 먼저 실행되므로, 이 경로는 사실상 명시적 플래그를 쓸 때만 열립니다.
+5. **런북 1단계와 이 부록 커밋이 충돌합니다.** 1단계는 브랜치 끝이 `AUDITED_SHA`와 같아야 통과합니다(`git rev-parse --short` 비교). 이 부록을 같은 브랜치에 커밋하면 브랜치 끝이 바뀌어 1단계가 중단됩니다. 중단 자체는 안전 방향입니다. 해결 방법은 둘 중 하나입니다.
+   - 부록 커밋을 병합 후 main에 따로 넣습니다.
+   - 1단계를 "`54eb5b87`이 브랜치의 조상이고, 이후 diff는 `hedge-fund/audit/*.md`만 있음" 검사로 바꿉니다.
+   - 덧붙여 "실행 중인 워크플로 없음" 확인에는 구체적 명령이 없습니다.
+6. **trials.jsonl 형식.** Trial #18 앞에 빈 줄이 또 있고, 파일 끝에 줄바꿈이 없습니다. 카운터는 빈 줄을 건너뛰므로 동작에는 문제가 없습니다. Trial #17 행은 여전히 `passed: true`입니다. append-only 원칙상 정정은 #18에만 있으므로, `passed`만 세는 도구는 #17을 통과로 셉니다.
+7. **60/40 구성 혼용.** 2022–26 26bp의 "~5.67%"는 제 전일종가 기준 구성입니다. 브랜치의 `run_60_40_benchmark`(2022-01-03 시작)로는 5.65%입니다(8bp는 5.72%로 Trial #17과 같음). 결론(6개 슬리브 모두 5.02% 이하로 하회)은 같지만, 구성 방식을 적어 두는 편이 맞습니다. "21d/63d up to ±0.4%p"도 실측은 −0.42%p입니다(반올림).
+8. 검증기는 여전히 같은 제작자가 만들었고 검정력이 제한적입니다(본문 4장). 이제는 공시돼 있습니다. QuantConnect 패리티는 여전히 실행하지 않았습니다.
+
+### B-6. 미확인
+
+- `built_by_model: "Gemini 4 Neon (Antigravity)"`: 자기 보고이고 검증하지 않음
+- 런북 10행 "아레나 봇이 03:21–23:38 UTC 사이 하루 최대 6회 push": 이번에 재측정하지 않음
+- 본문 9장의 미확인 항목(IBKR 하우스 증거금, 불량 틱 빈도, Actions 로그 보존, QC 패리티)은 그대로 미확인
+
+### B-7. 이번 스팟체크 스크립트
+
+`C:\Users\엄동현\AppData\Local\Temp\claude\s\435118145751\scratchpad\reaudit\` 폴더:
+
+| 스크립트 | 대상 |
+|---|---|
+| `c1_ack.py` | 조건 1 |
+| `c2_mig.py` | 조건 2 (live state 사본) |
+| `c3_bench.py` | 브랜치 구성 60/40 |
+| `verifier_out_54eb.txt` | 검증기 재실행 출력 |
+| `trials_old.jsonl` | append-only 대조용 |
+
+저장소 변경은 이 부록 추가 하나뿐입니다. 코드·잠금 파일·state·main·태그 변경은 없고, push도 없습니다.
