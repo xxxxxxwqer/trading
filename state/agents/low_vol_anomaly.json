@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4126.42,
-  "equity": 9625.69,
+  "cash": 5911.04,
+  "equity": 9610.28,
   "peak_equity": 10050.31,
-  "max_drawdown_pct": -4.26,
-  "current_drawdown_pct": -4.22,
+  "max_drawdown_pct": -4.38,
+  "current_drawdown_pct": -4.38,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9682.04,
-  "daily_pnl_pct": -0.58,
+  "daily_pnl_pct": -0.74,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4035,
       "avg_entry_price": 296.9177,
-      "current_price": 289.57,
+      "current_price": 288.905,
       "stop_loss": 281.8745,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_LOW_VOL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -47.05,
-      "unrealized_pnl_pct": -2.47,
-      "market_value": 1854.26
+      "unrealized_pnl": -51.31,
+      "unrealized_pnl_pct": -2.7,
+      "market_value": 1850.0
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.2941,
       "avg_entry_price": 577.1889,
-      "current_price": 562.98,
+      "current_price": 561.38,
       "stop_loss": 547.9457,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_LOW_VOL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -46.81,
-      "unrealized_pnl_pct": -2.46,
-      "market_value": 1854.51
-    },
-    "AAPL": {
-      "ticker": "AAPL",
-      "shares": 5.3349,
-      "avg_entry_price": 352.6167,
-      "current_price": 335.62,
-      "stop_loss": 334.7515,
-      "take_profit": null,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "ENTRY_LOW_VOL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -90.67,
-      "unrealized_pnl_pct": -4.82,
-      "market_value": 1790.5
+      "unrealized_pnl": -52.08,
+      "unrealized_pnl_pct": -2.74,
+      "market_value": 1849.24
     }
   },
   "pending_orders": [],
@@ -252,6 +239,28 @@
       "realized_pnl_pct": -5.13,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $93.26 (intrabar low $92.98 <= stop $93.26)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_337818d42a2e",
+      "agent_id": "low_vol_anomaly",
+      "side": "SELL",
+      "ticker": "AAPL",
+      "shares": 5.3349,
+      "decision_timestamp": "2026-12-14T16:51:17Z",
+      "fill_timestamp": "2026-12-14T16:51:18Z",
+      "reference_price": 334.7515,
+      "fill_price": 334.5172,
+      "spread_cost_dollars": 0.3574,
+      "slippage_cost_dollars": 0.8925,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1784.62,
+      "stop_loss": 334.7515,
+      "take_profit": null,
+      "realized_pnl": -96.55,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $334.75 (intrabar low $333.19 <= stop $334.75)",
       "confidence": 1.0
     }
   ],
@@ -4326,13 +4335,22 @@
       "daily_return_pct": -0.62
     },
     {
-      "timestamp": "2026-12-14T16:41:13Z",
+      "timestamp": "2026-12-14T16:46:17Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9625.69,
+      "equity": 9617.3,
       "cash": 4126.42,
-      "positions_value": 5499.27,
-      "drawdown_pct": -4.22,
-      "daily_return_pct": -0.58
+      "positions_value": 5490.88,
+      "drawdown_pct": -4.31,
+      "daily_return_pct": -0.67
+    },
+    {
+      "timestamp": "2026-12-14T16:51:18Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9610.28,
+      "cash": 5911.04,
+      "positions_value": 3699.24,
+      "drawdown_pct": -4.38,
+      "daily_return_pct": -0.74
     }
   ],
   "daily_journal": [
@@ -4493,17 +4511,18 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9682.04,
-      "end_equity": 9625.69,
-      "daily_pnl": -56.35,
-      "daily_pnl_pct": -0.58,
-      "trades_count": 2,
+      "end_equity": 9610.28,
+      "daily_pnl": -71.76,
+      "daily_pnl_pct": -0.74,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,682.04 to $9,625.69 ($-56.35, -0.58%). Executed 2 trade(s) \u2014 Buys: none; Sells: COST (STOP_LOSS, $-97.59), KO (STOP_LOSS, $-97.59).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,682.04 to $9,610.28 ($-71.76, -0.74%). Executed 3 trade(s) \u2014 Buys: none; Sells: COST (STOP_LOSS, $-97.59), KO (STOP_LOSS, $-97.59), AAPL (STOP_LOSS, $-96.55).",
       "highlights": [
         "SELL 1.7417 COST @ $1035.56 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $1036.29 (intrabar low $1031.01 <= stop $1036.29)",
-        "SELL 19.3541 KO @ $93.20 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $93.26 (intrabar low $92.98 <= stop $93.26)"
+        "SELL 19.3541 KO @ $93.20 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $93.26 (intrabar low $92.98 <= stop $93.26)",
+        "SELL 5.3349 AAPL @ $334.52 [STOP_LOSS: $-96.55 (-5.13%)] \u2014 Stop-loss triggered at $334.75 (intrabar low $333.19 <= stop $334.75)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T16:41:13Z"
+  "last_updated": "2026-12-14T16:51:18Z"
 }

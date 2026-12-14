@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3963.71,
-  "equity": 9954.6,
+  "cash": 5426.47,
+  "equity": 9924.74,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -3.86,
+  "current_drawdown_pct": -4.15,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9890.08,
-  "daily_pnl_pct": 0.65,
+  "daily_pnl_pct": 0.35,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 415.465,
+      "current_price": 413.23,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 53.57,
-      "unrealized_pnl_pct": 3.6,
-      "market_value": 1540.96
-    },
-    "AAPL": {
-      "ticker": "AAPL",
-      "shares": 4.3826,
-      "avg_entry_price": 338.737,
-      "current_price": 335.62,
-      "stop_loss": 334.0,
-      "take_profit": 355.0,
-      "opened_at": "2026-12-14T14:30:38Z",
-      "entry_reasoning": "Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
-      "unrealized_pnl": -13.66,
-      "unrealized_pnl_pct": -0.92,
-      "market_value": 1470.89
+      "unrealized_pnl": 45.28,
+      "unrealized_pnl_pct": 3.04,
+      "market_value": 1532.67
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 5.1547,
       "avg_entry_price": 290.4883,
-      "current_price": 289.57,
+      "current_price": 288.905,
       "stop_loss": 286.0,
       "take_profit": 298.0,
       "opened_at": "2026-12-14T15:02:04Z",
       "entry_reasoning": "AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
-      "unrealized_pnl": -4.73,
-      "unrealized_pnl_pct": -0.32,
-      "market_value": 1492.65
+      "unrealized_pnl": -8.16,
+      "unrealized_pnl_pct": -0.55,
+      "market_value": 1489.22
     },
     "NVDA": {
       "ticker": "NVDA",
       "shares": 11.7029,
       "avg_entry_price": 127.9445,
-      "current_price": 127.01,
+      "current_price": 126.155,
       "stop_loss": 125.0,
       "take_profit": 136.0,
       "opened_at": "2026-12-14T16:30:44Z",
       "entry_reasoning": "Exascale Labs announced a $59 million GPU compute agreement utilizing NVIDIA hardware, confirming fresh positive catalyst momentum.",
-      "unrealized_pnl": -10.93,
-      "unrealized_pnl_pct": -0.73,
-      "market_value": 1486.39
+      "unrealized_pnl": -20.94,
+      "unrealized_pnl_pct": -1.4,
+      "market_value": 1476.38
     }
   },
   "pending_orders": [],
@@ -926,6 +913,28 @@
       "exit_reason": "",
       "reasoning": "Exascale Labs announced a $59 million GPU compute agreement utilizing NVIDIA hardware, confirming fresh positive catalyst momentum.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_7120e50201e5",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "AAPL",
+      "shares": 4.3826,
+      "decision_timestamp": "2026-12-14T16:51:17Z",
+      "fill_timestamp": "2026-12-14T16:51:18Z",
+      "reference_price": 334.0,
+      "fill_price": 333.7662,
+      "spread_cost_dollars": 0.2928,
+      "slippage_cost_dollars": 0.7319,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1462.76,
+      "stop_loss": 334.0,
+      "take_profit": 355.0,
+      "realized_pnl": -21.79,
+      "realized_pnl_pct": -1.47,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -5072,13 +5081,22 @@
       "daily_return_pct": 0.6
     },
     {
-      "timestamp": "2026-12-14T16:41:13Z",
+      "timestamp": "2026-12-14T16:46:17Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9954.6,
+      "equity": 9944.55,
       "cash": 3963.71,
-      "positions_value": 5990.89,
-      "drawdown_pct": -3.86,
-      "daily_return_pct": 0.65
+      "positions_value": 5980.84,
+      "drawdown_pct": -3.96,
+      "daily_return_pct": 0.55
+    },
+    {
+      "timestamp": "2026-12-14T16:51:18Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9924.74,
+      "cash": 5426.47,
+      "positions_value": 4498.27,
+      "drawdown_pct": -4.15,
+      "daily_return_pct": 0.35
     }
   ],
   "daily_journal": [
@@ -5279,19 +5297,20 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9890.08,
-      "end_equity": 9954.6,
-      "daily_pnl": 64.52,
-      "daily_pnl_pct": 0.65,
-      "trades_count": 4,
+      "end_equity": 9924.74,
+      "daily_pnl": 34.66,
+      "daily_pnl_pct": 0.35,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,954.60 (+$64.52, +0.65%). Executed 4 trade(s) \u2014 Buys: AAPL ($1,485), ABBV ($1,497), NVDA ($1,497); Sells: MU (TAKE_PROFIT, +$108.10).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,924.74 (+$34.66, +0.35%). Executed 5 trade(s) \u2014 Buys: AAPL ($1,485), ABBV ($1,497), NVDA ($1,497); Sells: MU (TAKE_PROFIT, +$108.10), AAPL (STOP_LOSS, $-21.79).",
       "highlights": [
         "BUY 4.3826 AAPL @ $338.74 ($1484.55, stop $334.00) \u2014 Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
         "BUY 5.1547 ABBV @ $290.49 ($1497.38, stop $286.00) \u2014 AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
         "BUY 11.7029 NVDA @ $127.94 ($1497.32, stop $125.00) \u2014 Exascale Labs announced a $59 million GPU compute agreement utilizing NVIDIA hardware, confirming fresh positive catalyst momentum.",
-        "SELL 2.0581 MU @ $779.45 [TAKE_PROFIT: +$108.10 (+7.23%)] \u2014 Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)"
+        "SELL 2.0581 MU @ $779.45 [TAKE_PROFIT: +$108.10 (+7.23%)] \u2014 Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)",
+        "SELL 4.3826 AAPL @ $333.77 [STOP_LOSS: $-21.79 (-1.47%)] \u2014 Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T16:41:13Z"
+  "last_updated": "2026-12-14T16:51:18Z"
 }
