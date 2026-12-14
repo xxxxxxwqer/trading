@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5426.47,
-  "equity": 9925.07,
+  "cash": 6888.31,
+  "equity": 9913.89,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -4.14,
+  "current_drawdown_pct": -4.25,
   "current_trading_date_et": "2026-12-14",
   "day_start_equity": 9890.08,
-  "daily_pnl_pct": 0.35,
+  "daily_pnl_pct": 0.24,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 414.68,
+      "current_price": 414.81,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 50.66,
-      "unrealized_pnl_pct": 3.41,
-      "market_value": 1538.05
+      "unrealized_pnl": 51.14,
+      "unrealized_pnl_pct": 3.44,
+      "market_value": 1538.53
     },
     "ABBV": {
       "ticker": "ABBV",
       "shares": 5.1547,
       "avg_entry_price": 290.4883,
-      "current_price": 288.63,
+      "current_price": 288.485,
       "stop_loss": 286.0,
       "take_profit": 298.0,
       "opened_at": "2026-12-14T15:02:04Z",
       "entry_reasoning": "AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
-      "unrealized_pnl": -9.58,
-      "unrealized_pnl_pct": -0.64,
-      "market_value": 1487.8
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "shares": 11.7029,
-      "avg_entry_price": 127.9445,
-      "current_price": 125.845,
-      "stop_loss": 125.0,
-      "take_profit": 136.0,
-      "opened_at": "2026-12-14T16:30:44Z",
-      "entry_reasoning": "Exascale Labs announced a $59 million GPU compute agreement utilizing NVIDIA hardware, confirming fresh positive catalyst momentum.",
-      "unrealized_pnl": -24.57,
-      "unrealized_pnl_pct": -1.64,
-      "market_value": 1472.75
+      "unrealized_pnl": -10.33,
+      "unrealized_pnl_pct": -0.69,
+      "market_value": 1487.05
     }
   },
   "pending_orders": [],
@@ -934,6 +921,28 @@
       "realized_pnl_pct": -1.47,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_4f195dec6c82",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "NVDA",
+      "shares": 11.7029,
+      "decision_timestamp": "2026-12-14T17:22:28Z",
+      "fill_timestamp": "2026-12-14T17:22:29Z",
+      "reference_price": 125.0,
+      "fill_price": 124.9125,
+      "spread_cost_dollars": 0.2926,
+      "slippage_cost_dollars": 0.7314,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1461.84,
+      "stop_loss": 125.0,
+      "take_profit": 136.0,
+      "realized_pnl": -35.48,
+      "realized_pnl_pct": -2.37,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $125.00 (intrabar low $124.96 <= stop $125.00)",
       "confidence": 1.0
     }
   ],
@@ -5108,13 +5117,22 @@
       "daily_return_pct": 0.39
     },
     {
-      "timestamp": "2026-12-14T17:12:24Z",
+      "timestamp": "2026-12-14T17:17:28Z",
       "trading_date_et": "2026-12-14",
-      "equity": 9925.07,
+      "equity": 9921.05,
       "cash": 5426.47,
-      "positions_value": 4498.6,
-      "drawdown_pct": -4.14,
-      "daily_return_pct": 0.35
+      "positions_value": 4494.58,
+      "drawdown_pct": -4.18,
+      "daily_return_pct": 0.31
+    },
+    {
+      "timestamp": "2026-12-14T17:22:29Z",
+      "trading_date_et": "2026-12-14",
+      "equity": 9913.89,
+      "cash": 6888.31,
+      "positions_value": 3025.58,
+      "drawdown_pct": -4.25,
+      "daily_return_pct": 0.24
     }
   ],
   "daily_journal": [
@@ -5315,20 +5333,21 @@
       "trading_date_et": "2026-12-14",
       "trading_day_number": 13,
       "start_equity": 9890.08,
-      "end_equity": 9925.07,
-      "daily_pnl": 34.99,
-      "daily_pnl_pct": 0.35,
-      "trades_count": 5,
+      "end_equity": 9913.89,
+      "daily_pnl": 23.81,
+      "daily_pnl_pct": 0.24,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,925.07 (+$34.99, +0.35%). Executed 5 trade(s) \u2014 Buys: AAPL ($1,485), ABBV ($1,497), NVDA ($1,497); Sells: MU (TAKE_PROFIT, +$108.10), AAPL (STOP_LOSS, $-21.79).",
+      "summary_text": "Day 13 (2026-12-14): Equity moved from $9,890.08 to $9,913.89 (+$23.81, +0.24%). Executed 6 trade(s) \u2014 Buys: AAPL ($1,485), ABBV ($1,497), NVDA ($1,497); Sells: MU (TAKE_PROFIT, +$108.10), AAPL (STOP_LOSS, $-21.79), NVDA (STOP_LOSS, $-35.48).",
       "highlights": [
         "BUY 4.3826 AAPL @ $338.74 ($1484.55, stop $334.00) \u2014 Citigroup raises Apple's price target to $400, presenting a fresh bullish news catalyst supported by volume momentum (volume_ratio 2.91).",
         "BUY 5.1547 ABBV @ $290.49 ($1497.38, stop $286.00) \u2014 AbbVie announced positive Phase 3 results for RINVOQ, presenting a strong bullish news catalyst backed by solid relative strength.",
         "BUY 11.7029 NVDA @ $127.94 ($1497.32, stop $125.00) \u2014 Exascale Labs announced a $59 million GPU compute agreement utilizing NVIDIA hardware, confirming fresh positive catalyst momentum.",
         "SELL 2.0581 MU @ $779.45 [TAKE_PROFIT: +$108.10 (+7.23%)] \u2014 Take-profit triggered at $780.00 (intrabar high $790.46 >= target $780.00)",
-        "SELL 4.3826 AAPL @ $333.77 [STOP_LOSS: $-21.79 (-1.47%)] \u2014 Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)"
+        "SELL 4.3826 AAPL @ $333.77 [STOP_LOSS: $-21.79 (-1.47%)] \u2014 Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)",
+        "SELL 11.7029 NVDA @ $124.91 [STOP_LOSS: $-35.48 (-2.37%)] \u2014 Stop-loss triggered at $125.00 (intrabar low $124.96 <= stop $125.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-14T17:12:24Z"
+  "last_updated": "2026-12-14T17:22:29Z"
 }
