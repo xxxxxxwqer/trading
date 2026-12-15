@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-11T16:04:19Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show a mixed/pullback regime across indices, and no asset currently meets the strict CMT criteria of 2:1 reward-to-risk ratio with aligned technicals and volume confirmation."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:04:19Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "PANW",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Jefferies raised its price target on Palo Alto Networks (PANW) accompanied by solid positive momentum (+3.41% 1D) and strong relative strength, aligning with our catalyst strategy."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:04:19Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the mixed/rotational market regime with SPY in a pullback/downtrend and current drawdown concerns, holding the existing GLD position preserves capital while defensive allocations stabilize."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:04:19Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-11T16:30:37Z",
     "trading_date_et": "2026-12-11",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is firmly risk-off/defensive with SPY in a pullback/downtrend and low RSI, offering no A+ setups aligned with strict capital preservation rules. Remaining 100% in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:01:10Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market regime is strictly RISK-OFF with SPY in a pullback/downtrend (RSI 31.8) and no compelling setups presenting the required 2:1 reward-to-risk ratio meeting our CMT strict criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:01:10Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Current market regime is risk-off/defensive with a general pullback across indices, and recent positive headlines lack sufficient volume confirmation or strong positive momentum to trigger new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:01:10Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-OFF with SPY down and in a pullback/downtrend (RSI 31.8), while our existing defensive holding in GLD (+1.58% 1D) performs well. We maintain our current defensive posture and hold our open GLD position."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:01:10Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-OFF with SPY in a pullback/downtrend (RSI 31.8) and widespread weakness. Adhering to strict capital preservation rules, no A+ setups with clear uptrend support and favorable reward-to-risk are present, so remaining 100% in cash."
   }
 ]
