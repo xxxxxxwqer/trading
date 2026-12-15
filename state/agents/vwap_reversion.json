@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4272.05,
-  "equity": 9893.48,
+  "cash": 9886.41,
+  "equity": 9886.41,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.75,
-  "current_drawdown_pct": -1.53,
+  "current_drawdown_pct": -1.6,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9894.83,
-  "daily_pnl_pct": -0.01,
-  "positions": {
-    "TSLA": {
-      "ticker": "TSLA",
-      "shares": 5.0787,
-      "avg_entry_price": 370.174,
-      "current_price": 367.225,
-      "stop_loss": 364.6175,
-      "take_profit": 373.8307,
-      "opened_at": "2026-12-15T15:34:03Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.91\u03c3 below VWAP $373.83",
-      "unrealized_pnl": -14.97,
-      "unrealized_pnl_pct": -0.8,
-      "market_value": 1865.03
-    },
-    "HON": {
-      "ticker": "HON",
-      "shares": 8.4966,
-      "avg_entry_price": 221.4049,
-      "current_price": 219.66,
-      "stop_loss": 217.946,
-      "take_profit": 223.2823,
-      "opened_at": "2026-12-15T15:34:03Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $223.28",
-      "unrealized_pnl": -14.83,
-      "unrealized_pnl_pct": -0.79,
-      "market_value": 1866.36
-    },
-    "ABBV": {
-      "ticker": "ABBV",
-      "shares": 6.7119,
-      "avg_entry_price": 280.196,
-      "current_price": 281.595,
-      "stop_loss": 276.0265,
-      "take_profit": 283.3928,
-      "opened_at": "2026-12-15T17:04:04Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $283.39",
-      "unrealized_pnl": 9.39,
-      "unrealized_pnl_pct": 0.5,
-      "market_value": 1890.04
-    }
-  },
+  "daily_pnl_pct": -0.09,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1441,6 +1401,72 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $283.39",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_c5cbb9f6c5d1",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "TSLA",
+      "shares": 5.0787,
+      "decision_timestamp": "2026-12-15T20:31:45Z",
+      "fill_timestamp": "2026-12-15T20:31:50Z",
+      "reference_price": 367.37,
+      "fill_price": 367.1129,
+      "spread_cost_dollars": 0.3733,
+      "slippage_cost_dollars": 0.9324,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1864.46,
+      "stop_loss": 364.6175,
+      "take_profit": 373.8307,
+      "realized_pnl": -15.54,
+      "realized_pnl_pct": -0.83,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for TSLA (5.0787 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_f493d2e1577e",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "HON",
+      "shares": 8.4966,
+      "decision_timestamp": "2026-12-15T20:31:45Z",
+      "fill_timestamp": "2026-12-15T20:31:50Z",
+      "reference_price": 219.25,
+      "fill_price": 219.0966,
+      "spread_cost_dollars": 0.3722,
+      "slippage_cost_dollars": 0.9312,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1861.58,
+      "stop_loss": 217.946,
+      "take_profit": 223.2823,
+      "realized_pnl": -19.61,
+      "realized_pnl_pct": -1.04,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for HON (8.4966 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1fed30d53d21",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "ABBV",
+      "shares": 6.7119,
+      "decision_timestamp": "2026-12-15T20:31:45Z",
+      "fill_timestamp": "2026-12-15T20:31:50Z",
+      "reference_price": 281.665,
+      "fill_price": 281.3393,
+      "spread_cost_dollars": 1.2417,
+      "slippage_cost_dollars": 0.9444,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1888.32,
+      "stop_loss": 276.0265,
+      "take_profit": 283.3928,
+      "realized_pnl": 7.67,
+      "realized_pnl_pct": 0.41,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for ABBV (6.7119 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6090,13 +6116,22 @@
       "daily_return_pct": -0.06
     },
     {
-      "timestamp": "2026-12-15T20:21:40Z",
+      "timestamp": "2026-12-15T20:26:44Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9893.48,
+      "equity": 9886.11,
       "cash": 4272.05,
-      "positions_value": 5621.43,
-      "drawdown_pct": -1.53,
-      "daily_return_pct": -0.01
+      "positions_value": 5614.06,
+      "drawdown_pct": -1.6,
+      "daily_return_pct": -0.09
+    },
+    {
+      "timestamp": "2026-12-15T20:31:50Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9886.41,
+      "cash": 9886.41,
+      "positions_value": 0,
+      "drawdown_pct": -1.6,
+      "daily_return_pct": -0.09
     }
   ],
   "daily_journal": [
@@ -6325,20 +6360,23 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9894.83,
-      "end_equity": 9893.48,
-      "daily_pnl": -1.35,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 5,
+      "end_equity": 9886.41,
+      "daily_pnl": -8.42,
+      "daily_pnl_pct": -0.09,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,894.83 to $9,893.48 ($-1.35, -0.01%). Executed 5 trade(s) \u2014 Buys: TSLA ($1,880), HON ($1,881), NVDA ($1,882), ABBV ($1,881); Sells: NVDA (TAKE_PROFIT, +$19.06).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,894.83 to $9,886.41 ($-8.42, -0.09%). Executed 8 trade(s) \u2014 Buys: TSLA ($1,880), HON ($1,881), NVDA ($1,882), ABBV ($1,881); Sells: NVDA (TAKE_PROFIT, +$19.06), TSLA (EOD_FLAT, $-15.54), HON (EOD_FLAT, $-19.61), ABBV (EOD_FLAT, +$7.67).",
       "highlights": [
         "BUY 5.0787 TSLA @ $370.17 ($1880.00, stop $364.62) \u2014 ENTRY_VWAP_REV: z=-2.91\u03c3 below VWAP $373.83",
         "BUY 8.4966 HON @ $221.40 ($1881.19, stop $217.95) \u2014 ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $223.28",
         "BUY 15.5798 NVDA @ $120.82 ($1882.34, stop $118.86) \u2014 ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $122.13",
         "BUY 6.7119 ABBV @ $280.20 ($1880.65, stop $276.03) \u2014 ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $283.39",
-        "SELL 15.5798 NVDA @ $122.04 [TAKE_PROFIT: +$19.06 (+1.01%)] \u2014 Take-profit triggered at $122.13 (intrabar high $122.19 >= target $122.13)"
+        "SELL 15.5798 NVDA @ $122.04 [TAKE_PROFIT: +$19.06 (+1.01%)] \u2014 Take-profit triggered at $122.13 (intrabar high $122.19 >= target $122.13)",
+        "SELL 5.0787 TSLA @ $367.11 [EOD_FLAT: $-15.54 (-0.83%)] \u2014 End-of-day mandatory flatten for TSLA (5.0787 shares)",
+        "SELL 8.4966 HON @ $219.10 [EOD_FLAT: $-19.61 (-1.04%)] \u2014 End-of-day mandatory flatten for HON (8.4966 shares)",
+        "SELL 6.7119 ABBV @ $281.34 [EOD_FLAT: +$7.67 (+0.41%)] \u2014 End-of-day mandatory flatten for ABBV (6.7119 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T20:21:40Z"
+  "last_updated": "2026-12-15T20:31:50Z"
 }
