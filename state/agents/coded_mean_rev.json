@@ -6,52 +6,52 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 3713.88,
-  "equity": 9336.13,
+  "equity": 9313.29,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -8.38,
-  "current_drawdown_pct": -8.29,
+  "max_drawdown_pct": -8.51,
+  "current_drawdown_pct": -8.51,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9377.75,
-  "daily_pnl_pct": -0.44,
+  "daily_pnl_pct": -0.69,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4955,
       "avg_entry_price": 288.0616,
-      "current_price": 284.65,
+      "current_price": 283.76,
       "stop_loss": 282.68,
       "take_profit": 295.06,
       "opened_at": "2026-12-14T17:32:37Z",
       "entry_reasoning": "Buying oversold dip in ABBV: RSI(14) is 1.6 with price $287.86 near lower Bollinger Band ($287.59) while holding structural support above 94% of 30-SMA ($291.39). Stop at $282.68, mean-reversion target at $295.06.",
-      "unrealized_pnl": -22.16,
-      "unrealized_pnl_pct": -1.18,
-      "market_value": 1848.94
+      "unrealized_pnl": -27.94,
+      "unrealized_pnl_pct": -1.49,
+      "market_value": 1843.16
     },
     "MSFT": {
       "ticker": "MSFT",
       "shares": 4.3592,
       "avg_entry_price": 432.3261,
-      "current_price": 433.91,
+      "current_price": 432.255,
       "stop_loss": 423.79,
       "take_profit": 442.34,
       "opened_at": "2026-12-14T19:32:47Z",
       "entry_reasoning": "Buying oversold dip in MSFT: RSI(14) is 10.0 with price $431.56 near lower Bollinger Band ($429.40) while holding structural support above 94% of 30-SMA ($438.83). Stop at $423.79, mean-reversion target at $442.34.",
-      "unrealized_pnl": 6.9,
-      "unrealized_pnl_pct": 0.37,
-      "market_value": 1891.5
+      "unrealized_pnl": -0.31,
+      "unrealized_pnl_pct": -0.02,
+      "market_value": 1884.29
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.6594,
       "avg_entry_price": 332.2925,
-      "current_price": 332.51,
+      "current_price": 330.77,
       "stop_loss": 326.08,
       "take_profit": 340.36,
       "opened_at": "2026-12-14T20:03:51Z",
       "entry_reasoning": "Buying oversold dip in AAPL: RSI(14) is 15.4 with price $332.06 near lower Bollinger Band ($329.86) while holding structural support above 94% of 30-SMA ($338.34). Stop at $326.08, mean-reversion target at $340.36.",
-      "unrealized_pnl": 1.23,
-      "unrealized_pnl_pct": 0.07,
-      "market_value": 1881.81
+      "unrealized_pnl": -8.62,
+      "unrealized_pnl_pct": -0.46,
+      "market_value": 1871.96
     }
   },
   "pending_orders": [],
@@ -6691,13 +6691,22 @@
       "daily_return_pct": -0.38
     },
     {
-      "timestamp": "2026-12-15T14:47:00Z",
+      "timestamp": "2026-12-15T14:52:05Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9336.13,
+      "equity": 9326.74,
       "cash": 3713.88,
-      "positions_value": 5622.25,
-      "drawdown_pct": -8.29,
-      "daily_return_pct": -0.44
+      "positions_value": 5612.86,
+      "drawdown_pct": -8.38,
+      "daily_return_pct": -0.54
+    },
+    {
+      "timestamp": "2026-12-15T14:57:07Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9313.29,
+      "cash": 3713.88,
+      "positions_value": 5599.41,
+      "drawdown_pct": -8.51,
+      "daily_return_pct": -0.69
     }
   ],
   "daily_journal": [
@@ -6975,17 +6984,17 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9377.75,
-      "end_equity": 9336.13,
-      "daily_pnl": -41.62,
-      "daily_pnl_pct": -0.44,
+      "end_equity": 9313.29,
+      "daily_pnl": -64.46,
+      "daily_pnl_pct": -0.69,
       "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,377.75 to $9,336.13 ($-41.62, -0.44%). Executed 2 trade(s) \u2014 Buys: none; Sells: XOM (STOP_LOSS, $-47.69), XLE (STOP_LOSS, $-53.90).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,377.75 to $9,313.29 ($-64.46, -0.69%). Executed 2 trade(s) \u2014 Buys: none; Sells: XOM (STOP_LOSS, $-47.69), XLE (STOP_LOSS, $-53.90).",
       "highlights": [
         "SELL 12.4650 XOM @ $148.94 [STOP_LOSS: $-47.69 (-2.50%)] \u2014 Stop-loss triggered at $149.04 (intrabar low $149.03 <= stop $149.91)",
         "SELL 31.7642 XLE @ $57.49 [STOP_LOSS: $-53.90 (-2.87%)] \u2014 Stop-loss triggered at $57.53 (intrabar low $57.46 <= stop $58.08)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T14:47:00Z"
+  "last_updated": "2026-12-15T14:57:07Z"
 }
