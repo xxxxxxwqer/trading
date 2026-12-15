@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2241.02,
-  "equity": 9626.26,
+  "cash": 4044.74,
+  "equity": 9610.76,
   "peak_equity": 10073.71,
-  "max_drawdown_pct": -4.56,
-  "current_drawdown_pct": -4.44,
+  "max_drawdown_pct": -4.6,
+  "current_drawdown_pct": -4.6,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9792.85,
-  "daily_pnl_pct": -1.7,
+  "daily_pnl_pct": -1.86,
   "positions": {
-    "ABBV": {
-      "ticker": "ABBV",
-      "shares": 6.4035,
-      "avg_entry_price": 296.9177,
-      "current_price": 282.74,
-      "stop_loss": 281.8745,
-      "take_profit": null,
-      "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -90.78,
-      "unrealized_pnl_pct": -4.77,
-      "market_value": 1810.53
-    },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.2941,
       "avg_entry_price": 577.1889,
-      "current_price": 554.92,
+      "current_price": 553.275,
       "stop_loss": 547.9457,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -73.36,
-      "unrealized_pnl_pct": -3.86,
-      "market_value": 1827.96
+      "unrealized_pnl": -78.78,
+      "unrealized_pnl_pct": -4.14,
+      "market_value": 1822.54
     },
     "LMT": {
       "ticker": "LMT",
       "shares": 3.2051,
       "avg_entry_price": 593.2151,
-      "current_price": 602.16,
+      "current_price": 601.98,
       "stop_loss": 563.16,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 28.67,
-      "unrealized_pnl_pct": 1.51,
-      "market_value": 1929.98
+      "unrealized_pnl": 28.1,
+      "unrealized_pnl_pct": 1.48,
+      "market_value": 1929.41
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.1073,
       "avg_entry_price": 266.9568,
-      "current_price": 255.62,
+      "current_price": 255.24,
       "stop_loss": 253.4315,
       "take_profit": null,
       "opened_at": "2026-12-10T14:31:01Z",
       "entry_reasoning": "ENTRY_BETA_RISK_OFF: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -80.57,
-      "unrealized_pnl_pct": -4.25,
-      "market_value": 1816.77
+      "unrealized_pnl": -83.27,
+      "unrealized_pnl_pct": -4.39,
+      "market_value": 1814.07
     }
   },
   "pending_orders": [],
@@ -331,6 +318,28 @@
       "realized_pnl_pct": -5.13,
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $26.96 (intrabar low $26.82 <= stop $26.96)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_b6ae698016a6",
+      "agent_id": "regime_beta_switch",
+      "side": "SELL",
+      "ticker": "ABBV",
+      "shares": 6.4035,
+      "decision_timestamp": "2026-12-15T16:38:35Z",
+      "fill_timestamp": "2026-12-15T16:38:36Z",
+      "reference_price": 281.8745,
+      "fill_price": 281.6772,
+      "spread_cost_dollars": 0.3612,
+      "slippage_cost_dollars": 0.9023,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1803.72,
+      "stop_loss": 281.8745,
+      "take_profit": null,
+      "realized_pnl": -97.59,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $281.87 (intrabar low $281.68 <= stop $281.87)",
       "confidence": 1.0
     }
   ],
@@ -4772,6 +4781,15 @@
       "positions_value": 7385.24,
       "drawdown_pct": -4.44,
       "daily_return_pct": -1.7
+    },
+    {
+      "timestamp": "2026-12-15T16:38:36Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9610.76,
+      "cash": 4044.74,
+      "positions_value": 5566.02,
+      "drawdown_pct": -4.6,
+      "daily_return_pct": -1.86
     }
   ],
   "daily_journal": [
@@ -4949,16 +4967,17 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9792.85,
-      "end_equity": 9626.26,
-      "daily_pnl": -166.59,
-      "daily_pnl_pct": -1.7,
-      "trades_count": 1,
+      "end_equity": 9610.76,
+      "daily_pnl": -182.09,
+      "daily_pnl_pct": -1.86,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,792.85 to $9,626.26 ($-166.59, -1.70%). Executed 1 trade(s) \u2014 Buys: none; Sells: PFE (STOP_LOSS, $-97.39).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,792.85 to $9,610.76 ($-182.09, -1.86%). Executed 2 trade(s) \u2014 Buys: none; Sells: PFE (STOP_LOSS, $-97.39), ABBV (STOP_LOSS, $-97.59).",
       "highlights": [
-        "SELL 66.8087 PFE @ $26.94 [STOP_LOSS: $-97.39 (-5.13%)] \u2014 Stop-loss triggered at $26.96 (intrabar low $26.82 <= stop $26.96)"
+        "SELL 66.8087 PFE @ $26.94 [STOP_LOSS: $-97.39 (-5.13%)] \u2014 Stop-loss triggered at $26.96 (intrabar low $26.82 <= stop $26.96)",
+        "SELL 6.4035 ABBV @ $281.68 [STOP_LOSS: $-97.59 (-5.13%)] \u2014 Stop-loss triggered at $281.87 (intrabar low $281.68 <= stop $281.87)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T16:32:43Z"
+  "last_updated": "2026-12-15T16:38:36Z"
 }
