@@ -5,13 +5,13 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5402.7,
-  "equity": 9889.05,
+  "cash": 3918.3,
+  "equity": 9888.01,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.11,
-  "current_drawdown_pct": -4.49,
-  "current_trading_date_et": "2026-12-14",
-  "day_start_equity": 9890.08,
+  "current_drawdown_pct": -4.5,
+  "current_trading_date_et": "2026-12-15",
+  "day_start_equity": 9889.05,
   "daily_pnl_pct": -0.01,
   "positions": {
     "ISRG": {
@@ -52,6 +52,19 @@
       "unrealized_pnl": 1.54,
       "unrealized_pnl_pct": 0.1,
       "market_value": 1487.15
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "shares": 10.6709,
+      "avg_entry_price": 139.1073,
+      "current_price": 139.01,
+      "stop_loss": 137.0,
+      "take_profit": 143.0,
+      "opened_at": "2026-12-15T14:30:43Z",
+      "entry_reasoning": "Merck announced positive Phase 3 results for Tulisokibart in ulcerative colitis, presenting a strong fundamental catalyst backed by an elevated volume ratio of 4.63.",
+      "unrealized_pnl": -1.04,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1483.36
     }
   },
   "pending_orders": [],
@@ -979,6 +992,28 @@
       "exit_reason": "",
       "reasoning": "Lockheed Martin reported a fresh positive headline regarding talks for a potential $24.3 billion F-35 contract with Saudi Arabia, confirming strong event-driven catalyst potential.",
       "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_73bd5827e4ee",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "MRK",
+      "shares": 10.6709,
+      "decision_timestamp": "2026-12-15T14:30:33Z",
+      "fill_timestamp": "2026-12-15T14:30:43Z",
+      "reference_price": 139.01,
+      "fill_price": 139.1073,
+      "spread_cost_dollars": 0.2967,
+      "slippage_cost_dollars": 0.7416,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1484.4,
+      "stop_loss": 137.0,
+      "take_profit": 143.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Merck announced positive Phase 3 results for Tulisokibart in ulcerative colitis, presenting a strong fundamental catalyst backed by an elevated volume ratio of 4.63.",
+      "confidence": 0.82
     }
   ],
   "rejections": [
@@ -5366,6 +5401,15 @@
       "positions_value": 4486.35,
       "drawdown_pct": -4.49,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-15T14:30:43Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9888.01,
+      "cash": 3918.3,
+      "positions_value": 5969.71,
+      "drawdown_pct": -4.5,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -5581,7 +5625,21 @@
         "SELL 4.3826 AAPL @ $333.77 [STOP_LOSS: $-21.79 (-1.47%)] \u2014 Stop-loss triggered at $334.00 (intrabar low $333.19 <= stop $334.00)",
         "SELL 11.7029 NVDA @ $124.91 [STOP_LOSS: $-35.48 (-2.37%)] \u2014 Stop-loss triggered at $125.00 (intrabar low $124.96 <= stop $125.00)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-15",
+      "trading_day_number": 14,
+      "start_equity": 9889.05,
+      "end_equity": 9888.01,
+      "daily_pnl": -1.04,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,889.05 to $9,888.01 ($-1.04, -0.01%). Executed 1 trade(s) \u2014 Buys: MRK ($1,484); Sells: none.",
+      "highlights": [
+        "BUY 10.6709 MRK @ $139.11 ($1484.40, stop $137.00) \u2014 Merck announced positive Phase 3 results for Tulisokibart in ulcerative colitis, presenting a strong fundamental catalyst backed by an elevated volume ratio of 4.63."
+      ]
     }
   ],
-  "last_updated": "2026-12-14T21:00:56Z"
+  "last_updated": "2026-12-15T14:30:43Z"
 }

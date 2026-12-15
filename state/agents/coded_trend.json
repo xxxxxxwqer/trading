@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3866.89,
-  "equity": 9659.45,
+  "cash": 5787.67,
+  "equity": 9658.11,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -3.75,
-  "current_trading_date_et": "2026-12-14",
-  "day_start_equity": 9617.37,
-  "daily_pnl_pct": 0.44,
+  "current_drawdown_pct": -3.76,
+  "current_trading_date_et": "2026-12-15",
+  "day_start_equity": 9659.45,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "PEP": {
       "ticker": "PEP",
@@ -39,19 +39,6 @@
       "unrealized_pnl": -1.47,
       "unrealized_pnl_pct": -0.08,
       "market_value": 1931.53
-    },
-    "TMO": {
-      "ticker": "TMO",
-      "shares": 2.8579,
-      "avg_entry_price": 677.2238,
-      "current_price": 672.565,
-      "stop_loss": 666.6,
-      "take_profit": 697.05,
-      "opened_at": "2026-12-14T20:29:53Z",
-      "entry_reasoning": "Buying TMO on momentum breakout: price $676.75 is at/near 20-bar high ($678.33) with 10-SMA ($673.91) > 30-SMA ($673.26), RSI(14) at 65.0, and volume ratio 1.66x. Stop set at $666.60 and target at $697.05.",
-      "unrealized_pnl": -13.32,
-      "unrealized_pnl_pct": -0.69,
-      "market_value": 1922.12
     }
   },
   "pending_orders": [],
@@ -1309,6 +1296,28 @@
       "exit_reason": "",
       "reasoning": "Buying TMO on momentum breakout: price $676.75 is at/near 20-bar high ($678.33) with 10-SMA ($673.91) > 30-SMA ($673.26), RSI(14) at 65.0, and volume ratio 1.66x. Stop set at $666.60 and target at $697.05.",
       "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_d4c8cb0565a0",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "TMO",
+      "shares": 2.8579,
+      "decision_timestamp": "2026-12-15T14:30:33Z",
+      "fill_timestamp": "2026-12-15T14:30:43Z",
+      "reference_price": 672.565,
+      "fill_price": 672.0943,
+      "spread_cost_dollars": 0.3844,
+      "slippage_cost_dollars": 0.9608,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1920.78,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -14.66,
+      "realized_pnl_pct": -0.76,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting TMO on trend breakdown: last price ($672.57) fell below 20-SMA ($673.31).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -5632,6 +5641,15 @@
       "positions_value": 5792.56,
       "drawdown_pct": -3.75,
       "daily_return_pct": 0.44
+    },
+    {
+      "timestamp": "2026-12-15T14:30:43Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9658.11,
+      "cash": 5787.67,
+      "positions_value": 3870.44,
+      "drawdown_pct": -3.76,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -5859,7 +5877,21 @@
         "SELL 23.6448 TLT @ $81.71 [AGENT_SIGNAL: +$9.60 (+0.50%)] \u2014 Exiting TLT on trend breakdown: last price ($81.77) fell below 20-SMA ($81.78).",
         "SELL 5.5862 AVGO @ $360.33 [TAKE_PROFIT: +$84.43 (+4.38%)] \u2014 Take-profit triggered at $360.58 (intrabar high $363.60 >= target $360.58)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-15",
+      "trading_day_number": 14,
+      "start_equity": 9659.45,
+      "end_equity": 9658.11,
+      "daily_pnl": -1.34,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,659.45 to $9,658.11 ($-1.34, -0.01%). Executed 1 trade(s) \u2014 Buys: none; Sells: TMO (AGENT_SIGNAL, $-14.66).",
+      "highlights": [
+        "SELL 2.8579 TMO @ $672.09 [AGENT_SIGNAL: $-14.66 (-0.76%)] \u2014 Exiting TMO on trend breakdown: last price ($672.57) fell below 20-SMA ($673.31)."
+      ]
     }
   ],
-  "last_updated": "2026-12-14T21:00:56Z"
+  "last_updated": "2026-12-15T14:30:43Z"
 }

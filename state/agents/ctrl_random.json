@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3869.13,
-  "equity": 9572.28,
+  "cash": 1953.34,
+  "equity": 9570.94,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -4.98,
-  "current_drawdown_pct": -4.92,
-  "current_trading_date_et": "2026-12-14",
-  "day_start_equity": 9600.57,
-  "daily_pnl_pct": -0.29,
+  "current_drawdown_pct": -4.93,
+  "current_trading_date_et": "2026-12-15",
+  "day_start_equity": 9572.28,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "V": {
       "ticker": "V",
@@ -52,6 +52,19 @@
       "unrealized_pnl": -8.63,
       "unrealized_pnl_pct": -0.45,
       "market_value": 1910.52
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "shares": 7.3756,
+      "avg_entry_price": 259.7467,
+      "current_price": 259.565,
+      "stop_loss": 255.12,
+      "take_profit": 268.45,
+      "opened_at": "2026-12-15T14:30:43Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
+      "unrealized_pnl": -1.34,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1914.45
     }
   },
   "pending_orders": [],
@@ -2100,6 +2113,28 @@
       "realized_pnl_pct": -1.12,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (e0ecae75) rolled 0.199 (< 0.25) to randomly exit held position LMT.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_ffd16089cc97",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "JNJ",
+      "shares": 7.3756,
+      "decision_timestamp": "2026-12-15T14:30:33Z",
+      "fill_timestamp": "2026-12-15T14:30:43Z",
+      "reference_price": 259.565,
+      "fill_price": 259.7467,
+      "spread_cost_dollars": 0.3828,
+      "slippage_cost_dollars": 0.9574,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1915.79,
+      "stop_loss": 255.12,
+      "take_profit": 268.45,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
       "confidence": 0.5
     }
   ],
@@ -6596,6 +6631,15 @@
       "positions_value": 5703.15,
       "drawdown_pct": -4.92,
       "daily_return_pct": -0.29
+    },
+    {
+      "timestamp": "2026-12-15T14:30:43Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9570.94,
+      "cash": 1953.34,
+      "positions_value": 7617.6,
+      "drawdown_pct": -4.93,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -6879,7 +6923,21 @@
         "REJECTED BUY META: Max open positions (5) reached",
         "REJECTED BUY PLTR: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-15",
+      "trading_day_number": 14,
+      "start_equity": 9572.28,
+      "end_equity": 9570.94,
+      "daily_pnl": -1.34,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,570.94 ($-1.34, -0.01%). Executed 1 trade(s) \u2014 Buys: JNJ ($1,916); Sells: none.",
+      "highlights": [
+        "BUY 7.3756 JNJ @ $259.75 ($1915.79, stop $255.12) \u2014 Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45)."
+      ]
     }
   ],
-  "last_updated": "2026-12-14T21:00:56Z"
+  "last_updated": "2026-12-15T14:30:43Z"
 }
