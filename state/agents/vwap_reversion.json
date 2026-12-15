@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4251.3,
-  "equity": 9871.99,
+  "cash": 6152.7,
+  "equity": 9908.54,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -1.74,
-  "current_drawdown_pct": -1.74,
+  "current_drawdown_pct": -1.38,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9894.83,
-  "daily_pnl_pct": -0.23,
+  "daily_pnl_pct": 0.14,
   "positions": {
     "TSLA": {
       "ticker": "TSLA",
       "shares": 5.0787,
       "avg_entry_price": 370.174,
-      "current_price": 367.45,
+      "current_price": 369.73,
       "stop_loss": 364.6175,
       "take_profit": 373.8307,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.91\u03c3 below VWAP $373.83",
-      "unrealized_pnl": -13.83,
-      "unrealized_pnl_pct": -0.74,
-      "market_value": 1866.17
+      "unrealized_pnl": -2.25,
+      "unrealized_pnl_pct": -0.12,
+      "market_value": 1877.75
     },
     "HON": {
       "ticker": "HON",
       "shares": 8.4966,
       "avg_entry_price": 221.4049,
-      "current_price": 220.61,
+      "current_price": 221.04,
       "stop_loss": 217.946,
       "take_profit": 223.2823,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $223.28",
-      "unrealized_pnl": -6.76,
-      "unrealized_pnl_pct": -0.36,
-      "market_value": 1874.43
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "shares": 15.5798,
-      "avg_entry_price": 120.8195,
-      "current_price": 120.675,
-      "stop_loss": 118.8599,
-      "take_profit": 122.128,
-      "opened_at": "2026-12-15T15:34:03Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $122.13",
-      "unrealized_pnl": -2.25,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1880.09
+      "unrealized_pnl": -3.1,
+      "unrealized_pnl_pct": -0.16,
+      "market_value": 1878.09
     }
   },
   "pending_orders": [],
@@ -1397,6 +1384,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $122.13",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_ad4275cc4952",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "NVDA",
+      "shares": 15.5798,
+      "decision_timestamp": "2026-12-15T16:12:19Z",
+      "fill_timestamp": "2026-12-15T16:12:20Z",
+      "reference_price": 122.128,
+      "fill_price": 122.0425,
+      "spread_cost_dollars": 0.3801,
+      "slippage_cost_dollars": 0.9519,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.4,
+      "stop_loss": 118.8599,
+      "take_profit": 122.128,
+      "realized_pnl": 19.06,
+      "realized_pnl_pct": 1.01,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $122.13 (intrabar high $122.19 >= target $122.13)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5812,13 +5821,22 @@
       "daily_return_pct": -0.05
     },
     {
-      "timestamp": "2026-12-15T16:00:34Z",
+      "timestamp": "2026-12-15T16:07:18Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9871.99,
+      "equity": 9897.92,
       "cash": 4251.3,
-      "positions_value": 5620.69,
-      "drawdown_pct": -1.74,
-      "daily_return_pct": -0.23
+      "positions_value": 5646.62,
+      "drawdown_pct": -1.48,
+      "daily_return_pct": 0.03
+    },
+    {
+      "timestamp": "2026-12-15T16:12:20Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9908.54,
+      "cash": 6152.7,
+      "positions_value": 3755.84,
+      "drawdown_pct": -1.38,
+      "daily_return_pct": 0.14
     }
   ],
   "daily_journal": [
@@ -6047,18 +6065,19 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9894.83,
-      "end_equity": 9871.99,
-      "daily_pnl": -22.84,
-      "daily_pnl_pct": -0.23,
-      "trades_count": 3,
+      "end_equity": 9908.54,
+      "daily_pnl": 13.71,
+      "daily_pnl_pct": 0.14,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,894.83 to $9,871.99 ($-22.84, -0.23%). Executed 3 trade(s) \u2014 Buys: TSLA ($1,880), HON ($1,881), NVDA ($1,882); Sells: none.",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,894.83 to $9,908.54 (+$13.71, +0.14%). Executed 4 trade(s) \u2014 Buys: TSLA ($1,880), HON ($1,881), NVDA ($1,882); Sells: NVDA (TAKE_PROFIT, +$19.06).",
       "highlights": [
         "BUY 5.0787 TSLA @ $370.17 ($1880.00, stop $364.62) \u2014 ENTRY_VWAP_REV: z=-2.91\u03c3 below VWAP $373.83",
         "BUY 8.4966 HON @ $221.40 ($1881.19, stop $217.95) \u2014 ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $223.28",
-        "BUY 15.5798 NVDA @ $120.82 ($1882.34, stop $118.86) \u2014 ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $122.13"
+        "BUY 15.5798 NVDA @ $120.82 ($1882.34, stop $118.86) \u2014 ENTRY_VWAP_REV: z=-2.13\u03c3 below VWAP $122.13",
+        "SELL 15.5798 NVDA @ $122.04 [TAKE_PROFIT: +$19.06 (+1.01%)] \u2014 Take-profit triggered at $122.13 (intrabar high $122.19 >= target $122.13)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T16:00:34Z"
+  "last_updated": "2026-12-15T16:12:20Z"
 }
