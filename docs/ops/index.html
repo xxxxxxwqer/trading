@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.github.com; img-src data:; form-action 'none'; base-uri 'none'">
+<title>통합 운영 관제 | AI Trading Arena &amp; Virtual Hedge Fund</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f3f6fb;--card:#ffffff;--text:#14243b;--muted:#5b6d85;--line:#dde5ef;
+ --accent:#0b7a6c;--soft:#e3f5f0;--warn:#b7791f;--warn-bg:#fef6e7;
+ --bad:#c0392b;--bad-bg:#fdecea;--field:#f7f9fc;--blue:#2b59c3
+}
+body.dark{
+ color-scheme:dark;--bg:#0b111c;--card:#131d2d;--text:#e6eef9;--muted:#96aac3;--line:#263449;
+ --accent:#49d9bc;--soft:#143835;--warn:#f3c064;--warn-bg:#332713;
+ --bad:#ff877a;--bad-bg:#3b1a1b;--field:#0f1826;--blue:#8fb1ff
+}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:24px 22px 56px}
+header,.row,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{margin-bottom:22px}
+h1{margin:4px 0 6px;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.04em}
+h2{margin:0 0 10px;font-size:18px;letter-spacing:-.03em}
+h3{margin:0 0 8px;font-size:15px}
+small,p,.muted{font-size:12.5px;color:var(--muted)}
+p{margin:6px 0 10px}
+a{color:var(--blue);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+button{font:inherit;font-size:13px;font-weight:650;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:transparent}
+.over{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;white-space:nowrap}
+.ok{background:var(--soft);color:var(--accent)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 10px #10203506;min-width:0}
+.big{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:6px 0}
+.pair{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.pair:last-child{border-bottom:0}
+.pair span{color:var(--muted)}
+.note{padding:12px 15px;border-radius:11px;border-left:4px solid var(--accent);background:var(--soft);font-size:13px;margin:14px 0}
+.note.warn-box{border-left-color:var(--warn);background:var(--warn-bg);color:var(--text)}
+.note.bad-box{border-left-color:var(--bad);background:var(--bad-bg);color:var(--text)}
+.scroll{overflow:auto;margin-top:8px}
+table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap;text-align:right}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--field);color:var(--muted);font-size:12px}
+th:first-child,td:first-child{text-align:left}
+.pos{color:var(--accent);font-weight:700}
+.neg{color:var(--bad);font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:960px){.grid3,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div>
+   <span class="over">ZERO-COMMIT UNIFIED OPS CONSOLE · READ-ONLY</span>
+   <h1>트레이딩 통합 운영 관제 (Track X)</h1>
+   <small id="clockLine">NYSE 기준 시각 계산 중...</small>
+  </div>
+  <div class="row">
+   <button id="themeBtn">◐ 테마</button>
+   <button id="refreshBtn" class="primary">↻ 상태 새로고침</button>
+   <button id="actionsBtn">GitHub Actions 이력 조회</button>
+  </div>
+ </header>
+
+ <div class="note">
+  <b>0-커밋 · Pages 부하 0 설계:</b> 이 페이지는 별도 집계 워크플로나 커밋 없이 브라우저가 <code>raw.githubusercontent.com</code>(최대 300초 캐시)의 소형 <code>state/*.json</code> 3개만 직접 읽습니다. 신선도 판정은 <code>last_updated_utc</code>가 아니라 <b><code>last_processed_date</code> vs 마지막 완료 NYSE 영업일(휴장일 반영)</b>로 계산합니다.
+ </div>
+
+ <div id="alertBanner"></div>
+
+ <section class="grid3" id="topCards">
+  <div class="card"><p>불러오는 중...</p></div>
+  <div class="card"><p>불러오는 중...</p></div>
+  <div class="card"><p>불러오는 중...</p></div>
+ </section>
+
+ <section class="card" style="margin:16px 0">
+  <div class="spread">
+   <h2>Track #2 레버리지 6슬리브 상세 건강도 (<code>fund-lev-lock-v1.1</code>)</h2>
+   <a href="../fund/leveraged/">레버리지 대시보드 열기 →</a>
+  </div>
+  <div id="track2Table" class="scroll"><p>불러오는 중...</p></div>
+ </section>
+
+ <section class="grid2">
+  <div class="card">
+   <div class="spread">
+    <h2>AI 트레이딩 아레나 운영 상태</h2>
+    <a href="../index.html">아레나 리더보드 열기 →</a>
+   </div>
+   <div id="arenaDetail"><p>불러오는 중...</p></div>
+   <div class="note warn-box">
+    <b>통계 해석 주의 (Pre-Mortem 확인):</b> 기존 아레나 대시보드의 <code>luck_vs_skill</code>은 무작위 에이전트 1개와의 비교만으로 거래 0건 에이전트까지 유의 표시하는 결함이 있습니다. 승패·유의성 해석은 <b>30거래일 완주(예정: 2027-01-08) 후 봉인된 결산 스크립트 1회 실행</b> 전까지 인용하지 마세요.
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="spread">
+    <h2>GitHub Actions 최근 실행 (수동 조회)</h2>
+    <small id="rateInfo">비로그인 API 60회/시간 제한</small>
+   </div>
+   <p>자동 폴링을 끄고 버튼 클릭 시에만 조회합니다. <code>cancelled</code>는 concurrency 큐 교체에 의한 정상 동작일 수 있으며, 진짜 장애는 상단의 <b>NYSE 거래일 누락 수</b>로 판단하세요.</p>
+   <div id="actionsBox"><small>우측 상단 <b>GitHub Actions 이력 조회</b> 버튼을 누르면 최근 실행 8건을 불러옵니다.</small></div>
+  </div>
+ </section>
+
+ <section class="card" style="margin:16px 0">
+  <div class="spread">
+   <h3>바로가기 &amp; NYSE 휴장일·신선도 로직 셀프 테스트</h3>
+   <div class="row">
+    <a href="../index.html">아레나</a> ·
+    <a href="../fund/">Core v1.2</a> ·
+    <a href="../fund/leveraged/">Track #2 v1.1</a> ·
+    <a href="https://github.com/xxxxxxwqer/trading/actions/workflows/hedge_fund_daily.yml" target="_blank" rel="noopener noreferrer">Actions (펀드)</a>
+   </div>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <button id="selfTestBtn">NYSE 달력·신선도 셀프 테스트 실행</button>
+   <span id="selfTestOut"></span>
+  </div>
+ </section>
+
+ <footer>
+  <small>본 관제 화면은 가상 페이퍼 트래킹 시스템의 운영 건강도 확인 도구이며 투자 조언이 아닙니다. 모든 전략 잠금 파일(아레나 18개·Core v1.2 4개·Track #2 v1.1 3개)과 무관한 읽기 전용 페이지입니다.</small>
+ </footer>
+</main>
+
+<script>
+'use strict';
+
+const REPO = 'xxxxxxwqer/trading';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
+const API_FUND_RUNS = `https://api.github.com/repos/${REPO}/actions/workflows/hedge_fund_daily.yml/runs?per_page=8`;
+
+// Official NYSE full-day holidays for 2026-2027 (YYYY-MM-DD)
+const NYSE_HOLIDAYS = new Set([
+ '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25',
+ '2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25',
+ '2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31',
+ '2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'
+]);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = v => '$' + Number(v || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pct = (v, sign=true) => `${sign && Number(v) > 0 ? '+' : ''}${Number(v || 0).toFixed(2)}%`;
+
+function parseIsoUtc(ymd) {
+ const [y, m, d] = ymd.split('-').map(Number);
+ return new Date(Date.UTC(y, m - 1, d));
+}
+function fmtIsoUtc(dt) {
+ return dt.toISOString().slice(0, 10);
+}
+function addDaysUtc(ymd, delta) {
+ const dt = parseIsoUtc(ymd);
+ dt.setUTCDate(dt.getUTCDate() + delta);
+ return fmtIsoUtc(dt);
+}
+function isNyseTradingDay(ymd) {
+ const dow = parseIsoUtc(ymd).getUTCDay();
+ return dow !== 0 && dow !== 6 && !NYSE_HOLIDAYS.has(ymd);
+}
+function getEtParts(nowDate = new Date()) {
+ const parts = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false
+ }).formatToParts(nowDate);
+ const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
+ const hour = Number(m.hour) % 24;
+ return {ymd: `${m.year}-${m.month}-${m.day}`, hour, minute: Number(m.minute)};
+}
+function expectedLastCompletedNyseSession(nowDate = new Date()) {
+ const et = getEtParts(nowDate);
+ const afterClose = (et.hour > 16) || (et.hour === 16 && et.minute >= 20);
+ let cur = (isNyseTradingDay(et.ymd) && afterClose) ? et.ymd : addDaysUtc(et.ymd, -1);
+ for (let guard = 0; guard < 14; guard++) {
+  if (isNyseTradingDay(cur)) return cur;
+  cur = addDaysUtc(cur, -1);
+ }
+ return cur;
+}
+function countMissedNyseSessions(processedYmd, expectedYmd) {
+ if (!processedYmd || !expectedYmd) return 999;
+ if (processedYmd >= expectedYmd) return 0;
+ let missed = 0;
+ let cur = addDaysUtc(processedYmd, 1);
+ for (let guard = 0; guard < 400 && cur <= expectedYmd; guard++) {
+  if (isNyseTradingDay(cur)) missed++;
+  cur = addDaysUtc(cur, 1);
+ }
+ return missed;
+}
+function freshnessBadge(missed, limitWarn = 25) {
+ if (missed <= 0) return {cls: 'ok', text: '정상 · 최신 완료 세션 반영'};
+ if (missed === 1) return {cls: 'warn', text: '1거래일 지연 (GitHub cron 지연 구간)'};
+ if (missed >= limitWarn) return {cls: 'bad', text: `${missed}거래일 누락 · CATCHUP_HALT 임박`};
+ return {cls: 'bad', text: `${missed}거래일 누락 · 중단 점검 필요`};
+}
+function pair(label, val) {
+ return `<div class="pair"><span>${esc(label)}</span><b>${val}</b></div>`;
+}
+
+async function fetchJson(url) {
+ const res = await fetch(url, {cache: 'no-store'});
+ if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+ return res.json();
+}
+
+async function loadAll() {
+ const now = new Date();
+ const et = getEtParts(now);
+ const expected = expectedLastCompletedNyseSession(now);
+ $('clockLine').textContent =
+  `조회 시각(KST): ${now.toLocaleString('ko-KR', {timeZone:'Asia/Seoul'})} | NYSE ET: ${et.ymd} ${String(et.hour).padStart(2,'0')}:${String(et.minute).padStart(2,'0')} | 기대 완료 거래일: ${expected}`;
+
+ const alerts = [];
+ try {
+  const [fund, lev, comp] = await Promise.all([
+   fetchJson(`${RAW_BASE}/hedge-fund/state/fund_state.json`),
+   fetchJson(`${RAW_BASE}/hedge-fund/state/leveraged_state.json`),
+   fetchJson(`${RAW_BASE}/state/competition_state.json`)
+  ]);
+
+  const missCore = countMissedNyseSessions(fund.last_processed_date, expected);
+  const missLev = countMissedNyseSessions(lev.last_processed_date, expected);
+  const arenaDone = comp.status === 'COMPLETED' || Number(comp.trading_days_completed) >= Number(comp.total_trading_days || 30);
+  const missArena = arenaDone ? 0 : countMissedNyseSessions(comp.current_trading_date_et, expected);
+
+  const bCore = freshnessBadge(missCore);
+  const bLev = freshnessBadge(missLev);
+  const bArena = arenaDone ? {cls: 'ok', text: '30일 완주 완료'} : freshnessBadge(missArena, 5);
+
+  if (!fund.strategy_integrity_verified) alerts.push('Core v1.2 잠금 해시 무결성 검증 실패!');
+  if (!lev.strategy_integrity_verified) alerts.push('Track #2 v1.1 잠금 해시 무결성 검증 실패!');
+  if (!comp.strategy_integrity_verified) alerts.push('Arena 18개 전략 잠금 무결성 검증 실패!');
+  if (missCore >= 2) alerts.push(`Core v1.2가 ${missCore}거래일 지연됨 (마지막: ${fund.last_processed_date}, 기대: ${expected})`);
+  if (missLev >= 2) alerts.push(`Track #2 v1.1이 ${missLev}거래일 지연됨 (마지막: ${lev.last_processed_date}, 기대: ${expected})`);
+
+  const sleeves = Object.values(lev.sleeves || {});
+  const totalLiq = sleeves.reduce((a, s) => a + Number(s.forced_liquidations || 0), 0);
+  const anyInsolv = sleeves.some(s => Boolean(s.insolvent));
+  const anyRegt = sleeves.some(s => Number(s.regt_rebalance_breaches || 0) > 0);
+  if (totalLiq > 0 || anyInsolv || anyRegt) {
+   alerts.push(`Track #2 리스크 이벤트 감지: 강제청산=${totalLiq}, 지급불능=${anyInsolv}, RegT위반=${anyRegt}`);
+  }
+
+  $('alertBanner').innerHTML = alerts.length
+   ? `<div class="note bad-box"><b>운영 경고 (${alerts.length}건):</b> ${alerts.map(esc).join(' / ')}</div>`
+   : (missCore === 1 || missLev === 1)
+     ? `<div class="note warn-box"><b>크론 지연 안내:</b> 펀드 최종 반영일(Core: ${esc(fund.last_processed_date)}, Track #2: ${esc(lev.last_processed_date)})이 직전 완료 NYSE 거래일(${esc(expected)})보다 1일 뒤입니다. 최근 GitHub Actions 예약 실행이 8~13시간씩 지연되고 있어 저녁 시간대 반영 여부를 확인하세요.</div>`
+     : '';
+
+  const coreRet = ((Number(fund.equity_usd) / Number(fund.inception_capital_usd || 100000)) - 1) * 100;
+  const levAvgEq = sleeves.length ? sleeves.reduce((a, s) => a + Number(s.equity_usd || 0), 0) / sleeves.length : 0;
+  const levRetMin = sleeves.length ? Math.min(...sleeves.map(s => ((s.equity_usd / 100000) - 1) * 100)) : 0;
+  const levRetMax = sleeves.length ? Math.max(...sleeves.map(s => ((s.equity_usd / 100000) - 1) * 100)) : 0;
+  const arenaPct = Math.min(100, (Number(comp.trading_days_completed || 0) / Number(comp.total_trading_days || 30)) * 100);
+
+  $('topCards').innerHTML = `
+   <div class="card">
+    <div class="spread"><h3>Core v1.2 (1.0x 기본형)</h3><span class="badge ${bCore.cls}">${esc(bCore.text)}</span></div>
+    <div class="big">${usd(fund.equity_usd)} <small class="${coreRet >= 0 ? 'pos' : 'neg'}">(${pct(coreRet)})</small></div>
+    ${pair('반영 거래일 (핵심 기준)', esc(fund.last_processed_date))}
+    ${pair('누적 세션 / 누락', `${esc(fund.trading_days_completed)}일 / ${missCore}일`)}
+    ${pair('현재 / 최대 낙폭', `${pct(fund.current_drawdown_pct, false)} / ${pct(fund.max_drawdown_pct, false)}`)}
+    ${pair('리스크 · 레짐', `${esc(fund.risk_state)} · ${esc(fund.last_regime)}`)}
+    ${pair('잠금 무결성 (fund-lock-v1.2)', fund.strategy_integrity_verified ? '<span class="pos">PASS</span>' : '<span class="neg">FAIL</span>')}
+    <p style="margin-top:10px"><a href="../fund/">Core v1.2 상세 대시보드 →</a></p>
+   </div>
+   <div class="card">
+    <div class="spread"><h3>Track #2 v1.1 (6슬리브)</h3><span class="badge ${bLev.cls}">${esc(bLev.text)}</span></div>
+    <div class="big">${usd(levAvgEq)} <small class="muted">(평균)</small></div>
+    ${pair('반영 거래일 (핵심 기준)', esc(lev.last_processed_date))}
+    ${pair('6슬리브 수익 범위', `${pct(levRetMin)} ~ ${pct(levRetMax)}`)}
+    ${pair('버전 / 레짐', `${esc(lev.version || 'v1.1')} · ${esc(lev.last_regime)}`)}
+    ${pair('강제청산 / RegT 위반', `${totalLiq}건 / ${anyRegt ? '<span class="neg">발생</span>' : '0건'}`)}
+    ${pair('잠금 무결성 (fund-lev-lock-v1.1)', lev.strategy_integrity_verified ? '<span class="pos">PASS</span>' : '<span class="neg">FAIL</span>')}
+    <p style="margin-top:10px"><a href="../fund/leveraged/">Track #2 상세 대시보드 →</a></p>
+   </div>
+   <div class="card">
+    <div class="spread"><h3>AI 트레이딩 아레나 (36전략)</h3><span class="badge ${bArena.cls}">${esc(bArena.text)}</span></div>
+    <div class="big">${esc(comp.trading_days_completed)} / ${esc(comp.total_trading_days)} 거래일</div>
+    <div class="bar"><i style="width:${arenaPct}%"></i></div>
+    ${pair('상태 / 반영 거래일', `${esc(comp.status)} · ${esc(comp.current_trading_date_et)}`)}
+    ${pair('누적 사이클 / 감시 틱', `${esc(comp.cycles_run)}회 / ${esc(comp.monitor_ticks_run)}틱`)}
+    ${pair('마지막 결정 (UTC)', esc((comp.last_decision_timestamp_utc || '').replace('T',' ').replace('Z','')))}
+    ${pair('18개 전략 잠금 무결성', comp.strategy_integrity_verified ? '<span class="pos">PASS</span>' : '<span class="neg">FAIL</span>')}
+    <p style="margin-top:10px"><a href="../index.html">아레나 리더보드 →</a></p>
+   </div>`;
+
+  $('track2Table').innerHTML = `<table>
+   <thead><tr><th>슬리브</th><th>트랙</th><th>현재 자산</th><th>누적 수익</th><th>최대 낙폭</th><th>실효 / 상한 레버리지</th><th>최저 유지비율</th><th>강제청산</th><th>상태</th></tr></thead>
+   <tbody>${sleeves.map(s => {
+    const r = ((Number(s.equity_usd) / 100000) - 1) * 100;
+    const minEq = s.track === 'ibkr_margin' && s.worst_intraday_eq_ratio != null ? `${(Number(s.worst_intraday_eq_ratio)*100).toFixed(1)}%` : '—';
+    return `<tr>
+     <td><b>${esc(s.label || s.id)}</b></td>
+     <td>${esc(s.track)}</td>
+     <td>${usd(s.equity_usd)}</td>
+     <td class="${r >= 0 ? 'pos' : 'neg'}">${pct(r)}</td>
+     <td>${pct(s.max_drawdown_pct, false)}</td>
+     <td>${Number(s.effective_leverage || 0).toFixed(2)}x / ${Number(s.max_leverage || 0).toFixed(2)}x</td>
+     <td>${minEq}</td>
+     <td>${esc(s.forced_liquidations || 0)}</td>
+     <td>${esc(s.risk_state)}</td>
+    </tr>`;
+   }).join('')}</tbody></table>
+   ${Array.isArray(lev.operator_acks) && lev.operator_acks.length ? `<div class="note warn-box">운영자 가드 승인 기록: ${lev.operator_acks.length}건</div>` : ''}`;
+
+  $('arenaDetail').innerHTML = `
+   ${pair('시장 레짐 요약', `<span style="font-weight:500">${esc(comp.regime_summary || '—')}</span>`)}
+   ${pair('Alpaca Paper / Gemini 키', `${comp.api_keys_status?.alpaca_paper_configured ? 'OK' : '미설정'} / ${comp.api_keys_status?.gemini_configured ? 'OK' : '미설정'}`)}
+   ${pair('30일 완주 예상일 (결측 없을 때)', '2027-01-08 (12/25·1/1 휴장 반영)')}
+   ${pair('기록 보존 주의', 'git 이력 압축 금지 (과거 LLM 로그 복원용)')}`;
+ } catch (err) {
+  $('alertBanner').innerHTML = `<div class="note bad-box"><b>데이터 로드 실패:</b> ${esc(err.message)} (로컬 오프라인이거나 네트워크 차단 상태일 수 있습니다)</div>`;
+ }
+}
+
+async function loadActionsRuns() {
+ $('actionsBox').innerHTML = '<small>GitHub API에서 최근 실행 이력 조회 중...</small>';
+ try {
+  const res = await fetch(API_FUND_RUNS, {headers: {Accept: 'application/vnd.github+json'}});
+  const rem = res.headers.get('x-ratelimit-remaining');
+  if (rem !== null) $('rateInfo').textContent = `GitHub API 남은 한도: ${rem}회/시간`;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const runs = data.workflow_runs || [];
+  $('actionsBox').innerHTML = `<div class="scroll"><table>
+   <thead><tr><th>생성 시각 (UTC)</th><th>트리거</th><th>상태</th><th>결론</th><th>링크</th></tr></thead>
+   <tbody>${runs.map(r => `<tr>
+    <td>${esc((r.created_at || '').replace('T',' ').replace('Z',''))}</td>
+    <td>${esc(r.event)}</td>
+    <td>${esc(r.status)}</td>
+    <td><span class="badge ${r.conclusion==='success'?'ok':(r.conclusion==='cancelled'?'warn':'bad')}">${esc(r.conclusion || 'running')}</span></td>
+    <td>${String(r.html_url || '').startsWith('https://github.com/') ? `<a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">보기</a>` : '—'}</td>
+   </tr>`).join('')}</tbody></table></div>`;
+ } catch (err) {
+  $('actionsBox').innerHTML = `<div class="note bad-box">조회 실패: ${esc(err.message)}</div>`;
+ }
+}
+
+function runSelfTest() {
+ const cases = [
+  ['크리스마스 휴장(2026-12-25) 제외', !isNyseTradingDay('2026-12-25')],
+  ['신정 휴장(2027-01-01) 제외', !isNyseTradingDay('2027-01-01')],
+  ['장 마감 전(ET 16:15 -> 전일)', expectedLastCompletedNyseSession(new Date('2026-12-15T21:15:00Z')) === '2026-12-14'],
+  ['장 마감 후(ET 16:25 -> 당일)', expectedLastCompletedNyseSession(new Date('2026-12-15T21:25:00Z')) === '2026-12-15'],
+  ['월요일 장전 12/11->12/11 누락 0일', countMissedNyseSessions('2026-12-11', '2026-12-11') === 0],
+  ['12/11->12/14(월) 누락 1일', countMissedNyseSessions('2026-12-11', '2026-12-14') === 1],
+  ['12/24->12/28(월, 성탄휴장) 누락 1일', countMissedNyseSessions('2026-12-24', '2026-12-28') === 1],
+  ['지연 25일 경보 승격', freshnessBadge(25).cls === 'bad']
+ ];
+ const passed = cases.filter(c => c[1]).length;
+ $('selfTestOut').innerHTML = `<span class="badge ${passed === cases.length ? 'ok' : 'bad'}">${passed} / ${cases.length} PASS</span>`;
+}
+
+$('themeBtn').onclick = () => {
+ document.body.classList.toggle('dark');
+ try { localStorage.setItem('ops.theme.dark', document.body.classList.contains('dark') ? '1' : '0'); } catch {}
+};
+try { if (localStorage.getItem('ops.theme.dark') === '1') document.body.classList.add('dark'); } catch {}
+$('refreshBtn').onclick = loadAll;
+$('actionsBtn').onclick = loadActionsRuns;
+$('selfTestBtn').onclick = runSelfTest;
+loadAll();
+</script>
+</body>
+</html>
