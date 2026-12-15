@@ -5,10 +5,10 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8301.52,
-  "equity": 9799.68,
+  "cash": 6830.59,
+  "equity": 9800.09,
   "peak_equity": 10354.1,
-  "max_drawdown_pct": -5.35,
+  "max_drawdown_pct": -5.36,
   "current_drawdown_pct": -5.35,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9889.05,
@@ -18,14 +18,27 @@
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 403.925,
+      "current_price": 404.31,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 10.77,
-      "unrealized_pnl_pct": 0.72,
-      "market_value": 1498.16
+      "unrealized_pnl": 12.2,
+      "unrealized_pnl_pct": 0.82,
+      "market_value": 1499.59
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "shares": 4.1628,
+      "avg_entry_price": 353.3522,
+      "current_price": 353.105,
+      "stop_loss": 344.0,
+      "take_profit": 372.0,
+      "opened_at": "2026-12-15T19:04:17Z",
+      "entry_reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
+      "unrealized_pnl": -1.02,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1469.91
     }
   },
   "pending_orders": [],
@@ -1041,6 +1054,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $600.00 (intrabar low $599.86 <= stop $600.00)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_93ee2d49a3fc",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "AVGO",
+      "shares": 4.1628,
+      "decision_timestamp": "2026-12-15T19:04:12Z",
+      "fill_timestamp": "2026-12-15T19:04:17Z",
+      "reference_price": 353.105,
+      "fill_price": 353.3522,
+      "spread_cost_dollars": 0.2939,
+      "slippage_cost_dollars": 0.7352,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1470.93,
+      "stop_loss": 344.0,
+      "take_profit": 372.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
+      "confidence": 0.82
     }
   ],
   "rejections": [
@@ -5682,11 +5717,20 @@
       "daily_return_pct": -0.9
     },
     {
-      "timestamp": "2026-12-15T18:54:07Z",
+      "timestamp": "2026-12-15T18:59:11Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9799.68,
+      "equity": 9799.59,
       "cash": 8301.52,
-      "positions_value": 1498.16,
+      "positions_value": 1498.07,
+      "drawdown_pct": -5.36,
+      "daily_return_pct": -0.9
+    },
+    {
+      "timestamp": "2026-12-15T19:04:17Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9800.09,
+      "cash": 6830.59,
+      "positions_value": 2969.5,
       "drawdown_pct": -5.35,
       "daily_return_pct": -0.9
     }
@@ -5909,19 +5953,20 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9889.05,
-      "end_equity": 9799.68,
-      "daily_pnl": -89.37,
+      "end_equity": 9800.09,
+      "daily_pnl": -88.96,
       "daily_pnl_pct": -0.9,
-      "trades_count": 4,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,889.05 to $9,799.68 ($-89.37, -0.90%). Executed 4 trade(s) \u2014 Buys: MRK ($1,484); Sells: ABBV (STOP_LOSS, $-24.17), MRK (STOP_LOSS, $-35.45), LMT (STOP_LOSS, $-24.55).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,889.05 to $9,800.09 ($-88.96, -0.90%). Executed 5 trade(s) \u2014 Buys: MRK ($1,484), AVGO ($1,471); Sells: ABBV (STOP_LOSS, $-24.17), MRK (STOP_LOSS, $-35.45), LMT (STOP_LOSS, $-24.55).",
       "highlights": [
         "BUY 10.6709 MRK @ $139.11 ($1484.40, stop $137.00) \u2014 Merck announced positive Phase 3 results for Tulisokibart in ulcerative colitis, presenting a strong fundamental catalyst backed by an elevated volume ratio of 4.63.",
+        "BUY 4.1628 AVGO @ $353.35 ($1470.93, stop $344.00) \u2014 Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
         "SELL 5.1547 ABBV @ $285.80 [STOP_LOSS: $-24.17 (-1.61%)] \u2014 Stop-loss triggered at $286.00 (intrabar low $284.36 <= stop $286.00)",
         "SELL 10.6709 MRK @ $135.78 [STOP_LOSS: $-35.45 (-2.39%)] \u2014 Stop-loss triggered at $135.88 (intrabar low $135.85 <= stop $137.00)",
         "SELL 2.4368 LMT @ $599.58 [STOP_LOSS: $-24.55 (-1.65%)] \u2014 Stop-loss triggered at $600.00 (intrabar low $599.86 <= stop $600.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T18:54:07Z"
+  "last_updated": "2026-12-15T19:04:17Z"
 }
