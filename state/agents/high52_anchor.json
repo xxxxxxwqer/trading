@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 171.06,
-  "equity": 9389.24,
+  "cash": 1920.99,
+  "equity": 9375.1,
   "peak_equity": 10019.39,
   "max_drawdown_pct": -6.44,
-  "current_drawdown_pct": -6.29,
+  "current_drawdown_pct": -6.43,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9534.12,
-  "daily_pnl_pct": -1.52,
+  "daily_pnl_pct": -1.67,
   "positions": {
     "DIS": {
       "ticker": "DIS",
       "shares": 15.4083,
       "avg_entry_price": 123.3964,
-      "current_price": 131.16,
+      "current_price": 131.035,
       "stop_loss": 117.1445,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 119.62,
-      "unrealized_pnl_pct": 6.29,
-      "market_value": 2020.95
+      "unrealized_pnl": 117.7,
+      "unrealized_pnl_pct": 6.19,
+      "market_value": 2019.03
     },
     "PG": {
       "ticker": "PG",
       "shares": 10.9365,
       "avg_entry_price": 173.8516,
-      "current_price": 171.9,
+      "current_price": 171.78,
       "stop_loss": 165.0435,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -21.35,
-      "unrealized_pnl_pct": -1.12,
-      "market_value": 1879.98
+      "unrealized_pnl": -22.66,
+      "unrealized_pnl_pct": -1.19,
+      "market_value": 1878.67
     },
     "MA": {
       "ticker": "MA",
       "shares": 2.7902,
       "avg_entry_price": 673.4712,
-      "current_price": 643.045,
+      "current_price": 642.21,
       "stop_loss": 639.35,
       "take_profit": null,
       "opened_at": "2026-12-03T14:30:49Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -84.9,
-      "unrealized_pnl_pct": -4.52,
-      "market_value": 1794.22
+      "unrealized_pnl": -87.23,
+      "unrealized_pnl_pct": -4.64,
+      "market_value": 1791.89
     },
     "GE": {
       "ticker": "GE",
       "shares": 5.3328,
       "avg_entry_price": 346.3773,
-      "current_price": 330.71,
+      "current_price": 330.88,
       "stop_loss": 328.8282,
       "take_profit": null,
       "opened_at": "2026-12-10T14:31:01Z",
       "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -83.55,
-      "unrealized_pnl_pct": -4.52,
-      "market_value": 1763.61
-    },
-    "V": {
-      "ticker": "V",
-      "shares": 4.1975,
-      "avg_entry_price": 434.6891,
-      "current_price": 419.16,
-      "stop_loss": 417.7577,
-      "take_profit": null,
-      "opened_at": "2026-12-10T14:31:01Z",
-      "entry_reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -65.19,
-      "unrealized_pnl_pct": -3.57,
-      "market_value": 1759.42
+      "unrealized_pnl": -82.64,
+      "unrealized_pnl_pct": -4.47,
+      "market_value": 1764.52
     }
   },
   "pending_orders": [],
@@ -411,6 +398,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_HIGH70_ANCHOR: target_weight=19.0%, stop=-5.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_bd2b8cb564b5",
+      "agent_id": "high52_anchor",
+      "side": "SELL",
+      "ticker": "V",
+      "shares": 4.1975,
+      "decision_timestamp": "2026-12-15T18:32:27Z",
+      "fill_timestamp": "2026-12-15T18:32:31Z",
+      "reference_price": 417.7577,
+      "fill_price": 416.8991,
+      "spread_cost_dollars": 2.7284,
+      "slippage_cost_dollars": 0.8756,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1749.93,
+      "stop_loss": 417.7577,
+      "take_profit": null,
+      "realized_pnl": -74.68,
+      "realized_pnl_pct": -4.09,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $417.76 (intrabar low $417.08 <= stop $417.76)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -4943,13 +4952,22 @@
       "daily_return_pct": -1.52
     },
     {
-      "timestamp": "2026-12-15T18:22:22Z",
+      "timestamp": "2026-12-15T18:27:26Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9389.24,
+      "equity": 9390.38,
       "cash": 171.06,
-      "positions_value": 9218.18,
-      "drawdown_pct": -6.29,
-      "daily_return_pct": -1.52
+      "positions_value": 9219.32,
+      "drawdown_pct": -6.28,
+      "daily_return_pct": -1.51
+    },
+    {
+      "timestamp": "2026-12-15T18:32:31Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9375.1,
+      "cash": 1920.99,
+      "positions_value": 7454.11,
+      "drawdown_pct": -6.43,
+      "daily_return_pct": -1.67
     }
   ],
   "daily_journal": [
@@ -5133,14 +5151,16 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9534.12,
-      "end_equity": 9389.24,
-      "daily_pnl": -144.88,
-      "daily_pnl_pct": -1.52,
-      "trades_count": 0,
+      "end_equity": 9375.1,
+      "daily_pnl": -159.02,
+      "daily_pnl_pct": -1.67,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,534.12 to $9,389.24 ($-144.88, -1.52%). No new trades executed; held existing position(s): DIS (15.41 sh, +6.29%), PG (10.94 sh, -1.12%), MA (2.79 sh, -4.52%), GE (5.33 sh, -4.52%), V (4.20 sh, -3.57%).",
-      "highlights": []
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,534.12 to $9,375.10 ($-159.02, -1.67%). Executed 1 trade(s) \u2014 Buys: none; Sells: V (STOP_LOSS, $-74.68).",
+      "highlights": [
+        "SELL 4.1975 V @ $416.90 [STOP_LOSS: $-74.68 (-4.09%)] \u2014 Stop-loss triggered at $417.76 (intrabar low $417.08 <= stop $417.76)"
+      ]
     }
   ],
-  "last_updated": "2026-12-15T18:22:22Z"
+  "last_updated": "2026-12-15T18:32:31Z"
 }

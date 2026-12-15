@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-11T16:30:37Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is RISK-OFF with SPY in a pullback/downtrend and most candidates lacking a strict 2:1 reward-to-risk setup from clear support with confirming volume and momentum alignment. Maintaining cash preservation."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:30:37Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.7,
-    "is_fallback": false,
-    "reasoning": "Existing positions in MU and PANW are performing well with positive momentum, while fresh catalyst headlines across the universe lack overwhelming volume confirmation in this defensive regime. Staying patient and holding current positions."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:30:37Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the ongoing risk-off regime and portfolio drawdown, holding our existing GLD defensive position while maintaining cash preserves capital appropriately."
-  },
-  {
-    "timestamp_utc": "2026-12-11T16:30:37Z",
-    "trading_date_et": "2026-12-11",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Given the overall RISK-OFF market regime with SPY in a pullback/downtrend and strict capital preservation rules, no A+ low-volatility trend setups with favorable risk-reward are identified; remaining 100% in cash."
-  },
-  {
     "timestamp_utc": "2026-12-11T17:01:57Z",
     "trading_date_et": "2026-12-11",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is RISK-OFF with SPY in a pullback/downtrend (RSI 31.8) and widespread weakness. Adhering to strict capital preservation rules, no A+ setups with clear uptrend support and favorable reward-to-risk are present, so remaining 100% in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:32:27Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "The market is in a RISK-OFF / DEFENSIVE regime with SPY pulling back and RSI at 23.2, lacking high-probability long setups with the required 2:1 reward-to-risk ratio at strong support levels."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:32:27Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "The market regime is strongly risk-off with SPY down and in a pullback/downtrend. Although there are some corporate headlines, none show immediate strong price and volume momentum confirmation suitable for entering fresh long positions."
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:32:27Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite TimeoutError: The read operation timed out | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-15T18:32:27Z",
+    "trading_date_et": "2026-12-15",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is strictly risk-off with SPY in a clear downtrend and low RSI, offering no A+ setups with clear uptrend support and favorable reward-to-risk ratios. Capital preservation remains the priority, so we stay entirely in cash."
   }
 ]
