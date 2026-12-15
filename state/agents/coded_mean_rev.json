@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1849.93,
-  "equity": 9306.79,
+  "cash": 0.0,
+  "equity": 9282.17,
   "peak_equity": 10179.74,
-  "max_drawdown_pct": -8.65,
-  "current_drawdown_pct": -8.58,
+  "max_drawdown_pct": -8.82,
+  "current_drawdown_pct": -8.82,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9377.75,
-  "daily_pnl_pct": -0.76,
+  "daily_pnl_pct": -1.02,
   "positions": {
     "ABBV": {
       "ticker": "ABBV",
       "shares": 6.4955,
       "avg_entry_price": 288.0616,
-      "current_price": 283.975,
+      "current_price": 284.38,
       "stop_loss": 282.68,
       "take_profit": 295.06,
       "opened_at": "2026-12-14T17:32:37Z",
       "entry_reasoning": "Buying oversold dip in ABBV: RSI(14) is 1.6 with price $287.86 near lower Bollinger Band ($287.59) while holding structural support above 94% of 30-SMA ($291.39). Stop at $282.68, mean-reversion target at $295.06.",
-      "unrealized_pnl": -26.54,
-      "unrealized_pnl_pct": -1.42,
-      "market_value": 1844.56
+      "unrealized_pnl": -23.91,
+      "unrealized_pnl_pct": -1.28,
+      "market_value": 1847.19
     },
     "MSFT": {
       "ticker": "MSFT",
       "shares": 4.3592,
       "avg_entry_price": 432.3261,
-      "current_price": 431.7,
+      "current_price": 429.92,
       "stop_loss": 423.79,
       "take_profit": 442.34,
       "opened_at": "2026-12-14T19:32:47Z",
       "entry_reasoning": "Buying oversold dip in MSFT: RSI(14) is 10.0 with price $431.56 near lower Bollinger Band ($429.40) while holding structural support above 94% of 30-SMA ($438.83). Stop at $423.79, mean-reversion target at $442.34.",
-      "unrealized_pnl": -2.73,
-      "unrealized_pnl_pct": -0.14,
-      "market_value": 1881.87
+      "unrealized_pnl": -10.49,
+      "unrealized_pnl_pct": -0.56,
+      "market_value": 1874.11
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.6594,
       "avg_entry_price": 332.2925,
-      "current_price": 330.23,
+      "current_price": 329.485,
       "stop_loss": 326.08,
       "take_profit": 340.36,
       "opened_at": "2026-12-14T20:03:51Z",
       "entry_reasoning": "Buying oversold dip in AAPL: RSI(14) is 15.4 with price $332.06 near lower Bollinger Band ($329.86) while holding structural support above 94% of 30-SMA ($338.34). Stop at $326.08, mean-reversion target at $340.36.",
-      "unrealized_pnl": -11.68,
-      "unrealized_pnl_pct": -0.62,
-      "market_value": 1868.9
+      "unrealized_pnl": -15.89,
+      "unrealized_pnl_pct": -0.84,
+      "market_value": 1864.69
     },
     "ADBE": {
       "ticker": "ADBE",
       "shares": 9.2988,
       "avg_entry_price": 200.4503,
-      "current_price": 200.19,
+      "current_price": 198.58,
       "stop_loss": 196.7,
       "take_profit": 206.24,
       "opened_at": "2026-12-15T15:02:21Z",
       "entry_reasoning": "Buying oversold dip in ADBE: RSI(14) is 15.6 with price $200.31 near lower Bollinger Band ($201.50) while holding structural support above 94% of 30-SMA ($205.76). Stop at $196.70, mean-reversion target at $206.24.",
-      "unrealized_pnl": -2.42,
-      "unrealized_pnl_pct": -0.13,
-      "market_value": 1861.53
+      "unrealized_pnl": -17.39,
+      "unrealized_pnl_pct": -0.93,
+      "market_value": 1846.56
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 15.3197,
+      "avg_entry_price": 120.8195,
+      "current_price": 120.735,
+      "stop_loss": 118.38,
+      "take_profit": 125.83,
+      "opened_at": "2026-12-15T15:34:03Z",
+      "entry_reasoning": "Buying oversold dip in NVDA: RSI(14) is 13.0 with price $120.67 near lower Bollinger Band ($121.27) while holding structural support above 94% of 30-SMA ($126.01). Stop at $118.38, mean-reversion target at $125.83.",
+      "unrealized_pnl": -1.3,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1849.62
     }
   },
   "pending_orders": [],
@@ -2355,6 +2368,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying oversold dip in ADBE: RSI(14) is 15.6 with price $200.31 near lower Bollinger Band ($201.50) while holding structural support above 94% of 30-SMA ($205.76). Stop at $196.70, mean-reversion target at $206.24.",
+      "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_84225ab689ba",
+      "agent_id": "coded_mean_rev",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 15.3197,
+      "decision_timestamp": "2026-12-15T15:33:53Z",
+      "fill_timestamp": "2026-12-15T15:34:03Z",
+      "reference_price": 120.735,
+      "fill_price": 120.8195,
+      "spread_cost_dollars": 0.3692,
+      "slippage_cost_dollars": 0.9253,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1850.92,
+      "stop_loss": 118.38,
+      "take_profit": 125.83,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying oversold dip in NVDA: RSI(14) is 13.0 with price $120.67 near lower Bollinger Band ($121.27) while holding structural support above 94% of 30-SMA ($126.01). Stop at $118.38, mean-reversion target at $125.83.",
       "confidence": 0.9
     }
   ],
@@ -6762,13 +6797,22 @@
       "daily_return_pct": -0.8
     },
     {
-      "timestamp": "2026-12-15T15:23:47Z",
+      "timestamp": "2026-12-15T15:28:52Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9306.79,
+      "equity": 9290.91,
       "cash": 1849.93,
-      "positions_value": 7456.86,
-      "drawdown_pct": -8.58,
-      "daily_return_pct": -0.76
+      "positions_value": 7440.98,
+      "drawdown_pct": -8.73,
+      "daily_return_pct": -0.93
+    },
+    {
+      "timestamp": "2026-12-15T15:34:03Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9282.17,
+      "cash": 0.0,
+      "positions_value": 9282.17,
+      "drawdown_pct": -8.82,
+      "daily_return_pct": -1.02
     }
   ],
   "daily_journal": [
@@ -7046,18 +7090,19 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9377.75,
-      "end_equity": 9306.79,
-      "daily_pnl": -70.96,
-      "daily_pnl_pct": -0.76,
-      "trades_count": 3,
+      "end_equity": 9282.17,
+      "daily_pnl": -95.58,
+      "daily_pnl_pct": -1.02,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,377.75 to $9,306.79 ($-70.96, -0.76%). Executed 3 trade(s) \u2014 Buys: ADBE ($1,864); Sells: XOM (STOP_LOSS, $-47.69), XLE (STOP_LOSS, $-53.90).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,377.75 to $9,282.17 ($-95.58, -1.02%). Executed 4 trade(s) \u2014 Buys: ADBE ($1,864), NVDA ($1,851); Sells: XOM (STOP_LOSS, $-47.69), XLE (STOP_LOSS, $-53.90).",
       "highlights": [
         "BUY 9.2988 ADBE @ $200.45 ($1863.95, stop $196.70) \u2014 Buying oversold dip in ADBE: RSI(14) is 15.6 with price $200.31 near lower Bollinger Band ($201.50) while holding structural support above 94% of 30-SMA ($205.76). Stop at $196.70, mean-reversion target at $206.24.",
+        "BUY 15.3197 NVDA @ $120.82 ($1850.92, stop $118.38) \u2014 Buying oversold dip in NVDA: RSI(14) is 13.0 with price $120.67 near lower Bollinger Band ($121.27) while holding structural support above 94% of 30-SMA ($126.01). Stop at $118.38, mean-reversion target at $125.83.",
         "SELL 12.4650 XOM @ $148.94 [STOP_LOSS: $-47.69 (-2.50%)] \u2014 Stop-loss triggered at $149.04 (intrabar low $149.03 <= stop $149.91)",
         "SELL 31.7642 XLE @ $57.49 [STOP_LOSS: $-53.90 (-2.87%)] \u2014 Stop-loss triggered at $57.53 (intrabar low $57.46 <= stop $58.08)"
       ]
     }
   ],
-  "last_updated": "2026-12-15T15:23:47Z"
+  "last_updated": "2026-12-15T15:34:03Z"
 }

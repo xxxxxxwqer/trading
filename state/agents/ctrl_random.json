@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5708.73,
-  "equity": 9515.69,
+  "cash": 7597.0,
+  "equity": 9504.71,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -5.52,
-  "current_drawdown_pct": -5.48,
+  "max_drawdown_pct": -5.59,
+  "current_drawdown_pct": -5.59,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9572.28,
-  "daily_pnl_pct": -0.59,
+  "daily_pnl_pct": -0.71,
   "positions": {
     "XLY": {
       "ticker": "XLY",
       "shares": 16.5542,
       "avg_entry_price": 115.9311,
-      "current_price": 115.61,
+      "current_price": 115.24,
       "stop_loss": 113.4,
       "take_profit": 120.75,
       "opened_at": "2026-12-14T19:32:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5a52e375) rolled 0.359 to randomly buy XLY at $115.85 with a 2.12% stop ($113.40) and 2R target ($120.75).",
-      "unrealized_pnl": -5.32,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1913.83
-    },
-    "JNJ": {
-      "ticker": "JNJ",
-      "shares": 7.3756,
-      "avg_entry_price": 259.7467,
-      "current_price": 256.675,
-      "stop_loss": 255.12,
-      "take_profit": 268.45,
-      "opened_at": "2026-12-15T14:30:43Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
-      "unrealized_pnl": -22.66,
-      "unrealized_pnl_pct": -1.18,
-      "market_value": 1893.13
+      "unrealized_pnl": -11.44,
+      "unrealized_pnl_pct": -0.6,
+      "market_value": 1907.71
     }
   },
   "pending_orders": [],
@@ -2154,6 +2141,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $330.13 (intrabar low $330.04 <= stop $330.13)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_ad0b0fca5285",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "JNJ",
+      "shares": 7.3756,
+      "decision_timestamp": "2026-12-15T15:33:53Z",
+      "fill_timestamp": "2026-12-15T15:34:03Z",
+      "reference_price": 256.195,
+      "fill_price": 256.0157,
+      "spread_cost_dollars": 0.3776,
+      "slippage_cost_dollars": 0.9448,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1888.27,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -27.52,
+      "realized_pnl_pct": -1.44,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (e231c41f) rolled 0.021 (< 0.25) to randomly exit held position JNJ.",
+      "confidence": 0.5
     }
   ],
   "rejections": [
@@ -6705,13 +6714,22 @@
       "daily_return_pct": -0.62
     },
     {
-      "timestamp": "2026-12-15T15:23:47Z",
+      "timestamp": "2026-12-15T15:28:52Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9515.69,
+      "equity": 9508.86,
       "cash": 5708.73,
-      "positions_value": 3806.96,
-      "drawdown_pct": -5.48,
-      "daily_return_pct": -0.59
+      "positions_value": 3800.13,
+      "drawdown_pct": -5.55,
+      "daily_return_pct": -0.66
+    },
+    {
+      "timestamp": "2026-12-15T15:34:03Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9504.71,
+      "cash": 7597.0,
+      "positions_value": 1907.71,
+      "drawdown_pct": -5.59,
+      "daily_return_pct": -0.71
     }
   ],
   "daily_journal": [
@@ -7000,18 +7018,19 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9572.28,
-      "end_equity": 9515.69,
-      "daily_pnl": -56.59,
-      "daily_pnl_pct": -0.59,
-      "trades_count": 3,
+      "end_equity": 9504.71,
+      "daily_pnl": -67.57,
+      "daily_pnl_pct": -0.71,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,515.69 ($-56.59, -0.59%). Executed 3 trade(s) \u2014 Buys: JNJ ($1,916); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,504.71 ($-67.57, -0.71%). Executed 4 trade(s) \u2014 Buys: JNJ ($1,916); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77), JNJ (AGENT_SIGNAL, $-27.52).",
       "highlights": [
         "BUY 7.3756 JNJ @ $259.75 ($1915.79, stop $255.12) \u2014 Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
         "SELL 4.4105 V @ $423.87 [AGENT_SIGNAL: $-30.56 (-1.61%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d4ea5a7d) rolled 0.091 (< 0.25) to randomly exit held position V.",
-        "SELL 5.7166 AAPL @ $329.90 [STOP_LOSS: $-40.77 (-2.12%)] \u2014 Stop-loss triggered at $330.13 (intrabar low $330.04 <= stop $330.13)"
+        "SELL 5.7166 AAPL @ $329.90 [STOP_LOSS: $-40.77 (-2.12%)] \u2014 Stop-loss triggered at $330.13 (intrabar low $330.04 <= stop $330.13)",
+        "SELL 7.3756 JNJ @ $256.02 [AGENT_SIGNAL: $-27.52 (-1.44%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e231c41f) rolled 0.021 (< 0.25) to randomly exit held position JNJ."
       ]
     }
   ],
-  "last_updated": "2026-12-15T15:23:47Z"
+  "last_updated": "2026-12-15T15:34:03Z"
 }

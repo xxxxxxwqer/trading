@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4085.8,
-  "equity": 9507.17,
+  "cash": 9491.8,
+  "equity": 9491.8,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -5.93,
-  "current_drawdown_pct": -5.03,
+  "current_drawdown_pct": -5.19,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9468.76,
-  "daily_pnl_pct": 0.41,
-  "positions": {
-    "BA": {
-      "ticker": "BA",
-      "shares": 11.8756,
-      "avg_entry_price": 152.2665,
-      "current_price": 151.715,
-      "stop_loss": 146.0736,
-      "take_profit": 158.2464,
-      "opened_at": "2026-12-14T20:29:53Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -6.55,
-      "unrealized_pnl_pct": -0.36,
-      "market_value": 1801.71
-    },
-    "META": {
-      "ticker": "META",
-      "shares": 2.7285,
-      "avg_entry_price": 662.7187,
-      "current_price": 669.8,
-      "stop_loss": 635.7648,
-      "take_profit": 688.7452,
-      "opened_at": "2026-12-14T20:29:53Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 19.32,
-      "unrealized_pnl_pct": 1.07,
-      "market_value": 1827.55
-    },
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 12.0478,
-      "avg_entry_price": 150.09,
-      "current_price": 148.75,
-      "stop_loss": 143.9856,
-      "take_profit": 155.9844,
-      "opened_at": "2026-12-14T20:29:53Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -16.14,
-      "unrealized_pnl_pct": -0.89,
-      "market_value": 1792.11
-    }
-  },
+  "daily_pnl_pct": 0.24,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1089,6 +1049,72 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_a3347a1feb54",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "BA",
+      "shares": 11.8756,
+      "decision_timestamp": "2026-12-15T15:33:53Z",
+      "fill_timestamp": "2026-12-15T15:34:03Z",
+      "reference_price": 151.58,
+      "fill_price": 151.4739,
+      "spread_cost_dollars": 0.3598,
+      "slippage_cost_dollars": 0.9002,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1798.84,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -9.42,
+      "realized_pnl_pct": -0.52,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_a21637e6f904",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "META",
+      "shares": 2.7285,
+      "decision_timestamp": "2026-12-15T15:33:53Z",
+      "fill_timestamp": "2026-12-15T15:34:03Z",
+      "reference_price": 669.435,
+      "fill_price": 668.9664,
+      "spread_cost_dollars": 0.3653,
+      "slippage_cost_dollars": 0.9132,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1825.27,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 17.04,
+      "realized_pnl_pct": 0.94,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_f59a76868a11",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 12.0478,
+      "decision_timestamp": "2026-12-15T15:33:53Z",
+      "fill_timestamp": "2026-12-15T15:34:03Z",
+      "reference_price": 148.005,
+      "fill_price": 147.9014,
+      "spread_cost_dollars": 0.3566,
+      "slippage_cost_dollars": 0.8915,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1781.89,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -26.36,
+      "realized_pnl_pct": -1.46,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -5459,13 +5485,22 @@
       "daily_return_pct": 0.22
     },
     {
-      "timestamp": "2026-12-15T15:23:47Z",
+      "timestamp": "2026-12-15T15:28:52Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9507.17,
+      "equity": 9496.06,
       "cash": 4085.8,
-      "positions_value": 5421.37,
-      "drawdown_pct": -5.03,
-      "daily_return_pct": 0.41
+      "positions_value": 5410.26,
+      "drawdown_pct": -5.15,
+      "daily_return_pct": 0.29
+    },
+    {
+      "timestamp": "2026-12-15T15:34:03Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9491.8,
+      "cash": 9491.8,
+      "positions_value": 0,
+      "drawdown_pct": -5.19,
+      "daily_return_pct": 0.24
     }
   ],
   "daily_journal": [
@@ -5687,14 +5722,18 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9468.76,
-      "end_equity": 9507.17,
-      "daily_pnl": 38.41,
-      "daily_pnl_pct": 0.41,
-      "trades_count": 0,
+      "end_equity": 9491.8,
+      "daily_pnl": 23.04,
+      "daily_pnl_pct": 0.24,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,468.76 to $9,507.17 (+$38.41, +0.41%). No new trades executed; held existing position(s): BA (11.88 sh, -0.36%), META (2.73 sh, +1.07%), QCOM (12.05 sh, -0.89%).",
-      "highlights": []
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,468.76 to $9,491.80 (+$23.04, +0.24%). Executed 3 trade(s) \u2014 Buys: none; Sells: BA (AGENT_SIGNAL, $-9.42), META (AGENT_SIGNAL, +$17.04), QCOM (AGENT_SIGNAL, $-26.36).",
+      "highlights": [
+        "SELL 11.8756 BA @ $151.47 [AGENT_SIGNAL: $-9.42 (-0.52%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 2.7285 META @ $668.97 [AGENT_SIGNAL: +$17.04 (+0.94%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 12.0478 QCOM @ $147.90 [AGENT_SIGNAL: $-26.36 (-1.46%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-15T15:23:47Z"
+  "last_updated": "2026-12-15T15:34:03Z"
 }
