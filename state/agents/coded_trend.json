@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7702.07,
-  "equity": 9629.45,
+  "cash": 9628.45,
+  "equity": 9628.45,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -4.05,
+  "current_drawdown_pct": -4.06,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9659.45,
-  "daily_pnl_pct": -0.31,
-  "positions": {
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 23.4774,
-      "avg_entry_price": 82.0874,
-      "current_price": 82.095,
-      "stop_loss": 80.8,
-      "take_profit": 84.49,
-      "opened_at": "2026-12-15T16:32:43Z",
-      "entry_reasoning": "Buying TLT on momentum breakout: price $82.03 is at/near 20-bar high ($82.41) with 10-SMA ($82.20) > 30-SMA ($82.07), RSI(14) at 55.4, and volume ratio 1.57x. Stop set at $80.80 and target at $84.49.",
-      "unrealized_pnl": 0.18,
-      "unrealized_pnl_pct": 0.01,
-      "market_value": 1927.38
-    }
-  },
+  "daily_pnl_pct": -0.32,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1371,6 +1357,28 @@
       "exit_reason": "",
       "reasoning": "Buying TLT on momentum breakout: price $82.03 is at/near 20-bar high ($82.41) with 10-SMA ($82.20) > 30-SMA ($82.07), RSI(14) at 55.4, and volume ratio 1.57x. Stop set at $80.80 and target at $84.49.",
       "confidence": 0.81
+    },
+    {
+      "trade_id": "trd_cfa569b9860a",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 23.4774,
+      "decision_timestamp": "2026-12-15T17:03:55Z",
+      "fill_timestamp": "2026-12-15T17:04:04Z",
+      "reference_price": 82.11,
+      "fill_price": 82.0526,
+      "spread_cost_dollars": 0.385,
+      "slippage_cost_dollars": 0.9626,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1926.38,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -0.82,
+      "realized_pnl_pct": -0.04,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting TLT on trend breakdown: last price ($82.10) fell below 20-SMA ($82.14).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -5838,6 +5846,15 @@
       "positions_value": 1927.38,
       "drawdown_pct": -4.05,
       "daily_return_pct": -0.31
+    },
+    {
+      "timestamp": "2026-12-15T17:04:04Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9628.45,
+      "cash": 9628.45,
+      "positions_value": 0,
+      "drawdown_pct": -4.06,
+      "daily_return_pct": -0.32
     }
   ],
   "daily_journal": [
@@ -6070,19 +6087,20 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9659.45,
-      "end_equity": 9629.45,
-      "daily_pnl": -30.0,
-      "daily_pnl_pct": -0.31,
-      "trades_count": 4,
+      "end_equity": 9628.45,
+      "daily_pnl": -31.0,
+      "daily_pnl_pct": -0.32,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,659.45 to $9,629.45 ($-30.00, -0.31%). Executed 4 trade(s) \u2014 Buys: TLT ($1,927); Sells: TMO (AGENT_SIGNAL, $-14.66), TLT (AGENT_SIGNAL, $-8.57), PEP (AGENT_SIGNAL, $-18.35).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,659.45 to $9,628.45 ($-31.00, -0.32%). Executed 5 trade(s) \u2014 Buys: TLT ($1,927); Sells: TMO (AGENT_SIGNAL, $-14.66), TLT (AGENT_SIGNAL, $-8.57), PEP (AGENT_SIGNAL, $-18.35), TLT (AGENT_SIGNAL, $-0.82).",
       "highlights": [
         "BUY 23.4774 TLT @ $82.09 ($1927.20, stop $80.80) \u2014 Buying TLT on momentum breakout: price $82.03 is at/near 20-bar high ($82.41) with 10-SMA ($82.20) > 30-SMA ($82.07), RSI(14) at 55.4, and volume ratio 1.57x. Stop set at $80.80 and target at $84.49.",
         "SELL 2.8579 TMO @ $672.09 [AGENT_SIGNAL: $-14.66 (-0.76%)] \u2014 Exiting TMO on trend breakdown: last price ($672.57) fell below 20-SMA ($673.31).",
         "SELL 23.4551 TLT @ $82.05 [AGENT_SIGNAL: $-8.57 (-0.44%)] \u2014 Exiting TLT on trend breakdown: last price ($82.11) fell below 20-SMA ($82.12).",
-        "SELL 13.9681 PEP @ $137.25 [AGENT_SIGNAL: $-18.35 (-0.95%)] \u2014 Exiting PEP on trend breakdown: last price ($137.35) fell below 20-SMA ($137.45)."
+        "SELL 13.9681 PEP @ $137.25 [AGENT_SIGNAL: $-18.35 (-0.95%)] \u2014 Exiting PEP on trend breakdown: last price ($137.35) fell below 20-SMA ($137.45).",
+        "SELL 23.4774 TLT @ $82.05 [AGENT_SIGNAL: $-0.82 (-0.04%)] \u2014 Exiting TLT on trend breakdown: last price ($82.10) fell below 20-SMA ($82.14)."
       ]
     }
   ],
-  "last_updated": "2026-12-15T16:58:51Z"
+  "last_updated": "2026-12-15T17:04:04Z"
 }

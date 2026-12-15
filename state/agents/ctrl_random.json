@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5695.07,
-  "equity": 9489.83,
+  "cash": 3795.78,
+  "equity": 9487.15,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -5.76,
-  "current_drawdown_pct": -5.74,
+  "max_drawdown_pct": -5.77,
+  "current_drawdown_pct": -5.77,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9572.28,
-  "daily_pnl_pct": -0.86,
+  "daily_pnl_pct": -0.89,
   "positions": {
     "XLY": {
       "ticker": "XLY",
@@ -31,14 +31,27 @@
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 258.755,
+      "current_price": 258.57,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -5.36,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1896.57
+      "unrealized_pnl": -6.72,
+      "unrealized_pnl_pct": -0.35,
+      "market_value": 1895.21
+    },
+    "XLU": {
+      "ticker": "XLU",
+      "shares": 45.1091,
+      "avg_entry_price": 42.1044,
+      "current_price": 42.075,
+      "stop_loss": 41.13,
+      "take_profit": 43.97,
+      "opened_at": "2026-12-15T17:04:04Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (19e91e7a) rolled 0.309 to randomly buy XLU at $42.08 with a 2.25% stop ($41.13) and 2R target ($43.97).",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1897.97
     }
   },
   "pending_orders": [],
@@ -2197,6 +2210,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_cc5c3d96b256",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "XLU",
+      "shares": 45.1091,
+      "decision_timestamp": "2026-12-15T17:03:55Z",
+      "fill_timestamp": "2026-12-15T17:04:04Z",
+      "reference_price": 42.075,
+      "fill_price": 42.1044,
+      "spread_cost_dollars": 0.3789,
+      "slippage_cost_dollars": 0.9473,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1899.29,
+      "stop_loss": 41.13,
+      "take_profit": 43.97,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (19e91e7a) rolled 0.309 to randomly buy XLU at $42.08 with a 2.25% stop ($41.13) and 2R target ($43.97).",
       "confidence": 0.5
     }
   ],
@@ -6837,6 +6872,15 @@
       "positions_value": 3794.76,
       "drawdown_pct": -5.74,
       "daily_return_pct": -0.86
+    },
+    {
+      "timestamp": "2026-12-15T17:04:04Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9487.15,
+      "cash": 3795.78,
+      "positions_value": 5691.37,
+      "drawdown_pct": -5.77,
+      "daily_return_pct": -0.89
     }
   ],
   "daily_journal": [
@@ -7125,20 +7169,21 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9572.28,
-      "end_equity": 9489.83,
-      "daily_pnl": -82.45,
-      "daily_pnl_pct": -0.86,
-      "trades_count": 5,
+      "end_equity": 9487.15,
+      "daily_pnl": -85.13,
+      "daily_pnl_pct": -0.89,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,489.83 ($-82.45, -0.86%). Executed 5 trade(s) \u2014 Buys: JNJ ($1,916), IWM ($1,902); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77), JNJ (AGENT_SIGNAL, $-27.52).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,487.15 ($-85.13, -0.89%). Executed 6 trade(s) \u2014 Buys: JNJ ($1,916), IWM ($1,902), XLU ($1,899); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77), JNJ (AGENT_SIGNAL, $-27.52).",
       "highlights": [
         "BUY 7.3756 JNJ @ $259.75 ($1915.79, stop $255.12) \u2014 Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
         "BUY 7.3296 IWM @ $259.49 ($1901.93, stop $254.37) \u2014 Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
+        "BUY 45.1091 XLU @ $42.10 ($1899.29, stop $41.13) \u2014 Null-hypothesis random control: deterministic cycle seed (19e91e7a) rolled 0.309 to randomly buy XLU at $42.08 with a 2.25% stop ($41.13) and 2R target ($43.97).",
         "SELL 4.4105 V @ $423.87 [AGENT_SIGNAL: $-30.56 (-1.61%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d4ea5a7d) rolled 0.091 (< 0.25) to randomly exit held position V.",
         "SELL 5.7166 AAPL @ $329.90 [STOP_LOSS: $-40.77 (-2.12%)] \u2014 Stop-loss triggered at $330.13 (intrabar low $330.04 <= stop $330.13)",
         "SELL 7.3756 JNJ @ $256.02 [AGENT_SIGNAL: $-27.52 (-1.44%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e231c41f) rolled 0.021 (< 0.25) to randomly exit held position JNJ."
       ]
     }
   ],
-  "last_updated": "2026-12-15T16:58:51Z"
+  "last_updated": "2026-12-15T17:04:04Z"
 }
