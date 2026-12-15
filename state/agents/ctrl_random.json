@@ -5,11 +5,11 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7597.0,
-  "equity": 9499.24,
+  "cash": 5695.07,
+  "equity": 9499.57,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -5.7,
-  "current_drawdown_pct": -5.65,
+  "current_drawdown_pct": -5.64,
   "current_trading_date_et": "2026-12-15",
   "day_start_equity": 9572.28,
   "daily_pnl_pct": -0.76,
@@ -18,14 +18,27 @@
       "ticker": "XLY",
       "shares": 16.5542,
       "avg_entry_price": 115.9311,
-      "current_price": 114.91,
+      "current_price": 115.01,
       "stop_loss": 113.4,
       "take_profit": 120.75,
       "opened_at": "2026-12-14T19:32:47Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5a52e375) rolled 0.359 to randomly buy XLY at $115.85 with a 2.12% stop ($113.40) and 2R target ($120.75).",
-      "unrealized_pnl": -16.91,
-      "unrealized_pnl_pct": -0.88,
-      "market_value": 1902.24
+      "unrealized_pnl": -15.25,
+      "unrealized_pnl_pct": -0.79,
+      "market_value": 1903.9
+    },
+    "IWM": {
+      "ticker": "IWM",
+      "shares": 7.3296,
+      "avg_entry_price": 259.4866,
+      "current_price": 259.305,
+      "stop_loss": 254.37,
+      "take_profit": 269.18,
+      "opened_at": "2026-12-15T16:32:43Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1900.6
     }
   },
   "pending_orders": [],
@@ -2162,6 +2175,28 @@
       "realized_pnl_pct": -1.44,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (e231c41f) rolled 0.021 (< 0.25) to randomly exit held position JNJ.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_e8cf72c9a362",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "IWM",
+      "shares": 7.3296,
+      "decision_timestamp": "2026-12-15T16:32:34Z",
+      "fill_timestamp": "2026-12-15T16:32:43Z",
+      "reference_price": 259.305,
+      "fill_price": 259.4866,
+      "spread_cost_dollars": 0.3804,
+      "slippage_cost_dollars": 0.9506,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1901.93,
+      "stop_loss": 254.37,
+      "take_profit": 269.18,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
       "confidence": 0.5
     }
   ],
@@ -6768,12 +6803,21 @@
       "daily_return_pct": -0.76
     },
     {
-      "timestamp": "2026-12-15T16:22:28Z",
+      "timestamp": "2026-12-15T16:27:33Z",
       "trading_date_et": "2026-12-15",
-      "equity": 9499.24,
+      "equity": 9503.05,
       "cash": 7597.0,
-      "positions_value": 1902.24,
-      "drawdown_pct": -5.65,
+      "positions_value": 1906.05,
+      "drawdown_pct": -5.61,
+      "daily_return_pct": -0.72
+    },
+    {
+      "timestamp": "2026-12-15T16:32:43Z",
+      "trading_date_et": "2026-12-15",
+      "equity": 9499.57,
+      "cash": 5695.07,
+      "positions_value": 3804.5,
+      "drawdown_pct": -5.64,
       "daily_return_pct": -0.76
     }
   ],
@@ -7063,19 +7107,20 @@
       "trading_date_et": "2026-12-15",
       "trading_day_number": 14,
       "start_equity": 9572.28,
-      "end_equity": 9499.24,
-      "daily_pnl": -73.04,
+      "end_equity": 9499.57,
+      "daily_pnl": -72.71,
       "daily_pnl_pct": -0.76,
-      "trades_count": 4,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,499.24 ($-73.04, -0.76%). Executed 4 trade(s) \u2014 Buys: JNJ ($1,916); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77), JNJ (AGENT_SIGNAL, $-27.52).",
+      "summary_text": "Day 14 (2026-12-15): Equity moved from $9,572.28 to $9,499.57 ($-72.71, -0.76%). Executed 5 trade(s) \u2014 Buys: JNJ ($1,916), IWM ($1,902); Sells: V (AGENT_SIGNAL, $-30.56), AAPL (STOP_LOSS, $-40.77), JNJ (AGENT_SIGNAL, $-27.52).",
       "highlights": [
         "BUY 7.3756 JNJ @ $259.75 ($1915.79, stop $255.12) \u2014 Null-hypothesis random control: deterministic cycle seed (88708235) rolled 0.256 to randomly buy JNJ at $259.56 with a 1.71% stop ($255.12) and 2R target ($268.45).",
+        "BUY 7.3296 IWM @ $259.49 ($1901.93, stop $254.37) \u2014 Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
         "SELL 4.4105 V @ $423.87 [AGENT_SIGNAL: $-30.56 (-1.61%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d4ea5a7d) rolled 0.091 (< 0.25) to randomly exit held position V.",
         "SELL 5.7166 AAPL @ $329.90 [STOP_LOSS: $-40.77 (-2.12%)] \u2014 Stop-loss triggered at $330.13 (intrabar low $330.04 <= stop $330.13)",
         "SELL 7.3756 JNJ @ $256.02 [AGENT_SIGNAL: $-27.52 (-1.44%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e231c41f) rolled 0.021 (< 0.25) to randomly exit held position JNJ."
       ]
     }
   ],
-  "last_updated": "2026-12-15T16:22:28Z"
+  "last_updated": "2026-12-15T16:32:43Z"
 }
