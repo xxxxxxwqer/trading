@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5661.63,
-  "equity": 9449.52,
+  "cash": 3771.25,
+  "equity": 9441.75,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -6.14,
+  "current_drawdown_pct": -6.22,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9431.69,
-  "daily_pnl_pct": 0.19,
+  "daily_pnl_pct": 0.11,
   "positions": {
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 257.665,
+      "current_price": 257.32,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -13.35,
-      "unrealized_pnl_pct": -0.7,
-      "market_value": 1888.58
+      "unrealized_pnl": -15.88,
+      "unrealized_pnl_pct": -0.83,
+      "market_value": 1886.05
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 43.69,
+      "current_price": 43.6,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": 1.71,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 1899.31
+      "unrealized_pnl": -2.2,
+      "unrealized_pnl_pct": -0.12,
+      "market_value": 1895.4
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 15.7349,
+      "avg_entry_price": 120.139,
+      "current_price": 120.055,
+      "stop_loss": 116.78,
+      "take_profit": 126.61,
+      "opened_at": "2026-12-16T18:01:25Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
+      "unrealized_pnl": -1.33,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1889.05
     }
   },
   "pending_orders": [],
@@ -2373,6 +2386,28 @@
       "realized_pnl_pct": -0.19,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (7b31b68a) rolled 0.080 (< 0.25) to randomly exit held position XLU.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_dfd7231eed09",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 15.7349,
+      "decision_timestamp": "2026-12-16T18:01:11Z",
+      "fill_timestamp": "2026-12-16T18:01:25Z",
+      "reference_price": 120.055,
+      "fill_price": 120.139,
+      "spread_cost_dollars": 0.3776,
+      "slippage_cost_dollars": 0.9441,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1890.38,
+      "stop_loss": 116.78,
+      "take_profit": 126.61,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
       "confidence": 0.5
     }
   ],
@@ -7447,13 +7482,22 @@
       "daily_return_pct": 0.17
     },
     {
-      "timestamp": "2026-12-16T17:51:02Z",
+      "timestamp": "2026-12-16T17:56:09Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9449.52,
+      "equity": 9445.31,
       "cash": 5661.63,
-      "positions_value": 3787.89,
-      "drawdown_pct": -6.14,
-      "daily_return_pct": 0.19
+      "positions_value": 3783.68,
+      "drawdown_pct": -6.18,
+      "daily_return_pct": 0.14
+    },
+    {
+      "timestamp": "2026-12-16T18:01:25Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9441.75,
+      "cash": 3771.25,
+      "positions_value": 5670.5,
+      "drawdown_pct": -6.22,
+      "daily_return_pct": 0.11
     }
   ],
   "daily_journal": [
@@ -7766,14 +7810,15 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9431.69,
-      "end_equity": 9449.52,
-      "daily_pnl": 17.83,
-      "daily_pnl_pct": 0.19,
-      "trades_count": 5,
+      "end_equity": 9441.75,
+      "daily_pnl": 10.06,
+      "daily_pnl_pct": 0.11,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,449.52 (+$17.83, +0.19%). Executed 5 trade(s) \u2014 Buys: PANW ($1,873); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52), XLU (AGENT_SIGNAL, $-3.55).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,441.75 (+$10.06, +0.11%). Executed 6 trade(s) \u2014 Buys: PANW ($1,873), NVDA ($1,890); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52), XLU (AGENT_SIGNAL, $-3.55).",
       "highlights": [
         "BUY 4.1579 PANW @ $450.38 ($1872.61, stop $436.77) \u2014 Null-hypothesis random control: deterministic cycle seed (3d18ecb5) rolled 0.651 to randomly buy PANW at $449.98 with a 2.94% stop ($436.77) and 2R target ($476.40).",
+        "BUY 15.7349 NVDA @ $120.14 ($1890.38, stop $116.78) \u2014 Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
         "SELL 16.5542 XLY @ $113.10 [STOP_LOSS: $-46.86 (-2.44%)] \u2014 Stop-loss triggered at $113.18 (intrabar low $112.59 <= stop $113.40)",
         "SELL 33.1618 XLE @ $56.81 [AGENT_SIGNAL: $-14.42 (-0.76%)] \u2014 Null-hypothesis random control: deterministic cycle seed (714061d0) rolled 0.233 (< 0.25) to randomly exit held position XLE.",
         "SELL 4.1579 PANW @ $452.66 [AGENT_SIGNAL: +$9.52 (+0.51%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a2a3580b) rolled 0.084 (< 0.25) to randomly exit held position PANW.",
@@ -7781,5 +7826,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-16T17:51:02Z"
+  "last_updated": "2026-12-16T18:01:25Z"
 }

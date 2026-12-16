@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T16:04:09Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show mixed rotational price action without clear trend confluence meeting our 2:1 risk-reward criteria and oversold/momentum entry filters across available universe assets."
-  },
-  {
-    "timestamp_utc": "2026-12-14T16:04:09Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.65,
-    "is_fallback": false,
-    "reasoning": "Current open positions are stable and volume ratios across the market are generally thin near close, so maintaining current positions and waiting for stronger catalyst confirmations."
-  },
-  {
-    "timestamp_utc": "2026-12-14T16:04:09Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-14T16:04:09Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY showing pullback characteristics (RSI 50.0). As a risk-first cautious manager, no A+ setups currently align with low volatility and clear support to warrant deployment."
-  },
-  {
     "timestamp_utc": "2026-12-14T16:30:41Z",
     "trading_date_et": "2026-12-14",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market regime is mixed and rotational with SPY in a pullback downtrend, presenting no clean A+ setups that meet our strict risk-first capital preservation criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-16T18:01:11Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No asset in the current market universe meets the strict 2:1 reward-to-risk ratio criteria combined with clean trend alignment and support confluence under the current mixed market regime."
+  },
+  {
+    "timestamp_utc": "2026-12-16T18:01:11Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Open positions like AMD and AVGO are already capitalizing on active catalysts with solid unrealized gains, while new news headlines lack immediate volume confirmation or strong breakout momentum. Maintaining current positions and patience until a fresh, high-conviction catalyst emerges."
+  },
+  {
+    "timestamp_utc": "2026-12-16T18:01:11Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "The market regime is mixed/rotational with SPY showing a recent pullback and TLT/GLD indicating shifting yield pressures, warranting patience while maintaining our existing defensive PG position."
+  },
+  {
+    "timestamp_utc": "2026-12-16T18:01:11Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "The market regime is currently mixed with broad indices experiencing pullbacks, and no individual asset presents a pristine, low-volatility A+ setup satisfying our strict 2.5:1 reward-to-risk criteria. Preserving capital in cash remains the optimal strategy."
   }
 ]
