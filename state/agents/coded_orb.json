@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9918.17,
-  "equity": 9918.17,
+  "cash": 7933.17,
+  "equity": 9916.78,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.46,
-  "current_drawdown_pct": -1.32,
+  "current_drawdown_pct": -1.34,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9918.17,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "PANW": {
+      "ticker": "PANW",
+      "shares": 4.3569,
+      "avg_entry_price": 455.5988,
+      "current_price": 455.28,
+      "stop_loss": 450.01,
+      "take_profit": 465.82,
+      "opened_at": "2026-12-16T15:26:39Z",
+      "entry_reasoning": "Buying PANW on 30-min Opening Range Breakout: price $455.28 cleared ORH $454.01 (ORL $446.02) on 2.37x relative volume. Stop placed at opening range midpoint ($450.01) with 2R intraday target at $465.82.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1983.61
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -895,6 +909,28 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for TLT (24.0711 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_1f1fdaa54be4",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "PANW",
+      "shares": 4.3569,
+      "decision_timestamp": "2026-12-16T15:26:25Z",
+      "fill_timestamp": "2026-12-16T15:26:39Z",
+      "reference_price": 455.28,
+      "fill_price": 455.5988,
+      "spread_cost_dollars": 0.3969,
+      "slippage_cost_dollars": 0.9921,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1985.0,
+      "stop_loss": 450.01,
+      "take_profit": 465.82,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying PANW on 30-min Opening Range Breakout: price $455.28 cleared ORH $454.01 (ORL $446.02) on 2.37x relative volume. Stop placed at opening range midpoint ($450.01) with 2R intraday target at $465.82.",
+      "confidence": 0.88
     }
   ],
   "rejections": [],
@@ -5641,6 +5677,15 @@
       "positions_value": 0,
       "drawdown_pct": -1.32,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T15:26:39Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9916.78,
+      "cash": 7933.17,
+      "positions_value": 1983.61,
+      "drawdown_pct": -1.34,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -5867,14 +5912,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9918.17,
-      "end_equity": 9918.17,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9916.78,
+      "daily_pnl": -1.39,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,918.17 to $9,918.17 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,918.17 to $9,916.78 ($-1.39, -0.01%). Executed 1 trade(s) \u2014 Buys: PANW ($1,985); Sells: none.",
+      "highlights": [
+        "BUY 4.3569 PANW @ $455.60 ($1985.00, stop $450.01) \u2014 Buying PANW on 30-min Opening Range Breakout: price $455.28 cleared ORH $454.01 (ORL $446.02) on 2.37x relative volume. Stop placed at opening range midpoint ($450.01) with 2R intraday target at $465.82."
+      ]
     }
   ],
-  "last_updated": "2026-12-16T15:21:20Z"
+  "last_updated": "2026-12-16T15:26:39Z"
 }

@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9766.14,
-  "equity": 9766.14,
+  "cash": 6052.44,
+  "equity": 9763.54,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.52,
-  "current_drawdown_pct": -3.41,
+  "current_drawdown_pct": -3.44,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9766.14,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.03,
+  "positions": {
+    "MCD": {
+      "ticker": "MCD",
+      "shares": 6.5955,
+      "avg_entry_price": 281.532,
+      "current_price": 281.335,
+      "stop_loss": 276.2916,
+      "take_profit": 282.8,
+      "opened_at": "2026-12-16T15:26:39Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.67%, target prev_close=$282.80",
+      "unrealized_pnl": -1.3,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1855.54
+    },
+    "PEP": {
+      "ticker": "PEP",
+      "shares": 13.7459,
+      "avg_entry_price": 135.0845,
+      "current_price": 134.99,
+      "stop_loss": 132.9651,
+      "take_profit": 137.4,
+      "opened_at": "2026-12-16T15:26:39Z",
+      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40",
+      "unrealized_pnl": -1.3,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1855.56
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -763,6 +790,50 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for QCOM (12.0786 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_49e1050e3154",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "MCD",
+      "shares": 6.5955,
+      "decision_timestamp": "2026-12-16T15:26:25Z",
+      "fill_timestamp": "2026-12-16T15:26:39Z",
+      "reference_price": 281.335,
+      "fill_price": 281.532,
+      "spread_cost_dollars": 0.3713,
+      "slippage_cost_dollars": 0.928,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1856.84,
+      "stop_loss": 276.2916,
+      "take_profit": 282.8,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=1.67%, target prev_close=$282.80",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_ea198bbea302",
+      "agent_id": "gap_down_fill",
+      "side": "BUY",
+      "ticker": "PEP",
+      "shares": 13.7459,
+      "decision_timestamp": "2026-12-16T15:26:25Z",
+      "fill_timestamp": "2026-12-16T15:26:39Z",
+      "reference_price": 134.99,
+      "fill_price": 135.0845,
+      "spread_cost_dollars": 0.3711,
+      "slippage_cost_dollars": 0.9278,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1856.86,
+      "stop_loss": 132.9651,
+      "take_profit": 137.4,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -5518,6 +5589,15 @@
       "positions_value": 0,
       "drawdown_pct": -3.41,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T15:26:39Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9763.54,
+      "cash": 6052.44,
+      "positions_value": 3711.1,
+      "drawdown_pct": -3.44,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -5734,14 +5814,17 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9766.14,
-      "end_equity": 9766.14,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9763.54,
+      "daily_pnl": -2.6,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,766.14 to $9,766.14 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,766.14 to $9,763.54 ($-2.60, -0.03%). Executed 2 trade(s) \u2014 Buys: MCD ($1,857), PEP ($1,857); Sells: none.",
+      "highlights": [
+        "BUY 6.5955 MCD @ $281.53 ($1856.84, stop $276.29) \u2014 ENTRY_GAP_FILL: gap bounce=1.67%, target prev_close=$282.80",
+        "BUY 13.7459 PEP @ $135.08 ($1856.86, stop $132.97) \u2014 ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T15:21:20Z"
+  "last_updated": "2026-12-16T15:26:39Z"
 }
