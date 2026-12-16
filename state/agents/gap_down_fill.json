@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6052.44,
-  "equity": 9774.84,
+  "cash": 9775.55,
+  "equity": 9775.55,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.52,
-  "current_drawdown_pct": -3.33,
+  "current_drawdown_pct": -3.32,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9766.14,
-  "daily_pnl_pct": 0.09,
-  "positions": {
-    "MCD": {
-      "ticker": "MCD",
-      "shares": 6.5955,
-      "avg_entry_price": 281.532,
-      "current_price": 280.755,
-      "stop_loss": 276.2916,
-      "take_profit": 282.8,
-      "opened_at": "2026-12-16T15:26:39Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.67%, target prev_close=$282.80",
-      "unrealized_pnl": -5.12,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1851.72
-    },
-    "PEP": {
-      "ticker": "PEP",
-      "shares": 13.7459,
-      "avg_entry_price": 135.0845,
-      "current_price": 136.09,
-      "stop_loss": 132.9651,
-      "take_profit": 137.4,
-      "opened_at": "2026-12-16T15:26:39Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40",
-      "unrealized_pnl": 13.82,
-      "unrealized_pnl_pct": 0.74,
-      "market_value": 1870.68
-    }
-  },
+  "daily_pnl_pct": 0.1,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -834,6 +807,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_f82bbe6c4e9e",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "MCD",
+      "shares": 6.5955,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 280.79,
+      "fill_price": 280.5934,
+      "spread_cost_dollars": 0.3707,
+      "slippage_cost_dollars": 0.926,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1850.65,
+      "stop_loss": 276.2916,
+      "take_profit": 282.8,
+      "realized_pnl": -6.19,
+      "realized_pnl_pct": -0.33,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for MCD (6.5955 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_7d170c4a6469",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "PEP",
+      "shares": 13.7459,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 136.315,
+      "fill_price": 136.2196,
+      "spread_cost_dollars": 0.3753,
+      "slippage_cost_dollars": 0.9361,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1872.46,
+      "stop_loss": 132.9651,
+      "take_profit": 137.4,
+      "realized_pnl": 15.6,
+      "realized_pnl_pct": 0.84,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for PEP (13.7459 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5852,13 +5869,22 @@
       "daily_return_pct": 0.04
     },
     {
-      "timestamp": "2026-12-16T20:22:16Z",
+      "timestamp": "2026-12-16T20:27:22Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9774.84,
+      "equity": 9773.24,
       "cash": 6052.44,
-      "positions_value": 3722.4,
-      "drawdown_pct": -3.33,
-      "daily_return_pct": 0.09
+      "positions_value": 3720.8,
+      "drawdown_pct": -3.34,
+      "daily_return_pct": 0.07
+    },
+    {
+      "timestamp": "2026-12-16T20:32:35Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9775.55,
+      "cash": 9775.55,
+      "positions_value": 0,
+      "drawdown_pct": -3.32,
+      "daily_return_pct": 0.1
     }
   ],
   "daily_journal": [
@@ -6075,17 +6101,19 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9766.14,
-      "end_equity": 9774.84,
-      "daily_pnl": 8.7,
-      "daily_pnl_pct": 0.09,
-      "trades_count": 2,
+      "end_equity": 9775.55,
+      "daily_pnl": 9.41,
+      "daily_pnl_pct": 0.1,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,766.14 to $9,774.84 (+$8.70, +0.09%). Executed 2 trade(s) \u2014 Buys: MCD ($1,857), PEP ($1,857); Sells: none.",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,766.14 to $9,775.55 (+$9.41, +0.10%). Executed 4 trade(s) \u2014 Buys: MCD ($1,857), PEP ($1,857); Sells: MCD (EOD_FLAT, $-6.19), PEP (EOD_FLAT, +$15.60).",
       "highlights": [
         "BUY 6.5955 MCD @ $281.53 ($1856.84, stop $276.29) \u2014 ENTRY_GAP_FILL: gap bounce=1.67%, target prev_close=$282.80",
-        "BUY 13.7459 PEP @ $135.08 ($1856.86, stop $132.97) \u2014 ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40"
+        "BUY 13.7459 PEP @ $135.08 ($1856.86, stop $132.97) \u2014 ENTRY_GAP_FILL: gap bounce=0.42%, target prev_close=$137.40",
+        "SELL 6.5955 MCD @ $280.59 [EOD_FLAT: $-6.19 (-0.33%)] \u2014 End-of-day mandatory flatten for MCD (6.5955 shares)",
+        "SELL 13.7459 PEP @ $136.22 [EOD_FLAT: +$15.60 (+0.84%)] \u2014 End-of-day mandatory flatten for PEP (13.7459 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T20:22:16Z"
+  "last_updated": "2026-12-16T20:32:35Z"
 }

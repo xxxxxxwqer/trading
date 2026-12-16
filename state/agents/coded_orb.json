@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3936.56,
-  "equity": 9946.75,
+  "cash": 9934.79,
+  "equity": 9934.79,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.61,
-  "current_drawdown_pct": -1.04,
+  "current_drawdown_pct": -1.16,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9918.17,
-  "daily_pnl_pct": 0.29,
-  "positions": {
-    "PG": {
-      "ticker": "PG",
-      "shares": 11.4677,
-      "avg_entry_price": 172.956,
-      "current_price": 173.54,
-      "stop_loss": 171.09,
-      "take_profit": 176.33,
-      "opened_at": "2026-12-16T15:58:58Z",
-      "entry_reasoning": "Buying PG on 30-min Opening Range Breakout: price $172.84 cleared ORH $172.15 (ORL $170.03) on 3.73x relative volume. Stop placed at opening range midpoint ($171.09) with 2R intraday target at $176.33.",
-      "unrealized_pnl": 6.69,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1990.1
-    },
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 12.9258,
-      "avg_entry_price": 153.4774,
-      "current_price": 157.13,
-      "stop_loss": 151.29,
-      "take_profit": 157.53,
-      "opened_at": "2026-12-16T17:30:19Z",
-      "entry_reasoning": "Buying QCOM on 30-min Opening Range Breakout: price $153.37 cleared ORH $152.98 (ORL $149.60) on 1.10x relative volume. Stop placed at opening range midpoint ($151.29) with 2R intraday target at $157.53.",
-      "unrealized_pnl": 47.21,
-      "unrealized_pnl_pct": 2.38,
-      "market_value": 2031.03
-    },
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.4723,
-      "avg_entry_price": 804.3778,
-      "current_price": 804.54,
-      "stop_loss": 789.65,
-      "take_profit": 832.15,
-      "opened_at": "2026-12-16T19:30:25Z",
-      "entry_reasoning": "Buying MU on 30-min Opening Range Breakout: price $803.82 cleared ORH $798.98 (ORL $780.33) on 1.64x relative volume. Stop placed at opening range midpoint ($789.65) with 2R intraday target at $832.15.",
-      "unrealized_pnl": 0.4,
-      "unrealized_pnl_pct": 0.02,
-      "market_value": 1989.06
-    }
-  },
+  "daily_pnl_pct": 0.17,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1045,6 +1005,72 @@
       "exit_reason": "",
       "reasoning": "Buying MU on 30-min Opening Range Breakout: price $803.82 cleared ORH $798.98 (ORL $780.33) on 1.64x relative volume. Stop placed at opening range midpoint ($789.65) with 2R intraday target at $832.15.",
       "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_0231297f7930",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "PG",
+      "shares": 11.4677,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 173.345,
+      "fill_price": 173.2236,
+      "spread_cost_dollars": 0.3979,
+      "slippage_cost_dollars": 0.9942,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1986.48,
+      "stop_loss": 171.09,
+      "take_profit": 176.33,
+      "realized_pnl": 3.07,
+      "realized_pnl_pct": 0.15,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for PG (11.4677 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_2a22aa38eb42",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 12.9258,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 157.155,
+      "fill_price": 157.045,
+      "spread_cost_dollars": 0.4059,
+      "slippage_cost_dollars": 1.016,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2029.93,
+      "stop_loss": 151.29,
+      "take_profit": 157.53,
+      "realized_pnl": 46.11,
+      "realized_pnl_pct": 2.32,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for QCOM (12.9258 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_b90d4221af1b",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.4723,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 802.17,
+      "fill_price": 801.6086,
+      "spread_cost_dollars": 0.3966,
+      "slippage_cost_dollars": 0.9914,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1981.82,
+      "stop_loss": 789.65,
+      "take_profit": 832.15,
+      "realized_pnl": -6.84,
+      "realized_pnl_pct": -0.34,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for MU (2.4723 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6063,13 +6089,22 @@
       "daily_return_pct": 0.2
     },
     {
-      "timestamp": "2026-12-16T20:22:16Z",
+      "timestamp": "2026-12-16T20:27:22Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9946.75,
+      "equity": 9940.44,
       "cash": 3936.56,
-      "positions_value": 6010.19,
-      "drawdown_pct": -1.04,
-      "daily_return_pct": 0.29
+      "positions_value": 6003.88,
+      "drawdown_pct": -1.1,
+      "daily_return_pct": 0.22
+    },
+    {
+      "timestamp": "2026-12-16T20:32:35Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9934.79,
+      "cash": 9934.79,
+      "positions_value": 0,
+      "drawdown_pct": -1.16,
+      "daily_return_pct": 0.17
     }
   ],
   "daily_journal": [
@@ -6296,20 +6331,23 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9918.17,
-      "end_equity": 9946.75,
-      "daily_pnl": 28.58,
-      "daily_pnl_pct": 0.29,
-      "trades_count": 5,
+      "end_equity": 9934.79,
+      "daily_pnl": 16.62,
+      "daily_pnl_pct": 0.17,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,918.17 to $9,946.75 (+$28.58, +0.29%). Executed 5 trade(s) \u2014 Buys: PANW ($1,985), PG ($1,983), QCOM ($1,984), MU ($1,989); Sells: PANW (STOP_LOSS, $-25.72).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,918.17 to $9,934.79 (+$16.62, +0.17%). Executed 8 trade(s) \u2014 Buys: PANW ($1,985), PG ($1,983), QCOM ($1,984), MU ($1,989); Sells: PANW (STOP_LOSS, $-25.72), PG (EOD_FLAT, +$3.07), QCOM (EOD_FLAT, +$46.11), MU (EOD_FLAT, $-6.84).",
       "highlights": [
         "BUY 4.3569 PANW @ $455.60 ($1985.00, stop $450.01) \u2014 Buying PANW on 30-min Opening Range Breakout: price $455.28 cleared ORH $454.01 (ORL $446.02) on 2.37x relative volume. Stop placed at opening range midpoint ($450.01) with 2R intraday target at $465.82.",
         "BUY 11.4677 PG @ $172.96 ($1983.41, stop $171.09) \u2014 Buying PG on 30-min Opening Range Breakout: price $172.84 cleared ORH $172.15 (ORL $170.03) on 3.73x relative volume. Stop placed at opening range midpoint ($171.09) with 2R intraday target at $176.33.",
         "BUY 12.9258 QCOM @ $153.48 ($1983.82, stop $151.29) \u2014 Buying QCOM on 30-min Opening Range Breakout: price $153.37 cleared ORH $152.98 (ORL $149.60) on 1.10x relative volume. Stop placed at opening range midpoint ($151.29) with 2R intraday target at $157.53.",
         "BUY 2.4723 MU @ $804.38 ($1988.66, stop $789.65) \u2014 Buying MU on 30-min Opening Range Breakout: price $803.82 cleared ORH $798.98 (ORL $780.33) on 1.64x relative volume. Stop placed at opening range midpoint ($789.65) with 2R intraday target at $832.15.",
-        "SELL 4.3569 PANW @ $449.69 [STOP_LOSS: $-25.72 (-1.30%)] \u2014 Stop-loss triggered at $450.01 (intrabar low $443.95 <= stop $450.01)"
+        "SELL 4.3569 PANW @ $449.69 [STOP_LOSS: $-25.72 (-1.30%)] \u2014 Stop-loss triggered at $450.01 (intrabar low $443.95 <= stop $450.01)",
+        "SELL 11.4677 PG @ $173.22 [EOD_FLAT: +$3.07 (+0.15%)] \u2014 End-of-day mandatory flatten for PG (11.4677 shares)",
+        "SELL 12.9258 QCOM @ $157.04 [EOD_FLAT: +$46.11 (+2.32%)] \u2014 End-of-day mandatory flatten for QCOM (12.9258 shares)",
+        "SELL 2.4723 MU @ $801.61 [EOD_FLAT: $-6.84 (-0.34%)] \u2014 End-of-day mandatory flatten for MU (2.4723 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T20:22:16Z"
+  "last_updated": "2026-12-16T20:32:35Z"
 }

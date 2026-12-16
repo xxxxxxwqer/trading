@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8014.48,
-  "equity": 9876.88,
+  "cash": 9874.12,
+  "equity": 9874.12,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.69,
+  "current_drawdown_pct": -1.72,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9886.41,
-  "daily_pnl_pct": -0.1,
-  "positions": {
-    "PFE": {
-      "ticker": "PFE",
-      "shares": 72.9638,
-      "avg_entry_price": 25.6979,
-      "current_price": 25.525,
-      "stop_loss": 25.2948,
-      "take_profit": 25.8176,
-      "opened_at": "2026-12-16T17:03:39Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $25.82",
-      "unrealized_pnl": -12.62,
-      "unrealized_pnl_pct": -0.67,
-      "market_value": 1862.4
-    }
-  },
+  "daily_pnl_pct": -0.12,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1679,6 +1665,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_VWAP_REVERT: price $542.01 reverted to session VWAP $541.30",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_93f260babcaa",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "PFE",
+      "shares": 72.9638,
+      "decision_timestamp": "2026-12-16T20:32:23Z",
+      "fill_timestamp": "2026-12-16T20:32:35Z",
+      "reference_price": 25.505,
+      "fill_price": 25.4872,
+      "spread_cost_dollars": 0.3721,
+      "slippage_cost_dollars": 0.9266,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1859.64,
+      "stop_loss": 25.2948,
+      "take_profit": 25.8176,
+      "realized_pnl": -15.38,
+      "realized_pnl_pct": -0.82,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for PFE (72.9638 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6715,13 +6723,22 @@
       "daily_return_pct": -0.08
     },
     {
-      "timestamp": "2026-12-16T20:22:16Z",
+      "timestamp": "2026-12-16T20:27:22Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9876.88,
+      "equity": 9875.06,
       "cash": 8014.48,
-      "positions_value": 1862.4,
-      "drawdown_pct": -1.69,
-      "daily_return_pct": -0.1
+      "positions_value": 1860.58,
+      "drawdown_pct": -1.71,
+      "daily_return_pct": -0.11
+    },
+    {
+      "timestamp": "2026-12-16T20:32:35Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9874.12,
+      "cash": 9874.12,
+      "positions_value": 0,
+      "drawdown_pct": -1.72,
+      "daily_return_pct": -0.12
     }
   ],
   "daily_journal": [
@@ -6971,12 +6988,12 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9886.41,
-      "end_equity": 9876.88,
-      "daily_pnl": -9.53,
-      "daily_pnl_pct": -0.1,
-      "trades_count": 9,
+      "end_equity": 9874.12,
+      "daily_pnl": -12.29,
+      "daily_pnl_pct": -0.12,
+      "trades_count": 10,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,876.88 ($-9.53, -0.10%). Executed 9 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880), MU ($1,867), PFE ($1,875); Sells: ORCL (STOP_LOSS, $-40.54), MU (TAKE_PROFIT, +$18.47), AVGO (TAKE_PROFIT, +$14.35), CAT (AGENT_SIGNAL, +$10.81).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,874.12 ($-12.29, -0.12%). Executed 10 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880), MU ($1,867), PFE ($1,875); Sells: ORCL (STOP_LOSS, $-40.54), MU (TAKE_PROFIT, +$18.47), AVGO (TAKE_PROFIT, +$14.35), CAT (AGENT_SIGNAL, +$10.81), PFE (EOD_FLAT, $-15.38).",
       "highlights": [
         "BUY 5.2684 AVGO @ $356.79 ($1879.71, stop $351.19) \u2014 ENTRY_VWAP_REV: z=-3.06\u03c3 below VWAP $359.77",
         "BUY 3.4852 CAT @ $539.34 ($1879.70, stop $530.88) \u2014 ENTRY_VWAP_REV: z=-2.49\u03c3 below VWAP $544.91",
@@ -6986,9 +7003,10 @@
         "SELL 17.1232 ORCL @ $107.41 [STOP_LOSS: $-40.54 (-2.16%)] \u2014 Stop-loss triggered at $107.48 (intrabar low $107.21 <= stop $107.48)",
         "SELL 2.3943 MU @ $787.41 [TAKE_PROFIT: +$18.47 (+0.99%)] \u2014 Take-profit triggered at $787.96 (intrabar high $789.13 >= target $787.96)",
         "SELL 5.2684 AVGO @ $359.51 [TAKE_PROFIT: +$14.35 (+0.76%)] \u2014 Take-profit triggered at $359.77 (intrabar high $361.11 >= target $359.77)",
-        "SELL 3.4852 CAT @ $542.44 [AGENT_SIGNAL: +$10.81 (+0.58%)] \u2014 EXIT_VWAP_REVERT: price $542.01 reverted to session VWAP $541.30"
+        "SELL 3.4852 CAT @ $542.44 [AGENT_SIGNAL: +$10.81 (+0.58%)] \u2014 EXIT_VWAP_REVERT: price $542.01 reverted to session VWAP $541.30",
+        "SELL 72.9638 PFE @ $25.49 [EOD_FLAT: $-15.38 (-0.82%)] \u2014 End-of-day mandatory flatten for PFE (72.9638 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T20:22:16Z"
+  "last_updated": "2026-12-16T20:32:35Z"
 }
