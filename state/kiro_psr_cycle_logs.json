@@ -7756,5 +7756,69 @@
         "code": "SKIP_OUT_OF_WINDOW"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-16T15:58:44Z",
+    "trading_date_et": "2026-12-16",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": 0.31,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": 0.0725,
+      "P02": 0.8214,
+      "P03": 0.3296,
+      "P04": -1.2951,
+      "P05": -0.5255,
+      "P06": 0.3945,
+      "P07": 0.2576,
+      "P08": 0.7272,
+      "P09": -1.6335,
+      "P10": 0.8663,
+      "P11": -2.3449,
+      "P12": 0.2114
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "lz": -2.3449,
+        "score": 1.577081,
+        "result": "ENTRY_PAIR_LAGGARD"
+      },
+      {
+        "pair_id": "P04",
+        "ticker": "JPM",
+        "z_live": -1.2951,
+        "score": 0.9827,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.8214,
+        "score": 0.7875,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": 0.31
+      },
+      {
+        "code": "ENTRY_PAIR_LAGGARD",
+        "ticker": "CRM",
+        "pair_id": "P11",
+        "lz": -2.3449,
+        "rho60": 0.6726,
+        "beta": 0.7068,
+        "g_bps": 536.04,
+        "cost_bps": 14.0,
+        "stop_pct": 0.06,
+        "tp_pct": 0.08,
+        "shares": 4.3175
+      }
+    ]
   }
 ]

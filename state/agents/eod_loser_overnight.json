@@ -5,55 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4077.73,
-  "equity": 9408.2,
+  "cash": 9418.06,
+  "equity": 9418.06,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -6.28,
-  "current_drawdown_pct": -6.02,
+  "current_drawdown_pct": -5.92,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9477.2,
-  "daily_pnl_pct": -0.73,
-  "positions": {
-    "ADBE": {
-      "ticker": "ADBE",
-      "shares": 9.0752,
-      "avg_entry_price": 198.8591,
-      "current_price": 197.24,
-      "stop_loss": 190.7712,
-      "take_profit": 206.6688,
-      "opened_at": "2026-12-15T20:31:50Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -14.7,
-      "unrealized_pnl_pct": -0.81,
-      "market_value": 1789.99
-    },
-    "AXP": {
-      "ticker": "AXP",
-      "shares": 6.202,
-      "avg_entry_price": 290.9836,
-      "current_price": 288.07,
-      "stop_loss": 279.1488,
-      "take_profit": 302.4112,
-      "opened_at": "2026-12-15T20:31:50Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -18.07,
-      "unrealized_pnl_pct": -1.0,
-      "market_value": 1786.61
-    },
-    "PFE": {
-      "ticker": "PFE",
-      "shares": 67.9006,
-      "avg_entry_price": 26.5786,
-      "current_price": 25.83,
-      "stop_loss": 25.4976,
-      "take_profit": 27.6224,
-      "opened_at": "2026-12-15T20:31:50Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -50.83,
-      "unrealized_pnl_pct": -2.82,
-      "market_value": 1753.87
-    }
-  },
+  "daily_pnl_pct": -0.62,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1221,6 +1181,72 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_66a89c7d7965",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "ADBE",
+      "shares": 9.0752,
+      "decision_timestamp": "2026-12-16T15:58:44Z",
+      "fill_timestamp": "2026-12-16T15:58:58Z",
+      "reference_price": 197.665,
+      "fill_price": 197.5012,
+      "spread_cost_dollars": 0.5899,
+      "slippage_cost_dollars": 0.8966,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1792.36,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -12.33,
+      "realized_pnl_pct": -0.68,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_49af12905e14",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "AXP",
+      "shares": 6.202,
+      "decision_timestamp": "2026-12-16T15:58:44Z",
+      "fill_timestamp": "2026-12-16T15:58:58Z",
+      "reference_price": 288.91,
+      "fill_price": 288.7078,
+      "spread_cost_dollars": 0.3585,
+      "slippage_cost_dollars": 0.8956,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1790.57,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -14.11,
+      "realized_pnl_pct": -0.78,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_8db84613b9d8",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "PFE",
+      "shares": 67.9006,
+      "decision_timestamp": "2026-12-16T15:58:44Z",
+      "fill_timestamp": "2026-12-16T15:58:58Z",
+      "reference_price": 25.9,
+      "fill_price": 25.8819,
+      "spread_cost_dollars": 0.3531,
+      "slippage_cost_dollars": 0.8759,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1757.4,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -47.3,
+      "realized_pnl_pct": -2.62,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -5978,13 +6004,22 @@
       "daily_return_pct": -0.74
     },
     {
-      "timestamp": "2026-12-16T15:48:35Z",
+      "timestamp": "2026-12-16T15:53:42Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9408.2,
+      "equity": 9419.79,
       "cash": 4077.73,
-      "positions_value": 5330.47,
-      "drawdown_pct": -6.02,
-      "daily_return_pct": -0.73
+      "positions_value": 5342.06,
+      "drawdown_pct": -5.91,
+      "daily_return_pct": -0.61
+    },
+    {
+      "timestamp": "2026-12-16T15:58:58Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9418.06,
+      "cash": 9418.06,
+      "positions_value": 0,
+      "drawdown_pct": -5.92,
+      "daily_return_pct": -0.62
     }
   ],
   "daily_journal": [
@@ -6225,14 +6260,18 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9477.2,
-      "end_equity": 9408.2,
-      "daily_pnl": -69.0,
-      "daily_pnl_pct": -0.73,
-      "trades_count": 0,
+      "end_equity": 9418.06,
+      "daily_pnl": -59.14,
+      "daily_pnl_pct": -0.62,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,477.20 to $9,408.20 ($-69.00, -0.73%). No new trades executed; held existing position(s): ADBE (9.08 sh, -0.81%), AXP (6.20 sh, -1.00%), PFE (67.90 sh, -2.82%).",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,477.20 to $9,418.06 ($-59.14, -0.62%). Executed 3 trade(s) \u2014 Buys: none; Sells: ADBE (AGENT_SIGNAL, $-12.33), AXP (AGENT_SIGNAL, $-14.11), PFE (AGENT_SIGNAL, $-47.30).",
+      "highlights": [
+        "SELL 9.0752 ADBE @ $197.50 [AGENT_SIGNAL: $-12.33 (-0.68%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 6.2020 AXP @ $288.71 [AGENT_SIGNAL: $-14.11 (-0.78%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 67.9006 PFE @ $25.88 [AGENT_SIGNAL: $-47.30 (-2.62%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T15:48:35Z"
+  "last_updated": "2026-12-16T15:58:58Z"
 }
