@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4247.27,
-  "equity": 9835.62,
+  "cash": 6086.46,
+  "equity": 9818.54,
   "peak_equity": 10047.03,
-  "max_drawdown_pct": -2.1,
-  "current_drawdown_pct": -2.1,
+  "max_drawdown_pct": -2.27,
+  "current_drawdown_pct": -2.27,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9886.41,
-  "daily_pnl_pct": -0.51,
+  "daily_pnl_pct": -0.69,
   "positions": {
     "AVGO": {
       "ticker": "AVGO",
       "shares": 5.2684,
       "avg_entry_price": 356.7896,
-      "current_price": 354.575,
+      "current_price": 352.95,
       "stop_loss": 351.1919,
       "take_profit": 359.766,
       "opened_at": "2026-12-16T15:58:58Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-3.06\u03c3 below VWAP $359.77",
-      "unrealized_pnl": -11.67,
-      "unrealized_pnl_pct": -0.62,
-      "market_value": 1868.04
+      "unrealized_pnl": -20.23,
+      "unrealized_pnl_pct": -1.08,
+      "market_value": 1859.48
     },
     "CAT": {
       "ticker": "CAT",
       "shares": 3.4852,
       "avg_entry_price": 539.3373,
-      "current_price": 536.5,
+      "current_price": 537.3,
       "stop_loss": 530.8756,
       "take_profit": 544.9082,
       "opened_at": "2026-12-16T15:58:58Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.49\u03c3 below VWAP $544.91",
-      "unrealized_pnl": -9.89,
-      "unrealized_pnl_pct": -0.53,
-      "market_value": 1869.81
-    },
-    "ORCL": {
-      "ticker": "ORCL",
-      "shares": 17.1232,
-      "avg_entry_price": 109.7768,
-      "current_price": 108.07,
-      "stop_loss": 107.4843,
-      "take_profit": 112.1322,
-      "opened_at": "2026-12-16T15:58:58Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $112.13",
-      "unrealized_pnl": -29.23,
-      "unrealized_pnl_pct": -1.55,
-      "market_value": 1850.5
+      "unrealized_pnl": -7.1,
+      "unrealized_pnl_pct": -0.38,
+      "market_value": 1872.6
     }
   },
   "pending_orders": [],
@@ -1573,6 +1560,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $112.13",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_d43a5cd7d457",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "ORCL",
+      "shares": 17.1232,
+      "decision_timestamp": "2026-12-16T16:26:06Z",
+      "fill_timestamp": "2026-12-16T16:26:08Z",
+      "reference_price": 107.4843,
+      "fill_price": 107.4091,
+      "spread_cost_dollars": 0.3681,
+      "slippage_cost_dollars": 0.9195,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1839.19,
+      "stop_loss": 107.4843,
+      "take_profit": 112.1322,
+      "realized_pnl": -40.54,
+      "realized_pnl_pct": -2.16,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $107.48 (intrabar low $107.21 <= stop $107.48)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6364,6 +6373,24 @@
       "positions_value": 5588.35,
       "drawdown_pct": -2.1,
       "daily_return_pct": -0.51
+    },
+    {
+      "timestamp": "2026-12-16T16:21:05Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9836.3,
+      "cash": 4247.27,
+      "positions_value": 5589.03,
+      "drawdown_pct": -2.1,
+      "daily_return_pct": -0.51
+    },
+    {
+      "timestamp": "2026-12-16T16:26:08Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9818.54,
+      "cash": 6086.46,
+      "positions_value": 3732.08,
+      "drawdown_pct": -2.27,
+      "daily_return_pct": -0.69
     }
   ],
   "daily_journal": [
@@ -6613,18 +6640,19 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9886.41,
-      "end_equity": 9835.62,
-      "daily_pnl": -50.79,
-      "daily_pnl_pct": -0.51,
-      "trades_count": 3,
+      "end_equity": 9818.54,
+      "daily_pnl": -67.87,
+      "daily_pnl_pct": -0.69,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,835.62 ($-50.79, -0.51%). Executed 3 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880); Sells: none.",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,818.54 ($-67.87, -0.69%). Executed 4 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880); Sells: ORCL (STOP_LOSS, $-40.54).",
       "highlights": [
         "BUY 5.2684 AVGO @ $356.79 ($1879.71, stop $351.19) \u2014 ENTRY_VWAP_REV: z=-3.06\u03c3 below VWAP $359.77",
         "BUY 3.4852 CAT @ $539.34 ($1879.70, stop $530.88) \u2014 ENTRY_VWAP_REV: z=-2.49\u03c3 below VWAP $544.91",
-        "BUY 17.1232 ORCL @ $109.78 ($1879.73, stop $107.48) \u2014 ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $112.13"
+        "BUY 17.1232 ORCL @ $109.78 ($1879.73, stop $107.48) \u2014 ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $112.13",
+        "SELL 17.1232 ORCL @ $107.41 [STOP_LOSS: $-40.54 (-2.16%)] \u2014 Stop-loss triggered at $107.48 (intrabar low $107.21 <= stop $107.48)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T16:15:58Z"
+  "last_updated": "2026-12-16T16:26:08Z"
 }
