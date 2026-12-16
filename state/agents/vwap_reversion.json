@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4229.91,
-  "equity": 9868.17,
+  "cash": 6123.97,
+  "equity": 9876.89,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.78,
+  "current_drawdown_pct": -1.69,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9886.41,
-  "daily_pnl_pct": -0.18,
+  "daily_pnl_pct": -0.1,
   "positions": {
-    "AVGO": {
-      "ticker": "AVGO",
-      "shares": 5.2684,
-      "avg_entry_price": 356.7896,
-      "current_price": 359.11,
-      "stop_loss": 351.1919,
-      "take_profit": 359.766,
-      "opened_at": "2026-12-16T15:58:58Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.06\u03c3 below VWAP $359.77",
-      "unrealized_pnl": 12.23,
-      "unrealized_pnl_pct": 0.65,
-      "market_value": 1891.94
-    },
     "CAT": {
       "ticker": "CAT",
       "shares": 3.4852,
       "avg_entry_price": 539.3373,
-      "current_price": 538.35,
+      "current_price": 539.825,
       "stop_loss": 530.8756,
       "take_profit": 544.9082,
       "opened_at": "2026-12-16T15:58:58Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.49\u03c3 below VWAP $544.91",
-      "unrealized_pnl": -3.44,
-      "unrealized_pnl_pct": -0.18,
-      "market_value": 1876.26
+      "unrealized_pnl": 1.7,
+      "unrealized_pnl_pct": 0.09,
+      "market_value": 1881.4
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 72.9638,
       "avg_entry_price": 25.6979,
-      "current_price": 25.63,
+      "current_price": 25.65,
       "stop_loss": 25.2948,
       "take_profit": 25.8176,
       "opened_at": "2026-12-16T17:03:39Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $25.82",
-      "unrealized_pnl": -4.96,
-      "unrealized_pnl_pct": -0.26,
-      "market_value": 1870.06
+      "unrealized_pnl": -3.5,
+      "unrealized_pnl_pct": -0.19,
+      "market_value": 1871.52
     }
   },
   "pending_orders": [],
@@ -1661,6 +1648,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $25.82",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_0a18f167c067",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "AVGO",
+      "shares": 5.2684,
+      "decision_timestamp": "2026-12-16T18:48:42Z",
+      "fill_timestamp": "2026-12-16T18:48:43Z",
+      "reference_price": 359.766,
+      "fill_price": 359.5142,
+      "spread_cost_dollars": 0.3793,
+      "slippage_cost_dollars": 0.9473,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1894.06,
+      "stop_loss": 351.1919,
+      "take_profit": 359.766,
+      "realized_pnl": 14.35,
+      "realized_pnl_pct": 0.76,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $359.77 (intrabar high $361.11 >= target $359.77)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6605,6 +6614,15 @@
       "positions_value": 5638.26,
       "drawdown_pct": -1.78,
       "daily_return_pct": -0.18
+    },
+    {
+      "timestamp": "2026-12-16T18:48:43Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9876.89,
+      "cash": 6123.97,
+      "positions_value": 3752.92,
+      "drawdown_pct": -1.69,
+      "daily_return_pct": -0.1
     }
   ],
   "daily_journal": [
@@ -6854,12 +6872,12 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9886.41,
-      "end_equity": 9868.17,
-      "daily_pnl": -18.24,
-      "daily_pnl_pct": -0.18,
-      "trades_count": 7,
+      "end_equity": 9876.89,
+      "daily_pnl": -9.52,
+      "daily_pnl_pct": -0.1,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,868.17 ($-18.24, -0.18%). Executed 7 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880), MU ($1,867), PFE ($1,875); Sells: ORCL (STOP_LOSS, $-40.54), MU (TAKE_PROFIT, +$18.47).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,886.41 to $9,876.89 ($-9.52, -0.10%). Executed 8 trade(s) \u2014 Buys: AVGO ($1,880), CAT ($1,880), ORCL ($1,880), MU ($1,867), PFE ($1,875); Sells: ORCL (STOP_LOSS, $-40.54), MU (TAKE_PROFIT, +$18.47), AVGO (TAKE_PROFIT, +$14.35).",
       "highlights": [
         "BUY 5.2684 AVGO @ $356.79 ($1879.71, stop $351.19) \u2014 ENTRY_VWAP_REV: z=-3.06\u03c3 below VWAP $359.77",
         "BUY 3.4852 CAT @ $539.34 ($1879.70, stop $530.88) \u2014 ENTRY_VWAP_REV: z=-2.49\u03c3 below VWAP $544.91",
@@ -6867,9 +6885,10 @@
         "BUY 2.3943 MU @ $779.70 ($1866.82, stop $767.46) \u2014 ENTRY_VWAP_REV: z=-3.28\u03c3 below VWAP $787.96",
         "BUY 72.9638 PFE @ $25.70 ($1875.02, stop $25.29) \u2014 ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $25.82",
         "SELL 17.1232 ORCL @ $107.41 [STOP_LOSS: $-40.54 (-2.16%)] \u2014 Stop-loss triggered at $107.48 (intrabar low $107.21 <= stop $107.48)",
-        "SELL 2.3943 MU @ $787.41 [TAKE_PROFIT: +$18.47 (+0.99%)] \u2014 Take-profit triggered at $787.96 (intrabar high $789.13 >= target $787.96)"
+        "SELL 2.3943 MU @ $787.41 [TAKE_PROFIT: +$18.47 (+0.99%)] \u2014 Take-profit triggered at $787.96 (intrabar high $789.13 >= target $787.96)",
+        "SELL 5.2684 AVGO @ $359.51 [TAKE_PROFIT: +$14.35 (+0.76%)] \u2014 Take-profit triggered at $359.77 (intrabar high $361.11 >= target $359.77)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T18:43:37Z"
+  "last_updated": "2026-12-16T18:48:43Z"
 }
