@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9774.4,
-  "equity": 9774.4,
+  "cash": 7817.4,
+  "equity": 9773.03,
   "peak_equity": 10176.85,
-  "max_drawdown_pct": -3.96,
-  "current_drawdown_pct": -3.95,
+  "max_drawdown_pct": -3.97,
+  "current_drawdown_pct": -3.97,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9774.4,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "XLK": {
+      "ticker": "XLK",
+      "shares": 12.6701,
+      "avg_entry_price": 154.4581,
+      "current_price": 154.35,
+      "stop_loss": 151.78,
+      "take_profit": 160.46,
+      "opened_at": "2026-12-16T14:59:02Z",
+      "entry_reasoning": "Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.62%, RS vs SPY +1.40%, 5d change -3.66%) trading at $154.29 above 20-SMA ($153.72). Stop at $151.78, target at $160.46.",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1955.63
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -2039,6 +2053,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Rotating out of sector ETF XLRE: price ($43.66) broke below 20-SMA ($43.73).",
       "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_effdc44f6ff1",
+      "agent_id": "coded_sector",
+      "side": "BUY",
+      "ticker": "XLK",
+      "shares": 12.6701,
+      "decision_timestamp": "2026-12-16T14:58:49Z",
+      "fill_timestamp": "2026-12-16T14:59:02Z",
+      "reference_price": 154.35,
+      "fill_price": 154.4581,
+      "spread_cost_dollars": 0.3915,
+      "slippage_cost_dollars": 0.9781,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1957.0,
+      "stop_loss": 151.78,
+      "take_profit": 160.46,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.62%, RS vs SPY +1.40%, 5d change -3.66%) trading at $154.29 above 20-SMA ($153.72). Stop at $151.78, target at $160.46.",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -6749,6 +6785,15 @@
       "positions_value": 0,
       "drawdown_pct": -3.95,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T14:59:02Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9773.03,
+      "cash": 7817.4,
+      "positions_value": 1955.63,
+      "drawdown_pct": -3.97,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -7030,14 +7075,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9774.4,
-      "end_equity": 9774.4,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9773.03,
+      "daily_pnl": -1.37,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.40 to $9,774.40 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.40 to $9,773.03 ($-1.37, -0.01%). Executed 1 trade(s) \u2014 Buys: XLK ($1,957); Sells: none.",
+      "highlights": [
+        "BUY 12.6701 XLK @ $154.46 ($1957.00, stop $151.78) \u2014 Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.62%, RS vs SPY +1.40%, 5d change -3.66%) trading at $154.29 above 20-SMA ($153.72). Stop at $151.78, target at $160.46."
+      ]
     }
   ],
-  "last_updated": "2026-12-16T14:53:44Z"
+  "last_updated": "2026-12-16T14:59:02Z"
 }

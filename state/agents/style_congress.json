@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3760.56,
-  "equity": 9330.71,
+  "cash": 1892.11,
+  "equity": 9328.41,
   "peak_equity": 10344.77,
-  "max_drawdown_pct": -9.8,
-  "current_drawdown_pct": -9.8,
+  "max_drawdown_pct": -9.82,
+  "current_drawdown_pct": -9.82,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9413.01,
-  "daily_pnl_pct": -0.87,
+  "daily_pnl_pct": -0.9,
   "positions": {
     "V": {
       "ticker": "V",
       "shares": 4.7732,
       "avg_entry_price": 419.2933,
-      "current_price": 415.035,
+      "current_price": 415.04,
       "stop_loss": 410.62,
       "take_profit": 446.23,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "Congress Style buy on V (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Financials' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $722.6B >= $50.0B floor; 30-day price move +2.9% within learned [-8.0%, +9.6%]. Stop at $410.62, target $446.23 (typical hold ~59d).",
-      "unrealized_pnl": -20.32,
-      "unrealized_pnl_pct": -1.02,
-      "market_value": 1981.05
+      "unrealized_pnl": -20.3,
+      "unrealized_pnl_pct": -1.01,
+      "market_value": 1981.07
     },
     "TSLA": {
       "ticker": "TSLA",
       "shares": 5.2519,
       "avg_entry_price": 365.4656,
-      "current_price": 363.66,
+      "current_price": 362.9,
       "stop_loss": 357.01,
       "take_profit": 388.95,
       "opened_at": "2026-12-14T15:02:04Z",
       "entry_reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1443.6B >= $50.0B floor; 30-day price move -5.5% within learned [-8.0%, +9.6%]. Stop at $357.01, target $388.95 (typical hold ~59d).",
-      "unrealized_pnl": -9.48,
-      "unrealized_pnl_pct": -0.49,
-      "market_value": 1909.91
+      "unrealized_pnl": -13.48,
+      "unrealized_pnl_pct": -0.7,
+      "market_value": 1905.91
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 6.6366,
       "avg_entry_price": 256.3743,
-      "current_price": 253.02,
+      "current_price": 253.47,
       "stop_loss": 251.23,
       "take_profit": 273.02,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "Congress Style buy on JNJ (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $617.1B >= $50.0B floor; 30-day price move -0.6% within learned [-8.0%, +9.6%]. Stop at $251.23, target $273.02 (typical hold ~59d).",
-      "unrealized_pnl": -22.26,
-      "unrealized_pnl_pct": -1.31,
-      "market_value": 1679.19
+      "unrealized_pnl": -19.27,
+      "unrealized_pnl_pct": -1.13,
+      "market_value": 1682.18
+    },
+    "TMO": {
+      "ticker": "TMO",
+      "shares": 2.7656,
+      "avg_entry_price": 675.6026,
+      "current_price": 675.13,
+      "stop_loss": 661.25,
+      "take_profit": 718.6,
+      "opened_at": "2026-12-16T14:59:02Z",
+      "entry_reasoning": "Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $250.0B >= $50.0B floor; 30-day price move -2.8% within learned [-8.0%, +9.6%]. Stop at $661.25, target $718.60 (typical hold ~59d).",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1867.14
     }
   },
   "pending_orders": [],
@@ -781,6 +794,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $1332.12 (intrabar low $1320.32 <= stop $1333.11)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_11cc350b0ae6",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "TMO",
+      "shares": 2.7656,
+      "decision_timestamp": "2026-12-16T14:58:49Z",
+      "fill_timestamp": "2026-12-16T14:59:02Z",
+      "reference_price": 675.13,
+      "fill_price": 675.6026,
+      "spread_cost_dollars": 0.3734,
+      "slippage_cost_dollars": 0.9337,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1868.45,
+      "stop_loss": 661.25,
+      "take_profit": 718.6,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $250.0B >= $50.0B floor; 30-day price move -2.8% within learned [-8.0%, +9.6%]. Stop at $661.25, target $718.60 (typical hold ~59d).",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -5491,6 +5526,15 @@
       "positions_value": 5570.15,
       "drawdown_pct": -9.8,
       "daily_return_pct": -0.87
+    },
+    {
+      "timestamp": "2026-12-16T14:59:02Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9328.41,
+      "cash": 1892.11,
+      "positions_value": 7436.3,
+      "drawdown_pct": -9.82,
+      "daily_return_pct": -0.9
     }
   ],
   "daily_journal": [
@@ -5708,17 +5752,18 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9413.01,
-      "end_equity": 9330.71,
-      "daily_pnl": -82.3,
-      "daily_pnl_pct": -0.87,
-      "trades_count": 2,
+      "end_equity": 9328.41,
+      "daily_pnl": -84.6,
+      "daily_pnl_pct": -0.9,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,413.01 to $9,330.71 ($-82.30, -0.87%). Executed 2 trade(s) \u2014 Buys: none; Sells: TMO (STOP_LOSS, $-41.40), LLY (STOP_LOSS, $-42.10).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,413.01 to $9,328.41 ($-84.60, -0.90%). Executed 3 trade(s) \u2014 Buys: TMO ($1,868); Sells: TMO (STOP_LOSS, $-41.40), LLY (STOP_LOSS, $-42.10).",
       "highlights": [
+        "BUY 2.7656 TMO @ $675.60 ($1868.45, stop $661.25) \u2014 Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $250.0B >= $50.0B floor; 30-day price move -2.8% within learned [-8.0%, +9.6%]. Stop at $661.25, target $718.60 (typical hold ~59d).",
         "SELL 2.8890 TMO @ $656.39 [STOP_LOSS: $-41.40 (-2.14%)] \u2014 Stop-loss triggered at $656.85 (intrabar low $654.85 <= stop $656.85)",
         "SELL 1.3996 LLY @ $1331.19 [STOP_LOSS: $-42.10 (-2.21%)] \u2014 Stop-loss triggered at $1332.12 (intrabar low $1320.32 <= stop $1333.11)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T14:53:44Z"
+  "last_updated": "2026-12-16T14:59:02Z"
 }
