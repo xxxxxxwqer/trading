@@ -5,27 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1880.78,
-  "equity": 9506.8,
+  "cash": 0.0,
+  "equity": 9505.17,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -5.57,
+  "current_drawdown_pct": -5.59,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9431.69,
-  "daily_pnl_pct": 0.8,
+  "daily_pnl_pct": 0.78,
   "positions": {
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 258.715,
+      "current_price": 258.74,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -5.65,
-      "unrealized_pnl_pct": -0.3,
-      "market_value": 1896.28
+      "unrealized_pnl": -5.47,
+      "unrealized_pnl_pct": -0.29,
+      "market_value": 1896.46
     },
     "XLRE": {
       "ticker": "XLRE",
@@ -44,27 +44,40 @@
       "ticker": "NVDA",
       "shares": 15.7349,
       "avg_entry_price": 120.139,
-      "current_price": 122.26,
+      "current_price": 121.95,
       "stop_loss": 116.78,
       "take_profit": 126.61,
       "opened_at": "2026-12-16T18:01:25Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
-      "unrealized_pnl": 33.37,
-      "unrealized_pnl_pct": 1.77,
-      "market_value": 1923.75
+      "unrealized_pnl": 28.49,
+      "unrealized_pnl_pct": 1.51,
+      "market_value": 1918.87
     },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 12.2521,
       "avg_entry_price": 154.2979,
-      "current_price": 155.55,
+      "current_price": 155.88,
       "stop_loss": 149.6,
       "take_profit": 163.37,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4a73ed48) rolled 0.453 to randomly buy QCOM at $154.19 with a 2.97% stop ($149.60) and 2R target ($163.37).",
-      "unrealized_pnl": 15.34,
-      "unrealized_pnl_pct": 0.81,
-      "market_value": 1905.81
+      "unrealized_pnl": 19.39,
+      "unrealized_pnl_pct": 1.03,
+      "market_value": 1909.86
+    },
+    "HD": {
+      "ticker": "HD",
+      "shares": 5.6993,
+      "avg_entry_price": 330.0609,
+      "current_price": 329.83,
+      "stop_loss": 321.55,
+      "take_profit": 346.21,
+      "opened_at": "2026-12-16T19:04:05Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
+      "unrealized_pnl": -1.32,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1879.8
     }
   },
   "pending_orders": [],
@@ -2443,6 +2456,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (4a73ed48) rolled 0.453 to randomly buy QCOM at $154.19 with a 2.97% stop ($149.60) and 2R target ($163.37).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_803c34e4dbc2",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "HD",
+      "shares": 5.6993,
+      "decision_timestamp": "2026-12-16T19:03:55Z",
+      "fill_timestamp": "2026-12-16T19:04:05Z",
+      "reference_price": 329.83,
+      "fill_price": 330.0609,
+      "spread_cost_dollars": 0.3762,
+      "slippage_cost_dollars": 0.9398,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1881.12,
+      "stop_loss": 321.55,
+      "take_profit": 346.21,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
       "confidence": 0.5
     }
   ],
@@ -7578,6 +7613,15 @@
       "positions_value": 7626.02,
       "drawdown_pct": -5.57,
       "daily_return_pct": 0.8
+    },
+    {
+      "timestamp": "2026-12-16T19:04:05Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9505.17,
+      "cash": 0.0,
+      "positions_value": 9505.17,
+      "drawdown_pct": -5.59,
+      "daily_return_pct": 0.78
     }
   ],
   "daily_journal": [
@@ -7890,16 +7934,17 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9431.69,
-      "end_equity": 9506.8,
-      "daily_pnl": 75.11,
-      "daily_pnl_pct": 0.8,
-      "trades_count": 7,
+      "end_equity": 9505.17,
+      "daily_pnl": 73.48,
+      "daily_pnl_pct": 0.78,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,506.80 (+$75.11, +0.80%). Executed 7 trade(s) \u2014 Buys: PANW ($1,873), NVDA ($1,890), QCOM ($1,890); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52), XLU (AGENT_SIGNAL, $-3.55).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,505.17 (+$73.48, +0.78%). Executed 8 trade(s) \u2014 Buys: PANW ($1,873), NVDA ($1,890), QCOM ($1,890), HD ($1,881); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52), XLU (AGENT_SIGNAL, $-3.55).",
       "highlights": [
         "BUY 4.1579 PANW @ $450.38 ($1872.61, stop $436.77) \u2014 Null-hypothesis random control: deterministic cycle seed (3d18ecb5) rolled 0.651 to randomly buy PANW at $449.98 with a 2.94% stop ($436.77) and 2R target ($476.40).",
         "BUY 15.7349 NVDA @ $120.14 ($1890.38, stop $116.78) \u2014 Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
         "BUY 12.2521 QCOM @ $154.30 ($1890.47, stop $149.60) \u2014 Null-hypothesis random control: deterministic cycle seed (4a73ed48) rolled 0.453 to randomly buy QCOM at $154.19 with a 2.97% stop ($149.60) and 2R target ($163.37).",
+        "BUY 5.6993 HD @ $330.06 ($1881.12, stop $321.55) \u2014 Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
         "SELL 16.5542 XLY @ $113.10 [STOP_LOSS: $-46.86 (-2.44%)] \u2014 Stop-loss triggered at $113.18 (intrabar low $112.59 <= stop $113.40)",
         "SELL 33.1618 XLE @ $56.81 [AGENT_SIGNAL: $-14.42 (-0.76%)] \u2014 Null-hypothesis random control: deterministic cycle seed (714061d0) rolled 0.233 (< 0.25) to randomly exit held position XLE.",
         "SELL 4.1579 PANW @ $452.66 [AGENT_SIGNAL: +$9.52 (+0.51%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a2a3580b) rolled 0.084 (< 0.25) to randomly exit held position PANW.",
@@ -7907,5 +7952,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-16T18:58:51Z"
+  "last_updated": "2026-12-16T19:04:05Z"
 }

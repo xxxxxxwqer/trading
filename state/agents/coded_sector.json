@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7800.96,
-  "equity": 9773.28,
+  "cash": 5844.94,
+  "equity": 9772.73,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -4.19,
   "current_drawdown_pct": -3.97,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9774.4,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": -0.02,
   "positions": {
     "XLK": {
       "ticker": "XLK",
       "shares": 12.6208,
       "avg_entry_price": 154.7632,
-      "current_price": 156.275,
+      "current_price": 156.34,
       "stop_loss": 152.19,
       "take_profit": 160.84,
       "opened_at": "2026-12-16T17:03:39Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.58%, RS vs SPY +1.11%, 5d change -3.11%) trading at $154.66 above 20-SMA ($153.56). Stop at $152.19, target at $160.84.",
-      "unrealized_pnl": 19.08,
-      "unrealized_pnl_pct": 0.98,
-      "market_value": 1972.32
+      "unrealized_pnl": 19.9,
+      "unrealized_pnl_pct": 1.02,
+      "market_value": 1973.14
+    },
+    "XLRE": {
+      "ticker": "XLRE",
+      "shares": 44.7187,
+      "avg_entry_price": 43.7406,
+      "current_price": 43.71,
+      "stop_loss": 43.05,
+      "take_profit": 45.46,
+      "opened_at": "2026-12-16T19:04:05Z",
+      "entry_reasoning": "Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +0.69%, RS vs SPY +1.38%, 5d change -0.34%) trading at $43.71 above 20-SMA ($43.60). Stop at $43.05, target at $45.46.",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1954.65
     }
   },
   "pending_orders": [],
@@ -2163,6 +2176,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Rotating out of sector ETF XLRE: price ($43.60) broke below 20-SMA ($43.61).",
       "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_925713358ad5",
+      "agent_id": "coded_sector",
+      "side": "BUY",
+      "ticker": "XLRE",
+      "shares": 44.7187,
+      "decision_timestamp": "2026-12-16T19:03:55Z",
+      "fill_timestamp": "2026-12-16T19:04:05Z",
+      "reference_price": 43.71,
+      "fill_price": 43.7406,
+      "spread_cost_dollars": 0.3891,
+      "slippage_cost_dollars": 0.9793,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1956.02,
+      "stop_loss": 43.05,
+      "take_profit": 45.46,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +0.69%, RS vs SPY +1.38%, 5d change -0.34%) trading at $43.71 above 20-SMA ($43.60). Stop at $43.05, target at $45.46.",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -7089,6 +7124,15 @@
       "positions_value": 1972.32,
       "drawdown_pct": -3.97,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-16T19:04:05Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9772.73,
+      "cash": 5844.94,
+      "positions_value": 3927.79,
+      "drawdown_pct": -3.97,
+      "daily_return_pct": -0.02
     }
   ],
   "daily_journal": [
@@ -7370,20 +7414,21 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9774.4,
-      "end_equity": 9773.28,
-      "daily_pnl": -1.12,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 5,
+      "end_equity": 9772.73,
+      "daily_pnl": -1.67,
+      "daily_pnl_pct": -0.02,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.40 to $9,773.28 ($-1.12, -0.01%). Executed 5 trade(s) \u2014 Buys: XLK ($1,957), XLK ($1,953), XLRE ($1,952); Sells: XLK (AGENT_SIGNAL, $-15.02), XLRE (AGENT_SIGNAL, $-5.18).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.40 to $9,772.73 ($-1.67, -0.02%). Executed 6 trade(s) \u2014 Buys: XLK ($1,957), XLK ($1,953), XLRE ($1,952), XLRE ($1,956); Sells: XLK (AGENT_SIGNAL, $-15.02), XLRE (AGENT_SIGNAL, $-5.18).",
       "highlights": [
         "BUY 12.6701 XLK @ $154.46 ($1957.00, stop $151.78) \u2014 Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.62%, RS vs SPY +1.40%, 5d change -3.66%) trading at $154.29 above 20-SMA ($153.72). Stop at $151.78, target at $160.46.",
         "BUY 12.6208 XLK @ $154.76 ($1953.24, stop $152.19) \u2014 Rotating into top-ranked sector ETF XLK (rank #2 of 11, composite RS score -0.58%, RS vs SPY +1.11%, 5d change -3.11%) trading at $154.66 above 20-SMA ($153.56). Stop at $152.19, target at $160.84.",
         "BUY 44.6909 XLRE @ $43.69 ($1952.34, stop $43.00) \u2014 Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +0.73%, RS vs SPY +1.76%, 5d change -0.81%) trading at $43.66 above 20-SMA ($43.62). Stop at $43.00, target at $45.40.",
+        "BUY 44.7187 XLRE @ $43.74 ($1956.02, stop $43.05) \u2014 Rotating into top-ranked sector ETF XLRE (rank #1 of 11, composite RS score +0.69%, RS vs SPY +1.38%, 5d change -0.34%) trading at $43.71 above 20-SMA ($43.60). Stop at $43.05, target at $45.46.",
         "SELL 12.6701 XLK @ $153.27 [AGENT_SIGNAL: $-15.02 (-0.77%)] \u2014 Rotating out of sector ETF XLK: price ($153.38) broke below 20-SMA ($153.50).",
         "SELL 44.6909 XLRE @ $43.57 [AGENT_SIGNAL: $-5.18 (-0.27%)] \u2014 Rotating out of sector ETF XLRE: price ($43.60) broke below 20-SMA ($43.61)."
       ]
     }
   ],
-  "last_updated": "2026-12-16T18:58:51Z"
+  "last_updated": "2026-12-16T19:04:05Z"
 }
