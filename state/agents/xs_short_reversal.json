@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 527.48,
-  "equity": 10118.11,
+  "cash": 2395.77,
+  "equity": 10055.24,
   "peak_equity": 10657.72,
-  "max_drawdown_pct": -5.19,
-  "current_drawdown_pct": -5.06,
+  "max_drawdown_pct": -5.65,
+  "current_drawdown_pct": -5.65,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 10118.11,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -0.62,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 7.2585,
       "avg_entry_price": 266.3163,
-      "current_price": 262.49,
+      "current_price": 260.49,
       "stop_loss": 252.8235,
       "take_profit": null,
       "opened_at": "2026-12-11T15:33:37Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -27.78,
-      "unrealized_pnl_pct": -1.44,
-      "market_value": 1905.28
-    },
-    "CRM": {
-      "ticker": "CRM",
-      "shares": 11.7518,
-      "avg_entry_price": 167.6773,
-      "current_price": 161.19,
-      "stop_loss": 159.182,
-      "take_profit": null,
-      "opened_at": "2026-12-14T15:32:34Z",
-      "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -76.24,
-      "unrealized_pnl_pct": -3.87,
-      "market_value": 1894.27
+      "unrealized_pnl": -42.29,
+      "unrealized_pnl_pct": -2.19,
+      "market_value": 1890.77
     },
     "BA": {
       "ticker": "BA",
       "shares": 12.8554,
       "avg_entry_price": 151.6861,
-      "current_price": 150.17,
+      "current_price": 149.26,
       "stop_loss": 143.773,
       "take_profit": null,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -19.49,
-      "unrealized_pnl_pct": -1.0,
-      "market_value": 1930.5
+      "unrealized_pnl": -31.19,
+      "unrealized_pnl_pct": -1.6,
+      "market_value": 1918.8
     },
     "WFC": {
       "ticker": "WFC",
       "shares": 26.5932,
       "avg_entry_price": 73.2362,
-      "current_price": 73.24,
+      "current_price": 72.75,
       "stop_loss": 69.502,
       "take_profit": null,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 0.11,
-      "unrealized_pnl_pct": 0.01,
-      "market_value": 1947.69
+      "unrealized_pnl": -12.92,
+      "unrealized_pnl_pct": -0.66,
+      "market_value": 1934.66
     },
     "XOM": {
       "ticker": "XOM",
       "shares": 13.0426,
       "avg_entry_price": 149.2344,
-      "current_price": 146.665,
+      "current_price": 146.845,
       "stop_loss": 141.7115,
       "take_profit": null,
       "opened_at": "2026-12-15T15:34:03Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -33.51,
-      "unrealized_pnl_pct": -1.72,
-      "market_value": 1912.89
+      "unrealized_pnl": -31.16,
+      "unrealized_pnl_pct": -1.6,
+      "market_value": 1915.24
     }
   },
   "pending_orders": [],
@@ -1775,6 +1762,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_02c6ceef310d",
+      "agent_id": "xs_short_reversal",
+      "side": "SELL",
+      "ticker": "CRM",
+      "shares": 11.7518,
+      "decision_timestamp": "2026-12-16T14:38:26Z",
+      "fill_timestamp": "2026-12-16T14:38:28Z",
+      "reference_price": 159.09,
+      "fill_price": 158.9787,
+      "spread_cost_dollars": 0.3737,
+      "slippage_cost_dollars": 0.9343,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1868.29,
+      "stop_loss": 159.182,
+      "take_profit": null,
+      "realized_pnl": -102.22,
+      "realized_pnl_pct": -5.19,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $159.09 (intrabar low $157.05 <= stop $159.18)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6467,6 +6476,15 @@
       "positions_value": 9590.63,
       "drawdown_pct": -5.06,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T14:38:28Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 10055.24,
+      "cash": 2395.77,
+      "positions_value": 7659.47,
+      "drawdown_pct": -5.65,
+      "daily_return_pct": -0.62
     }
   ],
   "daily_journal": [
@@ -6732,14 +6750,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 10118.11,
-      "end_equity": 10118.11,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10055.24,
+      "daily_pnl": -62.87,
+      "daily_pnl_pct": -0.62,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $10,118.11 to $10,118.11 (+$0.00, +0.00%). No new trades executed; held existing position(s): GOOGL (7.26 sh, -1.44%), CRM (11.75 sh, -3.87%), BA (12.86 sh, -1.00%), WFC (26.59 sh, +0.01%), XOM (13.04 sh, -1.72%).",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $10,118.11 to $10,055.24 ($-62.87, -0.62%). Executed 1 trade(s) \u2014 Buys: none; Sells: CRM (STOP_LOSS, $-102.22).",
+      "highlights": [
+        "SELL 11.7518 CRM @ $158.98 [STOP_LOSS: $-102.22 (-5.19%)] \u2014 Stop-loss triggered at $159.09 (intrabar low $157.05 <= stop $159.18)"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T14:30:57Z"
+  "last_updated": "2026-12-16T14:38:28Z"
 }

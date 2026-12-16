@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5358.38,
-  "equity": 9774.79,
+  "cash": 6784.76,
+  "equity": 9785.87,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -5.59,
-  "current_drawdown_pct": -5.59,
+  "current_drawdown_pct": -5.49,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9774.79,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": 0.11,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 401.72,
+      "current_price": 401.0,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 2.59,
-      "unrealized_pnl_pct": 0.17,
-      "market_value": 1489.98
+      "unrealized_pnl": -0.08,
+      "unrealized_pnl_pct": -0.01,
+      "market_value": 1487.31
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 4.1628,
       "avg_entry_price": 353.3522,
-      "current_price": 349.88,
+      "current_price": 363.65,
       "stop_loss": 344.0,
       "take_profit": 372.0,
       "opened_at": "2026-12-15T19:04:17Z",
       "entry_reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
-      "unrealized_pnl": -14.45,
-      "unrealized_pnl_pct": -0.98,
-      "market_value": 1456.48
-    },
-    "UNH": {
-      "ticker": "UNH",
-      "shares": 4.3509,
-      "avg_entry_price": 338.3691,
-      "current_price": 337.85,
-      "stop_loss": 334.8,
-      "take_profit": 344.5,
-      "opened_at": "2026-12-15T20:31:50Z",
-      "entry_reasoning": "Entering defensive healthcare leader UNH following a major catalyst dismissal of a federal Medicare-fraud lawsuit, with price holding firmly above its 10-day SMA ($337.63).",
-      "unrealized_pnl": -2.26,
-      "unrealized_pnl_pct": -0.15,
-      "market_value": 1469.95
+      "unrealized_pnl": 42.87,
+      "unrealized_pnl_pct": 2.91,
+      "market_value": 1513.8
     }
   },
   "pending_orders": [],
@@ -1111,6 +1098,28 @@
       "exit_reason": "",
       "reasoning": "Entering defensive healthcare leader UNH following a major catalyst dismissal of a federal Medicare-fraud lawsuit, with price holding firmly above its 10-day SMA ($337.63).",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_b52dd96341f4",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "UNH",
+      "shares": 4.3509,
+      "decision_timestamp": "2026-12-16T14:38:26Z",
+      "fill_timestamp": "2026-12-16T14:38:28Z",
+      "reference_price": 328.065,
+      "fill_price": 327.8354,
+      "spread_cost_dollars": 0.2854,
+      "slippage_cost_dollars": 0.7135,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1426.38,
+      "stop_loss": 334.8,
+      "take_profit": 344.5,
+      "realized_pnl": -45.83,
+      "realized_pnl_pct": -3.11,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $328.06 (intrabar low $325.49 <= stop $334.80)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -5885,6 +5894,15 @@
       "positions_value": 4416.41,
       "drawdown_pct": -5.59,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T14:38:28Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9785.87,
+      "cash": 6784.76,
+      "positions_value": 3001.11,
+      "drawdown_pct": -5.49,
+      "daily_return_pct": 0.11
     }
   ],
   "daily_journal": [
@@ -6124,14 +6142,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9774.79,
-      "end_equity": 9774.79,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9785.87,
+      "daily_pnl": 11.08,
+      "daily_pnl_pct": 0.11,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,774.79 (+$0.00, +0.00%). No new trades executed; held existing position(s): ISRG (3.71 sh, +0.17%), AVGO (4.16 sh, -0.98%), UNH (4.35 sh, -0.15%).",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,785.87 (+$11.08, +0.11%). Executed 1 trade(s) \u2014 Buys: none; Sells: UNH (STOP_LOSS, $-45.83).",
+      "highlights": [
+        "SELL 4.3509 UNH @ $327.84 [STOP_LOSS: $-45.83 (-3.11%)] \u2014 Stop-loss triggered at $328.06 (intrabar low $325.49 <= stop $334.80)"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T14:30:57Z"
+  "last_updated": "2026-12-16T14:38:28Z"
 }

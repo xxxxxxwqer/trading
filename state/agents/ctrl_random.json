@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.0,
-  "equity": 9431.69,
+  "cash": 1872.29,
+  "equity": 9420.36,
   "peak_equity": 10067.74,
-  "max_drawdown_pct": -6.32,
-  "current_drawdown_pct": -6.32,
+  "max_drawdown_pct": -6.43,
+  "current_drawdown_pct": -6.43,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9431.69,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -0.12,
   "positions": {
-    "XLY": {
-      "ticker": "XLY",
-      "shares": 16.5542,
-      "avg_entry_price": 115.9311,
-      "current_price": 113.63,
-      "stop_loss": 113.4,
-      "take_profit": 120.75,
-      "opened_at": "2026-12-14T19:32:47Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (5a52e375) rolled 0.359 to randomly buy XLY at $115.85 with a 2.12% stop ($113.40) and 2R target ($120.75).",
-      "unrealized_pnl": -38.1,
-      "unrealized_pnl_pct": -1.98,
-      "market_value": 1881.05
-    },
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 256.59,
+      "current_price": 256.995,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -21.23,
-      "unrealized_pnl_pct": -1.12,
-      "market_value": 1880.7
+      "unrealized_pnl": -18.26,
+      "unrealized_pnl_pct": -0.96,
+      "market_value": 1883.67
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 45.1091,
       "avg_entry_price": 42.1044,
-      "current_price": 41.89,
+      "current_price": 41.8,
       "stop_loss": 41.13,
       "take_profit": 43.97,
       "opened_at": "2026-12-15T17:04:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (19e91e7a) rolled 0.309 to randomly buy XLU at $42.08 with a 2.25% stop ($41.13) and 2R target ($43.97).",
-      "unrealized_pnl": -9.67,
-      "unrealized_pnl_pct": -0.51,
-      "market_value": 1889.62
+      "unrealized_pnl": -13.73,
+      "unrealized_pnl_pct": -0.72,
+      "market_value": 1885.56
     },
     "XLE": {
       "ticker": "XLE",
       "shares": 33.1618,
       "avg_entry_price": 57.24,
-      "current_price": 56.945,
+      "current_price": 57.11,
       "stop_loss": 56.28,
       "take_profit": 59.04,
       "opened_at": "2026-12-15T17:35:11Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (571ca66b) rolled 0.278 to randomly buy XLE at $57.20 with a 1.60% stop ($56.28) and 2R target ($59.04).",
-      "unrealized_pnl": -9.78,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1888.4
+      "unrealized_pnl": -4.31,
+      "unrealized_pnl_pct": -0.23,
+      "market_value": 1893.87
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 43.52,
+      "current_price": 43.36,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": -5.68,
-      "unrealized_pnl_pct": -0.3,
-      "market_value": 1891.92
+      "unrealized_pnl": -12.63,
+      "unrealized_pnl_pct": -0.67,
+      "market_value": 1884.97
     }
   },
   "pending_orders": [],
@@ -2303,6 +2290,28 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_2ff53fea1582",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLY",
+      "shares": 16.5542,
+      "decision_timestamp": "2026-12-16T14:38:26Z",
+      "fill_timestamp": "2026-12-16T14:38:28Z",
+      "reference_price": 113.18,
+      "fill_price": 113.1008,
+      "spread_cost_dollars": 0.3741,
+      "slippage_cost_dollars": 0.937,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1872.29,
+      "stop_loss": 113.4,
+      "take_profit": 120.75,
+      "realized_pnl": -46.86,
+      "realized_pnl_pct": -2.44,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $113.18 (intrabar low $112.59 <= stop $113.40)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -7203,6 +7212,15 @@
       "positions_value": 9431.69,
       "drawdown_pct": -6.32,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T14:38:28Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9420.36,
+      "cash": 1872.29,
+      "positions_value": 7548.07,
+      "drawdown_pct": -6.43,
+      "daily_return_pct": -0.12
     }
   ],
   "daily_journal": [
@@ -7515,14 +7533,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9431.69,
-      "end_equity": 9431.69,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9420.36,
+      "daily_pnl": -11.33,
+      "daily_pnl_pct": -0.12,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,431.69 (+$0.00, +0.00%). No new trades executed; held existing position(s): XLY (16.55 sh, -1.98%), IWM (7.33 sh, -1.12%), XLU (45.11 sh, -0.51%), XLE (33.16 sh, -0.52%), XLRE (43.47 sh, -0.30%).",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,420.36 ($-11.33, -0.12%). Executed 1 trade(s) \u2014 Buys: none; Sells: XLY (STOP_LOSS, $-46.86).",
+      "highlights": [
+        "SELL 16.5542 XLY @ $113.10 [STOP_LOSS: $-46.86 (-2.44%)] \u2014 Stop-loss triggered at $113.18 (intrabar low $112.59 <= stop $113.40)"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T14:30:57Z"
+  "last_updated": "2026-12-16T14:38:28Z"
 }

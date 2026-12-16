@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 7993.13,
-  "equity": 9407.76,
+  "cash": 9383.22,
+  "equity": 9383.22,
   "peak_equity": 10236.49,
-  "max_drawdown_pct": -8.27,
-  "current_drawdown_pct": -8.1,
+  "max_drawdown_pct": -8.34,
+  "current_drawdown_pct": -8.34,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9407.76,
-  "daily_pnl_pct": 0.0,
-  "positions": {
-    "GLD": {
-      "ticker": "GLD",
-      "shares": 4.1711,
-      "avg_entry_price": 338.4467,
-      "current_price": 339.15,
-      "stop_loss": 333.5,
-      "take_profit": 348.0,
-      "opened_at": "2026-12-11T14:30:45Z",
-      "entry_reasoning": "In a mixed, rotational market regime with SPY in a pullback and declining RSI, defensive rotation into safe-haven assets like gold (GLD) is favored.",
-      "unrealized_pnl": 2.93,
-      "unrealized_pnl_pct": 0.21,
-      "market_value": 1414.63
-    }
-  },
+  "daily_pnl_pct": -0.26,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -491,6 +477,28 @@
       "exit_reason": "",
       "reasoning": "In a mixed, rotational market regime with SPY in a pullback and declining RSI, defensive rotation into safe-haven assets like gold (GLD) is favored.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_82512768cb42",
+      "agent_id": "llm_macro",
+      "side": "SELL",
+      "ticker": "GLD",
+      "shares": 4.1711,
+      "decision_timestamp": "2026-12-16T14:38:26Z",
+      "fill_timestamp": "2026-12-16T14:38:28Z",
+      "reference_price": 333.5,
+      "fill_price": 333.2666,
+      "spread_cost_dollars": 0.2782,
+      "slippage_cost_dollars": 0.6953,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1390.09,
+      "stop_loss": 333.5,
+      "take_profit": 348.0,
+      "realized_pnl": -21.61,
+      "realized_pnl_pct": -1.53,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $333.50 (intrabar low $333.12 <= stop $333.50)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5192,6 +5200,15 @@
       "positions_value": 1414.63,
       "drawdown_pct": -8.1,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-16T14:38:28Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9383.22,
+      "cash": 9383.22,
+      "positions_value": 0,
+      "drawdown_pct": -8.34,
+      "daily_return_pct": -0.26
     }
   ],
   "daily_journal": [
@@ -5398,14 +5415,16 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9407.76,
-      "end_equity": 9407.76,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9383.22,
+      "daily_pnl": -24.54,
+      "daily_pnl_pct": -0.26,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,407.76 to $9,407.76 (+$0.00, +0.00%). No new trades executed; held existing position(s): GLD (4.17 sh, +0.21%).",
-      "highlights": []
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,407.76 to $9,383.22 ($-24.54, -0.26%). Executed 1 trade(s) \u2014 Buys: none; Sells: GLD (STOP_LOSS, $-21.61).",
+      "highlights": [
+        "SELL 4.1711 GLD @ $333.27 [STOP_LOSS: $-21.61 (-1.53%)] \u2014 Stop-loss triggered at $333.50 (intrabar low $333.12 <= stop $333.50)"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T14:30:57Z"
+  "last_updated": "2026-12-16T14:38:28Z"
 }
