@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 7974.75,
-  "equity": 9366.0,
+  "cash": 9363.82,
+  "equity": 9363.82,
   "peak_equity": 10236.49,
-  "max_drawdown_pct": -8.5,
-  "current_drawdown_pct": -8.5,
+  "max_drawdown_pct": -8.53,
+  "current_drawdown_pct": -8.53,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9407.76,
-  "daily_pnl_pct": -0.44,
-  "positions": {
-    "PG": {
-      "ticker": "PG",
-      "shares": 8.0582,
-      "avg_entry_price": 174.7872,
-      "current_price": 172.65,
-      "stop_loss": 172.5,
-      "take_profit": 178.5,
-      "opened_at": "2026-12-16T17:30:19Z",
-      "entry_reasoning": "In a mixed, rotational market regime with falling bond and gold prices, defensive asset rotation into consumer staples like PG is favored, supported by positive relative strength and analyst stance.",
-      "unrealized_pnl": -17.22,
-      "unrealized_pnl_pct": -1.22,
-      "market_value": 1391.25
-    }
-  },
+  "daily_pnl_pct": -0.47,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -535,6 +521,28 @@
       "exit_reason": "",
       "reasoning": "In a mixed, rotational market regime with falling bond and gold prices, defensive asset rotation into consumer staples like PG is favored, supported by positive relative strength and analyst stance.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_b7b16fb58ff4",
+      "agent_id": "llm_macro",
+      "side": "SELL",
+      "ticker": "PG",
+      "shares": 8.0582,
+      "decision_timestamp": "2026-12-16T20:58:39Z",
+      "fill_timestamp": "2026-12-16T20:58:40Z",
+      "reference_price": 172.5,
+      "fill_price": 172.3793,
+      "spread_cost_dollars": 0.278,
+      "slippage_cost_dollars": 0.6946,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1389.07,
+      "stop_loss": 172.5,
+      "take_profit": 178.5,
+      "realized_pnl": -19.4,
+      "realized_pnl_pct": -1.38,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $172.50 (intrabar low $172.47 <= stop $172.50)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5578,6 +5586,15 @@
       "positions_value": 1391.25,
       "drawdown_pct": -8.5,
       "daily_return_pct": -0.44
+    },
+    {
+      "timestamp": "2026-12-16T20:58:40Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9363.82,
+      "cash": 9363.82,
+      "positions_value": 0,
+      "drawdown_pct": -8.53,
+      "daily_return_pct": -0.47
     }
   ],
   "daily_journal": [
@@ -5784,17 +5801,18 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9407.76,
-      "end_equity": 9366.0,
-      "daily_pnl": -41.76,
-      "daily_pnl_pct": -0.44,
-      "trades_count": 2,
+      "end_equity": 9363.82,
+      "daily_pnl": -43.94,
+      "daily_pnl_pct": -0.47,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,407.76 to $9,366.00 ($-41.76, -0.44%). Executed 2 trade(s) \u2014 Buys: PG ($1,408); Sells: GLD (STOP_LOSS, $-21.61).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,407.76 to $9,363.82 ($-43.94, -0.47%). Executed 3 trade(s) \u2014 Buys: PG ($1,408); Sells: GLD (STOP_LOSS, $-21.61), PG (STOP_LOSS, $-19.40).",
       "highlights": [
         "BUY 8.0582 PG @ $174.79 ($1408.47, stop $172.50) \u2014 In a mixed, rotational market regime with falling bond and gold prices, defensive asset rotation into consumer staples like PG is favored, supported by positive relative strength and analyst stance.",
-        "SELL 4.1711 GLD @ $333.27 [STOP_LOSS: $-21.61 (-1.53%)] \u2014 Stop-loss triggered at $333.50 (intrabar low $333.12 <= stop $333.50)"
+        "SELL 4.1711 GLD @ $333.27 [STOP_LOSS: $-21.61 (-1.53%)] \u2014 Stop-loss triggered at $333.50 (intrabar low $333.12 <= stop $333.50)",
+        "SELL 8.0582 PG @ $172.38 [STOP_LOSS: $-19.40 (-1.38%)] \u2014 Stop-loss triggered at $172.50 (intrabar low $172.47 <= stop $172.50)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T20:53:34Z"
+  "last_updated": "2026-12-16T20:58:40Z"
 }
