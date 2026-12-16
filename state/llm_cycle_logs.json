@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T15:32:30Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions and available setups do not present a clear risk-reward ratio meeting the strict >= 2:1 CMT requirement without chasing extended vertical moves."
-  },
-  {
-    "timestamp_utc": "2026-12-14T15:32:30Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Current open positions are stable and ISRG is showing positive momentum (+3.36%). While ABBV has a fresh positive Phase 3 catalyst, our open positions limit is nearly met and existing holdings do not require urgent trimming. Holding current positions as we monitor incoming news catalysts."
-  },
-  {
-    "timestamp_utc": "2026-12-14T15:32:30Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "The macro environment is currently mixed and rotational with SPY and QQQ showing positive 1D moves amid a broader pullback/downtrend. Holding current GLD position while monitoring sector relative strength for clearer risk-on/off confirmation."
-  },
-  {
-    "timestamp_utc": "2026-12-14T15:32:30Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY pulling back from recent highs; adhering to strict capital preservation rules, maintaining 100% cash until an A+ low-volatility trend setup with a 2.5:1 reward-to-risk ratio materializes."
-  },
-  {
     "timestamp_utc": "2026-12-14T16:04:09Z",
     "trading_date_et": "2026-12-14",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-16T17:30:04Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is mixed and rotational with SPY pulling back; no individual asset meets the strict CMT requirement of a confirmed bullish trend structure with a >2:1 reward-to-risk ratio from current prices to support/resistance."
+  },
+  {
+    "timestamp_utc": "2026-12-16T17:30:04Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "AMD",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength."
+  },
+  {
+    "timestamp_utc": "2026-12-16T17:30:04Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "PG",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "In a mixed, rotational market regime with falling bond and gold prices, defensive asset rotation into consumer staples like PG is favored, supported by positive relative strength and analyst stance."
+  },
+  {
+    "timestamp_utc": "2026-12-16T17:30:04Z",
+    "trading_date_et": "2026-12-16",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market regime is mixed and rotational with SPY in a pullback downtrend, presenting no clean A+ setups that meet our strict risk-first capital preservation criteria."
   }
 ]

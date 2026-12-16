@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3765.89,
-  "equity": 9446.49,
+  "cash": 5661.63,
+  "equity": 9445.47,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -6.17,
+  "current_drawdown_pct": -6.18,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9431.69,
-  "daily_pnl_pct": 0.16,
+  "daily_pnl_pct": 0.15,
   "positions": {
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 257.37,
+      "current_price": 257.32,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -15.51,
-      "unrealized_pnl_pct": -0.82,
-      "market_value": 1886.42
-    },
-    "XLU": {
-      "ticker": "XLU",
-      "shares": 45.1091,
-      "avg_entry_price": 42.1044,
-      "current_price": 42.04,
-      "stop_loss": 41.13,
-      "take_profit": 43.97,
-      "opened_at": "2026-12-15T17:04:04Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (19e91e7a) rolled 0.309 to randomly buy XLU at $42.08 with a 2.25% stop ($41.13) and 2R target ($43.97).",
-      "unrealized_pnl": -2.9,
-      "unrealized_pnl_pct": -0.15,
-      "market_value": 1896.39
+      "unrealized_pnl": -15.88,
+      "unrealized_pnl_pct": -0.83,
+      "market_value": 1886.05
     },
     "XLRE": {
       "ticker": "XLRE",
@@ -2364,6 +2351,28 @@
       "realized_pnl_pct": 0.51,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (a2a3580b) rolled 0.084 (< 0.25) to randomly exit held position PANW.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_760cd6e0e60b",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLU",
+      "shares": 45.1091,
+      "decision_timestamp": "2026-12-16T17:30:04Z",
+      "fill_timestamp": "2026-12-16T17:30:19Z",
+      "reference_price": 42.055,
+      "fill_price": 42.0256,
+      "spread_cost_dollars": 0.3789,
+      "slippage_cost_dollars": 0.9473,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1895.74,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -3.55,
+      "realized_pnl_pct": -0.19,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (7b31b68a) rolled 0.080 (< 0.25) to randomly exit held position XLU.",
       "confidence": 0.5
     }
   ],
@@ -7418,6 +7427,15 @@
       "positions_value": 5680.6,
       "drawdown_pct": -6.17,
       "daily_return_pct": 0.16
+    },
+    {
+      "timestamp": "2026-12-16T17:30:19Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9445.47,
+      "cash": 5661.63,
+      "positions_value": 3783.84,
+      "drawdown_pct": -6.18,
+      "daily_return_pct": 0.15
     }
   ],
   "daily_journal": [
@@ -7730,19 +7748,20 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9431.69,
-      "end_equity": 9446.49,
-      "daily_pnl": 14.8,
-      "daily_pnl_pct": 0.16,
-      "trades_count": 4,
+      "end_equity": 9445.47,
+      "daily_pnl": 13.78,
+      "daily_pnl_pct": 0.15,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,446.49 (+$14.80, +0.16%). Executed 4 trade(s) \u2014 Buys: PANW ($1,873); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,431.69 to $9,445.47 (+$13.78, +0.15%). Executed 5 trade(s) \u2014 Buys: PANW ($1,873); Sells: XLY (STOP_LOSS, $-46.86), XLE (AGENT_SIGNAL, $-14.42), PANW (AGENT_SIGNAL, +$9.52), XLU (AGENT_SIGNAL, $-3.55).",
       "highlights": [
         "BUY 4.1579 PANW @ $450.38 ($1872.61, stop $436.77) \u2014 Null-hypothesis random control: deterministic cycle seed (3d18ecb5) rolled 0.651 to randomly buy PANW at $449.98 with a 2.94% stop ($436.77) and 2R target ($476.40).",
         "SELL 16.5542 XLY @ $113.10 [STOP_LOSS: $-46.86 (-2.44%)] \u2014 Stop-loss triggered at $113.18 (intrabar low $112.59 <= stop $113.40)",
         "SELL 33.1618 XLE @ $56.81 [AGENT_SIGNAL: $-14.42 (-0.76%)] \u2014 Null-hypothesis random control: deterministic cycle seed (714061d0) rolled 0.233 (< 0.25) to randomly exit held position XLE.",
-        "SELL 4.1579 PANW @ $452.66 [AGENT_SIGNAL: +$9.52 (+0.51%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a2a3580b) rolled 0.084 (< 0.25) to randomly exit held position PANW."
+        "SELL 4.1579 PANW @ $452.66 [AGENT_SIGNAL: +$9.52 (+0.51%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a2a3580b) rolled 0.084 (< 0.25) to randomly exit held position PANW.",
+        "SELL 45.1091 XLU @ $42.03 [AGENT_SIGNAL: $-3.55 (-0.19%)] \u2014 Null-hypothesis random control: deterministic cycle seed (7b31b68a) rolled 0.080 (< 0.25) to randomly exit held position XLU."
       ]
     }
   ],
-  "last_updated": "2026-12-16T17:24:59Z"
+  "last_updated": "2026-12-16T17:30:19Z"
 }

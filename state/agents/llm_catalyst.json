@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5314.87,
-  "equity": 9765.82,
+  "cash": 3846.17,
+  "equity": 9755.35,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -5.68,
+  "current_drawdown_pct": -5.78,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9774.79,
-  "daily_pnl_pct": -0.09,
+  "daily_pnl_pct": -0.2,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 408.43,
+      "current_price": 408.62,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 27.48,
-      "unrealized_pnl_pct": 1.85,
-      "market_value": 1514.87
+      "unrealized_pnl": 28.18,
+      "unrealized_pnl_pct": 1.9,
+      "market_value": 1515.57
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 4.1628,
       "avg_entry_price": 353.3522,
-      "current_price": 357.075,
+      "current_price": 356.39,
       "stop_loss": 344.0,
       "take_profit": 372.0,
       "opened_at": "2026-12-15T19:04:17Z",
       "entry_reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
-      "unrealized_pnl": 15.5,
-      "unrealized_pnl_pct": 1.05,
-      "market_value": 1486.43
+      "unrealized_pnl": 12.65,
+      "unrealized_pnl_pct": 0.86,
+      "market_value": 1483.58
     },
     "MU": {
       "ticker": "MU",
       "shares": 1.8514,
       "avg_entry_price": 793.9355,
-      "current_price": 783.0,
+      "current_price": 780.57,
       "stop_loss": 765.0,
       "take_profit": 840.0,
       "opened_at": "2026-12-16T15:26:39Z",
       "entry_reasoning": "Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume.",
-      "unrealized_pnl": -20.24,
-      "unrealized_pnl_pct": -1.38,
-      "market_value": 1449.65
+      "unrealized_pnl": -24.74,
+      "unrealized_pnl_pct": -1.68,
+      "market_value": 1445.15
+    },
+    "AMD": {
+      "ticker": "AMD",
+      "shares": 3.3582,
+      "avg_entry_price": 437.3486,
+      "current_price": 436.21,
+      "stop_loss": 420.0,
+      "take_profit": 460.0,
+      "opened_at": "2026-12-16T17:30:19Z",
+      "entry_reasoning": "AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength.",
+      "unrealized_pnl": -3.82,
+      "unrealized_pnl_pct": -0.26,
+      "market_value": 1464.88
     }
   },
   "pending_orders": [],
@@ -1154,6 +1167,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume.",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_616ed7c9aaff",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "AMD",
+      "shares": 3.3582,
+      "decision_timestamp": "2026-12-16T17:30:04Z",
+      "fill_timestamp": "2026-12-16T17:30:19Z",
+      "reference_price": 436.475,
+      "fill_price": 437.3486,
+      "spread_cost_dollars": 2.1996,
+      "slippage_cost_dollars": 0.7341,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1468.7,
+      "stop_loss": 420.0,
+      "take_profit": 460.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength.",
       "confidence": 0.82
     }
   ],
@@ -6082,6 +6117,15 @@
       "positions_value": 4450.95,
       "drawdown_pct": -5.68,
       "daily_return_pct": -0.09
+    },
+    {
+      "timestamp": "2026-12-16T17:30:19Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9755.35,
+      "cash": 3846.17,
+      "positions_value": 5909.18,
+      "drawdown_pct": -5.78,
+      "daily_return_pct": -0.2
     }
   ],
   "daily_journal": [
@@ -6321,17 +6365,18 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9774.79,
-      "end_equity": 9765.82,
-      "daily_pnl": -8.97,
-      "daily_pnl_pct": -0.09,
-      "trades_count": 2,
+      "end_equity": 9755.35,
+      "daily_pnl": -19.44,
+      "daily_pnl_pct": -0.2,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,765.82 ($-8.97, -0.09%). Executed 2 trade(s) \u2014 Buys: MU ($1,470); Sells: UNH (STOP_LOSS, $-45.83).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,755.35 ($-19.44, -0.20%). Executed 3 trade(s) \u2014 Buys: MU ($1,470), AMD ($1,469); Sells: UNH (STOP_LOSS, $-45.83).",
       "highlights": [
         "BUY 1.8514 MU @ $793.94 ($1469.89, stop $765.00) \u2014 Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume.",
+        "BUY 3.3582 AMD @ $437.35 ($1468.70, stop $420.00) \u2014 AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength.",
         "SELL 4.3509 UNH @ $327.84 [STOP_LOSS: $-45.83 (-3.11%)] \u2014 Stop-loss triggered at $328.06 (intrabar low $325.49 <= stop $334.80)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T17:24:59Z"
+  "last_updated": "2026-12-16T17:30:19Z"
 }
