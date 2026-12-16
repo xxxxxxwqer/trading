@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2377.51,
-  "equity": 9914.46,
+  "cash": 3921.2,
+  "equity": 9928.25,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -4.25,
+  "current_drawdown_pct": -4.11,
   "current_trading_date_et": "2026-12-16",
   "day_start_equity": 9774.79,
-  "daily_pnl_pct": 1.43,
+  "daily_pnl_pct": 1.57,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 407.385,
+      "current_price": 407.66,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 23.6,
-      "unrealized_pnl_pct": 1.59,
-      "market_value": 1510.99
+      "unrealized_pnl": 24.62,
+      "unrealized_pnl_pct": 1.66,
+      "market_value": 1512.01
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 4.1628,
       "avg_entry_price": 353.3522,
-      "current_price": 363.78,
+      "current_price": 366.56,
       "stop_loss": 344.0,
       "take_profit": 372.0,
       "opened_at": "2026-12-15T19:04:17Z",
       "entry_reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market.",
-      "unrealized_pnl": 43.41,
-      "unrealized_pnl_pct": 2.95,
-      "market_value": 1514.34
+      "unrealized_pnl": 54.99,
+      "unrealized_pnl_pct": 3.74,
+      "market_value": 1525.92
     },
     "MU": {
       "ticker": "MU",
       "shares": 1.8514,
       "avg_entry_price": 793.9355,
-      "current_price": 806.1,
+      "current_price": 808.46,
       "stop_loss": 765.0,
       "take_profit": 840.0,
       "opened_at": "2026-12-16T15:26:39Z",
       "entry_reasoning": "Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume.",
-      "unrealized_pnl": 22.52,
-      "unrealized_pnl_pct": 1.53,
-      "market_value": 1492.41
-    },
-    "AMD": {
-      "ticker": "AMD",
-      "shares": 3.3582,
-      "avg_entry_price": 437.3486,
-      "current_price": 458.295,
-      "stop_loss": 420.0,
-      "take_profit": 460.0,
-      "opened_at": "2026-12-16T17:30:19Z",
-      "entry_reasoning": "AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength.",
-      "unrealized_pnl": 70.35,
-      "unrealized_pnl_pct": 4.79,
-      "market_value": 1539.05
+      "unrealized_pnl": 26.89,
+      "unrealized_pnl_pct": 1.83,
+      "market_value": 1496.78
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 24.7953,
       "avg_entry_price": 59.2314,
-      "current_price": 59.695,
+      "current_price": 59.38,
       "stop_loss": 57.9,
       "take_profit": 61.8,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
-      "unrealized_pnl": 11.5,
-      "unrealized_pnl_pct": 0.78,
-      "market_value": 1480.16
+      "unrealized_pnl": 3.68,
+      "unrealized_pnl_pct": 0.25,
+      "market_value": 1472.34
     }
   },
   "pending_orders": [],
@@ -1225,6 +1212,28 @@
       "exit_reason": "",
       "reasoning": "Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_8d58a7441cb7",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "AMD",
+      "shares": 3.3582,
+      "decision_timestamp": "2026-12-16T20:53:33Z",
+      "fill_timestamp": "2026-12-16T20:53:34Z",
+      "reference_price": 460.0,
+      "fill_price": 459.678,
+      "spread_cost_dollars": 0.309,
+      "slippage_cost_dollars": 0.7724,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1543.69,
+      "stop_loss": 420.0,
+      "take_profit": 460.0,
+      "realized_pnl": 74.99,
+      "realized_pnl_pct": 5.11,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $460.00 (intrabar high $460.40 >= target $460.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -6325,13 +6334,22 @@
       "daily_return_pct": 1.45
     },
     {
-      "timestamp": "2026-12-16T20:43:26Z",
+      "timestamp": "2026-12-16T20:48:32Z",
       "trading_date_et": "2026-12-16",
-      "equity": 9914.46,
+      "equity": 9915.97,
       "cash": 2377.51,
-      "positions_value": 7536.95,
-      "drawdown_pct": -4.25,
-      "daily_return_pct": 1.43
+      "positions_value": 7538.46,
+      "drawdown_pct": -4.23,
+      "daily_return_pct": 1.44
+    },
+    {
+      "timestamp": "2026-12-16T20:53:34Z",
+      "trading_date_et": "2026-12-16",
+      "equity": 9928.25,
+      "cash": 3921.2,
+      "positions_value": 6007.05,
+      "drawdown_pct": -4.11,
+      "daily_return_pct": 1.57
     }
   ],
   "daily_journal": [
@@ -6571,19 +6589,20 @@
       "trading_date_et": "2026-12-16",
       "trading_day_number": 15,
       "start_equity": 9774.79,
-      "end_equity": 9914.46,
-      "daily_pnl": 139.67,
-      "daily_pnl_pct": 1.43,
-      "trades_count": 4,
+      "end_equity": 9928.25,
+      "daily_pnl": 153.46,
+      "daily_pnl_pct": 1.57,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,914.46 (+$139.67, +1.43%). Executed 4 trade(s) \u2014 Buys: MU ($1,470), AMD ($1,469), NFLX ($1,469); Sells: UNH (STOP_LOSS, $-45.83).",
+      "summary_text": "Day 15 (2026-12-16): Equity moved from $9,774.79 to $9,928.25 (+$153.46, +1.57%). Executed 5 trade(s) \u2014 Buys: MU ($1,470), AMD ($1,469), NFLX ($1,469); Sells: UNH (STOP_LOSS, $-45.83), AMD (TAKE_PROFIT, +$74.99).",
       "highlights": [
         "BUY 1.8514 MU @ $793.94 ($1469.89, stop $765.00) \u2014 Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume.",
         "BUY 3.3582 AMD @ $437.35 ($1468.70, stop $420.00) \u2014 AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength.",
         "BUY 24.7953 NFLX @ $59.23 ($1468.66, stop $57.90) \u2014 Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
-        "SELL 4.3509 UNH @ $327.84 [STOP_LOSS: $-45.83 (-3.11%)] \u2014 Stop-loss triggered at $328.06 (intrabar low $325.49 <= stop $334.80)"
+        "SELL 4.3509 UNH @ $327.84 [STOP_LOSS: $-45.83 (-3.11%)] \u2014 Stop-loss triggered at $328.06 (intrabar low $325.49 <= stop $334.80)",
+        "SELL 3.3582 AMD @ $459.68 [TAKE_PROFIT: +$74.99 (+5.11%)] \u2014 Take-profit triggered at $460.00 (intrabar high $460.40 >= target $460.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-16T20:43:26Z"
+  "last_updated": "2026-12-16T20:53:34Z"
 }
