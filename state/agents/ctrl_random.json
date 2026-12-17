@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5874.4,
-  "equity": 9736.6,
+  "equity": 9743.04,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.29,
+  "current_drawdown_pct": -3.23,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9529.77,
-  "daily_pnl_pct": 2.17,
+  "daily_pnl_pct": 2.24,
   "positions": {
     "XLRE": {
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 44.03,
+      "current_price": 44.11,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": 16.49,
-      "unrealized_pnl_pct": 0.87,
-      "market_value": 1914.09
+      "unrealized_pnl": 19.97,
+      "unrealized_pnl_pct": 1.05,
+      "market_value": 1917.57
     },
     "XLY": {
       "ticker": "XLY",
       "shares": 16.9489,
       "avg_entry_price": 115.0205,
-      "current_price": 114.94,
+      "current_price": 115.115,
       "stop_loss": 112.16,
       "take_profit": 120.5,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
-      "unrealized_pnl": -1.36,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1948.11
+      "unrealized_pnl": 1.6,
+      "unrealized_pnl_pct": 0.08,
+      "market_value": 1951.07
     }
   },
   "pending_orders": [],
@@ -7920,13 +7920,22 @@
       "daily_return_pct": 2.21
     },
     {
-      "timestamp": "2026-12-17T16:30:29Z",
+      "timestamp": "2026-12-17T16:36:37Z",
       "trading_date_et": "2026-12-17",
-      "equity": 9736.6,
+      "equity": 9740.39,
       "cash": 5874.4,
-      "positions_value": 3862.2,
-      "drawdown_pct": -3.29,
-      "daily_return_pct": 2.17
+      "positions_value": 3865.99,
+      "drawdown_pct": -3.25,
+      "daily_return_pct": 2.21
+    },
+    {
+      "timestamp": "2026-12-17T16:41:42Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9743.04,
+      "cash": 5874.4,
+      "positions_value": 3868.64,
+      "drawdown_pct": -3.23,
+      "daily_return_pct": 2.24
     }
   ],
   "daily_journal": [
@@ -8261,12 +8270,12 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9529.77,
-      "end_equity": 9736.6,
-      "daily_pnl": 206.83,
-      "daily_pnl_pct": 2.17,
+      "end_equity": 9743.04,
+      "daily_pnl": 213.27,
+      "daily_pnl_pct": 2.24,
       "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,736.60 (+$206.83, +2.17%). Executed 5 trade(s) \u2014 Buys: XLY ($1,949); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,743.04 (+$213.27, +2.24%). Executed 5 trade(s) \u2014 Buys: XLY ($1,949); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94).",
       "highlights": [
         "BUY 16.9489 XLY @ $115.02 ($1949.47, stop $112.16) \u2014 Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
         "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
@@ -8276,5 +8285,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-17T16:30:29Z"
+  "last_updated": "2026-12-17T16:41:42Z"
 }
