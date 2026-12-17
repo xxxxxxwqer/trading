@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T18:32:27Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market is in a RISK-OFF / DEFENSIVE regime with SPY pulling back and RSI at 23.2, lacking high-probability long setups with the required 2:1 reward-to-risk ratio at strong support levels."
-  },
-  {
-    "timestamp_utc": "2026-12-15T18:32:27Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market regime is strongly risk-off with SPY down and in a pullback/downtrend. Although there are some corporate headlines, none show immediate strong price and volume momentum confirmation suitable for entering fresh long positions."
-  },
-  {
-    "timestamp_utc": "2026-12-15T18:32:27Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite TimeoutError: The read operation timed out | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-15T18:32:27Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly risk-off with SPY in a clear downtrend and low RSI, offering no A+ setups with clear uptrend support and favorable reward-to-risk ratios. Capital preservation remains the priority, so we stay entirely in cash."
-  },
-  {
     "timestamp_utc": "2026-12-15T19:04:12Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As an ultra-cautious, risk-first portfolio manager, I observe market indices and leading stocks at overbought levels (SPY RSI 87.0), presenting unfavorable risk-reward setups for capital preservation. I am remaining in 100% cash until a proper pullback offers low-volatility entries with an A+ risk-t"
+  },
+  {
+    "timestamp_utc": "2026-12-17T20:31:11Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Many potential long candidates show extended vertical moves with RSI > 80 and are near upper Bollinger Bands, failing to offer a safe 2:1 reward-to-risk ratio. Sticking to disciplined risk parameters and holding cash."
+  },
+  {
+    "timestamp_utc": "2026-12-17T20:31:11Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio is already at the maximum allowed 5 open positions, and current holdings are performing well with positive unrealized gains in a strong bull market."
+  },
+  {
+    "timestamp_utc": "2026-12-17T20:31:11Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio is already at the maximum limit of 5 open positions across strong growth and sector leaders during this robust risk-on regime (SPY +3.17%, QQQ +4.25%), so maintaining current holdings is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-17T20:31:11Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "As an ultra-cautious risk-first trader, current market conditions show extreme overbought levels across indices (SPY RSI 85.9) with no low-volatility pullbacks offering a clear 2.5:1 reward-to-risk setup, so preserving 100% capital in cash is the prudent choice."
   }
 ]
