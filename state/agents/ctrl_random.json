@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2050.87,
-  "equity": 9704.87,
+  "cash": 4051.09,
+  "equity": 9732.35,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.6,
+  "current_drawdown_pct": -3.33,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9529.77,
-  "daily_pnl_pct": 1.84,
+  "daily_pnl_pct": 2.13,
   "positions": {
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 260.41,
+      "current_price": 261.39,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": 6.77,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 1908.7
+      "unrealized_pnl": 13.95,
+      "unrealized_pnl_pct": 0.73,
+      "market_value": 1915.88
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 43.58,
+      "current_price": 43.85,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": -3.07,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 1894.53
-    },
-    "QCOM": {
-      "ticker": "QCOM",
-      "shares": 12.2521,
-      "avg_entry_price": 154.2979,
-      "current_price": 162.85,
-      "stop_loss": 149.6,
-      "take_profit": 163.37,
-      "opened_at": "2026-12-16T18:32:39Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4a73ed48) rolled 0.453 to randomly buy QCOM at $154.19 with a 2.97% stop ($149.60) and 2R target ($163.37).",
-      "unrealized_pnl": 104.78,
-      "unrealized_pnl_pct": 5.54,
-      "market_value": 1995.25
+      "unrealized_pnl": 8.67,
+      "unrealized_pnl_pct": 0.46,
+      "market_value": 1906.27
     },
     "HD": {
       "ticker": "HD",
       "shares": 5.6993,
       "avg_entry_price": 330.0609,
-      "current_price": 325.57,
+      "current_price": 326.2,
       "stop_loss": 321.55,
       "take_profit": 346.21,
       "opened_at": "2026-12-16T19:04:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
-      "unrealized_pnl": -25.6,
-      "unrealized_pnl_pct": -1.36,
-      "market_value": 1855.52
+      "unrealized_pnl": -22.01,
+      "unrealized_pnl_pct": -1.17,
+      "market_value": 1859.11
     }
   },
   "pending_orders": [],
@@ -2487,6 +2474,28 @@
       "realized_pnl_pct": 8.49,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_081325b69cbb",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "QCOM",
+      "shares": 12.2521,
+      "decision_timestamp": "2026-12-17T14:38:00Z",
+      "fill_timestamp": "2026-12-17T14:38:02Z",
+      "reference_price": 163.37,
+      "fill_price": 163.2556,
+      "spread_cost_dollars": 0.4006,
+      "slippage_cost_dollars": 1.001,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2000.22,
+      "stop_loss": 149.6,
+      "take_profit": 163.37,
+      "realized_pnl": 109.75,
+      "realized_pnl_pct": 5.81,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $163.37 (intrabar high $165.70 >= target $163.37)",
       "confidence": 1.0
     }
   ],
@@ -7757,6 +7766,15 @@
       "positions_value": 7654.0,
       "drawdown_pct": -3.6,
       "daily_return_pct": 1.84
+    },
+    {
+      "timestamp": "2026-12-17T14:38:02Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9732.35,
+      "cash": 4051.09,
+      "positions_value": 5681.26,
+      "drawdown_pct": -3.33,
+      "daily_return_pct": 2.13
     }
   ],
   "daily_journal": [
@@ -8091,16 +8109,17 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9529.77,
-      "end_equity": 9704.87,
-      "daily_pnl": 175.1,
-      "daily_pnl_pct": 1.84,
-      "trades_count": 1,
+      "end_equity": 9732.35,
+      "daily_pnl": 202.58,
+      "daily_pnl_pct": 2.13,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,704.87 (+$175.10, +1.84%). Executed 1 trade(s) \u2014 Buys: none; Sells: NVDA (TAKE_PROFIT, +$160.49).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,732.35 (+$202.58, +2.13%). Executed 2 trade(s) \u2014 Buys: none; Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75).",
       "highlights": [
-        "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)"
+        "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
+        "SELL 12.2521 QCOM @ $163.26 [TAKE_PROFIT: +$109.75 (+5.81%)] \u2014 Take-profit triggered at $163.37 (intrabar high $165.70 >= target $163.37)"
       ]
     }
   ],
-  "last_updated": "2026-12-17T14:31:11Z"
+  "last_updated": "2026-12-17T14:38:02Z"
 }
