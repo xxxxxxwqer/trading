@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6996.0,
-  "equity": 9976.46,
+  "cash": 5498.49,
+  "equity": 9966.05,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -3.65,
+  "current_drawdown_pct": -3.75,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9888.52,
-  "daily_pnl_pct": 0.89,
+  "daily_pnl_pct": 0.78,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 403.77,
+      "current_price": 402.95,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 10.19,
-      "unrealized_pnl_pct": 0.69,
-      "market_value": 1497.58
+      "unrealized_pnl": 7.15,
+      "unrealized_pnl_pct": 0.48,
+      "market_value": 1494.54
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 24.7953,
       "avg_entry_price": 59.2314,
-      "current_price": 59.805,
+      "current_price": 59.55,
       "stop_loss": 57.9,
       "take_profit": 61.8,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
-      "unrealized_pnl": 14.22,
-      "unrealized_pnl_pct": 0.97,
-      "market_value": 1482.88
+      "unrealized_pnl": 7.9,
+      "unrealized_pnl_pct": 0.54,
+      "market_value": 1476.56
+    },
+    "AMD": {
+      "ticker": "AMD",
+      "shares": 3.0792,
+      "avg_entry_price": 486.3302,
+      "current_price": 485.99,
+      "stop_loss": 465.0,
+      "take_profit": 520.0,
+      "opened_at": "2026-12-17T14:58:39Z",
+      "entry_reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
+      "unrealized_pnl": -1.05,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1496.46
     }
   },
   "pending_orders": [],
@@ -1252,6 +1265,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $372.00 (intrabar high $372.29 >= target $372.00)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_a397594514e0",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "AMD",
+      "shares": 3.0792,
+      "decision_timestamp": "2026-12-17T14:58:24Z",
+      "fill_timestamp": "2026-12-17T14:58:39Z",
+      "reference_price": 485.99,
+      "fill_price": 486.3302,
+      "spread_cost_dollars": 0.2993,
+      "slippage_cost_dollars": 0.7482,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1497.51,
+      "stop_loss": 465.0,
+      "take_profit": 520.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
+      "confidence": 0.82
     }
   ],
   "rejections": [
@@ -6404,6 +6439,15 @@
       "positions_value": 2980.46,
       "drawdown_pct": -3.65,
       "daily_return_pct": 0.89
+    },
+    {
+      "timestamp": "2026-12-17T14:58:39Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9966.05,
+      "cash": 5498.49,
+      "positions_value": 4467.56,
+      "drawdown_pct": -3.75,
+      "daily_return_pct": 0.78
     }
   ],
   "daily_journal": [
@@ -6661,17 +6705,18 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9888.52,
-      "end_equity": 9976.46,
-      "daily_pnl": 87.94,
-      "daily_pnl_pct": 0.89,
-      "trades_count": 2,
+      "end_equity": 9966.05,
+      "daily_pnl": 77.53,
+      "daily_pnl_pct": 0.78,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,888.52 to $9,976.46 (+$87.94, +0.89%). Executed 2 trade(s) \u2014 Buys: none; Sells: MU (AGENT_SIGNAL, +$57.43), AVGO (TAKE_PROFIT, +$76.55).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,888.52 to $9,966.05 (+$77.53, +0.78%). Executed 3 trade(s) \u2014 Buys: AMD ($1,498); Sells: MU (AGENT_SIGNAL, +$57.43), AVGO (TAKE_PROFIT, +$76.55).",
       "highlights": [
+        "BUY 3.0792 AMD @ $486.33 ($1497.51, stop $465.00) \u2014 AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
         "SELL 1.8514 MU @ $824.95 [AGENT_SIGNAL: +$57.43 (+3.91%)] \u2014 Wells Fargo downgraded Micron Technology to Equalweight, signaling a negative catalyst that requires trimming our position per risk guidelines.",
         "SELL 4.1628 AVGO @ $371.74 [TAKE_PROFIT: +$76.55 (+5.20%)] \u2014 Take-profit triggered at $372.00 (intrabar high $372.29 >= target $372.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-17T14:53:19Z"
+  "last_updated": "2026-12-17T14:58:39Z"
 }

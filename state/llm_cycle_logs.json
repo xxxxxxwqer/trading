@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T19:32:34Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market conditions are mixed and rotational with SPY in a pullback/downtrend; no eligible setups meet the strict 2:1 reward-to-risk criteria with required technical confluence."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:32:34Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "LMT",
-    "confidence": 0.8,
-    "is_fallback": false,
-    "reasoning": "Lockheed Martin reported a fresh positive headline regarding talks for a potential $24.3 billion F-35 contract with Saudi Arabia, confirming strong event-driven catalyst potential."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:32:34Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "The market regime is mixed and rotational with SPY showing pullback characteristics and low RSI, while TLT is rising; maintaining our existing defensive GLD position and holding cash until a clearer directional trend emerges."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:32:34Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and in a pullback/downtrend (SPY RSI 35.9), failing to meet my strict criteria for a low-volatility uptrend alignment and a 2.5:1 reward-to-risk setup. Capital preservation is priority, so I am remaining 100% in cash."
-  },
-  {
     "timestamp_utc": "2026-12-14T20:03:38Z",
     "trading_date_et": "2026-12-14",
     "agent_id": "llm_technical",
@@ -1191,6 +1151,46 @@
   },
   {
     "timestamp_utc": "2026-12-17T14:30:52Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite TimeoutError: The read operation timed out | gemini-2.5-flash HTTP 404 ({ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your "
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:58:24Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market leaders like NVDA and AMD are overbought (RSI > 84) and extended vertically with high volatility, violating the rule against chasing extended moves and failing to offer a clean 2:1 reward-to-risk setup from nearby support."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:58:24Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "AMD",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:58:24Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:58:24Z",
     "trading_date_et": "2026-12-17",
     "agent_id": "llm_cautious",
     "action": "HOLD",
