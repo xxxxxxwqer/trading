@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T16:00:23Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-15T16:00:23Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-15T16:00:23Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-15T16:00:23Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-15T16:32:34Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Market RSI levels across the board are extremely overbought (SPY RSI at 89.4, many stocks >80), signaling high short-term volatility and poor risk-reward conditions for entering new positions; capital preservation remains priority #1."
+  },
+  {
+    "timestamp_utc": "2026-12-17T18:04:26Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market is in an extreme bullish momentum state with SPY RSI near 89 and many candidates showing overextended moves or RSI levels above 80, violating the rule against chasing extended vertical moves and failing to offer clean 2:1 setups."
+  },
+  {
+    "timestamp_utc": "2026-12-17T18:04:26Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio already holds the maximum of 5 positions with existing strong momentum runners like AMD, MU, and ISRG. With cash low and open risk capped, maintaining current holdings is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-17T18:04:26Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-17T18:04:26Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show extreme overbought levels across major indices (SPY RSI 89.2) and most universe stocks, failing our cautious risk-first strategy requirements for low volatility and favorable entry points."
   }
 ]
