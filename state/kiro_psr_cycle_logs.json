@@ -8434,5 +8434,65 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-17T16:30:12Z",
+    "trading_date_et": "2026-12-17",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": 2.63,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.3619,
+      "P02": 0.8888,
+      "P03": 0.0006,
+      "P04": -1.2728,
+      "P05": -0.0494,
+      "P06": 0.2845,
+      "P07": 0.1232,
+      "P08": 0.7956,
+      "P09": -0.8279,
+      "P10": 1.0661,
+      "P11": -1.4945,
+      "P12": -0.0876
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -1.4945,
+        "score": 0.9916,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P04",
+        "ticker": "JPM",
+        "z_live": -1.2728,
+        "score": 0.9445,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.8888,
+        "score": 0.8505,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": 2.63
+      },
+      {
+        "code": "EXIT_NEWS_VETO",
+        "ticker": "CRM",
+        "pair_id": "P11",
+        "detail": "24h veto keyword headline hit on CRM/ADBE"
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]

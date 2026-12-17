@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5498.49,
-  "equity": 10010.05,
+  "cash": 3995.93,
+  "equity": 10015.71,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -3.32,
+  "current_drawdown_pct": -3.27,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9888.52,
-  "daily_pnl_pct": 1.23,
+  "daily_pnl_pct": 1.29,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 408.69,
+      "current_price": 409.25,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 28.44,
-      "unrealized_pnl_pct": 1.91,
-      "market_value": 1515.83
+      "unrealized_pnl": 30.52,
+      "unrealized_pnl_pct": 2.05,
+      "market_value": 1517.91
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 24.7953,
       "avg_entry_price": 59.2314,
-      "current_price": 59.445,
+      "current_price": 59.57,
       "stop_loss": 57.9,
       "take_profit": 61.8,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
-      "unrealized_pnl": 5.3,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 1473.96
+      "unrealized_pnl": 8.4,
+      "unrealized_pnl_pct": 0.57,
+      "market_value": 1477.06
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.0792,
       "avg_entry_price": 486.3302,
-      "current_price": 494.21,
+      "current_price": 494.71,
       "stop_loss": 465.0,
       "take_profit": 520.0,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
-      "unrealized_pnl": 24.26,
-      "unrealized_pnl_pct": 1.62,
-      "market_value": 1521.77
+      "unrealized_pnl": 25.8,
+      "unrealized_pnl_pct": 1.72,
+      "market_value": 1523.31
+    },
+    "BA": {
+      "ticker": "BA",
+      "shares": 9.8608,
+      "avg_entry_price": 152.3767,
+      "current_price": 152.27,
+      "stop_loss": 150.4,
+      "take_profit": 156.2,
+      "opened_at": "2026-12-17T16:30:29Z",
+      "entry_reasoning": "Major positive catalyst with UPS ordering 20 Boeing 777 freighters, confirmed by heavy volume ratio of 1.57 and price trading above key moving averages.",
+      "unrealized_pnl": -1.06,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1501.5
     }
   },
   "pending_orders": [],
@@ -1287,6 +1300,28 @@
       "exit_reason": "",
       "reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_6c3c8073e4ff",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "BA",
+      "shares": 9.8608,
+      "decision_timestamp": "2026-12-17T16:30:12Z",
+      "fill_timestamp": "2026-12-17T16:30:29Z",
+      "reference_price": 152.27,
+      "fill_price": 152.3767,
+      "spread_cost_dollars": 0.3008,
+      "slippage_cost_dollars": 0.7514,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1502.56,
+      "stop_loss": 150.4,
+      "take_profit": 156.2,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Major positive catalyst with UPS ordering 20 Boeing 777 freighters, confirmed by heavy volume ratio of 1.57 and price trading above key moving averages.",
+      "confidence": 0.8
     }
   ],
   "rejections": [
@@ -6520,6 +6555,15 @@
       "positions_value": 4511.56,
       "drawdown_pct": -3.32,
       "daily_return_pct": 1.23
+    },
+    {
+      "timestamp": "2026-12-17T16:30:29Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 10015.71,
+      "cash": 3995.93,
+      "positions_value": 6019.78,
+      "drawdown_pct": -3.27,
+      "daily_return_pct": 1.29
     }
   ],
   "daily_journal": [
@@ -6777,18 +6821,19 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9888.52,
-      "end_equity": 10010.05,
-      "daily_pnl": 121.53,
-      "daily_pnl_pct": 1.23,
-      "trades_count": 3,
+      "end_equity": 10015.71,
+      "daily_pnl": 127.19,
+      "daily_pnl_pct": 1.29,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,888.52 to $10,010.05 (+$121.53, +1.23%). Executed 3 trade(s) \u2014 Buys: AMD ($1,498); Sells: MU (AGENT_SIGNAL, +$57.43), AVGO (TAKE_PROFIT, +$76.55).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,888.52 to $10,015.71 (+$127.19, +1.29%). Executed 4 trade(s) \u2014 Buys: AMD ($1,498), BA ($1,503); Sells: MU (AGENT_SIGNAL, +$57.43), AVGO (TAKE_PROFIT, +$76.55).",
       "highlights": [
         "BUY 3.0792 AMD @ $486.33 ($1497.51, stop $465.00) \u2014 AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
+        "BUY 9.8608 BA @ $152.38 ($1502.56, stop $150.40) \u2014 Major positive catalyst with UPS ordering 20 Boeing 777 freighters, confirmed by heavy volume ratio of 1.57 and price trading above key moving averages.",
         "SELL 1.8514 MU @ $824.95 [AGENT_SIGNAL: +$57.43 (+3.91%)] \u2014 Wells Fargo downgraded Micron Technology to Equalweight, signaling a negative catalyst that requires trimming our position per risk guidelines.",
         "SELL 4.1628 AVGO @ $371.74 [TAKE_PROFIT: +$76.55 (+5.20%)] \u2014 Take-profit triggered at $372.00 (intrabar high $372.29 >= target $372.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-17T16:25:07Z"
+  "last_updated": "2026-12-17T16:30:29Z"
 }
