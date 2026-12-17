@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T15:02:11Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is strongly risk-off with SPY and QQQ pulling back and general market RSI extremely depressed, preventing high-conviction long entries with the required 2:1 reward-to-risk structure."
-  },
-  {
-    "timestamp_utc": "2026-12-15T15:02:11Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-15T15:02:11Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is defensive with SPY under continuing pullback pressure and low RSI, while holding an existing defensive position in GLD. We maintain discipline by holding cash and current gold exposure until market breadth stabilizes."
-  },
-  {
-    "timestamp_utc": "2026-12-15T15:02:11Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-15T15:33:53Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As an ultra-cautious trader, I observe that market RSI levels across major indices and leading stocks (SPY RSI 87.0, QQQ RSI 85.4) are deeply overbought following strong recent momentum. With no existing open positions and strict adherence to capital preservation, I remain in cash awaiting a low-vol"
+  },
+  {
+    "timestamp_utc": "2026-12-17T17:02:01Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market indices like SPY and QQQ are exhibiting extreme RSI readings above 90 with extended vertical moves near upper Bollinger Bands, violating discipline rules against chasing extended moves and failing to offer a valid 2:1 reward-to-risk setup."
+  },
+  {
+    "timestamp_utc": "2026-12-17T17:02:01Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "MU",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Micron announced a major $25 billion investment in a New York advanced packaging facility, triggering strong positive catalyst momentum with shares up 5.02% on high relative strength."
+  },
+  {
+    "timestamp_utc": "2026-12-17T17:02:01Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "SMH",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice."
+  },
+  {
+    "timestamp_utc": "2026-12-17T17:02:01Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Market conditions show extreme overbought levels (SPY RSI at 90.0) with many assets extending far above moving averages, offering no safe, low-volatility entry with a favorable reward-to-risk ratio. Maintaining 100% cash to preserve capital until a proper pullback or consolidation occurs."
   }
 ]
