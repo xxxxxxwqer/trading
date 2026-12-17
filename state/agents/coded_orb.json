@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9934.79,
-  "equity": 9934.79,
+  "cash": 7946.45,
+  "equity": 9933.4,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.61,
-  "current_drawdown_pct": -1.16,
+  "current_drawdown_pct": -1.17,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9934.79,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "UNP": {
+      "ticker": "UNP",
+      "shares": 7.1571,
+      "avg_entry_price": 277.8143,
+      "current_price": 277.62,
+      "stop_loss": 276.1,
+      "take_profit": 280.66,
+      "opened_at": "2026-12-17T15:26:11Z",
+      "entry_reasoning": "Buying UNP on 30-min Opening Range Breakout: price $277.62 cleared ORH $277.51 (ORL $274.69) on 2.74x relative volume. Stop placed at opening range midpoint ($276.10) with 2R intraday target at $280.66.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1986.95
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -1071,6 +1085,28 @@
       "exit_reason": "EOD_FLAT",
       "reasoning": "End-of-day mandatory flatten for MU (2.4723 shares)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_c9b40aedf6de",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "UNP",
+      "shares": 7.1571,
+      "decision_timestamp": "2026-12-17T15:25:54Z",
+      "fill_timestamp": "2026-12-17T15:26:11Z",
+      "reference_price": 277.62,
+      "fill_price": 277.8143,
+      "spread_cost_dollars": 0.3972,
+      "slippage_cost_dollars": 0.9934,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1988.34,
+      "stop_loss": 276.1,
+      "take_profit": 280.66,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying UNP on 30-min Opening Range Breakout: price $277.62 cleared ORH $277.51 (ORL $274.69) on 2.74x relative volume. Stop placed at opening range midpoint ($276.10) with 2R intraday target at $280.66.",
+      "confidence": 0.89
     }
   ],
   "rejections": [],
@@ -6186,6 +6222,15 @@
       "positions_value": 0,
       "drawdown_pct": -1.16,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-17T15:26:11Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9933.4,
+      "cash": 7946.45,
+      "positions_value": 1986.95,
+      "drawdown_pct": -1.17,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -6433,14 +6478,16 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9934.79,
-      "end_equity": 9934.79,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9933.4,
+      "daily_pnl": -1.39,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,934.79 to $9,934.79 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
-      "highlights": []
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,934.79 to $9,933.40 ($-1.39, -0.01%). Executed 1 trade(s) \u2014 Buys: UNP ($1,988); Sells: none.",
+      "highlights": [
+        "BUY 7.1571 UNP @ $277.81 ($1988.34, stop $276.10) \u2014 Buying UNP on 30-min Opening Range Breakout: price $277.62 cleared ORH $277.51 (ORL $274.69) on 2.74x relative volume. Stop placed at opening range midpoint ($276.10) with 2R intraday target at $280.66."
+      ]
     }
   ],
-  "last_updated": "2026-12-17T15:20:49Z"
+  "last_updated": "2026-12-17T15:26:11Z"
 }

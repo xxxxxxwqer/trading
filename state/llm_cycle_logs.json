@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T20:03:38Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed to bearish with SPY pulling back and holding below SMAs; no high-conviction setups currently meet the strict 2:1 reward-to-risk criteria and technical structure requirements."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:03:38Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Existing positions are stable and current market news lacks strong momentum confirmation across the universe, so we hold current positions and await a high-conviction catalyst."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:03:38Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Given the mixed/rotational market regime with SPY in a pullback and declining RSI, we maintain our existing defensive GLD position while holding cash to navigate market uncertainty."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:03:38Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback/downtrend and low RSI readings across many sectors. Preserving capital in 100% cash is the optimal risk-first strategy as no A+ setups currently meet our strict trend and reward-to-risk criteria."
-  },
-  {
     "timestamp_utc": "2026-12-14T20:29:40Z",
     "trading_date_et": "2026-12-14",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite TimeoutError: The read operation timed out | gemini-2.5-flash HTTP 404 ({ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your "
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:25:54Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market indices are extremely overextended with SPY RSI at 83.7 and trading near upper Bollinger Bands, preventing any clean 2:1 reward-to-risk long setups without chasing extended moves."
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:25:54Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:25:54Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is strongly RISK-ON with SPY and QQQ rallying hard, and our existing XLK position is already capturing tech sector momentum. Maintaining current exposure while managing drawdown safely without adding new risk today."
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:25:54Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market indices show extremely high RSI levels (SPY RSI 83.7), indicating short-term overbought conditions and elevated volatility risk that do not meet our stringent capital preservation criteria for a new entry."
   }
 ]
