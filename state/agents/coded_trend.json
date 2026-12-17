@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3833.67,
-  "equity": 9657.04,
+  "cash": 1900.41,
+  "equity": 9671.0,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -3.77,
+  "current_drawdown_pct": -3.63,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9606.64,
-  "daily_pnl_pct": 0.52,
+  "daily_pnl_pct": 0.67,
   "positions": {
     "MU": {
       "ticker": "MU",
       "shares": 2.3922,
       "avg_entry_price": 804.3778,
-      "current_price": 826.37,
+      "current_price": 826.55,
       "stop_loss": 778.41,
       "take_profit": 848.27,
       "opened_at": "2026-12-16T19:30:25Z",
       "entry_reasoning": "Buying MU on momentum breakout: price $803.82 is at/near 20-bar high ($801.78) with 10-SMA ($787.72) > 30-SMA ($772.01), RSI(14) at 70.2, and volume ratio 1.64x. Stop set at $778.41 and target at $848.27.",
-      "unrealized_pnl": 52.61,
-      "unrealized_pnl_pct": 2.73,
-      "market_value": 1976.84
+      "unrealized_pnl": 53.04,
+      "unrealized_pnl_pct": 2.76,
+      "market_value": 1977.27
     },
     "ORCL": {
       "ticker": "ORCL",
       "shares": 16.28,
       "avg_entry_price": 118.9182,
-      "current_price": 117.53,
+      "current_price": 118.61,
       "stop_loss": 113.86,
       "take_profit": 127.54,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "Buying ORCL on momentum breakout: price $118.83 is at/near 20-bar high ($115.53) with 10-SMA ($110.61) > 30-SMA ($108.47), RSI(14) at 72.7, and volume ratio 1.41x. Stop set at $113.86 and target at $127.54.",
-      "unrealized_pnl": -22.6,
-      "unrealized_pnl_pct": -1.17,
-      "market_value": 1913.39
+      "unrealized_pnl": -5.02,
+      "unrealized_pnl_pct": -0.26,
+      "market_value": 1930.97
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 5.096,
       "avg_entry_price": 381.9472,
-      "current_price": 379.345,
+      "current_price": 378.815,
       "stop_loss": 370.38,
       "take_profit": 399.37,
       "opened_at": "2026-12-17T15:26:11Z",
       "entry_reasoning": "Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
-      "unrealized_pnl": -13.26,
-      "unrealized_pnl_pct": -0.68,
-      "market_value": 1933.14
+      "unrealized_pnl": -15.96,
+      "unrealized_pnl_pct": -0.82,
+      "market_value": 1930.44
+    },
+    "UNH": {
+      "ticker": "UNH",
+      "shares": 5.5633,
+      "avg_entry_price": 347.5032,
+      "current_price": 347.26,
+      "stop_loss": 342.05,
+      "take_profit": 357.68,
+      "opened_at": "2026-12-17T15:58:32Z",
+      "entry_reasoning": "Buying UNH on momentum breakout: price $347.26 is at/near 20-bar high ($345.48) with 10-SMA ($341.77) > 30-SMA ($339.39), RSI(14) at 72.9, and volume ratio 1.08x. Stop set at $342.05 and target at $357.68.",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1931.91
     }
   },
   "pending_orders": [],
@@ -1573,6 +1586,28 @@
       "exit_reason": "",
       "reasoning": "Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_7b686e83038e",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "UNH",
+      "shares": 5.5633,
+      "decision_timestamp": "2026-12-17T15:58:16Z",
+      "fill_timestamp": "2026-12-17T15:58:32Z",
+      "reference_price": 347.26,
+      "fill_price": 347.5032,
+      "spread_cost_dollars": 0.3866,
+      "slippage_cost_dollars": 0.9663,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1933.26,
+      "stop_loss": 342.05,
+      "take_profit": 357.68,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying UNH on momentum breakout: price $347.26 is at/near 20-bar high ($345.48) with 10-SMA ($341.77) > 30-SMA ($339.39), RSI(14) at 72.9, and volume ratio 1.08x. Stop set at $342.05 and target at $357.68.",
+      "confidence": 0.74
     }
   ],
   "rejections": [],
@@ -6699,13 +6734,22 @@
       "daily_return_pct": 0.46
     },
     {
-      "timestamp": "2026-12-17T15:48:07Z",
+      "timestamp": "2026-12-17T15:53:14Z",
       "trading_date_et": "2026-12-17",
-      "equity": 9657.04,
+      "equity": 9659.68,
       "cash": 3833.67,
-      "positions_value": 5823.37,
-      "drawdown_pct": -3.77,
-      "daily_return_pct": 0.52
+      "positions_value": 5826.01,
+      "drawdown_pct": -3.75,
+      "daily_return_pct": 0.55
+    },
+    {
+      "timestamp": "2026-12-17T15:58:32Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9671.0,
+      "cash": 1900.41,
+      "positions_value": 7770.59,
+      "drawdown_pct": -3.63,
+      "daily_return_pct": 0.67
     }
   ],
   "daily_journal": [
@@ -6972,19 +7016,20 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9606.64,
-      "end_equity": 9657.04,
-      "daily_pnl": 50.4,
-      "daily_pnl_pct": 0.52,
-      "trades_count": 4,
+      "end_equity": 9671.0,
+      "daily_pnl": 64.36,
+      "daily_pnl_pct": 0.67,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,606.64 to $9,657.04 (+$50.40, +0.52%). Executed 4 trade(s) \u2014 Buys: QCOM ($1,993), ORCL ($1,936), AVGO ($1,946); Sells: QCOM (TAKE_PROFIT, +$25.64).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,606.64 to $9,671.00 (+$64.36, +0.67%). Executed 5 trade(s) \u2014 Buys: QCOM ($1,993), ORCL ($1,936), AVGO ($1,946), UNH ($1,933); Sells: QCOM (TAKE_PROFIT, +$25.64).",
       "highlights": [
         "BUY 12.2323 QCOM @ $162.96 ($1993.42, stop $152.75) \u2014 Buying QCOM on momentum breakout: price $157.07 is at/near 20-bar high ($157.31) with 10-SMA ($154.97) > 30-SMA ($151.05), RSI(14) at 72.1, and volume ratio 6.18x. Stop set at $152.75 and target at $164.64.",
         "BUY 16.2800 ORCL @ $118.92 ($1935.99, stop $113.86) \u2014 Buying ORCL on momentum breakout: price $118.83 is at/near 20-bar high ($115.53) with 10-SMA ($110.61) > 30-SMA ($108.47), RSI(14) at 72.7, and volume ratio 1.41x. Stop set at $113.86 and target at $127.54.",
         "BUY 5.0960 AVGO @ $381.95 ($1946.40, stop $370.38) \u2014 Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
+        "BUY 5.5633 UNH @ $347.50 ($1933.26, stop $342.05) \u2014 Buying UNH on momentum breakout: price $347.26 is at/near 20-bar high ($345.48) with 10-SMA ($341.77) > 30-SMA ($339.39), RSI(14) at 72.9, and volume ratio 1.08x. Stop set at $342.05 and target at $357.68.",
         "SELL 12.2323 QCOM @ $165.06 [TAKE_PROFIT: +$25.64 (+1.29%)] \u2014 Take-profit triggered at $165.18 (intrabar high $165.70 >= target $164.64)"
       ]
     }
   ],
-  "last_updated": "2026-12-17T15:48:07Z"
+  "last_updated": "2026-12-17T15:58:32Z"
 }

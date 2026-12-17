@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T20:29:40Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is RISK-OFF with SPY in a pullback/downtrend and most candidates failing to show a valid 2:1 reward-to-risk setup from major support levels."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:29:40Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market conditions are defensive and risk-off with SPY in a downtrend, and recent catalysts lack strong volume confirmation across available names. Maintaining current open positions while remaining patient."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:29:40Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime remains risk-off/defensive with SPY dropping further and RSI at 34.7, while our existing defensive GLD position is currently held; maintaining current positioning without new risk entries."
-  },
-  {
-    "timestamp_utc": "2026-12-14T20:29:40Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 1.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is decisively RISK-OFF with SPY in a pullback/downtrend and low RSI across the board; maintaining 100% cash in accordance with strict capital preservation and risk-first mandate."
-  },
-  {
     "timestamp_utc": "2026-12-15T14:30:33Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.85,
     "is_fallback": false,
     "reasoning": "Market indices show extremely high RSI levels (SPY RSI 83.7), indicating short-term overbought conditions and elevated volatility risk that do not meet our stringent capital preservation criteria for a new entry."
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:58:16Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market indices like SPY and QQQ are at extended highs with elevated RSI levels above 80 and many potential entry candidates experiencing vertical moves, offering unfavorable risk-reward setups below our required 2:1 ratio."
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:58:16Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "Holding current positions including AMD which is benefiting from positive chip export restriction news and strong volume. No immediate fresh catalyst requires new entries or trims given open position count and current risk posture."
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:58:16Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-17T15:58:16Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "As an ultra-cautious, risk-first trader, market indices like SPY and QQQ are showing extremely high RSI levels (above 80) indicating short-term overbought conditions and elevated volatility, failing to present an ideal low-risk entry with a clear 2.5:1 reward-to-risk setup. Capital preservation rema"
   }
 ]

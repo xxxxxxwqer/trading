@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5836.69,
-  "equity": 9429.0,
+  "cash": 9420.8,
+  "equity": 9420.8,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -6.28,
-  "current_drawdown_pct": -5.82,
+  "current_drawdown_pct": -5.9,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9409.56,
-  "daily_pnl_pct": 0.21,
-  "positions": {
-    "DIS": {
-      "ticker": "DIS",
-      "shares": 14.149,
-      "avg_entry_price": 126.5585,
-      "current_price": 126.38,
-      "stop_loss": 121.4112,
-      "take_profit": 131.5288,
-      "opened_at": "2026-12-16T20:32:35Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -2.53,
-      "unrealized_pnl_pct": -0.14,
-      "market_value": 1788.15
-    },
-    "PFE": {
-      "ticker": "PFE",
-      "shares": 70.16,
-      "avg_entry_price": 25.5229,
-      "current_price": 25.715,
-      "stop_loss": 24.4848,
-      "take_profit": 26.5252,
-      "opened_at": "2026-12-16T20:32:35Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 13.47,
-      "unrealized_pnl_pct": 0.75,
-      "market_value": 1804.16
-    }
-  },
+  "daily_pnl_pct": 0.12,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1318,6 +1291,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_19f6aa727c02",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "DIS",
+      "shares": 14.149,
+      "decision_timestamp": "2026-12-17T15:58:16Z",
+      "fill_timestamp": "2026-12-17T15:58:32Z",
+      "reference_price": 126.275,
+      "fill_price": 126.1866,
+      "spread_cost_dollars": 0.358,
+      "slippage_cost_dollars": 0.8928,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1785.41,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -5.27,
+      "realized_pnl_pct": -0.29,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_c0cdc3c3fa46",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "PFE",
+      "shares": 70.16,
+      "decision_timestamp": "2026-12-17T15:58:16Z",
+      "fill_timestamp": "2026-12-17T15:58:32Z",
+      "reference_price": 25.655,
+      "fill_price": 25.6371,
+      "spread_cost_dollars": 0.3578,
+      "slippage_cost_dollars": 0.898,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1798.7,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 8.01,
+      "realized_pnl_pct": 0.45,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -6435,13 +6452,22 @@
       "daily_return_pct": 0.2
     },
     {
-      "timestamp": "2026-12-17T15:48:07Z",
+      "timestamp": "2026-12-17T15:53:14Z",
       "trading_date_et": "2026-12-17",
-      "equity": 9429.0,
+      "equity": 9426.95,
       "cash": 5836.69,
-      "positions_value": 3592.31,
-      "drawdown_pct": -5.82,
-      "daily_return_pct": 0.21
+      "positions_value": 3590.26,
+      "drawdown_pct": -5.84,
+      "daily_return_pct": 0.18
+    },
+    {
+      "timestamp": "2026-12-17T15:58:32Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9420.8,
+      "cash": 9420.8,
+      "positions_value": 0,
+      "drawdown_pct": -5.9,
+      "daily_return_pct": 0.12
     }
   ],
   "daily_journal": [
@@ -6700,14 +6726,17 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9409.56,
-      "end_equity": 9429.0,
-      "daily_pnl": 19.44,
-      "daily_pnl_pct": 0.21,
-      "trades_count": 0,
+      "end_equity": 9420.8,
+      "daily_pnl": 11.24,
+      "daily_pnl_pct": 0.12,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,409.56 to $9,429.00 (+$19.44, +0.21%). No new trades executed; held existing position(s): DIS (14.15 sh, -0.14%), PFE (70.16 sh, +0.75%).",
-      "highlights": []
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,409.56 to $9,420.80 (+$11.24, +0.12%). Executed 2 trade(s) \u2014 Buys: none; Sells: DIS (AGENT_SIGNAL, $-5.27), PFE (AGENT_SIGNAL, +$8.01).",
+      "highlights": [
+        "SELL 14.1490 DIS @ $126.19 [AGENT_SIGNAL: $-5.27 (-0.29%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+        "SELL 70.1600 PFE @ $25.64 [AGENT_SIGNAL: +$8.01 (+0.45%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-17T15:48:07Z"
+  "last_updated": "2026-12-17T15:58:32Z"
 }

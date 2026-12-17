@@ -6,7 +6,7 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7823.87,
-  "equity": 9734.7,
+  "equity": 9734.49,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
   "current_drawdown_pct": -3.31,
@@ -18,14 +18,14 @@
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 43.955,
+      "current_price": 43.95,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": 13.23,
-      "unrealized_pnl_pct": 0.7,
-      "market_value": 1910.83
+      "unrealized_pnl": 13.02,
+      "unrealized_pnl_pct": 0.69,
+      "market_value": 1910.62
     }
   },
   "pending_orders": [],
@@ -7849,11 +7849,20 @@
       "daily_return_pct": 2.16
     },
     {
-      "timestamp": "2026-12-17T15:48:07Z",
+      "timestamp": "2026-12-17T15:53:14Z",
       "trading_date_et": "2026-12-17",
-      "equity": 9734.7,
+      "equity": 9734.27,
       "cash": 7823.87,
-      "positions_value": 1910.83,
+      "positions_value": 1910.4,
+      "drawdown_pct": -3.31,
+      "daily_return_pct": 2.15
+    },
+    {
+      "timestamp": "2026-12-17T15:58:32Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9734.49,
+      "cash": 7823.87,
+      "positions_value": 1910.62,
       "drawdown_pct": -3.31,
       "daily_return_pct": 2.15
     }
@@ -8190,12 +8199,12 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9529.77,
-      "end_equity": 9734.7,
-      "daily_pnl": 204.93,
+      "end_equity": 9734.49,
+      "daily_pnl": 204.72,
       "daily_pnl_pct": 2.15,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,734.70 (+$204.93, +2.15%). Executed 4 trade(s) \u2014 Buys: none; Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,734.49 (+$204.72, +2.15%). Executed 4 trade(s) \u2014 Buys: none; Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94).",
       "highlights": [
         "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
         "SELL 12.2521 QCOM @ $163.26 [TAKE_PROFIT: +$109.75 (+5.81%)] \u2014 Take-profit triggered at $163.37 (intrabar high $165.70 >= target $163.37)",
@@ -8204,5 +8213,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-17T15:48:07Z"
+  "last_updated": "2026-12-17T15:58:32Z"
 }
