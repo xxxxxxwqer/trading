@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1942.8,
-  "equity": 9748.98,
+  "cash": 3890.03,
+  "equity": 9747.7,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.17,
+  "current_drawdown_pct": -3.18,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9529.77,
-  "daily_pnl_pct": 2.3,
+  "daily_pnl_pct": 2.29,
   "positions": {
     "XLY": {
       "ticker": "XLY",
       "shares": 16.9489,
       "avg_entry_price": 115.0205,
-      "current_price": 115.1,
+      "current_price": 115.16,
       "stop_loss": 112.16,
       "take_profit": 120.5,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
-      "unrealized_pnl": 1.35,
-      "unrealized_pnl_pct": 0.07,
-      "market_value": 1950.82
+      "unrealized_pnl": 2.37,
+      "unrealized_pnl_pct": 0.12,
+      "market_value": 1951.84
     },
     "MA": {
       "ticker": "MA",
       "shares": 3.0233,
       "avg_entry_price": 645.0513,
-      "current_price": 647.22,
+      "current_price": 647.175,
       "stop_loss": 631.35,
       "take_profit": 671.1,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
-      "unrealized_pnl": 6.56,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1956.74
+      "unrealized_pnl": 6.42,
+      "unrealized_pnl_pct": 0.33,
+      "market_value": 1956.6
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 75.2163,
       "avg_entry_price": 25.9182,
-      "current_price": 25.93,
+      "current_price": 25.915,
       "stop_loss": 25.3,
       "take_profit": 27.1,
       "opened_at": "2026-12-17T19:02:40Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (370d96ed) rolled 0.634 to randomly buy PFE at $25.90 with a 2.32% stop ($25.30) and 2R target ($27.10).",
-      "unrealized_pnl": 0.89,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1950.36
-    },
-    "XLP": {
-      "ticker": "XLP",
-      "shares": 22.1683,
-      "avg_entry_price": 87.8815,
-      "current_price": 87.885,
-      "stop_loss": 85.21,
-      "take_profit": 93.04,
-      "opened_at": "2026-12-17T19:34:12Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (76f95853) rolled 0.302 to randomly buy XLP at $87.82 with a 2.97% stop ($85.21) and 2R target ($93.04).",
-      "unrealized_pnl": 0.08,
-      "unrealized_pnl_pct": 0.0,
-      "market_value": 1948.26
+      "unrealized_pnl": -0.24,
+      "unrealized_pnl_pct": -0.01,
+      "market_value": 1949.23
     }
   },
   "pending_orders": [],
@@ -2663,6 +2650,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (76f95853) rolled 0.302 to randomly buy XLP at $87.82 with a 2.97% stop ($85.21) and 2R target ($93.04).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_2c73b39398f6",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XLP",
+      "shares": 22.1683,
+      "decision_timestamp": "2026-12-17T20:00:17Z",
+      "fill_timestamp": "2026-12-17T20:00:30Z",
+      "reference_price": 87.9,
+      "fill_price": 87.8385,
+      "spread_cost_dollars": 0.3902,
+      "slippage_cost_dollars": 0.9732,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1947.23,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -0.95,
+      "realized_pnl_pct": -0.05,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (fed08783) rolled 0.143 (< 0.25) to randomly exit held position XLP.",
       "confidence": 0.5
     }
   ],
@@ -8221,6 +8230,15 @@
       "positions_value": 7806.18,
       "drawdown_pct": -3.17,
       "daily_return_pct": 2.3
+    },
+    {
+      "timestamp": "2026-12-17T20:00:30Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9747.7,
+      "cash": 3890.03,
+      "positions_value": 5857.67,
+      "drawdown_pct": -3.18,
+      "daily_return_pct": 2.29
     }
   ],
   "daily_journal": [
@@ -8555,12 +8573,12 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9529.77,
-      "end_equity": 9748.98,
-      "daily_pnl": 219.21,
-      "daily_pnl_pct": 2.3,
-      "trades_count": 9,
+      "end_equity": 9747.7,
+      "daily_pnl": 217.93,
+      "daily_pnl_pct": 2.29,
+      "trades_count": 10,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,748.98 (+$219.21, +2.30%). Executed 9 trade(s) \u2014 Buys: XLY ($1,949), MA ($1,950), PFE ($1,949), XLP ($1,948); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94), XLRE (AGENT_SIGNAL, +$18.63).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,747.70 (+$217.93, +2.29%). Executed 10 trade(s) \u2014 Buys: XLY ($1,949), MA ($1,950), PFE ($1,949), XLP ($1,948); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94), XLRE (AGENT_SIGNAL, +$18.63), XLP (AGENT_SIGNAL, $-0.95).",
       "highlights": [
         "BUY 16.9489 XLY @ $115.02 ($1949.47, stop $112.16) \u2014 Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
         "BUY 3.0233 MA @ $645.05 ($1950.18, stop $631.35) \u2014 Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
@@ -8570,9 +8588,10 @@
         "SELL 12.2521 QCOM @ $163.26 [TAKE_PROFIT: +$109.75 (+5.81%)] \u2014 Take-profit triggered at $163.37 (intrabar high $165.70 >= target $163.37)",
         "SELL 7.3296 IWM @ $262.31 [AGENT_SIGNAL: +$20.67 (+1.09%)] \u2014 Null-hypothesis random control: deterministic cycle seed (de5b0eed) rolled 0.224 (< 0.25) to randomly exit held position IWM.",
         "SELL 5.6993 HD @ $324.63 [AGENT_SIGNAL: $-30.94 (-1.64%)] \u2014 Null-hypothesis random control: deterministic cycle seed (3006d582) rolled 0.024 (< 0.25) to randomly exit held position HD.",
-        "SELL 43.4725 XLRE @ $44.08 [AGENT_SIGNAL: +$18.63 (+0.98%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d7dadfb7) rolled 0.019 (< 0.25) to randomly exit held position XLRE."
+        "SELL 43.4725 XLRE @ $44.08 [AGENT_SIGNAL: +$18.63 (+0.98%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d7dadfb7) rolled 0.019 (< 0.25) to randomly exit held position XLRE.",
+        "SELL 22.1683 XLP @ $87.84 [AGENT_SIGNAL: $-0.95 (-0.05%)] \u2014 Null-hypothesis random control: deterministic cycle seed (fed08783) rolled 0.143 (< 0.25) to randomly exit held position XLP."
       ]
     }
   ],
-  "last_updated": "2026-12-17T19:55:13Z"
+  "last_updated": "2026-12-17T20:00:30Z"
 }

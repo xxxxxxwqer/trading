@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 3726.6,
-  "equity": 9406.5,
+  "cash": 2314.64,
+  "equity": 9412.27,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -8.53,
-  "current_drawdown_pct": -8.11,
+  "current_drawdown_pct": -8.05,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9363.82,
-  "daily_pnl_pct": 0.46,
+  "daily_pnl_pct": 0.52,
   "positions": {
     "XLK": {
       "ticker": "XLK",
       "shares": 8.7235,
       "avg_entry_price": 161.1227,
-      "current_price": 164.91,
+      "current_price": 165.17,
       "stop_loss": 155.0,
       "take_profit": 175.0,
       "opened_at": "2026-12-17T14:31:11Z",
       "entry_reasoning": "Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum.",
-      "unrealized_pnl": 33.04,
-      "unrealized_pnl_pct": 2.35,
-      "market_value": 1438.59
+      "unrealized_pnl": 35.31,
+      "unrealized_pnl_pct": 2.51,
+      "market_value": 1440.86
     },
     "META": {
       "ticker": "META",
       "shares": 2.001,
       "avg_entry_price": 704.0325,
-      "current_price": 705.5,
+      "current_price": 706.12,
       "stop_loss": 686.0,
       "take_profit": 735.0,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "With equities in a decisive risk-on regime (SPY +2.63%, QQQ +3.63%) and yields firming, mega-cap leader META displays superior relative strength (+4.80% vs SPY) and robust momentum holding above all moving averages.",
-      "unrealized_pnl": 2.94,
-      "unrealized_pnl_pct": 0.21,
-      "market_value": 1411.71
+      "unrealized_pnl": 4.18,
+      "unrealized_pnl_pct": 0.3,
+      "market_value": 1412.95
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 3.0499,
       "avg_entry_price": 462.3935,
-      "current_price": 463.95,
+      "current_price": 464.8,
       "stop_loss": 448.0,
       "take_profit": 485.0,
       "opened_at": "2026-12-17T17:02:18Z",
       "entry_reasoning": "The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice.",
-      "unrealized_pnl": 4.75,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1415.0
+      "unrealized_pnl": 7.34,
+      "unrealized_pnl_pct": 0.52,
+      "market_value": 1417.59
     },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 5.4481,
       "avg_entry_price": 259.2914,
-      "current_price": 259.65,
+      "current_price": 259.77,
       "stop_loss": 251.0,
       "take_profit": 275.0,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
-      "unrealized_pnl": 1.95,
-      "unrealized_pnl_pct": 0.14,
-      "market_value": 1414.6
+      "unrealized_pnl": 2.6,
+      "unrealized_pnl_pct": 0.18,
+      "market_value": 1415.25
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "shares": 11.6653,
+      "avg_entry_price": 121.0397,
+      "current_price": 120.955,
+      "stop_loss": 116.5,
+      "take_profit": 130.0,
+      "opened_at": "2026-12-17T20:00:30Z",
+      "entry_reasoning": "Strong RISK-ON regime allows allocating to top relative strength leaders like ORCL, which shows exceptional 1D (+7.59%) and 5D (+25.12%) momentum with high relative strength vs SPY.",
+      "unrealized_pnl": -0.98,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1410.98
     }
   },
   "pending_orders": [],
@@ -684,6 +697,28 @@
       "exit_reason": "",
       "reasoning": "Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_6419e3e1af99",
+      "agent_id": "llm_macro",
+      "side": "BUY",
+      "ticker": "ORCL",
+      "shares": 11.6653,
+      "decision_timestamp": "2026-12-17T20:00:17Z",
+      "fill_timestamp": "2026-12-17T20:00:30Z",
+      "reference_price": 120.955,
+      "fill_price": 121.0397,
+      "spread_cost_dollars": 0.2823,
+      "slippage_cost_dollars": 0.7058,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1411.96,
+      "stop_loss": 116.5,
+      "take_profit": 130.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Strong RISK-ON regime allows allocating to top relative strength leaders like ORCL, which shows exceptional 1D (+7.59%) and 5D (+25.12%) momentum with high relative strength vs SPY.",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -6042,6 +6077,15 @@
       "positions_value": 5679.9,
       "drawdown_pct": -8.11,
       "daily_return_pct": 0.46
+    },
+    {
+      "timestamp": "2026-12-17T20:00:30Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9412.27,
+      "cash": 2314.64,
+      "positions_value": 7097.63,
+      "drawdown_pct": -8.05,
+      "daily_return_pct": 0.52
     }
   ],
   "daily_journal": [
@@ -6264,19 +6308,20 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9363.82,
-      "end_equity": 9406.5,
-      "daily_pnl": 42.68,
-      "daily_pnl_pct": 0.46,
-      "trades_count": 4,
+      "end_equity": 9412.27,
+      "daily_pnl": 48.45,
+      "daily_pnl_pct": 0.52,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,363.82 to $9,406.50 (+$42.68, +0.46%). Executed 4 trade(s) \u2014 Buys: XLK ($1,406), META ($1,409), SMH ($1,410), AMZN ($1,413); Sells: none.",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,363.82 to $9,412.27 (+$48.45, +0.52%). Executed 5 trade(s) \u2014 Buys: XLK ($1,406), META ($1,409), SMH ($1,410), AMZN ($1,413), ORCL ($1,412); Sells: none.",
       "highlights": [
         "BUY 8.7235 XLK @ $161.12 ($1405.55, stop $155.00) \u2014 Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum.",
         "BUY 2.0010 META @ $704.03 ($1408.77, stop $686.00) \u2014 With equities in a decisive risk-on regime (SPY +2.63%, QQQ +3.63%) and yields firming, mega-cap leader META displays superior relative strength (+4.80% vs SPY) and robust momentum holding above all moving averages.",
         "BUY 3.0499 SMH @ $462.39 ($1410.25, stop $448.00) \u2014 The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice.",
-        "BUY 5.4481 AMZN @ $259.29 ($1412.65, stop $251.00) \u2014 Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume."
+        "BUY 5.4481 AMZN @ $259.29 ($1412.65, stop $251.00) \u2014 Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
+        "BUY 11.6653 ORCL @ $121.04 ($1411.96, stop $116.50) \u2014 Strong RISK-ON regime allows allocating to top relative strength leaders like ORCL, which shows exceptional 1D (+7.59%) and 5D (+25.12%) momentum with high relative strength vs SPY."
       ]
     }
   ],
-  "last_updated": "2026-12-17T19:55:13Z"
+  "last_updated": "2026-12-17T20:00:30Z"
 }
