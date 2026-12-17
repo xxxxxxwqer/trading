@@ -5,8 +5,8 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 5139.25,
-  "equity": 9410.97,
+  "cash": 3726.6,
+  "equity": 9411.02,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -8.53,
   "current_drawdown_pct": -8.06,
@@ -31,27 +31,40 @@
       "ticker": "META",
       "shares": 2.001,
       "avg_entry_price": 704.0325,
-      "current_price": 708.07,
+      "current_price": 708.56,
       "stop_loss": 686.0,
       "take_profit": 735.0,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "With equities in a decisive risk-on regime (SPY +2.63%, QQQ +3.63%) and yields firming, mega-cap leader META displays superior relative strength (+4.80% vs SPY) and robust momentum holding above all moving averages.",
-      "unrealized_pnl": 8.08,
-      "unrealized_pnl_pct": 0.57,
-      "market_value": 1416.85
+      "unrealized_pnl": 9.06,
+      "unrealized_pnl_pct": 0.64,
+      "market_value": 1417.83
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 3.0499,
       "avg_entry_price": 462.3935,
-      "current_price": 464.71,
+      "current_price": 464.73,
       "stop_loss": 448.0,
       "take_profit": 485.0,
       "opened_at": "2026-12-17T17:02:18Z",
       "entry_reasoning": "The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice.",
-      "unrealized_pnl": 7.07,
-      "unrealized_pnl_pct": 0.5,
-      "market_value": 1417.32
+      "unrealized_pnl": 7.13,
+      "unrealized_pnl_pct": 0.51,
+      "market_value": 1417.38
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "shares": 5.4481,
+      "avg_entry_price": 259.2914,
+      "current_price": 259.11,
+      "stop_loss": 251.0,
+      "take_profit": 275.0,
+      "opened_at": "2026-12-17T18:31:19Z",
+      "entry_reasoning": "Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
+      "unrealized_pnl": -0.99,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1411.66
     }
   },
   "pending_orders": [],
@@ -649,6 +662,28 @@
       "exit_reason": "",
       "reasoning": "The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice.",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_2a62817378f1",
+      "agent_id": "llm_macro",
+      "side": "BUY",
+      "ticker": "AMZN",
+      "shares": 5.4481,
+      "decision_timestamp": "2026-12-17T18:31:05Z",
+      "fill_timestamp": "2026-12-17T18:31:19Z",
+      "reference_price": 259.11,
+      "fill_price": 259.2914,
+      "spread_cost_dollars": 0.2822,
+      "slippage_cost_dollars": 0.7061,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1412.65,
+      "stop_loss": 251.0,
+      "take_profit": 275.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -5926,6 +5961,15 @@
       "positions_value": 4271.72,
       "drawdown_pct": -8.06,
       "daily_return_pct": 0.5
+    },
+    {
+      "timestamp": "2026-12-17T18:31:19Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9411.02,
+      "cash": 3726.6,
+      "positions_value": 5684.42,
+      "drawdown_pct": -8.06,
+      "daily_return_pct": 0.5
     }
   ],
   "daily_journal": [
@@ -6148,18 +6192,19 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9363.82,
-      "end_equity": 9410.97,
-      "daily_pnl": 47.15,
+      "end_equity": 9411.02,
+      "daily_pnl": 47.2,
       "daily_pnl_pct": 0.5,
-      "trades_count": 3,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,363.82 to $9,410.97 (+$47.15, +0.50%). Executed 3 trade(s) \u2014 Buys: XLK ($1,406), META ($1,409), SMH ($1,410); Sells: none.",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,363.82 to $9,411.02 (+$47.20, +0.50%). Executed 4 trade(s) \u2014 Buys: XLK ($1,406), META ($1,409), SMH ($1,410), AMZN ($1,413); Sells: none.",
       "highlights": [
         "BUY 8.7235 XLK @ $161.12 ($1405.55, stop $155.00) \u2014 Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum.",
         "BUY 2.0010 META @ $704.03 ($1408.77, stop $686.00) \u2014 With equities in a decisive risk-on regime (SPY +2.63%, QQQ +3.63%) and yields firming, mega-cap leader META displays superior relative strength (+4.80% vs SPY) and robust momentum holding above all moving averages.",
-        "BUY 3.0499 SMH @ $462.39 ($1410.25, stop $448.00) \u2014 The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice."
+        "BUY 3.0499 SMH @ $462.39 ($1410.25, stop $448.00) \u2014 The market regime is strongly risk-on with SPY and QQQ exhibiting bullish momentum. SMH shows exceptional relative strength vs SPY (6.78) and robust 1D (+6.99%) gains, making it a top sector ETF choice.",
+        "BUY 5.4481 AMZN @ $259.29 ($1412.65, stop $251.00) \u2014 Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume."
       ]
     }
   ],
-  "last_updated": "2026-12-17T18:26:01Z"
+  "last_updated": "2026-12-17T18:31:19Z"
 }

@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7790.63,
-  "equity": 9744.16,
+  "cash": 5840.45,
+  "equity": 9743.05,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.21,
+  "current_drawdown_pct": -3.23,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9529.77,
-  "daily_pnl_pct": 2.25,
+  "daily_pnl_pct": 2.24,
   "positions": {
     "XLY": {
       "ticker": "XLY",
       "shares": 16.9489,
       "avg_entry_price": 115.0205,
-      "current_price": 115.26,
+      "current_price": 115.275,
       "stop_loss": 112.16,
       "take_profit": 120.5,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
-      "unrealized_pnl": 4.06,
-      "unrealized_pnl_pct": 0.21,
-      "market_value": 1953.53
+      "unrealized_pnl": 4.31,
+      "unrealized_pnl_pct": 0.22,
+      "market_value": 1953.78
+    },
+    "MA": {
+      "ticker": "MA",
+      "shares": 3.0233,
+      "avg_entry_price": 645.0513,
+      "current_price": 644.6,
+      "stop_loss": 631.35,
+      "take_profit": 671.1,
+      "opened_at": "2026-12-17T18:31:19Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1948.82
     }
   },
   "pending_orders": [],
@@ -2558,6 +2571,28 @@
       "realized_pnl_pct": 0.98,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (d7dadfb7) rolled 0.019 (< 0.25) to randomly exit held position XLRE.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_7611faf6924c",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "MA",
+      "shares": 3.0233,
+      "decision_timestamp": "2026-12-17T18:31:05Z",
+      "fill_timestamp": "2026-12-17T18:31:19Z",
+      "reference_price": 644.6,
+      "fill_price": 645.0513,
+      "spread_cost_dollars": 0.3897,
+      "slippage_cost_dollars": 0.9747,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1950.18,
+      "stop_loss": 631.35,
+      "take_profit": 671.1,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
       "confidence": 0.5
     }
   ],
@@ -8035,6 +8070,15 @@
       "positions_value": 1953.53,
       "drawdown_pct": -3.21,
       "daily_return_pct": 2.25
+    },
+    {
+      "timestamp": "2026-12-17T18:31:19Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9743.05,
+      "cash": 5840.45,
+      "positions_value": 3902.6,
+      "drawdown_pct": -3.23,
+      "daily_return_pct": 2.24
     }
   ],
   "daily_journal": [
@@ -8369,14 +8413,15 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9529.77,
-      "end_equity": 9744.16,
-      "daily_pnl": 214.39,
-      "daily_pnl_pct": 2.25,
-      "trades_count": 6,
+      "end_equity": 9743.05,
+      "daily_pnl": 213.28,
+      "daily_pnl_pct": 2.24,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,744.16 (+$214.39, +2.25%). Executed 6 trade(s) \u2014 Buys: XLY ($1,949); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94), XLRE (AGENT_SIGNAL, +$18.63).",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,743.05 (+$213.28, +2.24%). Executed 7 trade(s) \u2014 Buys: XLY ($1,949), MA ($1,950); Sells: NVDA (TAKE_PROFIT, +$160.49), QCOM (TAKE_PROFIT, +$109.75), IWM (AGENT_SIGNAL, +$20.67), HD (AGENT_SIGNAL, $-30.94), XLRE (AGENT_SIGNAL, +$18.63).",
       "highlights": [
         "BUY 16.9489 XLY @ $115.02 ($1949.47, stop $112.16) \u2014 Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
+        "BUY 3.0233 MA @ $645.05 ($1950.18, stop $631.35) \u2014 Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
         "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
         "SELL 12.2521 QCOM @ $163.26 [TAKE_PROFIT: +$109.75 (+5.81%)] \u2014 Take-profit triggered at $163.37 (intrabar high $165.70 >= target $163.37)",
         "SELL 7.3296 IWM @ $262.31 [AGENT_SIGNAL: +$20.67 (+1.09%)] \u2014 Null-hypothesis random control: deterministic cycle seed (de5b0eed) rolled 0.224 (< 0.25) to randomly exit held position IWM.",
@@ -8385,5 +8430,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-17T18:26:01Z"
+  "last_updated": "2026-12-17T18:31:19Z"
 }
