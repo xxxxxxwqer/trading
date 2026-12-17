@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.0,
-  "equity": 9529.77,
+  "cash": 2050.87,
+  "equity": 9704.87,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -5.34,
-  "current_trading_date_et": "2026-12-16",
-  "day_start_equity": 9431.69,
-  "daily_pnl_pct": 1.04,
+  "current_drawdown_pct": -3.6,
+  "current_trading_date_et": "2026-12-17",
+  "day_start_equity": 9529.77,
+  "daily_pnl_pct": 1.84,
   "positions": {
     "IWM": {
       "ticker": "IWM",
       "shares": 7.3296,
       "avg_entry_price": 259.4866,
-      "current_price": 258.47,
+      "current_price": 260.41,
       "stop_loss": 254.37,
       "take_profit": 269.18,
       "opened_at": "2026-12-15T16:32:43Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4b3c50b3) rolled 0.356 to randomly buy IWM at $259.31 with a 1.90% stop ($254.37) and 2R target ($269.18).",
-      "unrealized_pnl": -7.45,
-      "unrealized_pnl_pct": -0.39,
-      "market_value": 1894.48
+      "unrealized_pnl": 6.77,
+      "unrealized_pnl_pct": 0.36,
+      "market_value": 1908.7
     },
     "XLRE": {
       "ticker": "XLRE",
       "shares": 43.4725,
       "avg_entry_price": 43.6505,
-      "current_price": 43.74,
+      "current_price": 43.58,
       "stop_loss": 42.33,
       "take_profit": 46.2,
       "opened_at": "2026-12-15T18:01:20Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (70a618b1) rolled 0.391 to randomly buy XLRE at $43.62 with a 2.96% stop ($42.33) and 2R target ($46.20).",
-      "unrealized_pnl": 3.89,
-      "unrealized_pnl_pct": 0.21,
-      "market_value": 1901.49
-    },
-    "NVDA": {
-      "ticker": "NVDA",
-      "shares": 15.7349,
-      "avg_entry_price": 120.139,
-      "current_price": 123.06,
-      "stop_loss": 116.78,
-      "take_profit": 126.61,
-      "opened_at": "2026-12-16T18:01:25Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (6e9da151) rolled 0.541 to randomly buy NVDA at $120.06 with a 2.73% stop ($116.78) and 2R target ($126.61).",
-      "unrealized_pnl": 45.96,
-      "unrealized_pnl_pct": 2.43,
-      "market_value": 1936.34
+      "unrealized_pnl": -3.07,
+      "unrealized_pnl_pct": -0.16,
+      "market_value": 1894.53
     },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 12.2521,
       "avg_entry_price": 154.2979,
-      "current_price": 157.07,
+      "current_price": 162.85,
       "stop_loss": 149.6,
       "take_profit": 163.37,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4a73ed48) rolled 0.453 to randomly buy QCOM at $154.19 with a 2.97% stop ($149.60) and 2R target ($163.37).",
-      "unrealized_pnl": 33.97,
-      "unrealized_pnl_pct": 1.8,
-      "market_value": 1924.44
+      "unrealized_pnl": 104.78,
+      "unrealized_pnl_pct": 5.54,
+      "market_value": 1995.25
     },
     "HD": {
       "ticker": "HD",
       "shares": 5.6993,
       "avg_entry_price": 330.0609,
-      "current_price": 328.64,
+      "current_price": 325.57,
       "stop_loss": 321.55,
       "take_profit": 346.21,
       "opened_at": "2026-12-16T19:04:05Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
-      "unrealized_pnl": -8.1,
-      "unrealized_pnl_pct": -0.43,
-      "market_value": 1873.02
+      "unrealized_pnl": -25.6,
+      "unrealized_pnl_pct": -1.36,
+      "market_value": 1855.52
     }
   },
   "pending_orders": [],
@@ -2479,6 +2466,28 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (4012a92a) rolled 0.626 to randomly buy HD at $329.77 with a 2.49% stop ($321.55) and 2R target ($346.21).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_506967823393",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "NVDA",
+      "shares": 15.7349,
+      "decision_timestamp": "2026-12-17T14:30:52Z",
+      "fill_timestamp": "2026-12-17T14:31:11Z",
+      "reference_price": 130.43,
+      "fill_price": 130.3387,
+      "spread_cost_dollars": 0.4107,
+      "slippage_cost_dollars": 1.0259,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2050.87,
+      "stop_loss": 116.78,
+      "take_profit": 126.61,
+      "realized_pnl": 160.49,
+      "realized_pnl_pct": 8.49,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -7739,6 +7748,15 @@
       "positions_value": 9529.77,
       "drawdown_pct": -5.34,
       "daily_return_pct": 1.04
+    },
+    {
+      "timestamp": "2026-12-17T14:31:11Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9704.87,
+      "cash": 2050.87,
+      "positions_value": 7654.0,
+      "drawdown_pct": -3.6,
+      "daily_return_pct": 1.84
     }
   ],
   "daily_journal": [
@@ -8068,7 +8086,21 @@
         "SELL 45.1091 XLU @ $42.03 [AGENT_SIGNAL: $-3.55 (-0.19%)] \u2014 Null-hypothesis random control: deterministic cycle seed (7b31b68a) rolled 0.080 (< 0.25) to randomly exit held position XLU.",
         "REJECTED BUY CRM: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-17",
+      "trading_day_number": 16,
+      "start_equity": 9529.77,
+      "end_equity": 9704.87,
+      "daily_pnl": 175.1,
+      "daily_pnl_pct": 1.84,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,529.77 to $9,704.87 (+$175.10, +1.84%). Executed 1 trade(s) \u2014 Buys: none; Sells: NVDA (TAKE_PROFIT, +$160.49).",
+      "highlights": [
+        "SELL 15.7349 NVDA @ $130.34 [TAKE_PROFIT: +$160.49 (+8.49%)] \u2014 Take-profit triggered at $130.43 (intrabar high $132.53 >= target $126.61)"
+      ]
     }
   ],
-  "last_updated": "2026-12-16T21:03:45Z"
+  "last_updated": "2026-12-17T14:31:11Z"
 }

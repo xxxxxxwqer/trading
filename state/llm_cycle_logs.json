@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-14T19:01:37Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is mixed and in a pullback/downtrend with SPY RSI at 35.7. No setups meet the strict 2:1 reward-to-risk criteria or trend structure requirements in the universe."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:01:37Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Holding current positions including ABBV which has a positive Phase 3 catalyst, while monitoring the mixed/rotational market regime without forcing new entries."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:01:37Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "The market regime is mixed and rotational with SPY in a pullback/downtrend (RSI 35.7), warranting caution while our defensive GLD position is held."
-  },
-  {
-    "timestamp_utc": "2026-12-14T19:01:37Z",
-    "trading_date_et": "2026-12-14",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed/pullback with SPY and QQQ sliding and low RSI levels indicating cautious conditions. Adhering to strict capital preservation rules, no A+ setups with clear uptrend support and favorable 2.5:1 reward-to-risk are present, so remaining 100% in cash."
-  },
-  {
     "timestamp_utc": "2026-12-14T19:32:34Z",
     "trading_date_et": "2026-12-14",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "As an ultra-conservative risk-first trader, capital preservation is my primary rule and currently no available setup presents the ideal low-volatility, strong uptrend configuration with an unambiguous 2.5:1 reward-to-risk ratio. Maintaining 100% cash to wait for an A+ entry."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:30:52Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No asset in the market universe currently meets the strict CMT criteria of 2:1 reward-to-risk ratio combined with ideal SMA alignment, volume confirmation, and non-extended price structure."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:30:52Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_catalyst",
+    "action": "SELL",
+    "ticker": "MU",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Wells Fargo downgraded Micron Technology to Equalweight, signaling a negative catalyst that requires trimming our position per risk guidelines."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:30:52Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "XLK",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-17T14:30:52Z",
+    "trading_date_et": "2026-12-17",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite TimeoutError: The read operation timed out | gemini-2.5-flash HTTP 404 ({ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your "
   }
 ]

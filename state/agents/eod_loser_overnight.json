@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5836.69,
-  "equity": 9409.56,
+  "equity": 9413.68,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -6.28,
-  "current_drawdown_pct": -6.01,
-  "current_trading_date_et": "2026-12-16",
-  "day_start_equity": 9477.2,
-  "daily_pnl_pct": -0.71,
+  "current_drawdown_pct": -5.97,
+  "current_trading_date_et": "2026-12-17",
+  "day_start_equity": 9409.56,
+  "daily_pnl_pct": 0.04,
   "positions": {
     "DIS": {
       "ticker": "DIS",
       "shares": 14.149,
       "avg_entry_price": 126.5585,
-      "current_price": 126.22,
+      "current_price": 125.595,
       "stop_loss": 121.4112,
       "take_profit": 131.5288,
       "opened_at": "2026-12-16T20:32:35Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -4.79,
-      "unrealized_pnl_pct": -0.27,
-      "market_value": 1785.89
+      "unrealized_pnl": -13.64,
+      "unrealized_pnl_pct": -0.76,
+      "market_value": 1777.04
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 70.16,
       "avg_entry_price": 25.5229,
-      "current_price": 25.47,
+      "current_price": 25.655,
       "stop_loss": 24.4848,
       "take_profit": 26.5252,
       "opened_at": "2026-12-16T20:32:35Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -3.71,
-      "unrealized_pnl_pct": -0.21,
-      "market_value": 1786.98
+      "unrealized_pnl": 9.26,
+      "unrealized_pnl_pct": 0.52,
+      "market_value": 1799.95
     }
   },
   "pending_orders": [],
@@ -6361,6 +6361,15 @@
       "positions_value": 3572.87,
       "drawdown_pct": -6.01,
       "daily_return_pct": -0.71
+    },
+    {
+      "timestamp": "2026-12-17T14:31:11Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9413.68,
+      "cash": 5836.69,
+      "positions_value": 3576.99,
+      "drawdown_pct": -5.97,
+      "daily_return_pct": 0.04
     }
   ],
   "daily_journal": [
@@ -6614,7 +6623,19 @@
         "SELL 6.2020 AXP @ $288.71 [AGENT_SIGNAL: $-14.11 (-0.78%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
         "SELL 67.9006 PFE @ $25.88 [AGENT_SIGNAL: $-47.30 (-2.62%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-17",
+      "trading_day_number": 16,
+      "start_equity": 9409.56,
+      "end_equity": 9413.68,
+      "daily_pnl": 4.12,
+      "daily_pnl_pct": 0.04,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,409.56 to $9,413.68 (+$4.12, +0.04%). No new trades executed; held existing position(s): DIS (14.15 sh, -0.76%), PFE (70.16 sh, +0.52%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-16T21:03:45Z"
+  "last_updated": "2026-12-17T14:31:11Z"
 }
