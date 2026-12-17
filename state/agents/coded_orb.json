@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3969.82,
-  "equity": 9926.16,
+  "cash": 5944.51,
+  "equity": 9920.04,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.61,
-  "current_drawdown_pct": -1.24,
+  "current_drawdown_pct": -1.31,
   "current_trading_date_et": "2026-12-17",
   "day_start_equity": 9934.79,
-  "daily_pnl_pct": -0.09,
+  "daily_pnl_pct": -0.15,
   "positions": {
-    "UNP": {
-      "ticker": "UNP",
-      "shares": 7.1571,
-      "avg_entry_price": 277.8143,
-      "current_price": 276.485,
-      "stop_loss": 276.1,
-      "take_profit": 280.66,
-      "opened_at": "2026-12-17T15:26:11Z",
-      "entry_reasoning": "Buying UNP on 30-min Opening Range Breakout: price $277.62 cleared ORH $277.51 (ORL $274.69) on 2.74x relative volume. Stop placed at opening range midpoint ($276.10) with 2R intraday target at $280.66.",
-      "unrealized_pnl": -9.51,
-      "unrealized_pnl_pct": -0.48,
-      "market_value": 1978.83
-    },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 7.1598,
       "avg_entry_price": 277.6042,
-      "current_price": 278.15,
+      "current_price": 277.965,
       "stop_loss": 273.6,
       "take_profit": 285.03,
       "opened_at": "2026-12-17T15:58:32Z",
       "entry_reasoning": "Buying GOOGL on 30-min Opening Range Breakout: price $277.41 cleared ORH $276.21 (ORL $270.98) on 1.96x relative volume. Stop placed at opening range midpoint ($273.60) with 2R intraday target at $285.03.",
-      "unrealized_pnl": 3.91,
-      "unrealized_pnl_pct": 0.2,
-      "market_value": 1991.5
+      "unrealized_pnl": 2.58,
+      "unrealized_pnl_pct": 0.13,
+      "market_value": 1990.17
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 4.3072,
       "avg_entry_price": 461.7931,
-      "current_price": 461.09,
+      "current_price": 460.94,
       "stop_loss": 452.63,
       "take_profit": 479.15,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Buying SMH on 30-min Opening Range Breakout: price $461.47 cleared ORH $457.09 (ORL $448.17) on 1.14x relative volume. Stop placed at opening range midpoint ($452.63) with 2R intraday target at $479.15.",
-      "unrealized_pnl": -3.03,
-      "unrealized_pnl_pct": -0.15,
-      "market_value": 1986.01
+      "unrealized_pnl": -3.68,
+      "unrealized_pnl_pct": -0.18,
+      "market_value": 1985.36
     }
   },
   "pending_orders": [],
@@ -1177,6 +1164,28 @@
       "exit_reason": "",
       "reasoning": "Buying SMH on 30-min Opening Range Breakout: price $461.47 cleared ORH $457.09 (ORL $448.17) on 1.14x relative volume. Stop placed at opening range midpoint ($452.63) with 2R intraday target at $479.15.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_bbb970f8ce08",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "UNP",
+      "shares": 7.1571,
+      "decision_timestamp": "2026-12-17T17:17:53Z",
+      "fill_timestamp": "2026-12-17T17:17:56Z",
+      "reference_price": 276.1,
+      "fill_price": 275.9068,
+      "spread_cost_dollars": 0.3951,
+      "slippage_cost_dollars": 0.9877,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1974.69,
+      "stop_loss": 276.1,
+      "take_profit": 280.66,
+      "realized_pnl": -13.65,
+      "realized_pnl_pct": -0.69,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $276.10 (intrabar low $276.06 <= stop $276.10)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -6391,6 +6400,15 @@
       "positions_value": 5956.34,
       "drawdown_pct": -1.24,
       "daily_return_pct": -0.09
+    },
+    {
+      "timestamp": "2026-12-17T17:17:56Z",
+      "trading_date_et": "2026-12-17",
+      "equity": 9920.04,
+      "cash": 5944.51,
+      "positions_value": 3975.53,
+      "drawdown_pct": -1.31,
+      "daily_return_pct": -0.15
     }
   ],
   "daily_journal": [
@@ -6638,18 +6656,19 @@
       "trading_date_et": "2026-12-17",
       "trading_day_number": 16,
       "start_equity": 9934.79,
-      "end_equity": 9926.16,
-      "daily_pnl": -8.63,
-      "daily_pnl_pct": -0.09,
-      "trades_count": 3,
+      "end_equity": 9920.04,
+      "daily_pnl": -14.75,
+      "daily_pnl_pct": -0.15,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,934.79 to $9,926.16 ($-8.63, -0.09%). Executed 3 trade(s) \u2014 Buys: UNP ($1,988), GOOGL ($1,988), SMH ($1,989); Sells: none.",
+      "summary_text": "Day 16 (2026-12-17): Equity moved from $9,934.79 to $9,920.04 ($-14.75, -0.15%). Executed 4 trade(s) \u2014 Buys: UNP ($1,988), GOOGL ($1,988), SMH ($1,989); Sells: UNP (STOP_LOSS, $-13.65).",
       "highlights": [
         "BUY 7.1571 UNP @ $277.81 ($1988.34, stop $276.10) \u2014 Buying UNP on 30-min Opening Range Breakout: price $277.62 cleared ORH $277.51 (ORL $274.69) on 2.74x relative volume. Stop placed at opening range midpoint ($276.10) with 2R intraday target at $280.66.",
         "BUY 7.1598 GOOGL @ $277.60 ($1987.59, stop $273.60) \u2014 Buying GOOGL on 30-min Opening Range Breakout: price $277.41 cleared ORH $276.21 (ORL $270.98) on 1.96x relative volume. Stop placed at opening range midpoint ($273.60) with 2R intraday target at $285.03.",
-        "BUY 4.3072 SMH @ $461.79 ($1989.04, stop $452.63) \u2014 Buying SMH on 30-min Opening Range Breakout: price $461.47 cleared ORH $457.09 (ORL $448.17) on 1.14x relative volume. Stop placed at opening range midpoint ($452.63) with 2R intraday target at $479.15."
+        "BUY 4.3072 SMH @ $461.79 ($1989.04, stop $452.63) \u2014 Buying SMH on 30-min Opening Range Breakout: price $461.47 cleared ORH $457.09 (ORL $448.17) on 1.14x relative volume. Stop placed at opening range midpoint ($452.63) with 2R intraday target at $479.15.",
+        "SELL 7.1571 UNP @ $275.91 [STOP_LOSS: $-13.65 (-0.69%)] \u2014 Stop-loss triggered at $276.10 (intrabar low $276.06 <= stop $276.10)"
       ]
     }
   ],
-  "last_updated": "2026-12-17T17:12:49Z"
+  "last_updated": "2026-12-17T17:17:56Z"
 }
