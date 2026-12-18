@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8028.79,
-  "equity": 10021.34,
+  "cash": 10024.01,
+  "equity": 10024.01,
   "peak_equity": 10134.48,
   "max_drawdown_pct": -2.33,
-  "current_drawdown_pct": -1.12,
+  "current_drawdown_pct": -1.09,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9994.4,
-  "daily_pnl_pct": 0.27,
-  "positions": {
-    "AMD": {
-      "ticker": "AMD",
-      "shares": 3.8758,
-      "avg_entry_price": 486.3302,
-      "current_price": 514.1,
-      "stop_loss": 461.6905,
-      "take_profit": 515.1494,
-      "opened_at": "2026-12-17T14:58:39Z",
-      "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +2.87%, vol_ratio=2.70x",
-      "unrealized_pnl": 107.63,
-      "unrealized_pnl_pct": 5.71,
-      "market_value": 1992.55
-    }
-  },
+  "daily_pnl_pct": 0.3,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -227,6 +213,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +2.87%, vol_ratio=2.70x",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_7ec83354e0ab",
+      "agent_id": "squeeze_breakout",
+      "side": "SELL",
+      "ticker": "AMD",
+      "shares": 3.8758,
+      "decision_timestamp": "2026-12-18T18:50:15Z",
+      "fill_timestamp": "2026-12-18T18:50:16Z",
+      "reference_price": 515.1494,
+      "fill_price": 514.7889,
+      "spread_cost_dollars": 0.3992,
+      "slippage_cost_dollars": 0.998,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1995.22,
+      "stop_loss": 461.6905,
+      "take_profit": 515.1494,
+      "realized_pnl": 110.3,
+      "realized_pnl_pct": 5.85,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $515.15 (intrabar high $515.19 >= target $515.15)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -5882,6 +5890,15 @@
       "positions_value": 1992.55,
       "drawdown_pct": -1.12,
       "daily_return_pct": 0.27
+    },
+    {
+      "timestamp": "2026-12-18T18:50:16Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 10024.01,
+      "cash": 10024.01,
+      "positions_value": 0,
+      "drawdown_pct": -1.09,
+      "daily_return_pct": 0.3
     }
   ],
   "daily_journal": [
@@ -6096,14 +6113,16 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9994.4,
-      "end_equity": 10021.34,
-      "daily_pnl": 26.94,
-      "daily_pnl_pct": 0.27,
-      "trades_count": 0,
+      "end_equity": 10024.01,
+      "daily_pnl": 29.61,
+      "daily_pnl_pct": 0.3,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,994.40 to $10,021.34 (+$26.94, +0.27%). No new trades executed; held existing position(s): AMD (3.88 sh, +5.71%).",
-      "highlights": []
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,994.40 to $10,024.01 (+$29.61, +0.30%). Executed 1 trade(s) \u2014 Buys: none; Sells: AMD (TAKE_PROFIT, +$110.30).",
+      "highlights": [
+        "SELL 3.8758 AMD @ $514.79 [TAKE_PROFIT: +$110.30 (+5.85%)] \u2014 Take-profit triggered at $515.15 (intrabar high $515.19 >= target $515.15)"
+      ]
     }
   ],
-  "last_updated": "2026-12-18T18:45:11Z"
+  "last_updated": "2026-12-18T18:50:16Z"
 }
