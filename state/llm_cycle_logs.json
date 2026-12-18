@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T19:04:12Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market environment is strictly risk-off with SPY and QQQ in a pullback/downtrend and severe broad-market oversold conditions; no setups currently offer the required 2:1 reward-to-risk ratio meeting our CMT criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:04:12Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "AVGO",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Broadcom (AVGO) received a fresh catalyst with Bernstein naming it their top chip pick, showing strong relative strength (+11.55% vs SPY) despite a risk-off broader market."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:04:12Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is firmly risk-off with SPY down significantly and showing extremely oversold conditions (RSI 16.9), while our existing position in defensive safe-haven asset GLD is performing well and providing protection."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:04:12Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is aggressively risk-off with SPY in a clear downtrend and low RSI, presenting no high-probability long setups that meet our strict capital preservation rules."
-  },
-  {
     "timestamp_utc": "2026-12-15T19:34:47Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As an ultra-cautious risk-first trader, current market conditions show extreme overbought levels across indices (SPY RSI 85.9) with no low-volatility pullbacks offering a clear 2.5:1 reward-to-risk setup, so preserving 100% capital in cash is the prudent choice."
+  },
+  {
+    "timestamp_utc": "2026-12-18T14:30:52Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "BUY",
+    "ticker": "MU",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "MU displays a powerful bullish trend with SMA alignment (10>20>30), massive volume surge (volume_ratio 3.38), strong relative strength (+9.43), and record earnings catalyst, offering a favorable reward-to-risk setup above 2:1."
+  },
+  {
+    "timestamp_utc": "2026-12-18T14:30:52Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-18T14:30:52Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "With portfolio capacity fully utilized at 5 open positions and strong momentum across our holdings in a risk-on regime, maintaining current positions is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-18T14:30:52Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Market indices are showing overbought conditions with RSI above 87, and no A+ setups currently offer an optimal low-volatility entry with a clear 2.5:1 reward-to-risk ratio. Maintaining 100% cash allocation for capital preservation."
   }
 ]

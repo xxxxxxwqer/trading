@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3890.03,
-  "equity": 9755.15,
+  "cash": 1937.64,
+  "equity": 9753.79,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.1,
-  "current_trading_date_et": "2026-12-17",
-  "day_start_equity": 9529.77,
-  "daily_pnl_pct": 2.37,
+  "current_drawdown_pct": -3.12,
+  "current_trading_date_et": "2026-12-18",
+  "day_start_equity": 9755.15,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "XLY": {
       "ticker": "XLY",
@@ -52,6 +52,19 @@
       "unrealized_pnl": 7.28,
       "unrealized_pnl_pct": 0.37,
       "market_value": 1956.75
+    },
+    "DIA": {
+      "ticker": "DIA",
+      "shares": 3.9814,
+      "avg_entry_price": 490.3781,
+      "current_price": 490.035,
+      "stop_loss": 480.33,
+      "take_profit": 509.45,
+      "opened_at": "2026-12-18T14:30:57Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1951.03
     }
   },
   "pending_orders": [],
@@ -2672,6 +2685,28 @@
       "realized_pnl_pct": -0.05,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (fed08783) rolled 0.143 (< 0.25) to randomly exit held position XLP.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_08c25191aed6",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "DIA",
+      "shares": 3.9814,
+      "decision_timestamp": "2026-12-18T14:30:52Z",
+      "fill_timestamp": "2026-12-18T14:30:57Z",
+      "reference_price": 490.035,
+      "fill_price": 490.3781,
+      "spread_cost_dollars": 0.3902,
+      "slippage_cost_dollars": 0.9758,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1952.39,
+      "stop_loss": 480.33,
+      "take_profit": 509.45,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
       "confidence": 0.5
     }
   ],
@@ -8293,6 +8328,15 @@
       "positions_value": 5865.12,
       "drawdown_pct": -3.1,
       "daily_return_pct": 2.37
+    },
+    {
+      "timestamp": "2026-12-18T14:30:57Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9753.79,
+      "cash": 1937.64,
+      "positions_value": 7816.15,
+      "drawdown_pct": -3.12,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -8645,7 +8689,21 @@
         "SELL 43.4725 XLRE @ $44.08 [AGENT_SIGNAL: +$18.63 (+0.98%)] \u2014 Null-hypothesis random control: deterministic cycle seed (d7dadfb7) rolled 0.019 (< 0.25) to randomly exit held position XLRE.",
         "SELL 22.1683 XLP @ $87.84 [AGENT_SIGNAL: $-0.95 (-0.05%)] \u2014 Null-hypothesis random control: deterministic cycle seed (fed08783) rolled 0.143 (< 0.25) to randomly exit held position XLP."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-18",
+      "trading_day_number": 17,
+      "start_equity": 9755.15,
+      "end_equity": 9753.79,
+      "daily_pnl": -1.36,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,755.15 to $9,753.79 ($-1.36, -0.01%). Executed 1 trade(s) \u2014 Buys: DIA ($1,952); Sells: none.",
+      "highlights": [
+        "BUY 3.9814 DIA @ $490.38 ($1952.39, stop $480.33) \u2014 Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45)."
+      ]
     }
   ],
-  "last_updated": "2026-12-17T21:02:36Z"
+  "last_updated": "2026-12-18T14:30:57Z"
 }
