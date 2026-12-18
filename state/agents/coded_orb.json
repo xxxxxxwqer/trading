@@ -5,8 +5,8 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5931.33,
-  "equity": 9892.34,
+  "cash": 3951.29,
+  "equity": 9892.03,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.61,
   "current_drawdown_pct": -1.58,
@@ -31,14 +31,27 @@
       "ticker": "XLI",
       "shares": 11.9203,
       "avg_entry_price": 166.9268,
-      "current_price": 166.2,
+      "current_price": 166.29,
       "stop_loss": 164.5,
       "take_profit": 171.43,
       "opened_at": "2026-12-18T17:00:40Z",
       "entry_reasoning": "Buying XLI on 30-min Opening Range Breakout: price $166.81 cleared ORH $165.18 (ORL $163.83) on 2.09x relative volume. Stop placed at opening range midpoint ($164.50) with 2R intraday target at $171.43.",
-      "unrealized_pnl": -8.67,
-      "unrealized_pnl_pct": -0.44,
-      "market_value": 1981.15
+      "unrealized_pnl": -7.59,
+      "unrealized_pnl_pct": -0.38,
+      "market_value": 1982.23
+    },
+    "DIS": {
+      "ticker": "DIS",
+      "shares": 15.2762,
+      "avg_entry_price": 129.6157,
+      "current_price": 129.525,
+      "stop_loss": 126.62,
+      "take_profit": 135.34,
+      "opened_at": "2026-12-18T19:00:28Z",
+      "entry_reasoning": "Buying DIS on 30-min Opening Range Breakout: price $129.53 cleared ORH $127.67 (ORL $125.57) on 1.16x relative volume. Stop placed at opening range midpoint ($126.62) with 2R intraday target at $135.34.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1978.65
     }
   },
   "pending_orders": [],
@@ -1362,6 +1375,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $487.81 (intrabar low $486.81 <= stop $487.81)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_14c792f84b5f",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "DIS",
+      "shares": 15.2762,
+      "decision_timestamp": "2026-12-18T19:00:22Z",
+      "fill_timestamp": "2026-12-18T19:00:28Z",
+      "reference_price": 129.525,
+      "fill_price": 129.6157,
+      "spread_cost_dollars": 0.3957,
+      "slippage_cost_dollars": 0.9899,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1980.04,
+      "stop_loss": 126.62,
+      "take_profit": 135.34,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying DIS on 30-min Opening Range Breakout: price $129.53 cleared ORH $127.67 (ORL $125.57) on 1.16x relative volume. Stop placed at opening range midpoint ($126.62) with 2R intraday target at $135.34.",
+      "confidence": 0.76
     }
   ],
   "rejections": [],
@@ -7035,6 +7070,24 @@
       "positions_value": 3961.01,
       "drawdown_pct": -1.58,
       "daily_return_pct": -0.55
+    },
+    {
+      "timestamp": "2026-12-18T18:55:20Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9893.28,
+      "cash": 5931.33,
+      "positions_value": 3961.95,
+      "drawdown_pct": -1.57,
+      "daily_return_pct": -0.54
+    },
+    {
+      "timestamp": "2026-12-18T19:00:28Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9892.03,
+      "cash": 3951.29,
+      "positions_value": 5940.74,
+      "drawdown_pct": -1.58,
+      "daily_return_pct": -0.55
     }
   ],
   "daily_journal": [
@@ -7303,19 +7356,20 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9947.09,
-      "end_equity": 9892.34,
-      "daily_pnl": -54.75,
+      "end_equity": 9892.03,
+      "daily_pnl": -55.06,
       "daily_pnl_pct": -0.55,
-      "trades_count": 4,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,947.09 to $9,892.34 ($-54.75, -0.55%). Executed 4 trade(s) \u2014 Buys: XLRE ($1,991), PANW ($1,990), XLI ($1,990); Sells: PANW (STOP_LOSS, $-35.13).",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,947.09 to $9,892.03 ($-55.06, -0.55%). Executed 5 trade(s) \u2014 Buys: XLRE ($1,991), PANW ($1,990), XLI ($1,990), DIS ($1,980); Sells: PANW (STOP_LOSS, $-35.13).",
       "highlights": [
         "BUY 44.4662 XLRE @ $44.77 ($1990.81, stop $44.34) \u2014 Buying XLRE on 30-min Opening Range Breakout: price $44.74 cleared ORH $44.49 (ORL $44.18) on 1.15x relative volume. Stop placed at opening range midpoint ($44.34) with 2R intraday target at $45.54.",
         "BUY 4.0107 PANW @ $496.23 ($1990.22, stop $487.81) \u2014 Buying PANW on 30-min Opening Range Breakout: price $495.88 cleared ORH $495.25 (ORL $480.38) on 2.11x relative volume. Stop placed at opening range midpoint ($487.81) with 2R intraday target at $512.02.",
         "BUY 11.9203 XLI @ $166.93 ($1989.82, stop $164.50) \u2014 Buying XLI on 30-min Opening Range Breakout: price $166.81 cleared ORH $165.18 (ORL $163.83) on 2.09x relative volume. Stop placed at opening range midpoint ($164.50) with 2R intraday target at $171.43.",
+        "BUY 15.2762 DIS @ $129.62 ($1980.04, stop $126.62) \u2014 Buying DIS on 30-min Opening Range Breakout: price $129.53 cleared ORH $127.67 (ORL $125.57) on 1.16x relative volume. Stop placed at opening range midpoint ($126.62) with 2R intraday target at $135.34.",
         "SELL 4.0107 PANW @ $487.47 [STOP_LOSS: $-35.13 (-1.77%)] \u2014 Stop-loss triggered at $487.81 (intrabar low $486.81 <= stop $487.81)"
       ]
     }
   ],
-  "last_updated": "2026-12-18T18:50:16Z"
+  "last_updated": "2026-12-18T19:00:28Z"
 }
