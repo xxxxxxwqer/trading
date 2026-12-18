@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4061.08,
-  "equity": 9939.36,
+  "cash": 6010.06,
+  "equity": 9936.71,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.96,
+  "current_drawdown_pct": -0.99,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9846.38,
-  "daily_pnl_pct": 0.94,
+  "daily_pnl_pct": 0.92,
   "positions": {
-    "ORCL": {
-      "ticker": "ORCL",
-      "shares": 16.28,
-      "avg_entry_price": 118.9182,
-      "current_price": 119.705,
-      "stop_loss": 113.86,
-      "take_profit": 127.54,
-      "opened_at": "2026-12-17T14:58:39Z",
-      "entry_reasoning": "Buying ORCL on momentum breakout: price $118.83 is at/near 20-bar high ($115.53) with 10-SMA ($110.61) > 30-SMA ($108.47), RSI(14) at 72.7, and volume ratio 1.41x. Stop set at $113.86 and target at $127.54.",
-      "unrealized_pnl": 12.81,
-      "unrealized_pnl_pct": 0.66,
-      "market_value": 1948.8
-    },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 5.096,
       "avg_entry_price": 381.9472,
-      "current_price": 390.37,
+      "current_price": 390.085,
       "stop_loss": 370.38,
       "take_profit": 399.37,
       "opened_at": "2026-12-17T15:26:11Z",
       "entry_reasoning": "Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
-      "unrealized_pnl": 42.93,
-      "unrealized_pnl_pct": 2.21,
-      "market_value": 1989.33
+      "unrealized_pnl": 41.47,
+      "unrealized_pnl_pct": 2.13,
+      "market_value": 1987.87
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.5633,
       "avg_entry_price": 347.5032,
-      "current_price": 348.74,
+      "current_price": 348.495,
       "stop_loss": 342.05,
       "take_profit": 357.68,
       "opened_at": "2026-12-17T15:58:32Z",
       "entry_reasoning": "Buying UNH on momentum breakout: price $347.26 is at/near 20-bar high ($345.48) with 10-SMA ($341.77) > 30-SMA ($339.39), RSI(14) at 72.9, and volume ratio 1.08x. Stop set at $342.05 and target at $357.68.",
-      "unrealized_pnl": 6.89,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 1940.15
+      "unrealized_pnl": 5.52,
+      "unrealized_pnl_pct": 0.29,
+      "market_value": 1938.78
     }
   },
   "pending_orders": [],
@@ -1705,6 +1692,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $140.61 (intrabar high $140.67 >= target $140.61)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_7c335fdfcff7",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "ORCL",
+      "shares": 16.28,
+      "decision_timestamp": "2026-12-18T18:02:54Z",
+      "fill_timestamp": "2026-12-18T18:02:58Z",
+      "reference_price": 119.8,
+      "fill_price": 119.7161,
+      "spread_cost_dollars": 0.3907,
+      "slippage_cost_dollars": 0.9752,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1948.98,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 12.99,
+      "realized_pnl_pct": 0.67,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting ORCL on trend breakdown: last price ($119.80) fell below 20-SMA ($119.84).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -7308,13 +7317,22 @@
       "daily_return_pct": 1.1
     },
     {
-      "timestamp": "2026-12-18T17:52:49Z",
+      "timestamp": "2026-12-18T17:57:54Z",
       "trading_date_et": "2026-12-18",
-      "equity": 9939.36,
+      "equity": 9937.41,
       "cash": 4061.08,
-      "positions_value": 5878.28,
-      "drawdown_pct": -0.96,
-      "daily_return_pct": 0.94
+      "positions_value": 5876.33,
+      "drawdown_pct": -0.98,
+      "daily_return_pct": 0.92
+    },
+    {
+      "timestamp": "2026-12-18T18:02:58Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9936.71,
+      "cash": 6010.06,
+      "positions_value": 3926.65,
+      "drawdown_pct": -0.99,
+      "daily_return_pct": 0.92
     }
   ],
   "daily_journal": [
@@ -7601,18 +7619,19 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9846.38,
-      "end_equity": 9939.36,
-      "daily_pnl": 92.98,
-      "daily_pnl_pct": 0.94,
-      "trades_count": 3,
+      "end_equity": 9936.71,
+      "daily_pnl": 90.33,
+      "daily_pnl_pct": 0.92,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,846.38 to $9,939.36 (+$92.98, +0.94%). Executed 3 trade(s) \u2014 Buys: PEP ($1,971); Sells: PLTR (TAKE_PROFIT, +$76.52), PEP (TAKE_PROFIT, +$56.34).",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,846.38 to $9,936.71 (+$90.33, +0.92%). Executed 4 trade(s) \u2014 Buys: PEP ($1,971); Sells: PLTR (TAKE_PROFIT, +$76.52), PEP (TAKE_PROFIT, +$56.34), ORCL (AGENT_SIGNAL, +$12.99).",
       "highlights": [
         "BUY 14.4258 PEP @ $136.61 ($1970.65, stop $134.46) \u2014 Buying PEP on momentum breakout: price $136.51 is at/near 20-bar high ($136.86) with 10-SMA ($136.46) > 30-SMA ($136.35), RSI(14) at 57.8, and volume ratio 5.79x. Stop set at $134.46 and target at $140.61.",
         "SELL 9.9542 PLTR @ $198.60 [TAKE_PROFIT: +$76.52 (+4.03%)] \u2014 Take-profit triggered at $198.74 (intrabar high $200.29 >= target $198.74)",
-        "SELL 14.4258 PEP @ $140.51 [TAKE_PROFIT: +$56.34 (+2.86%)] \u2014 Take-profit triggered at $140.61 (intrabar high $140.67 >= target $140.61)"
+        "SELL 14.4258 PEP @ $140.51 [TAKE_PROFIT: +$56.34 (+2.86%)] \u2014 Take-profit triggered at $140.61 (intrabar high $140.67 >= target $140.61)",
+        "SELL 16.2800 ORCL @ $119.72 [AGENT_SIGNAL: +$12.99 (+0.67%)] \u2014 Exiting ORCL on trend breakdown: last price ($119.80) fell below 20-SMA ($119.84)."
       ]
     }
   ],
-  "last_updated": "2026-12-18T17:52:49Z"
+  "last_updated": "2026-12-18T18:02:58Z"
 }

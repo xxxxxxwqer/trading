@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T15:58:44Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback/downtrend; no eligible setups meet the strict 2:1 reward-to-risk criteria with required technical confluence."
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:58:44Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:58:44Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:58:44Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
     "timestamp_utc": "2026-12-16T16:31:13Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market RSI levels across major indices and equities are extremely elevated (SPY RSI 85.9, many stocks >80), signaling overbought conditions that fail our low-volatility and pullback entry criteria. Maintaining 100% cash to preserve capital until an A+ pullback setup presents itself."
+  },
+  {
+    "timestamp_utc": "2026-12-18T18:02:54Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show most assets with overextended RSI readings (>70) or approaching upper Bollinger Bands without sufficient pullback or volume confirmation, failing strict reward-to-risk criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-18T18:02:54Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Open positions in AMD and MA are performing well with positive catalysts and momentum; holding existing positions and staying patient as no immediate tier-1 bullish breakout warrants entering a new trade."
+  },
+  {
+    "timestamp_utc": "2026-12-18T18:02:54Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The portfolio is currently holding the maximum allowed 5 open positions in a strong risk-on regime, with healthy exposure to technology and mega-cap leaders. Holding current positions to let winners run while cash is preserved."
+  },
+  {
+    "timestamp_utc": "2026-12-18T18:02:54Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]

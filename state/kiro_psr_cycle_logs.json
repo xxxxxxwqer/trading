@@ -9238,5 +9238,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-18T18:02:54Z",
+    "trading_date_et": "2026-12-18",
+    "regime": "RISK_OFF",
+    "spy_intraday_pct": 0.97,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -1.0292,
+      "P02": 0.8485,
+      "P03": 0.1725,
+      "P04": -1.2242,
+      "P05": 0.495,
+      "P06": 0.4729,
+      "P07": 0.4331,
+      "P08": 0.8535,
+      "P09": -0.4534,
+      "P10": 1.7305,
+      "P11": -1.3916,
+      "P12": 0.31
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P04",
+        "ticker": "JPM",
+        "z_live": -1.2242,
+        "score": 0.9353,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -1.3916,
+        "score": 0.9201,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.8485,
+        "score": 0.8131,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_RISK_OFF",
+        "spy_intraday_pct": 0.97
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
