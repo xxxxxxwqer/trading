@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2034.09,
-  "equity": 9950.74,
+  "cash": 4061.08,
+  "equity": 9949.11,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.85,
+  "current_drawdown_pct": -0.86,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9846.38,
-  "daily_pnl_pct": 1.06,
+  "daily_pnl_pct": 1.04,
   "positions": {
     "ORCL": {
       "ticker": "ORCL",
       "shares": 16.28,
       "avg_entry_price": 118.9182,
-      "current_price": 120.27,
+      "current_price": 120.43,
       "stop_loss": 113.86,
       "take_profit": 127.54,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "Buying ORCL on momentum breakout: price $118.83 is at/near 20-bar high ($115.53) with 10-SMA ($110.61) > 30-SMA ($108.47), RSI(14) at 72.7, and volume ratio 1.41x. Stop set at $113.86 and target at $127.54.",
-      "unrealized_pnl": 22.01,
-      "unrealized_pnl_pct": 1.14,
-      "market_value": 1958.0
+      "unrealized_pnl": 24.61,
+      "unrealized_pnl_pct": 1.27,
+      "market_value": 1960.6
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 5.096,
       "avg_entry_price": 381.9472,
-      "current_price": 388.57,
+      "current_price": 388.55,
       "stop_loss": 370.38,
       "take_profit": 399.37,
       "opened_at": "2026-12-17T15:26:11Z",
       "entry_reasoning": "Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
-      "unrealized_pnl": 33.75,
+      "unrealized_pnl": 33.65,
       "unrealized_pnl_pct": 1.73,
-      "market_value": 1980.15
+      "market_value": 1980.05
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.5633,
       "avg_entry_price": 347.5032,
-      "current_price": 350.58,
+      "current_price": 350.04,
       "stop_loss": 342.05,
       "take_profit": 357.68,
       "opened_at": "2026-12-17T15:58:32Z",
       "entry_reasoning": "Buying UNH on momentum breakout: price $347.26 is at/near 20-bar high ($345.48) with 10-SMA ($341.77) > 30-SMA ($339.39), RSI(14) at 72.9, and volume ratio 1.08x. Stop set at $342.05 and target at $357.68.",
-      "unrealized_pnl": 17.12,
-      "unrealized_pnl_pct": 0.89,
-      "market_value": 1950.38
-    },
-    "PEP": {
-      "ticker": "PEP",
-      "shares": 14.4258,
-      "avg_entry_price": 136.6056,
-      "current_price": 140.59,
-      "stop_loss": 134.46,
-      "take_profit": 140.61,
-      "opened_at": "2026-12-18T14:30:57Z",
-      "entry_reasoning": "Buying PEP on momentum breakout: price $136.51 is at/near 20-bar high ($136.86) with 10-SMA ($136.46) > 30-SMA ($136.35), RSI(14) at 57.8, and volume ratio 5.79x. Stop set at $134.46 and target at $140.61.",
-      "unrealized_pnl": 57.47,
-      "unrealized_pnl_pct": 2.92,
-      "market_value": 2028.12
+      "unrealized_pnl": 14.12,
+      "unrealized_pnl_pct": 0.73,
+      "market_value": 1947.38
     }
   },
   "pending_orders": [],
@@ -1695,6 +1682,28 @@
       "realized_pnl_pct": 4.03,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $198.74 (intrabar high $200.29 >= target $198.74)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_26db9d47672d",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "PEP",
+      "shares": 14.4258,
+      "decision_timestamp": "2026-12-18T16:29:12Z",
+      "fill_timestamp": "2026-12-18T16:29:16Z",
+      "reference_price": 140.61,
+      "fill_price": 140.5116,
+      "spread_cost_dollars": 0.4054,
+      "slippage_cost_dollars": 1.0141,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2026.99,
+      "stop_loss": 134.46,
+      "take_profit": 140.61,
+      "realized_pnl": 56.34,
+      "realized_pnl_pct": 2.86,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $140.61 (intrabar high $140.67 >= target $140.61)",
       "confidence": 1.0
     }
   ],
@@ -7225,6 +7234,15 @@
       "positions_value": 7916.65,
       "drawdown_pct": -0.85,
       "daily_return_pct": 1.06
+    },
+    {
+      "timestamp": "2026-12-18T16:29:16Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9949.11,
+      "cash": 4061.08,
+      "positions_value": 5888.03,
+      "drawdown_pct": -0.86,
+      "daily_return_pct": 1.04
     }
   ],
   "daily_journal": [
@@ -7511,17 +7529,18 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9846.38,
-      "end_equity": 9950.74,
-      "daily_pnl": 104.36,
-      "daily_pnl_pct": 1.06,
-      "trades_count": 2,
+      "end_equity": 9949.11,
+      "daily_pnl": 102.73,
+      "daily_pnl_pct": 1.04,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,846.38 to $9,950.74 (+$104.36, +1.06%). Executed 2 trade(s) \u2014 Buys: PEP ($1,971); Sells: PLTR (TAKE_PROFIT, +$76.52).",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,846.38 to $9,949.11 (+$102.73, +1.04%). Executed 3 trade(s) \u2014 Buys: PEP ($1,971); Sells: PLTR (TAKE_PROFIT, +$76.52), PEP (TAKE_PROFIT, +$56.34).",
       "highlights": [
         "BUY 14.4258 PEP @ $136.61 ($1970.65, stop $134.46) \u2014 Buying PEP on momentum breakout: price $136.51 is at/near 20-bar high ($136.86) with 10-SMA ($136.46) > 30-SMA ($136.35), RSI(14) at 57.8, and volume ratio 5.79x. Stop set at $134.46 and target at $140.61.",
-        "SELL 9.9542 PLTR @ $198.60 [TAKE_PROFIT: +$76.52 (+4.03%)] \u2014 Take-profit triggered at $198.74 (intrabar high $200.29 >= target $198.74)"
+        "SELL 9.9542 PLTR @ $198.60 [TAKE_PROFIT: +$76.52 (+4.03%)] \u2014 Take-profit triggered at $198.74 (intrabar high $200.29 >= target $198.74)",
+        "SELL 14.4258 PEP @ $140.51 [TAKE_PROFIT: +$56.34 (+2.86%)] \u2014 Take-profit triggered at $140.61 (intrabar high $140.67 >= target $140.61)"
       ]
     }
   ],
-  "last_updated": "2026-12-18T16:24:09Z"
+  "last_updated": "2026-12-18T16:29:16Z"
 }
