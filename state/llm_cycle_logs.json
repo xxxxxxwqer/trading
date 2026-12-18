@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T20:31:45Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "The market environment is currently RISK-OFF with SPY in a pullback and declining RSI. None of the monitored assets currently present a verified 2:1 reward-to-risk setup meeting strict CMT trend and momentum criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-15T20:31:45Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "UNH",
-    "confidence": 0.72,
-    "is_fallback": false,
-    "reasoning": "Entering defensive healthcare leader UNH following a major catalyst dismissal of a federal Medicare-fraud lawsuit, with price holding firmly above its 10-day SMA ($337.63)."
-  },
-  {
-    "timestamp_utc": "2026-12-15T20:31:45Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is clearly RISK-OFF with SPY declining to an RSI of 28.1; maintaining our current defensive allocation in GLD while holding cash to preserve capital during the pullback."
-  },
-  {
-    "timestamp_utc": "2026-12-15T20:31:45Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is firmly RISK-OFF with SPY in a pullback/downtrend (RSI 28.1) and widespread weakness, offering no low-risk A+ uptrend setups meeting our strict 2.5:1 reward-to-risk criteria. Preserving capital in cash."
-  },
-  {
     "timestamp_utc": "2026-12-16T14:30:42Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "Capital preservation is paramount and current market conditions show many equities at overbought RSI levels (>75), failing to meet our strict low-volatility, high-reward-to-risk criteria. Remaining in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-18T16:01:19Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market conditions show extended near-vertical moves and high RSI across the universe, preventing any setup from meeting the strict 2:1 reward-to-risk requirement without chasing."
+  },
+  {
+    "timestamp_utc": "2026-12-18T16:01:19Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-18T16:01:19Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is strongly risk-on with SPY and QQQ making new highs, and our 5 position slots are fully utilized with existing exposure to top macro leaders and sector ETFs (AMZN, META, ORCL, SMH, XLK)."
+  },
+  {
+    "timestamp_utc": "2026-12-18T16:01:19Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
   }
 ]
