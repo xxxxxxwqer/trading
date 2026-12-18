@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T14:58:49Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-16T14:58:49Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-16T14:58:49Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY showing weak technicals (RSI 26.0, downtrend) and firming yields, keeping us in a defensive/cash-preserving posture."
-  },
-  {
-    "timestamp_utc": "2026-12-16T14:58:49Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed/rotational with SPY in a pullback and low RSI, failing to present a pristine A+ uptrend setup with low volatility and favorable alignment required by risk rules; maintaining 100% cash for capital preservation."
-  },
-  {
     "timestamp_utc": "2026-12-16T15:26:25Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market RSI levels across the board are extremely high (many >80), signaling an overbought market condition with poor risk-reward asymmetry; adhering to capital preservation, remaining in 100% cash."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:00:35Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market conditions show extremely extended RSI levels across major indices and equities (SPY RSI 85.7), presenting limited favorable risk-reward entries meeting the 2:1 criterion without chasing vertical moves."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:00:35Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.65,
+    "is_fallback": false,
+    "reasoning": "Open positions (AMD, BA, MA) are performing well with positive unrealized gains, and current news catalysts lack high-conviction breakout volume confirmation across unowned assets. Maintaining patience in the current bull regime."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:00:35Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio currently holds the maximum allowed 5 positions in a risk-on regime with strong momentum; holding current positions as market conditions remain favorable."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:00:35Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "As an ultra-disciplined, risk-averse portfolio manager with a strict capital preservation mandate, I observe that market RSI levels across major indices (SPY RSI 85.7) and potential candidates are extremely elevated, presenting overbought conditions and insufficient margin of safety for an A+ entry."
   }
 ]
