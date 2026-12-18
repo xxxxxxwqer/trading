@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3928.93,
-  "equity": 9849.13,
+  "cash": 1957.73,
+  "equity": 9842.9,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.17,
+  "current_drawdown_pct": -2.23,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9755.15,
-  "daily_pnl_pct": 0.96,
+  "daily_pnl_pct": 0.9,
   "positions": {
     "XLY": {
       "ticker": "XLY",
       "shares": 16.9489,
       "avg_entry_price": 115.0205,
-      "current_price": 117.61,
+      "current_price": 117.71,
       "stop_loss": 112.16,
       "take_profit": 120.5,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
-      "unrealized_pnl": 43.89,
-      "unrealized_pnl_pct": 2.25,
-      "market_value": 1993.36
+      "unrealized_pnl": 45.59,
+      "unrealized_pnl_pct": 2.34,
+      "market_value": 1995.06
     },
     "MA": {
       "ticker": "MA",
       "shares": 3.0233,
       "avg_entry_price": 645.0513,
-      "current_price": 655.12,
+      "current_price": 653.695,
       "stop_loss": 631.35,
       "take_profit": 671.1,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
-      "unrealized_pnl": 30.44,
-      "unrealized_pnl_pct": 1.56,
-      "market_value": 1980.62
+      "unrealized_pnl": 26.14,
+      "unrealized_pnl_pct": 1.34,
+      "market_value": 1976.32
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 75.2163,
       "avg_entry_price": 25.9182,
-      "current_price": 25.875,
+      "current_price": 25.845,
       "stop_loss": 25.3,
       "take_profit": 27.1,
       "opened_at": "2026-12-17T19:02:40Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (370d96ed) rolled 0.634 to randomly buy PFE at $25.90 with a 2.32% stop ($25.30) and 2R target ($27.10).",
-      "unrealized_pnl": -3.25,
-      "unrealized_pnl_pct": -0.17,
-      "market_value": 1946.22
+      "unrealized_pnl": -5.5,
+      "unrealized_pnl_pct": -0.28,
+      "market_value": 1943.97
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "shares": 6.456,
+      "avg_entry_price": 305.3286,
+      "current_price": 305.115,
+      "stop_loss": 298.19,
+      "take_profit": 318.97,
+      "opened_at": "2026-12-18T20:28:18Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (bcb936b9) rolled 0.411 to randomly buy JPM at $305.12 with a 2.27% stop ($298.19) and 2R target ($318.97).",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1969.82
     }
   },
   "pending_orders": [],
@@ -2804,6 +2817,28 @@
       "realized_pnl_pct": 1.13,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (e44e2cce) rolled 0.235 (< 0.25) to randomly exit held position DIA.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_2f11791a3d5f",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "JPM",
+      "shares": 6.456,
+      "decision_timestamp": "2026-12-18T20:28:12Z",
+      "fill_timestamp": "2026-12-18T20:28:18Z",
+      "reference_price": 305.115,
+      "fill_price": 305.3286,
+      "spread_cost_dollars": 0.3938,
+      "slippage_cost_dollars": 0.9852,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1971.2,
+      "stop_loss": 298.19,
+      "take_profit": 318.97,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (bcb936b9) rolled 0.411 to randomly buy JPM at $305.12 with a 2.27% stop ($298.19) and 2R target ($318.97).",
       "confidence": 0.5
     }
   ],
@@ -8803,6 +8838,15 @@
       "positions_value": 5920.2,
       "drawdown_pct": -2.17,
       "daily_return_pct": 0.96
+    },
+    {
+      "timestamp": "2026-12-18T20:28:18Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9842.9,
+      "cash": 1957.73,
+      "positions_value": 7885.17,
+      "drawdown_pct": -2.23,
+      "daily_return_pct": 0.9
     }
   ],
   "daily_journal": [
@@ -9160,16 +9204,17 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9755.15,
-      "end_equity": 9849.13,
-      "daily_pnl": 93.98,
-      "daily_pnl_pct": 0.96,
-      "trades_count": 6,
+      "end_equity": 9842.9,
+      "daily_pnl": 87.75,
+      "daily_pnl_pct": 0.9,
+      "trades_count": 7,
       "rejections_count": 5,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,755.15 to $9,849.13 (+$93.98, +0.96%). Executed 6 trade(s) \u2014 Buys: DIA ($1,952), NFLX ($1,938), KO ($1,972); Sells: NFLX (AGENT_SIGNAL, +$34.07), KO (AGENT_SIGNAL, $-17.31), DIA (AGENT_SIGNAL, +$22.14). Risk Manager blocked 5 order(s) (COST: Max open positions (5) reached; LMT: Max open positions (5) reached).",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,755.15 to $9,842.90 (+$87.75, +0.90%). Executed 7 trade(s) \u2014 Buys: DIA ($1,952), NFLX ($1,938), KO ($1,972), JPM ($1,971); Sells: NFLX (AGENT_SIGNAL, +$34.07), KO (AGENT_SIGNAL, $-17.31), DIA (AGENT_SIGNAL, +$22.14). Risk Manager blocked 5 order(s) (COST: Max open positions (5) reached; LMT: Max open positions (5) reached).",
       "highlights": [
         "BUY 3.9814 DIA @ $490.38 ($1952.39, stop $480.33) \u2014 Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
         "BUY 31.7319 NFLX @ $61.06 ($1937.64, stop $59.72) \u2014 Null-hypothesis random control: deterministic cycle seed (80b9ca28) rolled 0.393 to randomly buy NFLX at $61.02 with a 2.14% stop ($59.72) and 2R target ($63.62).",
         "BUY 20.9542 KO @ $94.10 ($1971.70, stop $91.78) \u2014 Null-hypothesis random control: deterministic cycle seed (966563f9) rolled 0.452 to randomly buy KO at $94.03 with a 2.39% stop ($91.78) and 2R target ($98.53).",
+        "BUY 6.4560 JPM @ $305.33 ($1971.20, stop $298.19) \u2014 Null-hypothesis random control: deterministic cycle seed (bcb936b9) rolled 0.411 to randomly buy JPM at $305.12 with a 2.27% stop ($298.19) and 2R target ($318.97).",
         "SELL 31.7319 NFLX @ $62.14 [AGENT_SIGNAL: +$34.07 (+1.76%)] \u2014 Null-hypothesis random control: deterministic cycle seed (4dffe782) rolled 0.102 (< 0.25) to randomly exit held position NFLX.",
         "SELL 20.9542 KO @ $93.27 [AGENT_SIGNAL: $-17.31 (-0.88%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a0b9a5db) rolled 0.114 (< 0.25) to randomly exit held position KO.",
         "SELL 3.9814 DIA @ $495.94 [AGENT_SIGNAL: +$22.14 (+1.13%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e44e2cce) rolled 0.235 (< 0.25) to randomly exit held position DIA.",
@@ -9181,5 +9226,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-18T20:23:08Z"
+  "last_updated": "2026-12-18T20:28:18Z"
 }
