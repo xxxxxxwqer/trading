@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T17:30:04Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is mixed and rotational with SPY pulling back; no individual asset meets the strict CMT requirement of a confirmed bullish trend structure with a >2:1 reward-to-risk ratio from current prices to support/resistance."
-  },
-  {
-    "timestamp_utc": "2026-12-16T17:30:04Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "AMD",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "AMD announced a fresh strategic relationship with Deloitte, backed by strong 1D price momentum (+4.91%) and high relative strength."
-  },
-  {
-    "timestamp_utc": "2026-12-16T17:30:04Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "BUY",
-    "ticker": "PG",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "In a mixed, rotational market regime with falling bond and gold prices, defensive asset rotation into consumer staples like PG is favored, supported by positive relative strength and analyst stance."
-  },
-  {
-    "timestamp_utc": "2026-12-16T17:30:04Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback downtrend, presenting no clean A+ setups that meet our strict risk-first capital preservation criteria."
-  },
-  {
     "timestamp_utc": "2026-12-16T18:01:11Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-18T19:31:23Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-18T19:31:23Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Existing positions in AMD and MA are performing well with solid momentum in a bullish regime, and recent news catalysts do not present an urgent high-conviction setup requiring immediate action."
+  },
+  {
+    "timestamp_utc": "2026-12-18T19:31:23Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market regime is RISK-ON with SPY and QQQ pushing higher, and our portfolio is currently fully allocated with 5 open positions (AMZN, META, ORCL, SMH, XLK) capturing solid upside momentum. Holding positions as we operate at max capacity."
+  },
+  {
+    "timestamp_utc": "2026-12-18T19:31:23Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "As a cautious risk-first manager, I preserve capital by remaining in cash when market indices like SPY and QQQ show overbought conditions with high RSI levels above 75, lacking an ideal low-risk entry setup."
   }
 ]
