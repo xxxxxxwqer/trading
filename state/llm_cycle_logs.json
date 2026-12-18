@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T15:26:25Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:26:25Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "MU",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Micron announced a major $8.5 billion expanded strategic partnership with Apple, confirmed by strong momentum (+6.71% 1D) and solid volume."
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:26:25Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY showing pullback characteristics and low RSI, warranting patience and holding cash until a clearer directional trend emerges."
-  },
-  {
-    "timestamp_utc": "2026-12-16T15:26:25Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback/downtrend and low RSI, violating our strict low-volatility uptrend criteria; maintaining 100% cash for capital preservation."
-  },
-  {
     "timestamp_utc": "2026-12-16T15:58:44Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As an ultra-disciplined, risk-averse portfolio manager with a strict capital preservation mandate, I observe that market RSI levels across major indices (SPY RSI 85.7) and potential candidates are extremely elevated, presenting overbought conditions and insufficient margin of safety for an A+ entry."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:32:06Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show numerous extended vertical moves with many equities displaying RSI levels above 80 and near upper Bollinger Bands, preventing safe entry with the mandated 2:1 reward-to-risk structure."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:32:06Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Existing positions are performing well and current fresh news catalysts lack immediate overwhelming volume confirmation or require patience under our risk guidelines, so holding current positions."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:32:06Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The portfolio is fully allocated with 5 open positions during a strong risk-on regime, and all active positions are performing well with positive or controlled momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-18T17:32:06Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Market RSI levels across major indices and equities are extremely elevated (SPY RSI 85.9, many stocks >80), signaling overbought conditions that fail our low-volatility and pullback entry criteria. Maintaining 100% cash to preserve capital until an A+ pullback setup presents itself."
   }
 ]
