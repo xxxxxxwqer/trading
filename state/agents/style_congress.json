@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2041.3,
-  "equity": 9652.12,
+  "cash": 110.25,
+  "equity": 9646.93,
   "peak_equity": 10344.77,
   "max_drawdown_pct": -9.82,
-  "current_drawdown_pct": -6.7,
+  "current_drawdown_pct": -6.75,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9572.37,
-  "daily_pnl_pct": 0.83,
+  "daily_pnl_pct": 0.78,
   "positions": {
     "V": {
       "ticker": "V",
       "shares": 4.7732,
       "avg_entry_price": 419.2933,
-      "current_price": 428.02,
+      "current_price": 428.72,
       "stop_loss": 410.62,
       "take_profit": 446.23,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "Congress Style buy on V (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Financials' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $722.6B >= $50.0B floor; 30-day price move +2.9% within learned [-8.0%, +9.6%]. Stop at $410.62, target $446.23 (typical hold ~59d).",
-      "unrealized_pnl": 41.66,
-      "unrealized_pnl_pct": 2.08,
-      "market_value": 2043.03
+      "unrealized_pnl": 45.0,
+      "unrealized_pnl_pct": 2.25,
+      "market_value": 2046.37
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.7656,
       "avg_entry_price": 675.6026,
-      "current_price": 705.02,
+      "current_price": 706.09,
       "stop_loss": 661.25,
       "take_profit": 718.6,
       "opened_at": "2026-12-16T14:59:02Z",
       "entry_reasoning": "Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $250.0B >= $50.0B floor; 30-day price move -2.8% within learned [-8.0%, +9.6%]. Stop at $661.25, target $718.60 (typical hold ~59d).",
-      "unrealized_pnl": 81.35,
-      "unrealized_pnl_pct": 4.35,
-      "market_value": 1949.8
+      "unrealized_pnl": 84.31,
+      "unrealized_pnl_pct": 4.51,
+      "market_value": 1952.76
     },
     "MA": {
       "ticker": "MA",
       "shares": 2.9286,
       "avg_entry_price": 639.8227,
-      "current_price": 653.41,
+      "current_price": 654.25,
       "stop_loss": 626.59,
       "take_profit": 680.93,
       "opened_at": "2026-12-16T15:26:39Z",
       "entry_reasoning": "Congress Style buy on MA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Financials' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $552.8B >= $50.0B floor; 30-day price move +2.7% within learned [-8.0%, +9.6%]. Stop at $626.59, target $680.93 (typical hold ~59d).",
-      "unrealized_pnl": 39.8,
-      "unrealized_pnl_pct": 2.12,
-      "market_value": 1913.58
+      "unrealized_pnl": 42.26,
+      "unrealized_pnl_pct": 2.25,
+      "market_value": 1916.04
     },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 10.1981,
       "avg_entry_price": 165.1755,
-      "current_price": 167.13,
+      "current_price": 165.895,
       "stop_loss": 159.89,
       "take_profit": 175.79,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "Congress Style buy on QCOM (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $176.6B >= $50.0B floor; 30-day price move -7.2% within learned [-8.0%, +9.6%]. Stop at $159.89, target $175.79 (typical hold ~59d).",
-      "unrealized_pnl": 19.93,
-      "unrealized_pnl_pct": 1.18,
-      "market_value": 1704.41
+      "unrealized_pnl": 7.33,
+      "unrealized_pnl_pct": 0.44,
+      "market_value": 1691.81
+    },
+    "TSLA": {
+      "ticker": "TSLA",
+      "shares": 4.9696,
+      "avg_entry_price": 388.5719,
+      "current_price": 388.3,
+      "stop_loss": 380.53,
+      "take_profit": 413.54,
+      "opened_at": "2026-12-18T15:02:49Z",
+      "entry_reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1534.9B >= $50.0B floor; 30-day price move +0.5% within learned [-8.0%, +9.6%]. Stop at $380.53, target $413.54 (typical hold ~59d).",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1929.7
     }
   },
   "pending_orders": [],
@@ -904,6 +917,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $388.95 (intrabar high $392.26 >= target $388.95)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_f9cdf8b7457d",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "TSLA",
+      "shares": 4.9696,
+      "decision_timestamp": "2026-12-18T15:02:46Z",
+      "fill_timestamp": "2026-12-18T15:02:49Z",
+      "reference_price": 388.3,
+      "fill_price": 388.5719,
+      "spread_cost_dollars": 0.3861,
+      "slippage_cost_dollars": 0.9651,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1931.05,
+      "stop_loss": 380.53,
+      "take_profit": 413.54,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1534.9B >= $50.0B floor; 30-day price move +0.5% within learned [-8.0%, +9.6%]. Stop at $380.53, target $413.54 (typical hold ~59d).",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -6345,13 +6380,22 @@
       "daily_return_pct": 0.82
     },
     {
-      "timestamp": "2026-12-18T14:52:41Z",
+      "timestamp": "2026-12-18T14:57:45Z",
       "trading_date_et": "2026-12-18",
-      "equity": 9652.12,
+      "equity": 9648.59,
       "cash": 2041.3,
-      "positions_value": 7610.82,
-      "drawdown_pct": -6.7,
-      "daily_return_pct": 0.83
+      "positions_value": 7607.29,
+      "drawdown_pct": -6.73,
+      "daily_return_pct": 0.8
+    },
+    {
+      "timestamp": "2026-12-18T15:02:49Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9646.93,
+      "cash": 110.25,
+      "positions_value": 9536.68,
+      "drawdown_pct": -6.75,
+      "daily_return_pct": 0.78
     }
   ],
   "daily_journal": [
@@ -6601,16 +6645,17 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9572.37,
-      "end_equity": 9652.12,
-      "daily_pnl": 79.75,
-      "daily_pnl_pct": 0.83,
-      "trades_count": 1,
+      "end_equity": 9646.93,
+      "daily_pnl": 74.56,
+      "daily_pnl_pct": 0.78,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,572.37 to $9,652.12 (+$79.75, +0.83%). Executed 1 trade(s) \u2014 Buys: none; Sells: TSLA (TAKE_PROFIT, +$121.91).",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,572.37 to $9,646.93 (+$74.56, +0.78%). Executed 2 trade(s) \u2014 Buys: TSLA ($1,931); Sells: TSLA (TAKE_PROFIT, +$121.91).",
       "highlights": [
+        "BUY 4.9696 TSLA @ $388.57 ($1931.05, stop $380.53) \u2014 Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1534.9B >= $50.0B floor; 30-day price move +0.5% within learned [-8.0%, +9.6%]. Stop at $380.53, target $413.54 (typical hold ~59d).",
         "SELL 5.2519 TSLA @ $388.68 [TAKE_PROFIT: +$121.91 (+6.35%)] \u2014 Take-profit triggered at $388.95 (intrabar high $392.26 >= target $388.95)"
       ]
     }
   ],
-  "last_updated": "2026-12-18T14:52:41Z"
+  "last_updated": "2026-12-18T15:02:49Z"
 }

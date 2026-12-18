@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-15T19:34:47Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market regime is RISK-OFF with SPY in a pullback/downtrend and low RSI, preventing safe long setups meeting our strict 2:1 reward-to-risk criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:34:47Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.7,
-    "is_fallback": false,
-    "reasoning": "Market is in a risk-off defensive regime with weak volume across fresh catalyst candidates, so maintaining existing positions AVGO and ISRG without taking new risk."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:34:47Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is currently risk-off and defensive with SPY in a pullback/downtrend (RSI 28.9); holding existing defensive exposure in GLD while preserving cash under current drawdown conditions."
-  },
-  {
-    "timestamp_utc": "2026-12-15T19:34:47Z",
-    "trading_date_et": "2026-12-15",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Market regime is strictly RISK-OFF with SPY in a pullback/downtrend and low RSI, violating our strict low-volatility uptrend alignment rules; maintaining 100% cash for capital preservation."
-  },
-  {
     "timestamp_utc": "2026-12-15T20:01:11Z",
     "trading_date_et": "2026-12-15",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market indices are showing overbought conditions with RSI above 87, and no A+ setups currently offer an optimal low-volatility entry with a clear 2.5:1 reward-to-risk ratio. Maintaining 100% cash allocation for capital preservation."
+  },
+  {
+    "timestamp_utc": "2026-12-18T15:02:46Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show numerous extended or overbought assets with RSI levels above 70 across the universe, offering insufficient reward-to-risk setups meeting our 2:1 strict criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-18T15:02:46Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "MA",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Fresh positive analyst upgrade from BMO Capital adjusting Mastercard's price target to $740, combined with strong price momentum and an RSI of 81.0."
+  },
+  {
+    "timestamp_utc": "2026-12-18T15:02:46Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio is already at the maximum capacity of 5 open positions in a risk-on regime, showing solid exposure to mega-cap growth and tech leaders (AMZN, META, ORCL, SMH, XLK). Holding current positions while monitoring market breadth and risk parameters."
+  },
+  {
+    "timestamp_utc": "2026-12-18T15:02:46Z",
+    "trading_date_et": "2026-12-18",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]

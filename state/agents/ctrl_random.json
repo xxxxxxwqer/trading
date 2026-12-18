@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1937.64,
-  "equity": 9787.7,
+  "cash": 0.0,
+  "equity": 9783.88,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.78,
+  "current_drawdown_pct": -2.82,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 9755.15,
-  "daily_pnl_pct": 0.33,
+  "daily_pnl_pct": 0.29,
   "positions": {
     "XLY": {
       "ticker": "XLY",
       "shares": 16.9489,
       "avg_entry_price": 115.0205,
-      "current_price": 116.99,
+      "current_price": 116.87,
       "stop_loss": 112.16,
       "take_profit": 120.5,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ed0c4a30) rolled 0.480 to randomly buy XLY at $114.94 with a 2.41% stop ($112.16) and 2R target ($120.50).",
-      "unrealized_pnl": 33.38,
-      "unrealized_pnl_pct": 1.71,
-      "market_value": 1982.85
+      "unrealized_pnl": 31.35,
+      "unrealized_pnl_pct": 1.61,
+      "market_value": 1980.82
     },
     "MA": {
       "ticker": "MA",
       "shares": 3.0233,
       "avg_entry_price": 645.0513,
-      "current_price": 653.41,
+      "current_price": 654.25,
       "stop_loss": 631.35,
       "take_profit": 671.1,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
-      "unrealized_pnl": 25.27,
-      "unrealized_pnl_pct": 1.3,
-      "market_value": 1975.45
+      "unrealized_pnl": 27.81,
+      "unrealized_pnl_pct": 1.43,
+      "market_value": 1977.99
     },
     "PFE": {
       "ticker": "PFE",
       "shares": 75.2163,
       "avg_entry_price": 25.9182,
-      "current_price": 25.715,
+      "current_price": 25.67,
       "stop_loss": 25.3,
       "take_profit": 27.1,
       "opened_at": "2026-12-17T19:02:40Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (370d96ed) rolled 0.634 to randomly buy PFE at $25.90 with a 2.32% stop ($25.30) and 2R target ($27.10).",
-      "unrealized_pnl": -15.28,
-      "unrealized_pnl_pct": -0.78,
-      "market_value": 1934.19
+      "unrealized_pnl": -18.67,
+      "unrealized_pnl_pct": -0.96,
+      "market_value": 1930.8
     },
     "DIA": {
       "ticker": "DIA",
       "shares": 3.9814,
       "avg_entry_price": 490.3781,
-      "current_price": 491.68,
+      "current_price": 491.785,
       "stop_loss": 480.33,
       "take_profit": 509.45,
       "opened_at": "2026-12-18T14:30:57Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
-      "unrealized_pnl": 5.18,
-      "unrealized_pnl_pct": 0.27,
-      "market_value": 1957.57
+      "unrealized_pnl": 5.6,
+      "unrealized_pnl_pct": 0.29,
+      "market_value": 1957.99
+    },
+    "NFLX": {
+      "ticker": "NFLX",
+      "shares": 31.7319,
+      "avg_entry_price": 61.0627,
+      "current_price": 61.02,
+      "stop_loss": 59.72,
+      "take_profit": 63.62,
+      "opened_at": "2026-12-18T15:02:49Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (80b9ca28) rolled 0.393 to randomly buy NFLX at $61.02 with a 2.14% stop ($59.72) and 2R target ($63.62).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1936.28
     }
   },
   "pending_orders": [],
@@ -2707,6 +2720,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_44c4e203d61d",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "NFLX",
+      "shares": 31.7319,
+      "decision_timestamp": "2026-12-18T15:02:46Z",
+      "fill_timestamp": "2026-12-18T15:02:49Z",
+      "reference_price": 61.02,
+      "fill_price": 61.0627,
+      "spread_cost_dollars": 0.3871,
+      "slippage_cost_dollars": 0.9678,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1937.64,
+      "stop_loss": 59.72,
+      "take_profit": 63.62,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (80b9ca28) rolled 0.393 to randomly buy NFLX at $61.02 with a 2.14% stop ($59.72) and 2R target ($63.62).",
       "confidence": 0.5
     }
   ],
@@ -8355,6 +8390,24 @@
       "positions_value": 7850.06,
       "drawdown_pct": -2.78,
       "daily_return_pct": 0.33
+    },
+    {
+      "timestamp": "2026-12-18T14:57:45Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9788.96,
+      "cash": 1937.64,
+      "positions_value": 7851.32,
+      "drawdown_pct": -2.77,
+      "daily_return_pct": 0.35
+    },
+    {
+      "timestamp": "2026-12-18T15:02:49Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 9783.88,
+      "cash": 0.0,
+      "positions_value": 9783.88,
+      "drawdown_pct": -2.82,
+      "daily_return_pct": 0.29
     }
   ],
   "daily_journal": [
@@ -8712,16 +8765,17 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 9755.15,
-      "end_equity": 9787.7,
-      "daily_pnl": 32.55,
-      "daily_pnl_pct": 0.33,
-      "trades_count": 1,
+      "end_equity": 9783.88,
+      "daily_pnl": 28.73,
+      "daily_pnl_pct": 0.29,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,755.15 to $9,787.70 (+$32.55, +0.33%). Executed 1 trade(s) \u2014 Buys: DIA ($1,952); Sells: none.",
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $9,755.15 to $9,783.88 (+$28.73, +0.29%). Executed 2 trade(s) \u2014 Buys: DIA ($1,952), NFLX ($1,938); Sells: none.",
       "highlights": [
-        "BUY 3.9814 DIA @ $490.38 ($1952.39, stop $480.33) \u2014 Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45)."
+        "BUY 3.9814 DIA @ $490.38 ($1952.39, stop $480.33) \u2014 Null-hypothesis random control: deterministic cycle seed (2ffa7ff0) rolled 0.328 to randomly buy DIA at $490.04 with a 1.98% stop ($480.33) and 2R target ($509.45).",
+        "BUY 31.7319 NFLX @ $61.06 ($1937.64, stop $59.72) \u2014 Null-hypothesis random control: deterministic cycle seed (80b9ca28) rolled 0.393 to randomly buy NFLX at $61.02 with a 2.14% stop ($59.72) and 2R target ($63.62)."
       ]
     }
   ],
-  "last_updated": "2026-12-18T14:52:41Z"
+  "last_updated": "2026-12-18T15:02:49Z"
 }
