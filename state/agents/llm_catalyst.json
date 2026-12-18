@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2489.31,
-  "equity": 10115.77,
+  "cash": 3915.36,
+  "equity": 10006.56,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -2.3,
+  "current_drawdown_pct": -3.36,
   "current_trading_date_et": "2026-12-18",
   "day_start_equity": 10115.77,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": -1.08,
   "positions": {
     "ISRG": {
       "ticker": "ISRG",
       "shares": 3.709,
       "avg_entry_price": 401.0205,
-      "current_price": 410.05,
+      "current_price": 412.35,
       "stop_loss": 392.0,
       "take_profit": 418.0,
       "opened_at": "2026-12-11T19:03:55Z",
       "entry_reasoning": "ISRG has a fresh major positive catalyst with Allegheny Health Network ordering 24 da Vinci 5 surgical systems, confirmed by positive price momentum (+1.28% 1D).",
-      "unrealized_pnl": 33.49,
-      "unrealized_pnl_pct": 2.25,
-      "market_value": 1520.88
+      "unrealized_pnl": 42.02,
+      "unrealized_pnl_pct": 2.83,
+      "market_value": 1529.41
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 24.7953,
       "avg_entry_price": 59.2314,
-      "current_price": 60.49,
+      "current_price": 60.675,
       "stop_loss": 57.9,
       "take_profit": 61.8,
       "opened_at": "2026-12-16T18:32:39Z",
       "entry_reasoning": "Catalyst report confirms Netflix maintains lowest churn among major streamers, backed by +1.09% 1D gain, relative strength of +2.02 vs SPY, and elevated volume ratio of 0.12.",
-      "unrealized_pnl": 31.21,
-      "unrealized_pnl_pct": 2.12,
-      "market_value": 1499.87
+      "unrealized_pnl": 35.79,
+      "unrealized_pnl_pct": 2.44,
+      "market_value": 1504.45
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.0792,
       "avg_entry_price": 486.3302,
-      "current_price": 507.15,
+      "current_price": 499.09,
       "stop_loss": 465.0,
       "take_profit": 520.0,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
-      "unrealized_pnl": 64.11,
-      "unrealized_pnl_pct": 4.28,
-      "market_value": 1561.62
+      "unrealized_pnl": 39.29,
+      "unrealized_pnl_pct": 2.62,
+      "market_value": 1536.8
     },
     "BA": {
       "ticker": "BA",
       "shares": 9.8608,
       "avg_entry_price": 152.3767,
-      "current_price": 152.25,
+      "current_price": 154.2,
       "stop_loss": 150.4,
       "take_profit": 156.2,
       "opened_at": "2026-12-17T16:30:29Z",
       "entry_reasoning": "Major positive catalyst with UPS ordering 20 Boeing 777 freighters, confirmed by heavy volume ratio of 1.57 and price trading above key moving averages.",
-      "unrealized_pnl": -1.25,
-      "unrealized_pnl_pct": -0.08,
-      "market_value": 1501.31
-    },
-    "MU": {
-      "ticker": "MU",
-      "shares": 1.7897,
-      "avg_entry_price": 841.8289,
-      "current_price": 862.03,
-      "stop_loss": 810.0,
-      "take_profit": 880.0,
-      "opened_at": "2026-12-17T17:02:18Z",
-      "entry_reasoning": "Micron announced a major $25 billion investment in a New York advanced packaging facility, triggering strong positive catalyst momentum with shares up 5.02% on high relative strength.",
-      "unrealized_pnl": 36.16,
-      "unrealized_pnl_pct": 2.4,
-      "market_value": 1542.78
+      "unrealized_pnl": 17.98,
+      "unrealized_pnl_pct": 1.2,
+      "market_value": 1520.54
     }
   },
   "pending_orders": [],
@@ -1357,6 +1344,28 @@
       "exit_reason": "",
       "reasoning": "Micron announced a major $25 billion investment in a New York advanced packaging facility, triggering strong positive catalyst momentum with shares up 5.02% on high relative strength.",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_8d3cad3aa73f",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 1.7897,
+      "decision_timestamp": "2026-12-18T14:37:29Z",
+      "fill_timestamp": "2026-12-18T14:37:30Z",
+      "reference_price": 797.37,
+      "fill_price": 796.8119,
+      "spread_cost_dollars": 0.2855,
+      "slippage_cost_dollars": 0.7134,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1426.05,
+      "stop_loss": 810.0,
+      "take_profit": 880.0,
+      "realized_pnl": -80.57,
+      "realized_pnl_pct": -5.35,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $797.37 (intrabar low $786.99 <= stop $810.00)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -6851,6 +6860,15 @@
       "positions_value": 7626.46,
       "drawdown_pct": -2.3,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-18T14:37:30Z",
+      "trading_date_et": "2026-12-18",
+      "equity": 10006.56,
+      "cash": 3915.36,
+      "positions_value": 6091.2,
+      "drawdown_pct": -3.36,
+      "daily_return_pct": -1.08
     }
   ],
   "daily_journal": [
@@ -7126,14 +7144,16 @@
       "trading_date_et": "2026-12-18",
       "trading_day_number": 17,
       "start_equity": 10115.77,
-      "end_equity": 10115.77,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 10006.56,
+      "daily_pnl": -109.21,
+      "daily_pnl_pct": -1.08,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 17 (2026-12-18): Equity moved from $10,115.77 to $10,115.77 (+$0.00, +0.00%). No new trades executed; held existing position(s): ISRG (3.71 sh, +2.25%), NFLX (24.80 sh, +2.12%), AMD (3.08 sh, +4.28%), BA (9.86 sh, -0.08%), MU (1.79 sh, +2.40%).",
-      "highlights": []
+      "summary_text": "Day 17 (2026-12-18): Equity moved from $10,115.77 to $10,006.56 ($-109.21, -1.08%). Executed 1 trade(s) \u2014 Buys: none; Sells: MU (STOP_LOSS, $-80.57).",
+      "highlights": [
+        "SELL 1.7897 MU @ $796.81 [STOP_LOSS: $-80.57 (-5.35%)] \u2014 Stop-loss triggered at $797.37 (intrabar low $786.99 <= stop $810.00)"
+      ]
     }
   ],
-  "last_updated": "2026-12-18T14:30:57Z"
+  "last_updated": "2026-12-18T14:37:30Z"
 }
