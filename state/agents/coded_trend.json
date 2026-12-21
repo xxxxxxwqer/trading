@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3965.4,
-  "equity": 9932.7,
+  "cash": 5999.17,
+  "equity": 9985.82,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -1.03,
+  "current_drawdown_pct": -0.5,
   "current_trading_date_et": "2026-12-21",
   "day_start_equity": 9934.09,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": 0.52,
   "positions": {
-    "AVGO": {
-      "ticker": "AVGO",
-      "shares": 5.096,
-      "avg_entry_price": 381.9472,
-      "current_price": 391.28,
-      "stop_loss": 370.38,
-      "take_profit": 399.37,
-      "opened_at": "2026-12-17T15:26:11Z",
-      "entry_reasoning": "Buying AVGO on momentum breakout: price $380.92 is at/near 20-bar high ($382.46) with 10-SMA ($364.54) > 30-SMA ($357.52), RSI(14) at 70.6, and volume ratio 1.62x. Stop set at $370.38 and target at $399.37.",
-      "unrealized_pnl": 47.56,
-      "unrealized_pnl_pct": 2.44,
-      "market_value": 1993.96
-    },
     "SPY": {
       "ticker": "SPY",
       "shares": 2.7314,
       "avg_entry_price": 727.0987,
-      "current_price": 727.31,
+      "current_price": 732.26,
       "stop_loss": 715.69,
       "take_profit": 748.39,
       "opened_at": "2026-12-18T20:28:18Z",
       "entry_reasoning": "Buying SPY on momentum breakout: price $726.59 is at/near 20-bar high ($728.43) with 10-SMA ($726.48) > 30-SMA ($716.51), RSI(14) at 74.0, and volume ratio 1.05x. Stop set at $715.69 and target at $748.39.",
-      "unrealized_pnl": 0.57,
-      "unrealized_pnl_pct": 0.03,
-      "market_value": 1986.57
+      "unrealized_pnl": 14.09,
+      "unrealized_pnl_pct": 0.71,
+      "market_value": 2000.09
     },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.445,
       "avg_entry_price": 577.1137,
-      "current_price": 576.71,
+      "current_price": 576.65,
       "stop_loss": 568.06,
       "take_profit": 594.01,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
-      "unrealized_pnl": -1.39,
-      "unrealized_pnl_pct": -0.07,
-      "market_value": 1986.77
+      "unrealized_pnl": -1.6,
+      "unrealized_pnl_pct": -0.08,
+      "market_value": 1986.56
     }
   },
   "pending_orders": [],
@@ -1793,6 +1780,28 @@
       "exit_reason": "",
       "reasoning": "Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_d3ae03a913f3",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "AVGO",
+      "shares": 5.096,
+      "decision_timestamp": "2026-12-21T14:36:35Z",
+      "fill_timestamp": "2026-12-21T14:36:36Z",
+      "reference_price": 399.37,
+      "fill_price": 399.0905,
+      "spread_cost_dollars": 0.4072,
+      "slippage_cost_dollars": 1.0172,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2033.77,
+      "stop_loss": 370.38,
+      "take_profit": 399.37,
+      "realized_pnl": 87.37,
+      "realized_pnl_pct": 4.49,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $399.37 (intrabar high $402.89 >= target $399.37)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -7592,6 +7601,15 @@
       "positions_value": 5967.3,
       "drawdown_pct": -1.03,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-21T14:36:36Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9985.82,
+      "cash": 5999.17,
+      "positions_value": 3986.65,
+      "drawdown_pct": -0.5,
+      "daily_return_pct": 0.52
     }
   ],
   "daily_journal": [
@@ -7897,16 +7915,17 @@
       "trading_date_et": "2026-12-21",
       "trading_day_number": 18,
       "start_equity": 9934.09,
-      "end_equity": 9932.7,
-      "daily_pnl": -1.39,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 1,
+      "end_equity": 9985.82,
+      "daily_pnl": 51.73,
+      "daily_pnl_pct": 0.52,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,934.09 to $9,932.70 ($-1.39, -0.01%). Executed 1 trade(s) \u2014 Buys: BRK.B ($1,988); Sells: none.",
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,934.09 to $9,985.82 (+$51.73, +0.52%). Executed 2 trade(s) \u2014 Buys: BRK.B ($1,988); Sells: AVGO (TAKE_PROFIT, +$87.37).",
       "highlights": [
-        "BUY 3.4450 BRK.B @ $577.11 ($1988.16, stop $568.06) \u2014 Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01."
+        "BUY 3.4450 BRK.B @ $577.11 ($1988.16, stop $568.06) \u2014 Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
+        "SELL 5.0960 AVGO @ $399.09 [TAKE_PROFIT: +$87.37 (+4.49%)] \u2014 Take-profit triggered at $399.37 (intrabar high $402.89 >= target $399.37)"
       ]
     }
   ],
-  "last_updated": "2026-12-21T14:30:50Z"
+  "last_updated": "2026-12-21T14:36:36Z"
 }
