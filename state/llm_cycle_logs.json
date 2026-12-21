@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T20:32:23Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "No suitable entry currently meets the stringent 2:1 reward-to-risk ratio criteria with proper moving average and momentum confluence under current market conditions."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:32:23Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at max capacity with 5 open positions enjoying solid unrealized gains, and market is near close. Maintaining current positions with existing risk management in place."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:32:23Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the risk-on market regime with SPY up 1.26% and QQQ up 2.26%, our current defensive position in PG is adequately managed while we maintain sufficient liquidity for future sector rotation opportunities."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:32:23Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "As an ultra-conservative risk-first trader, capital preservation is my primary rule and currently no available setup presents the ideal low-volatility, strong uptrend configuration with an unambiguous 2.5:1 reward-to-risk ratio. Maintaining 100% cash to wait for an A+ entry."
-  },
-  {
     "timestamp_utc": "2026-12-17T14:30:52Z",
     "trading_date_et": "2026-12-17",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "Maintaining strict risk-first capital preservation in cash, as current market conditions show elevated RSI levels across potential leaders and no A+ setups meeting our strict 2.5:1 reward-to-risk threshold."
+  },
+  {
+    "timestamp_utc": "2026-12-21T16:04:31Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-21T16:04:31Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current open positions are performing well and existing catalysts are intact, while fresh news on watch-list names lacks strong volume confirmation for immediate entry."
+  },
+  {
+    "timestamp_utc": "2026-12-21T16:04:31Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime remains mixed and rotational with SPY showing strong upward momentum (RSI 75.9) while TLT and GLD face slight headwinds, keeping our current 4 open positions well-balanced under the 5-position limit."
+  },
+  {
+    "timestamp_utc": "2026-12-21T16:04:31Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Maintaining 100% cash position as current market conditions present elevated RSI levels across major indices and lack an A+ low-volatility setup meeting the strict 2.5:1 reward-to-risk criteria."
   }
 ]
