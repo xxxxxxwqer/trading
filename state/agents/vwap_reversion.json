@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4248.03,
-  "equity": 9880.06,
+  "cash": 6140.03,
+  "equity": 9878.62,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.66,
+  "current_drawdown_pct": -1.68,
   "current_trading_date_et": "2026-12-21",
   "day_start_equity": 9881.7,
-  "daily_pnl_pct": -0.02,
+  "daily_pnl_pct": -0.03,
   "positions": {
-    "PLTR": {
-      "ticker": "PLTR",
-      "shares": 9.1172,
-      "avg_entry_price": 206.0742,
-      "current_price": 207.31,
-      "stop_loss": 202.841,
-      "take_profit": 207.6649,
-      "opened_at": "2026-12-21T15:33:18Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.85\u03c3 below VWAP $207.66",
-      "unrealized_pnl": 11.27,
-      "unrealized_pnl_pct": 0.6,
-      "market_value": 1890.09
-    },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.4242,
       "avg_entry_price": 292.2444,
-      "current_price": 289.98,
+      "current_price": 289.38,
       "stop_loss": 287.6594,
       "take_profit": 294.3969,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.99\u03c3 below VWAP $294.40",
-      "unrealized_pnl": -14.55,
-      "unrealized_pnl_pct": -0.77,
-      "market_value": 1862.89
+      "unrealized_pnl": -18.41,
+      "unrealized_pnl_pct": -0.98,
+      "market_value": 1859.03
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.7881,
       "avg_entry_price": 495.6068,
-      "current_price": 496.04,
+      "current_price": 496.175,
       "stop_loss": 487.8311,
       "take_profit": 500.8678,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.86\u03c3 below VWAP $500.87",
-      "unrealized_pnl": 1.64,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 1879.05
+      "unrealized_pnl": 2.15,
+      "unrealized_pnl_pct": 0.11,
+      "market_value": 1879.56
     }
   },
   "pending_orders": [],
@@ -1837,6 +1824,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.86\u03c3 below VWAP $500.87",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_a08da6296f9f",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "PLTR",
+      "shares": 9.1172,
+      "decision_timestamp": "2026-12-21T17:27:14Z",
+      "fill_timestamp": "2026-12-21T17:27:15Z",
+      "reference_price": 207.6649,
+      "fill_price": 207.5196,
+      "spread_cost_dollars": 0.3784,
+      "slippage_cost_dollars": 0.9464,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1892.0,
+      "stop_loss": 202.841,
+      "take_profit": 207.6649,
+      "realized_pnl": 13.18,
+      "realized_pnl_pct": 0.7,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $207.66 (intrabar high $207.89 >= target $207.66)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -7825,6 +7834,15 @@
       "positions_value": 5632.03,
       "drawdown_pct": -1.66,
       "daily_return_pct": -0.02
+    },
+    {
+      "timestamp": "2026-12-21T17:27:15Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9878.62,
+      "cash": 6140.03,
+      "positions_value": 3738.59,
+      "drawdown_pct": -1.68,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -8124,18 +8142,19 @@
       "trading_date_et": "2026-12-21",
       "trading_day_number": 18,
       "start_equity": 9881.7,
-      "end_equity": 9880.06,
-      "daily_pnl": -1.64,
-      "daily_pnl_pct": -0.02,
-      "trades_count": 3,
+      "end_equity": 9878.62,
+      "daily_pnl": -3.08,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,881.70 to $9,880.06 ($-1.64, -0.02%). Executed 3 trade(s) \u2014 Buys: PLTR ($1,879), GOOGL ($1,877), AMD ($1,877); Sells: none.",
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,881.70 to $9,878.62 ($-3.08, -0.03%). Executed 4 trade(s) \u2014 Buys: PLTR ($1,879), GOOGL ($1,877), AMD ($1,877); Sells: PLTR (TAKE_PROFIT, +$13.18).",
       "highlights": [
         "BUY 9.1172 PLTR @ $206.07 ($1878.82, stop $202.84) \u2014 ENTRY_VWAP_REV: z=-2.85\u03c3 below VWAP $207.66",
         "BUY 6.4242 GOOGL @ $292.24 ($1877.44, stop $287.66) \u2014 ENTRY_VWAP_REV: z=-2.99\u03c3 below VWAP $294.40",
-        "BUY 3.7881 AMD @ $495.61 ($1877.41, stop $487.83) \u2014 ENTRY_VWAP_REV: z=-2.86\u03c3 below VWAP $500.87"
+        "BUY 3.7881 AMD @ $495.61 ($1877.41, stop $487.83) \u2014 ENTRY_VWAP_REV: z=-2.86\u03c3 below VWAP $500.87",
+        "SELL 9.1172 PLTR @ $207.52 [TAKE_PROFIT: +$13.18 (+0.70%)] \u2014 Take-profit triggered at $207.66 (intrabar high $207.89 >= target $207.66)"
       ]
     }
   ],
-  "last_updated": "2026-12-21T17:22:10Z"
+  "last_updated": "2026-12-21T17:27:15Z"
 }
