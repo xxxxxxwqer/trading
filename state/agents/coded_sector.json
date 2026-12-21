@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6010.88,
-  "equity": 10033.78,
+  "cash": 7994.75,
+  "equity": 10035.89,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -4.19,
-  "current_drawdown_pct": -1.41,
+  "current_drawdown_pct": -1.39,
   "current_trading_date_et": "2026-12-21",
   "day_start_equity": 9999.19,
-  "daily_pnl_pct": 0.35,
+  "daily_pnl_pct": 0.37,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 17.6203,
       "avg_entry_price": 113.1792,
-      "current_price": 115.76,
+      "current_price": 115.84,
       "stop_loss": 111.4,
       "take_profit": 117.62,
       "opened_at": "2026-12-18T15:34:36Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLC (rank #2 of 11, composite RS score +0.97%, RS vs SPY +0.66%, 5d change +1.43%) trading at $113.10 above 20-SMA ($110.78). Stop at $111.40, target at $117.62.",
-      "unrealized_pnl": 45.48,
-      "unrealized_pnl_pct": 2.28,
-      "market_value": 2039.73
-    },
-    "XLU": {
-      "ticker": "XLU",
-      "shares": 46.4932,
-      "avg_entry_price": 43.0051,
-      "current_price": 42.655,
-      "stop_loss": 42.33,
-      "take_profit": 44.69,
-      "opened_at": "2026-12-18T20:28:18Z",
-      "entry_reasoning": "Rotating into top-ranked sector ETF XLU (rank #3 of 11, composite RS score +0.94%, RS vs SPY -0.30%, 5d change +2.81%) trading at $42.98 above 20-SMA ($42.80). Stop at $42.33, target at $44.69.",
-      "unrealized_pnl": -16.27,
-      "unrealized_pnl_pct": -0.81,
-      "market_value": 1983.17
+      "unrealized_pnl": 46.89,
+      "unrealized_pnl_pct": 2.35,
+      "market_value": 2041.14
     }
   },
   "pending_orders": [],
@@ -2637,6 +2624,28 @@
       "realized_pnl_pct": 0.31,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Rotating out of sector ETF XLY: relative-strength rank slipped to #6 of 11 (composite score +0.13%).",
+      "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_685a055a7b48",
+      "agent_id": "coded_sector",
+      "side": "SELL",
+      "ticker": "XLU",
+      "shares": 46.4932,
+      "decision_timestamp": "2026-12-21T15:01:56Z",
+      "fill_timestamp": "2026-12-21T15:02:01Z",
+      "reference_price": 42.7,
+      "fill_price": 42.6702,
+      "spread_cost_dollars": 0.3952,
+      "slippage_cost_dollars": 0.9903,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1983.87,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -15.57,
+      "realized_pnl_pct": -0.78,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Rotating out of sector ETF XLU: relative-strength rank slipped to #7 of 11 (composite score -0.51%) and price ($42.69) broke below 20-SMA ($42.85).",
       "confidence": 0.83
     }
   ],
@@ -8455,6 +8464,15 @@
       "positions_value": 4022.9,
       "drawdown_pct": -1.41,
       "daily_return_pct": 0.35
+    },
+    {
+      "timestamp": "2026-12-21T15:02:01Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 10035.89,
+      "cash": 7994.75,
+      "positions_value": 2041.14,
+      "drawdown_pct": -1.39,
+      "daily_return_pct": 0.37
     }
   ],
   "daily_journal": [
@@ -8799,17 +8817,18 @@
       "trading_date_et": "2026-12-21",
       "trading_day_number": 18,
       "start_equity": 9999.19,
-      "end_equity": 10033.78,
-      "daily_pnl": 34.59,
-      "daily_pnl_pct": 0.35,
-      "trades_count": 2,
+      "end_equity": 10035.89,
+      "daily_pnl": 36.7,
+      "daily_pnl_pct": 0.37,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,999.19 to $10,033.78 (+$34.59, +0.35%). Executed 2 trade(s) \u2014 Buys: none; Sells: XLK (TAKE_PROFIT, +$81.19), XLY (AGENT_SIGNAL, +$6.25).",
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,999.19 to $10,035.89 (+$36.70, +0.37%). Executed 3 trade(s) \u2014 Buys: none; Sells: XLK (TAKE_PROFIT, +$81.19), XLY (AGENT_SIGNAL, +$6.25), XLU (AGENT_SIGNAL, $-15.57).",
       "highlights": [
         "SELL 12.1332 XLK @ $169.05 [TAKE_PROFIT: +$81.19 (+4.12%)] \u2014 Take-profit triggered at $169.18 (intrabar high $169.23 >= target $168.73)",
-        "SELL 16.9617 XLY @ $118.23 [AGENT_SIGNAL: +$6.25 (+0.31%)] \u2014 Rotating out of sector ETF XLY: relative-strength rank slipped to #6 of 11 (composite score +0.13%)."
+        "SELL 16.9617 XLY @ $118.23 [AGENT_SIGNAL: +$6.25 (+0.31%)] \u2014 Rotating out of sector ETF XLY: relative-strength rank slipped to #6 of 11 (composite score +0.13%).",
+        "SELL 46.4932 XLU @ $42.67 [AGENT_SIGNAL: $-15.57 (-0.78%)] \u2014 Rotating out of sector ETF XLU: relative-strength rank slipped to #7 of 11 (composite score -0.51%) and price ($42.69) broke below 20-SMA ($42.85)."
       ]
     }
   ],
-  "last_updated": "2026-12-21T14:56:52Z"
+  "last_updated": "2026-12-21T15:02:01Z"
 }

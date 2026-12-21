@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T19:30:13Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions feature mixed price action with many candidates either extended or lacking the required >2:1 reward-to-risk structure relative to major swing levels, warranting patience."
-  },
-  {
-    "timestamp_utc": "2026-12-16T19:30:13Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at the maximum allowed 5 open positions with solid unrealized gains and positive momentum. Existing news catalysts are being held with strict risk parameters while market conditions are mixed, so no new entries are required."
-  },
-  {
-    "timestamp_utc": "2026-12-16T19:30:13Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.75,
-    "is_fallback": false,
-    "reasoning": "Given the mixed, rotational regime and an ongoing portfolio drawdown of -8.43%, we hold our current defensive position in PG and maintain cash discipline while awaiting clearer trend confirmation."
-  },
-  {
-    "timestamp_utc": "2026-12-16T19:30:13Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback/downtrend despite a 1D bounce, failing to provide the clean low-volatility uptrend support required for an A+ entry under strict risk preservation rules."
-  },
-  {
     "timestamp_utc": "2026-12-16T20:00:58Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "As an ultra-cautious risk-first manager maintaining a high cash posture, current market conditions show many leading tech and index components at elevated RSI levels (such as SPY RSI 74.4 and QQQ RSI 77.9), lacking a clear, low-volatility pullback setup meeting our 2.5:1 reward-to-risk requirement."
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:01:56Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions feature extended short-term momentum and high RSI levels across many candidates, failing to provide optimal risk-reward setups meeting the strict 2:1 threshold with clear support stops."
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:01:56Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Current open positions like TMO and AMD are performing well with positive news catalysts or relative strength, and no urgent negative catalysts warrant exiting. Remaining patient while monitoring for volume confirmation on fresh catalysts."
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:01:56Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:01:56Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
   }
 ]
