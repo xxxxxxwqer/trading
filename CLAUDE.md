@@ -20,4 +20,5 @@
   - `.claude/skills/hedge-fund-ops/SKILL.md` (`/hedge-fund-ops`)
   - `hedge-fund/QUANT_AUDIT_PROTOCOL.md`
 - **Local Test Gotcha:** Always invoke hedge-fund unit tests via `cd hedge-fund && ../.venv/Scripts/python.exe -m unittest discover -s tests -p "test_*.py" -v` (bare `tests/test_*.py` collides with `.venv`'s `arena.pth`).
+- **Repeated-Mistake Rule:** If the same mistake happens twice, propose ONE concrete rule line for `CLAUDE.md` that would prevent it (user approves before it is added; never edit `AGENTS.md` for this).
 - **Response Style:** Korean, concise, result-first, cite verified official sources (mark unverified items `[미확인]`), always state weakest spot & counterargument, no personalized investment advice.
