@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-16T20:00:58Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "No asset currently offers a confirmed technical setup meeting the strict 2:1 reward-to-risk ratio requirement combined with proper SMA alignment and RSI confirmation."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:00:58Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Currently holding the maximum 5 open positions with positive momentum (AMD, AVGO, ISRG, MU, NFLX). No urgent need to exit or trim given active positive catalysts, and risk limits dictate patience."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:00:58Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.8,
-    "is_fallback": false,
-    "reasoning": "Given the mixed/rotational market regime with firming yields and an existing defensive position in PG, we maintain our current stance and hold cash."
-  },
-  {
-    "timestamp_utc": "2026-12-16T20:00:58Z",
-    "trading_date_et": "2026-12-16",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY showing a pullback/downtrend structure, failing to present an A+ setup with low volatility and clear uptrend alignment. Maintaining 100% cash for capital preservation."
-  },
-  {
     "timestamp_utc": "2026-12-16T20:32:23Z",
     "trading_date_et": "2026-12-16",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.5,
     "is_fallback": true,
     "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:33:12Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:33:12Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "ORCL",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "ORCL has fresh positive catalysts from Cognizant's AI integration announcement and workforce hub inclusion, backed by strong 5-day momentum (+20.04%) and volume confirmation."
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:33:12Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-21T15:33:12Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Maintaining strict risk-first capital preservation in cash, as current market conditions show elevated RSI levels across potential leaders and no A+ setups meeting our strict 2.5:1 reward-to-risk threshold."
   }
 ]
