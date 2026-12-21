@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6154.88,
-  "equity": 9888.49,
+  "cash": 4274.3,
+  "equity": 9887.72,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.58,
+  "current_drawdown_pct": -1.59,
   "current_trading_date_et": "2026-12-21",
   "day_start_equity": 9881.7,
-  "daily_pnl_pct": 0.07,
+  "daily_pnl_pct": 0.06,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.4242,
       "avg_entry_price": 292.2444,
-      "current_price": 289.82,
+      "current_price": 289.7,
       "stop_loss": 287.6594,
       "take_profit": 294.3969,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.99\u03c3 below VWAP $294.40",
-      "unrealized_pnl": -15.58,
-      "unrealized_pnl_pct": -0.83,
-      "market_value": 1861.86
+      "unrealized_pnl": -16.35,
+      "unrealized_pnl_pct": -0.87,
+      "market_value": 1861.09
     },
     "CRM": {
       "ticker": "CRM",
       "shares": 12.0649,
       "avg_entry_price": 155.6789,
-      "current_price": 155.14,
+      "current_price": 155.26,
       "stop_loss": 153.2364,
       "take_profit": 157.1629,
       "opened_at": "2026-12-21T17:32:24Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.90\u03c3 below VWAP $157.16",
-      "unrealized_pnl": -6.5,
-      "unrealized_pnl_pct": -0.35,
-      "market_value": 1871.75
+      "unrealized_pnl": -5.05,
+      "unrealized_pnl_pct": -0.27,
+      "market_value": 1873.2
+    },
+    "META": {
+      "ticker": "META",
+      "shares": 2.5964,
+      "avg_entry_price": 724.302,
+      "current_price": 723.745,
+      "stop_loss": 712.7165,
+      "take_profit": 729.742,
+      "opened_at": "2026-12-21T18:35:02Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.92\u03c3 below VWAP $729.74",
+      "unrealized_pnl": -1.45,
+      "unrealized_pnl_pct": -0.08,
+      "market_value": 1879.13
     }
   },
   "pending_orders": [],
@@ -1890,6 +1903,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $500.87 (intrabar high $502.74 >= target $500.87)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_7e9e130d97d5",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "META",
+      "shares": 2.5964,
+      "decision_timestamp": "2026-12-21T18:34:55Z",
+      "fill_timestamp": "2026-12-21T18:35:02Z",
+      "reference_price": 723.665,
+      "fill_price": 724.302,
+      "spread_cost_dollars": 0.714,
+      "slippage_cost_dollars": 0.9399,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1880.58,
+      "stop_loss": 712.7165,
+      "take_profit": 729.742,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.92\u03c3 below VWAP $729.74",
+      "confidence": 0.72
     }
   ],
   "rejections": [],
@@ -7950,6 +7985,15 @@
       "positions_value": 3733.61,
       "drawdown_pct": -1.58,
       "daily_return_pct": 0.07
+    },
+    {
+      "timestamp": "2026-12-21T18:35:02Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9887.72,
+      "cash": 4274.3,
+      "positions_value": 5613.42,
+      "drawdown_pct": -1.59,
+      "daily_return_pct": 0.06
     }
   ],
   "daily_journal": [
@@ -8249,21 +8293,22 @@
       "trading_date_et": "2026-12-21",
       "trading_day_number": 18,
       "start_equity": 9881.7,
-      "end_equity": 9888.49,
-      "daily_pnl": 6.79,
-      "daily_pnl_pct": 0.07,
-      "trades_count": 6,
+      "end_equity": 9887.72,
+      "daily_pnl": 6.02,
+      "daily_pnl_pct": 0.06,
+      "trades_count": 7,
       "rejections_count": 0,
-      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,881.70 to $9,888.49 (+$6.79, +0.07%). Executed 6 trade(s) \u2014 Buys: PLTR ($1,879), GOOGL ($1,877), AMD ($1,877), CRM ($1,878); Sells: PLTR (TAKE_PROFIT, +$13.18), AMD (TAKE_PROFIT, +$15.69).",
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,881.70 to $9,887.72 (+$6.02, +0.06%). Executed 7 trade(s) \u2014 Buys: PLTR ($1,879), GOOGL ($1,877), AMD ($1,877), CRM ($1,878), META ($1,881); Sells: PLTR (TAKE_PROFIT, +$13.18), AMD (TAKE_PROFIT, +$15.69).",
       "highlights": [
         "BUY 9.1172 PLTR @ $206.07 ($1878.82, stop $202.84) \u2014 ENTRY_VWAP_REV: z=-2.85\u03c3 below VWAP $207.66",
         "BUY 6.4242 GOOGL @ $292.24 ($1877.44, stop $287.66) \u2014 ENTRY_VWAP_REV: z=-2.99\u03c3 below VWAP $294.40",
         "BUY 3.7881 AMD @ $495.61 ($1877.41, stop $487.83) \u2014 ENTRY_VWAP_REV: z=-2.86\u03c3 below VWAP $500.87",
         "BUY 12.0649 CRM @ $155.68 ($1878.25, stop $153.24) \u2014 ENTRY_VWAP_REV: z=-2.90\u03c3 below VWAP $157.16",
+        "BUY 2.5964 META @ $724.30 ($1880.58, stop $712.72) \u2014 ENTRY_VWAP_REV: z=-2.92\u03c3 below VWAP $729.74",
         "SELL 9.1172 PLTR @ $207.52 [TAKE_PROFIT: +$13.18 (+0.70%)] \u2014 Take-profit triggered at $207.66 (intrabar high $207.89 >= target $207.66)",
         "SELL 3.7881 AMD @ $499.75 [TAKE_PROFIT: +$15.69 (+0.84%)] \u2014 Take-profit triggered at $500.87 (intrabar high $502.74 >= target $500.87)"
       ]
     }
   ],
-  "last_updated": "2026-12-21T18:29:49Z"
+  "last_updated": "2026-12-21T18:35:02Z"
 }
