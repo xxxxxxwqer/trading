@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6532.45,
-  "equity": 10112.48,
+  "cash": 5014.51,
+  "equity": 10111.42,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -2.33,
-  "current_trading_date_et": "2026-12-18",
-  "day_start_equity": 10115.77,
-  "daily_pnl_pct": -0.03,
+  "current_drawdown_pct": -2.34,
+  "current_trading_date_et": "2026-12-21",
+  "day_start_equity": 10112.48,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "AMD": {
       "ticker": "AMD",
@@ -39,6 +39,19 @@
       "unrealized_pnl": -1.89,
       "unrealized_pnl_pct": -0.09,
       "market_value": 2000.75
+    },
+    "TMO": {
+      "ticker": "TMO",
+      "shares": 2.1294,
+      "avg_entry_price": 712.8487,
+      "current_price": 712.35,
+      "stop_loss": 698.0,
+      "take_profit": 740.0,
+      "opened_at": "2026-12-21T14:30:50Z",
+      "entry_reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
+      "unrealized_pnl": -1.06,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1516.88
     }
   },
   "pending_orders": [],
@@ -1450,6 +1463,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $156.20 (intrabar high $156.22 >= target $156.20)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_2776b6d4cd47",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "TMO",
+      "shares": 2.1294,
+      "decision_timestamp": "2026-12-21T14:30:44Z",
+      "fill_timestamp": "2026-12-21T14:30:50Z",
+      "reference_price": 712.35,
+      "fill_price": 712.8487,
+      "spread_cost_dollars": 0.3034,
+      "slippage_cost_dollars": 0.7585,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1517.94,
+      "stop_loss": 698.0,
+      "take_profit": 740.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
+      "confidence": 0.82
     }
   ],
   "rejections": [
@@ -7322,6 +7357,15 @@
       "positions_value": 3580.03,
       "drawdown_pct": -2.33,
       "daily_return_pct": -0.03
+    },
+    {
+      "timestamp": "2026-12-21T14:30:50Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 10111.42,
+      "cash": 5014.51,
+      "positions_value": 5096.91,
+      "drawdown_pct": -2.34,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -7611,7 +7655,21 @@
         "SELL 24.7953 NFLX @ $61.76 [TAKE_PROFIT: +$62.62 (+4.26%)] \u2014 Take-profit triggered at $61.80 (intrabar high $61.91 >= target $61.80)",
         "SELL 9.8608 BA @ $156.09 [TAKE_PROFIT: +$36.62 (+2.44%)] \u2014 Take-profit triggered at $156.20 (intrabar high $156.22 >= target $156.20)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-21",
+      "trading_day_number": 18,
+      "start_equity": 10112.48,
+      "end_equity": 10111.42,
+      "daily_pnl": -1.06,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $10,112.48 to $10,111.42 ($-1.06, -0.01%). Executed 1 trade(s) \u2014 Buys: TMO ($1,518); Sells: none.",
+      "highlights": [
+        "BUY 2.1294 TMO @ $712.85 ($1517.94, stop $698.00) \u2014 Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment."
+      ]
     }
   ],
-  "last_updated": "2026-12-18T21:04:14Z"
+  "last_updated": "2026-12-21T14:30:50Z"
 }

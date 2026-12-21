@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1957.73,
-  "equity": 9838.59,
+  "cash": 0.02,
+  "equity": 9837.22,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.28,
-  "current_trading_date_et": "2026-12-18",
-  "day_start_equity": 9755.15,
-  "daily_pnl_pct": 0.86,
+  "current_drawdown_pct": -2.29,
+  "current_trading_date_et": "2026-12-21",
+  "day_start_equity": 9838.59,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "XLY": {
       "ticker": "XLY",
@@ -65,6 +65,19 @@
       "unrealized_pnl": -7.35,
       "unrealized_pnl_pct": -0.37,
       "market_value": 1963.85
+    },
+    "V": {
+      "ticker": "V",
+      "shares": 4.5695,
+      "avg_entry_price": 428.4297,
+      "current_price": 428.13,
+      "stop_loss": 421.49,
+      "take_profit": 441.41,
+      "opened_at": "2026-12-21T14:30:50Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41).",
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1956.34
     }
   },
   "pending_orders": [],
@@ -2839,6 +2852,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (bcb936b9) rolled 0.411 to randomly buy JPM at $305.12 with a 2.27% stop ($298.19) and 2R target ($318.97).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_437f6066c82a",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "V",
+      "shares": 4.5695,
+      "decision_timestamp": "2026-12-21T14:30:44Z",
+      "fill_timestamp": "2026-12-21T14:30:50Z",
+      "reference_price": 428.13,
+      "fill_price": 428.4297,
+      "spread_cost_dollars": 0.3911,
+      "slippage_cost_dollars": 0.9783,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1957.71,
+      "stop_loss": 421.49,
+      "take_profit": 441.41,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41).",
       "confidence": 0.5
     }
   ],
@@ -8883,6 +8918,15 @@
       "positions_value": 7880.86,
       "drawdown_pct": -2.28,
       "daily_return_pct": 0.86
+    },
+    {
+      "timestamp": "2026-12-21T14:30:50Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9837.22,
+      "cash": 0.02,
+      "positions_value": 9837.2,
+      "drawdown_pct": -2.29,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -9260,7 +9304,21 @@
         "REJECTED BUY HD: Max open positions (5) reached",
         "REJECTED BUY ISRG: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-21",
+      "trading_day_number": 18,
+      "start_equity": 9838.59,
+      "end_equity": 9837.22,
+      "daily_pnl": -1.37,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,838.59 to $9,837.22 ($-1.37, -0.01%). Executed 1 trade(s) \u2014 Buys: V ($1,958); Sells: none.",
+      "highlights": [
+        "BUY 4.5695 V @ $428.43 ($1957.71, stop $421.49) \u2014 Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41)."
+      ]
     }
   ],
-  "last_updated": "2026-12-18T21:04:14Z"
+  "last_updated": "2026-12-21T14:30:50Z"
 }

@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5953.56,
-  "equity": 9934.09,
+  "cash": 3965.4,
+  "equity": 9932.7,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -1.01,
-  "current_trading_date_et": "2026-12-18",
-  "day_start_equity": 9846.38,
-  "daily_pnl_pct": 0.89,
+  "current_drawdown_pct": -1.03,
+  "current_trading_date_et": "2026-12-21",
+  "day_start_equity": 9934.09,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "AVGO": {
       "ticker": "AVGO",
@@ -39,6 +39,19 @@
       "unrealized_pnl": 0.57,
       "unrealized_pnl_pct": 0.03,
       "market_value": 1986.57
+    },
+    "BRK.B": {
+      "ticker": "BRK.B",
+      "shares": 3.445,
+      "avg_entry_price": 577.1137,
+      "current_price": 576.71,
+      "stop_loss": 568.06,
+      "take_profit": 594.01,
+      "opened_at": "2026-12-21T14:30:50Z",
+      "entry_reasoning": "Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1986.77
     }
   },
   "pending_orders": [],
@@ -1758,6 +1771,28 @@
       "exit_reason": "",
       "reasoning": "Buying SPY on momentum breakout: price $726.59 is at/near 20-bar high ($728.43) with 10-SMA ($726.48) > 30-SMA ($716.51), RSI(14) at 74.0, and volume ratio 1.05x. Stop set at $715.69 and target at $748.39.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_fef1895034bb",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "BRK.B",
+      "shares": 3.445,
+      "decision_timestamp": "2026-12-21T14:30:44Z",
+      "fill_timestamp": "2026-12-21T14:30:50Z",
+      "reference_price": 576.71,
+      "fill_price": 577.1137,
+      "spread_cost_dollars": 0.3972,
+      "slippage_cost_dollars": 0.9935,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1988.16,
+      "stop_loss": 568.06,
+      "take_profit": 594.01,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
+      "confidence": 0.92
     }
   ],
   "rejections": [],
@@ -7548,6 +7583,15 @@
       "positions_value": 3980.53,
       "drawdown_pct": -1.01,
       "daily_return_pct": 0.89
+    },
+    {
+      "timestamp": "2026-12-21T14:30:50Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9932.7,
+      "cash": 3965.4,
+      "positions_value": 5967.3,
+      "drawdown_pct": -1.03,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -7848,7 +7892,21 @@
         "SELL 16.2800 ORCL @ $119.72 [AGENT_SIGNAL: +$12.99 (+0.67%)] \u2014 Exiting ORCL on trend breakdown: last price ($119.80) fell below 20-SMA ($119.84).",
         "SELL 5.5633 UNH @ $346.83 [AGENT_SIGNAL: $-3.76 (-0.19%)] \u2014 Exiting UNH on trend breakdown: last price ($347.87) fell below 20-SMA ($348.06)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-21",
+      "trading_day_number": 18,
+      "start_equity": 9934.09,
+      "end_equity": 9932.7,
+      "daily_pnl": -1.39,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,934.09 to $9,932.70 ($-1.39, -0.01%). Executed 1 trade(s) \u2014 Buys: BRK.B ($1,988); Sells: none.",
+      "highlights": [
+        "BUY 3.4450 BRK.B @ $577.11 ($1988.16, stop $568.06) \u2014 Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01."
+      ]
     }
   ],
-  "last_updated": "2026-12-18T21:04:14Z"
+  "last_updated": "2026-12-21T14:30:50Z"
 }

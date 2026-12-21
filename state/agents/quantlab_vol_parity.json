@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (joined mid-challenge on Day 3, 2026-11-30)",
   "initial_cash": 10000.0,
-  "cash": 4729.34,
-  "equity": 9834.96,
+  "cash": 3084.3,
+  "equity": 9825.46,
   "peak_equity": 10065.15,
   "max_drawdown_pct": -2.48,
-  "current_drawdown_pct": -2.29,
-  "current_trading_date_et": "2026-12-18",
-  "day_start_equity": 9855.14,
-  "daily_pnl_pct": -0.2,
+  "current_drawdown_pct": -2.38,
+  "current_trading_date_et": "2026-12-21",
+  "day_start_equity": 9834.96,
+  "daily_pnl_pct": -0.1,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -52,6 +52,32 @@
       "unrealized_pnl": 31.39,
       "unrealized_pnl_pct": 1.63,
       "market_value": 1959.92
+    },
+    "DIA": {
+      "ticker": "DIA",
+      "shares": 1.8266,
+      "avg_entry_price": 498.1389,
+      "current_price": 495.35,
+      "stop_loss": 471.5732,
+      "take_profit": null,
+      "opened_at": "2026-12-21T14:30:50Z",
+      "entry_reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=9.2% (cur=0.0%), stop=-4.8%",
+      "unrealized_pnl": -5.09,
+      "unrealized_pnl_pct": -0.56,
+      "market_value": 904.81
+    },
+    "XLY": {
+      "ticker": "XLY",
+      "shares": 6.2095,
+      "avg_entry_price": 118.3892,
+      "current_price": 117.68,
+      "stop_loss": 112.0314,
+      "take_profit": null,
+      "opened_at": "2026-12-21T14:30:50Z",
+      "entry_reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=7.4% (cur=0.0%), stop=-4.8%",
+      "unrealized_pnl": -4.41,
+      "unrealized_pnl_pct": -0.6,
+      "market_value": 730.73
     }
   },
   "pending_orders": [],
@@ -253,6 +279,50 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $114.13 (intrabar low $114.11 <= stop $114.13)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_604e909fbf51",
+      "agent_id": "quantlab_vol_parity",
+      "side": "BUY",
+      "ticker": "DIA",
+      "shares": 1.8266,
+      "decision_timestamp": "2026-12-21T14:30:44Z",
+      "fill_timestamp": "2026-12-21T14:30:50Z",
+      "reference_price": 497.71,
+      "fill_price": 498.1389,
+      "spread_cost_dollars": 0.3288,
+      "slippage_cost_dollars": 0.4546,
+      "commission_dollars": 0.0,
+      "notional_dollars": 909.9,
+      "stop_loss": 471.5732,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=9.2% (cur=0.0%), stop=-4.8%",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_cb4c40a4d30b",
+      "agent_id": "quantlab_vol_parity",
+      "side": "BUY",
+      "ticker": "XLY",
+      "shares": 6.2095,
+      "decision_timestamp": "2026-12-21T14:30:44Z",
+      "fill_timestamp": "2026-12-21T14:30:50Z",
+      "reference_price": 118.31,
+      "fill_price": 118.3892,
+      "spread_cost_dollars": 0.1242,
+      "slippage_cost_dollars": 0.3676,
+      "commission_dollars": 0.0,
+      "notional_dollars": 735.14,
+      "stop_loss": 112.0314,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=7.4% (cur=0.0%), stop=-4.8%",
+      "confidence": 0.8
     }
   ],
   "rejections": [],
@@ -5800,6 +5870,15 @@
       "positions_value": 5105.62,
       "drawdown_pct": -2.29,
       "daily_return_pct": -0.2
+    },
+    {
+      "timestamp": "2026-12-21T14:30:50Z",
+      "trading_date_et": "2026-12-21",
+      "equity": 9825.46,
+      "cash": 3084.3,
+      "positions_value": 6741.16,
+      "drawdown_pct": -2.38,
+      "daily_return_pct": -0.1
     }
   ],
   "daily_journal": [
@@ -5994,7 +6073,22 @@
       "rejections_count": 0,
       "summary_text": "Day 17 (2026-12-18): Equity moved from $9,855.14 to $9,834.96 ($-20.18, -0.20%). No new trades executed; held existing position(s): TLT (23.95 sh, -1.40%), GLD (3.66 sh, -0.02%), XLRE (44.24 sh, +1.63%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-21",
+      "trading_day_number": 18,
+      "start_equity": 9834.96,
+      "end_equity": 9825.46,
+      "daily_pnl": -9.5,
+      "daily_pnl_pct": -0.1,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 18 (2026-12-21): Equity moved from $9,834.96 to $9,825.46 ($-9.50, -0.10%). Executed 2 trade(s) \u2014 Buys: DIA ($910), XLY ($735); Sells: none.",
+      "highlights": [
+        "BUY 1.8266 DIA @ $498.14 ($909.90, stop $471.57) \u2014 ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=9.2% (cur=0.0%), stop=-4.8%",
+        "BUY 6.2095 XLY @ $118.39 ($735.14, stop $112.03) \u2014 ENTRY_QL_VOLPARITY[HIGH_STRESS]: target=7.4% (cur=0.0%), stop=-4.8%"
+      ]
     }
   ],
-  "last_updated": "2026-12-18T21:04:14Z"
+  "last_updated": "2026-12-21T14:30:50Z"
 }
