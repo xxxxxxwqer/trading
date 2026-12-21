@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-17T15:25:54Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market indices are extremely overextended with SPY RSI at 83.7 and trading near upper Bollinger Bands, preventing any clean 2:1 reward-to-risk long setups without chasing extended moves."
-  },
-  {
-    "timestamp_utc": "2026-12-17T15:25:54Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-17T15:25:54Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is strongly RISK-ON with SPY and QQQ rallying hard, and our existing XLK position is already capturing tech sector momentum. Maintaining current exposure while managing drawdown safely without adding new risk today."
-  },
-  {
-    "timestamp_utc": "2026-12-17T15:25:54Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market indices show extremely high RSI levels (SPY RSI 83.7), indicating short-term overbought conditions and elevated volatility risk that do not meet our stringent capital preservation criteria for a new entry."
-  },
-  {
     "timestamp_utc": "2026-12-17T15:58:16Z",
     "trading_date_et": "2026-12-17",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.85,
     "is_fallback": false,
     "reasoning": "As an ultra-cautious trader prioritizing capital preservation, market conditions remain mixed with SPY up slightly while QQQ lags, and no immediate A+ setups satisfy our strict low-volatility, 2.5:1 reward-to-risk criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-21T17:32:20Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No assets currently meet all stringent technical criteria including confirmed SMA alignment, supportive RSI/Bollinger Band confluence, and a verified 2:1 reward-to-risk ratio to nearest resistance."
+  },
+  {
+    "timestamp_utc": "2026-12-21T17:32:20Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Portfolio is already at the maximum of 5 open positions, and current holdings are stable with no urgent news catalysts forcing exits. Maintaining patient posture until an existing position needs trimming or a clearer catalyst emerges."
+  },
+  {
+    "timestamp_utc": "2026-12-21T17:32:20Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is mixed and rotational with SPY showing modest gains while growth and bonds lag, keeping open positions like AMZN, ORCL, SMH, and XLK performing constructively under current risk limits."
+  },
+  {
+    "timestamp_utc": "2026-12-21T17:32:20Z",
+    "trading_date_et": "2026-12-21",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 1.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions are mixed and rotational with SPY showing modest gains while tech and bonds pull back, failing to present an A+ low-volatility setup meeting our strict 2.5:1 reward-to-risk criteria. Preserving capital in cash."
   }
 ]
