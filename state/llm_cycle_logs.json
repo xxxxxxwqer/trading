@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T15:34:32Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions feature extended short-term momentum with many assets near upper Bollinger Bands and overbought RSI levels, offering no compliant setups meeting the strict 2:1 reward-to-risk requirement."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:34:32Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "MA",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "BMO Capital adjusted Mastercard's price target upward to $740, confirming strong momentum and positive fundamental sentiment for our existing position, allowing us to scale in."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:34:32Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 1.0,
-    "is_fallback": false,
-    "reasoning": "Portfolio already holds the maximum allowed 5 open positions in a risk-on regime, so maintaining current positions is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:34:32Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Capital preservation is paramount and current market conditions show many equities at overbought RSI levels (>75), failing to meet our strict low-volatility, high-reward-to-risk criteria. Remaining in cash."
-  },
-  {
     "timestamp_utc": "2026-12-18T16:01:19Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "Current market regime is defensive and risk-off with broad weakness in indices (SPY, QQQ) and semiconductor/growth sectors. Maintaining strict capital preservation as no A+ setups with clear uptrend support and required reward-to-risk align with our criteria today."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:31:27Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is risk-off with broad weakness in tech indices, and no asset in the universe currently meets the strict 2:1 reward-to-risk technical criteria with proper moving average and momentum alignment."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:31:27Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Market is in a defensive risk-off regime (-0.95% SPY, -2.09% QQQ), and while there are some positive analyst mentions for AMD and QCOM, volume confirmation is weak and we are already at max open positions (5), so maintaining current positions and waiting for better catalyst momentum is prudent."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:31:27Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "XLU",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Given the risk-off market regime with SPY and QQQ in pullbacks, rotating into defensive sectors like utilities (XLU) provides safety and stability per our global macro playbook."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:31:27Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 1.0,
+    "is_fallback": false,
+    "reasoning": "The market is currently in a risk-off defensive regime with SPY pulling back and showing weak momentum, presenting no clean A+ setups that meet the strict 2.5:1 reward-to-risk and trend requirements. Maintaining 100% cash to preserve capital until market conditions improve."
   }
 ]
