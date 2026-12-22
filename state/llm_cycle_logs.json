@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T18:02:54Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show most assets with overextended RSI readings (>70) or approaching upper Bollinger Bands without sufficient pullback or volume confirmation, failing strict reward-to-risk criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-18T18:02:54Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Open positions in AMD and MA are performing well with positive catalysts and momentum; holding existing positions and staying patient as no immediate tier-1 bullish breakout warrants entering a new trade."
-  },
-  {
-    "timestamp_utc": "2026-12-18T18:02:54Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The portfolio is currently holding the maximum allowed 5 open positions in a strong risk-on regime, with healthy exposure to technology and mega-cap leaders. Holding current positions to let winners run while cash is preserved."
-  },
-  {
-    "timestamp_utc": "2026-12-18T18:02:54Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 429 ({ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-18T18:34:24Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "The market regime is currently mixed and rotational with SPY and QQQ pulling back, failing to align with our strict criteria for a low-volatility uptrend. Capital preservation is paramount, so we remain 100% in cash waiting for an A+ setup."
+  },
+  {
+    "timestamp_utc": "2026-12-22T20:03:45Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is mixed and rotational with SPY pulling back, and no setups in the universe currently satisfy the strict CMT requirement of a 2:1 reward-to-risk ratio combined with clean technical confluence."
+  },
+  {
+    "timestamp_utc": "2026-12-22T20:03:45Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Holding current positions as market conditions are mixed/rotational and no high-conviction fresh positive news catalysts with momentum confirmation are present to warrant a new entry."
+  },
+  {
+    "timestamp_utc": "2026-12-22T20:03:45Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime remains mixed and rotational with SPY pulling back (RSI 40.5) and QQQ down 1.54%, prompting a cautious hold on existing defensive and growth allocations while managing drawdown."
+  },
+  {
+    "timestamp_utc": "2026-12-22T20:03:45Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market regime is mixed and rotational with SPY pulling back and showing weak momentum, presenting no clean A+ setups that meet our strict risk-first criteria. Preserving capital in cash."
   }
 ]

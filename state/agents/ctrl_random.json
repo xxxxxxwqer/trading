@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 49.24,
-  "equity": 9861.53,
+  "equity": 9862.27,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.05,
+  "current_drawdown_pct": -2.04,
   "current_trading_date_et": "2026-12-22",
   "day_start_equity": 9920.99,
-  "daily_pnl_pct": -0.6,
+  "daily_pnl_pct": -0.59,
   "positions": {
     "V": {
       "ticker": "V",
       "shares": 4.5695,
       "avg_entry_price": 428.4297,
-      "current_price": 437.3,
+      "current_price": 437.49,
       "stop_loss": 421.49,
       "take_profit": 441.41,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41).",
-      "unrealized_pnl": 40.53,
-      "unrealized_pnl_pct": 2.07,
-      "market_value": 1998.24
+      "unrealized_pnl": 41.4,
+      "unrealized_pnl_pct": 2.11,
+      "market_value": 1999.11
     },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9638,
       "avg_entry_price": 667.1867,
-      "current_price": 667.6,
+      "current_price": 667.55,
       "stop_loss": 647.38,
       "take_profit": 705.4,
       "opened_at": "2026-12-22T15:03:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (74d8eb08) rolled 0.306 to randomly buy QQQ at $666.72 with a 2.90% stop ($647.38) and 2R target ($705.40).",
-      "unrealized_pnl": 1.22,
-      "unrealized_pnl_pct": 0.06,
-      "market_value": 1978.63
+      "unrealized_pnl": 1.07,
+      "unrealized_pnl_pct": 0.05,
+      "market_value": 1978.48
     },
     "CVX": {
       "ticker": "CVX",
       "shares": 9.0719,
       "avg_entry_price": 208.8061,
-      "current_price": 208.37,
+      "current_price": 208.39,
       "stop_loss": 202.52,
       "take_profit": 220.94,
       "opened_at": "2026-12-22T15:35:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (76427067) rolled 0.315 to randomly buy CVX at $208.66 with a 2.94% stop ($202.52) and 2R target ($220.94).",
-      "unrealized_pnl": -3.96,
-      "unrealized_pnl_pct": -0.21,
-      "market_value": 1890.31
+      "unrealized_pnl": -3.78,
+      "unrealized_pnl_pct": -0.2,
+      "market_value": 1890.49
     },
     "XOM": {
       "ticker": "XOM",
       "shares": 12.4326,
       "avg_entry_price": 158.691,
-      "current_price": 158.85,
+      "current_price": 158.86,
       "stop_loss": 154.8,
       "take_profit": 166.14,
       "opened_at": "2026-12-22T18:03:24Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a1b1710c) rolled 0.366 to randomly buy XOM at $158.58 with a 2.38% stop ($154.80) and 2R target ($166.14).",
-      "unrealized_pnl": 1.98,
-      "unrealized_pnl_pct": 0.1,
-      "market_value": 1974.92
+      "unrealized_pnl": 2.1,
+      "unrealized_pnl_pct": 0.11,
+      "market_value": 1975.04
     },
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 346.92,
+      "current_price": 346.87,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": -3.54,
-      "unrealized_pnl_pct": -0.18,
-      "market_value": 1970.19
+      "unrealized_pnl": -3.82,
+      "unrealized_pnl_pct": -0.19,
+      "market_value": 1969.91
     }
   },
   "pending_orders": [],
@@ -3455,6 +3455,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 274.64,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (dd21dfa4) rolled 0.621 to randomly buy UNP at $282.04 with a 2.62% stop ($274.64) and 2R target ($296.84)."
+    },
+    {
+      "timestamp": "2026-12-22T20:03:45Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "UNH",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 337.11,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (b51800c9) rolled 0.280 to randomly buy UNH at $345.62 with a 2.46% stop ($337.11) and 2R target ($362.64)."
     }
   ],
   "equity_curve": [
@@ -9903,13 +9912,22 @@
       "daily_return_pct": -0.62
     },
     {
-      "timestamp": "2026-12-22T19:53:35Z",
+      "timestamp": "2026-12-22T19:58:43Z",
       "trading_date_et": "2026-12-22",
-      "equity": 9861.53,
+      "equity": 9861.33,
       "cash": 49.24,
-      "positions_value": 9812.29,
+      "positions_value": 9812.09,
       "drawdown_pct": -2.05,
       "daily_return_pct": -0.6
+    },
+    {
+      "timestamp": "2026-12-22T20:04:01Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9862.27,
+      "cash": 49.24,
+      "positions_value": 9813.03,
+      "drawdown_pct": -2.04,
+      "daily_return_pct": -0.59
     }
   ],
   "daily_journal": [
@@ -10314,12 +10332,12 @@
       "trading_date_et": "2026-12-22",
       "trading_day_number": 19,
       "start_equity": 9920.99,
-      "end_equity": 9861.53,
-      "daily_pnl": -59.46,
-      "daily_pnl_pct": -0.6,
+      "end_equity": 9862.27,
+      "daily_pnl": -58.72,
+      "daily_pnl_pct": -0.59,
       "trades_count": 7,
-      "rejections_count": 0,
-      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,920.99 to $9,861.53 ($-59.46, -0.60%). Executed 7 trade(s) \u2014 Buys: QQQ ($1,977), CVX ($1,894), XOM ($1,973), GE ($1,974); Sells: SMH (STOP_LOSS, $-74.93), HON (AGENT_SIGNAL, $-1.56), MA (AGENT_SIGNAL, +$67.97).",
+      "rejections_count": 1,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,920.99 to $9,862.27 ($-58.72, -0.59%). Executed 7 trade(s) \u2014 Buys: QQQ ($1,977), CVX ($1,894), XOM ($1,973), GE ($1,974); Sells: SMH (STOP_LOSS, $-74.93), HON (AGENT_SIGNAL, $-1.56), MA (AGENT_SIGNAL, +$67.97). Risk Manager blocked 1 order(s) (UNH: Max open positions (5) reached).",
       "highlights": [
         "BUY 2.9638 QQQ @ $667.19 ($1977.41, stop $647.38) \u2014 Null-hypothesis random control: deterministic cycle seed (74d8eb08) rolled 0.306 to randomly buy QQQ at $666.72 with a 2.90% stop ($647.38) and 2R target ($705.40).",
         "BUY 9.0719 CVX @ $208.81 ($1894.27, stop $202.52) \u2014 Null-hypothesis random control: deterministic cycle seed (76427067) rolled 0.315 to randomly buy CVX at $208.66 with a 2.94% stop ($202.52) and 2R target ($220.94).",
@@ -10327,9 +10345,10 @@
         "BUY 5.6791 GE @ $347.54 ($1973.73, stop $339.18) \u2014 Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
         "SELL 4.2608 SMH @ $444.39 [STOP_LOSS: $-74.93 (-3.81%)] \u2014 Stop-loss triggered at $444.70 (intrabar low $441.83 <= stop $451.36)",
         "SELL 8.6592 HON @ $228.40 [AGENT_SIGNAL: $-1.56 (-0.08%)] \u2014 Null-hypothesis random control: deterministic cycle seed (3af53ca5) rolled 0.137 (< 0.25) to randomly exit held position HON.",
-        "SELL 3.0233 MA @ $667.53 [AGENT_SIGNAL: +$67.97 (+3.49%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2d0acd2c) rolled 0.023 (< 0.25) to randomly exit held position MA."
+        "SELL 3.0233 MA @ $667.53 [AGENT_SIGNAL: +$67.97 (+3.49%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2d0acd2c) rolled 0.023 (< 0.25) to randomly exit held position MA.",
+        "REJECTED BUY UNH: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-22T19:53:35Z"
+  "last_updated": "2026-12-22T20:04:01Z"
 }
