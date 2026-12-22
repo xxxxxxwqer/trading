@@ -5,53 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4875.6,
-  "equity": 9955.24,
+  "cash": 3381.27,
+  "equity": 9947.09,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -3.85,
+  "current_drawdown_pct": -3.93,
   "current_trading_date_et": "2026-12-22",
   "day_start_equity": 10085.81,
-  "daily_pnl_pct": -1.29,
+  "daily_pnl_pct": -1.38,
   "positions": {
     "MA": {
       "ticker": "MA",
       "shares": 3.0544,
       "avg_entry_price": 655.6582,
-      "current_price": 667.95,
+      "current_price": 667.11,
       "stop_loss": 642.0,
       "take_profit": 674.0,
       "opened_at": "2026-12-18T15:02:49Z",
       "entry_reasoning": "BMO Capital adjusted Mastercard's price target upward to $740, confirming strong momentum and positive fundamental sentiment for our existing position, allowing us to scale in.",
-      "unrealized_pnl": 37.55,
-      "unrealized_pnl_pct": 1.87,
-      "market_value": 2040.19
+      "unrealized_pnl": 34.98,
+      "unrealized_pnl_pct": 1.75,
+      "market_value": 2037.62
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.1294,
       "avg_entry_price": 712.8487,
-      "current_price": 719.74,
+      "current_price": 719.34,
       "stop_loss": 698.0,
       "take_profit": 740.0,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
-      "unrealized_pnl": 14.67,
-      "unrealized_pnl_pct": 0.97,
-      "market_value": 1532.61
+      "unrealized_pnl": 13.82,
+      "unrealized_pnl_pct": 0.91,
+      "market_value": 1531.76
     },
     "META": {
       "ticker": "META",
       "shares": 2.0698,
       "avg_entry_price": 731.782,
-      "current_price": 728.01,
+      "current_price": 726.23,
       "stop_loss": 715.0,
       "take_profit": 765.0,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "Meta has fresh positive catalyst news regarding expanded Instagram and WhatsApp payment initiatives, supported by a strong 1D gain (+2.64%) and high relative strength.",
-      "unrealized_pnl": -7.8,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1506.84
+      "unrealized_pnl": -11.49,
+      "unrealized_pnl_pct": -0.76,
+      "market_value": 1503.15
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "shares": 10.8327,
+      "avg_entry_price": 137.9465,
+      "current_price": 137.85,
+      "stop_loss": 136.0,
+      "take_profit": 142.0,
+      "opened_at": "2026-12-22T15:03:00Z",
+      "entry_reasoning": "FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum.",
+      "unrealized_pnl": -1.04,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1493.29
     }
   },
   "pending_orders": [],
@@ -1573,6 +1586,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $465.00 (intrabar low $464.19 <= stop $465.00)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_9a5bdc1969d3",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "MRK",
+      "shares": 10.8327,
+      "decision_timestamp": "2026-12-22T15:02:44Z",
+      "fill_timestamp": "2026-12-22T15:03:00Z",
+      "reference_price": 137.85,
+      "fill_price": 137.9465,
+      "spread_cost_dollars": 0.299,
+      "slippage_cost_dollars": 0.7464,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1494.33,
+      "stop_loss": 136.0,
+      "take_profit": 142.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum.",
+      "confidence": 0.82
     }
   ],
   "rejections": [
@@ -7850,6 +7885,15 @@
       "positions_value": 5079.64,
       "drawdown_pct": -3.85,
       "daily_return_pct": -1.29
+    },
+    {
+      "timestamp": "2026-12-22T15:03:00Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9947.09,
+      "cash": 3381.27,
+      "positions_value": 6565.82,
+      "drawdown_pct": -3.93,
+      "daily_return_pct": -1.38
     }
   ],
   "daily_journal": [
@@ -8160,17 +8204,18 @@
       "trading_date_et": "2026-12-22",
       "trading_day_number": 19,
       "start_equity": 10085.81,
-      "end_equity": 9955.24,
-      "daily_pnl": -130.57,
-      "daily_pnl_pct": -1.29,
-      "trades_count": 2,
+      "end_equity": 9947.09,
+      "daily_pnl": -138.72,
+      "daily_pnl_pct": -1.38,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 19 (2026-12-22): Equity moved from $10,085.81 to $9,955.24 ($-130.57, -1.29%). Executed 2 trade(s) \u2014 Buys: none; Sells: ORCL (STOP_LOSS, $-55.10), AMD (STOP_LOSS, $-66.68).",
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $10,085.81 to $9,947.09 ($-138.72, -1.38%). Executed 3 trade(s) \u2014 Buys: MRK ($1,494); Sells: ORCL (STOP_LOSS, $-55.10), AMD (STOP_LOSS, $-66.68).",
       "highlights": [
+        "BUY 10.8327 MRK @ $137.95 ($1494.33, stop $136.00) \u2014 FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum.",
         "SELL 12.4023 ORCL @ $117.67 [STOP_LOSS: $-55.10 (-3.64%)] \u2014 Stop-loss triggered at $117.75 (intrabar low $117.47 <= stop $118.50)",
         "SELL 3.0792 AMD @ $464.67 [STOP_LOSS: $-66.68 (-4.45%)] \u2014 Stop-loss triggered at $465.00 (intrabar low $464.19 <= stop $465.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-22T14:57:39Z"
+  "last_updated": "2026-12-22T15:03:00Z"
 }

@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-17T19:34:00Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market indices are extremely extended with RSI values near or above 85, violating the rule to never chase extended vertical moves and offering unfavorable risk-reward setups."
-  },
-  {
-    "timestamp_utc": "2026-12-17T19:34:00Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at maximum capacity with 5 open positions enjoying solid momentum in a bullish regime; holding current positions as no urgent news exits or fresh high-conviction catalysts demand portfolio rebalancing."
-  },
-  {
-    "timestamp_utc": "2026-12-17T19:34:00Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The market regime is strongly RISK-ON with robust momentum across SPY and QQQ, and our portfolio is fully allocated with 4 active positions participating in leading tech and consumer sectors."
-  },
-  {
-    "timestamp_utc": "2026-12-17T19:34:00Z",
-    "trading_date_et": "2026-12-17",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "As an ultra-cautious risk-first trader, market conditions show extremely high RSI readings across major indices (SPY RSI 85.2) and most potential targets, indicating overbought short-term conditions and an unfavourable risk-reward profile for entering new long positions."
-  },
-  {
     "timestamp_utc": "2026-12-17T20:00:17Z",
     "trading_date_et": "2026-12-17",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Current market conditions show mixed/rotational signals with SPY down slightly and key tech indices under pressure, failing to present a high-conviction A+ low-volatility setup matching our strict risk-first criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-22T15:02:44Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with SPY and QQQ downtrending and drawing down; no individual setups meet the strict 2:1 reward-to-risk criteria with required technical confluence."
+  },
+  {
+    "timestamp_utc": "2026-12-22T15:02:44Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "MRK",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-22T15:02:44Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is currently defensive with SPY down 0.68% and QQQ down 1.66%, while our existing open positions in AMZN and XLK are performing well and respecting risk limits."
+  },
+  {
+    "timestamp_utc": "2026-12-22T15:02:44Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF / DEFENSIVE with SPY declining and key moving averages showing weakness. Maintaining 100% cash per cautious risk-first mandate until a high-conviction A+ setup appears."
   }
 ]
