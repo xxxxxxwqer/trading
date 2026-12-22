@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T15:02:46Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show numerous extended or overbought assets with RSI levels above 70 across the universe, offering insufficient reward-to-risk setups meeting our 2:1 strict criteria."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:02:46Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "BUY",
-    "ticker": "MA",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "Fresh positive analyst upgrade from BMO Capital adjusting Mastercard's price target to $740, combined with strong price momentum and an RSI of 81.0."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:02:46Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at the maximum capacity of 5 open positions in a risk-on regime, showing solid exposure to mega-cap growth and tech leaders (AMZN, META, ORCL, SMH, XLK). Holding current positions while monitoring market breadth and risk parameters."
-  },
-  {
-    "timestamp_utc": "2026-12-18T15:02:46Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-18T15:34:32Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "Current market regime is RISK-OFF with defensive conditions and broad weakness, offering no low-risk A+ setups that meet the strict 2.5:1 reward-to-risk requirement; capital preservation dictates holding 100% cash."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:00:14Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with a defensive posture and ongoing drawdown; no setups offering a favorable 2:1 reward-to-risk ratio relative to key technical support and resistance levels are present."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:00:14Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Existing positions are performing adequately within risk limits and current market regime is defensive/risk-off, so no new catalysts demand an immediate trade entry."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:00:14Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the risk-off/defensive market regime with SPY down and QQQ showing weakness (-1.78%), we hold our existing positions (AMZN, XLK) and maintain cash discipline without adding new risk."
+  },
+  {
+    "timestamp_utc": "2026-12-22T17:00:14Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "Current market regime is defensive and risk-off with broad weakness in indices (SPY, QQQ) and semiconductor/growth sectors. Maintaining strict capital preservation as no A+ setups with clear uptrend support and required reward-to-risk align with our criteria today."
   }
 ]
