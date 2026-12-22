@@ -5,40 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 5085.76,
-  "equity": 9401.19,
+  "cash": 3674.83,
+  "equity": 9400.2,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -8.53,
-  "current_drawdown_pct": -8.16,
+  "current_drawdown_pct": -8.17,
   "current_trading_date_et": "2026-12-22",
   "day_start_equity": 9553.04,
-  "daily_pnl_pct": -1.59,
+  "daily_pnl_pct": -1.6,
   "positions": {
     "XLK": {
       "ticker": "XLK",
       "shares": 8.7235,
       "avg_entry_price": 161.1227,
-      "current_price": 163.72,
+      "current_price": 163.83,
       "stop_loss": 155.0,
       "take_profit": 175.0,
       "opened_at": "2026-12-17T14:31:11Z",
       "entry_reasoning": "Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum.",
-      "unrealized_pnl": 22.66,
-      "unrealized_pnl_pct": 1.61,
-      "market_value": 1428.21
+      "unrealized_pnl": 23.62,
+      "unrealized_pnl_pct": 1.68,
+      "market_value": 1429.17
     },
     "AMZN": {
       "ticker": "AMZN",
       "shares": 5.4481,
       "avg_entry_price": 259.2914,
-      "current_price": 271.23,
+      "current_price": 271.055,
       "stop_loss": 251.0,
       "take_profit": 275.0,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Under a strong RISK-ON regime with SPY and QQQ showing robust upside momentum, we add top-tier growth and macro leader AMZN which exhibits strong relative strength and solid volume.",
-      "unrealized_pnl": 65.04,
-      "unrealized_pnl_pct": 4.6,
-      "market_value": 1477.69
+      "unrealized_pnl": 64.08,
+      "unrealized_pnl_pct": 4.54,
+      "market_value": 1476.73
     },
     "XLU": {
       "ticker": "XLU",
@@ -52,6 +52,19 @@
       "unrealized_pnl": -0.49,
       "unrealized_pnl_pct": -0.04,
       "market_value": 1409.53
+    },
+    "XLV": {
+      "ticker": "XLV",
+      "shares": 7.8869,
+      "avg_entry_price": 178.8952,
+      "current_price": 178.77,
+      "stop_loss": 175.0,
+      "take_profit": 185.0,
+      "opened_at": "2026-12-22T18:03:24Z",
+      "entry_reasoning": "Given the ongoing risk-off/defensive market regime with SPY and QQQ pulling back, rotating into defensive sector ETFs like XLV per playbook instructions provides stability and strong relative performance.",
+      "unrealized_pnl": -0.99,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1409.94
     }
   },
   "pending_orders": [],
@@ -780,6 +793,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Given the risk-off market regime with SPY and QQQ in pullbacks, rotating into defensive sectors like utilities (XLU) provides safety and stability per our global macro playbook.",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_36417ee0830e",
+      "agent_id": "llm_macro",
+      "side": "BUY",
+      "ticker": "XLV",
+      "shares": 7.8869,
+      "decision_timestamp": "2026-12-22T18:03:08Z",
+      "fill_timestamp": "2026-12-22T18:03:24Z",
+      "reference_price": 178.77,
+      "fill_price": 178.8952,
+      "spread_cost_dollars": 0.2824,
+      "slippage_cost_dollars": 0.7051,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1410.93,
+      "stop_loss": 175.0,
+      "take_profit": 185.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Given the ongoing risk-off/defensive market regime with SPY and QQQ pulling back, rotating into defensive sector ETFs like XLV per playbook instructions provides stability and strong relative performance.",
       "confidence": 0.82
     }
   ],
@@ -7140,13 +7175,22 @@
       "daily_return_pct": -1.6
     },
     {
-      "timestamp": "2026-12-22T17:52:59Z",
+      "timestamp": "2026-12-22T17:58:06Z",
       "trading_date_et": "2026-12-22",
-      "equity": 9401.19,
+      "equity": 9399.62,
       "cash": 5085.76,
-      "positions_value": 4315.43,
-      "drawdown_pct": -8.16,
-      "daily_return_pct": -1.59
+      "positions_value": 4313.86,
+      "drawdown_pct": -8.18,
+      "daily_return_pct": -1.61
+    },
+    {
+      "timestamp": "2026-12-22T18:03:24Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9400.2,
+      "cash": 3674.83,
+      "positions_value": 5725.37,
+      "drawdown_pct": -8.17,
+      "daily_return_pct": -1.6
     }
   ],
   "daily_journal": [
@@ -7413,18 +7457,19 @@
       "trading_date_et": "2026-12-22",
       "trading_day_number": 19,
       "start_equity": 9553.04,
-      "end_equity": 9401.19,
-      "daily_pnl": -151.85,
-      "daily_pnl_pct": -1.59,
-      "trades_count": 3,
+      "end_equity": 9400.2,
+      "daily_pnl": -152.84,
+      "daily_pnl_pct": -1.6,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,553.04 to $9,401.19 ($-151.85, -1.59%). Executed 3 trade(s) \u2014 Buys: XLU ($1,410); Sells: SMH (STOP_LOSS, $-54.91), ORCL (STOP_LOSS, $-53.90).",
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,553.04 to $9,400.20 ($-152.84, -1.60%). Executed 4 trade(s) \u2014 Buys: XLU ($1,410), XLV ($1,411); Sells: SMH (STOP_LOSS, $-54.91), ORCL (STOP_LOSS, $-53.90).",
       "highlights": [
         "BUY 32.7492 XLU @ $43.06 ($1410.02, stop $42.20) \u2014 Given the risk-off market regime with SPY and QQQ in pullbacks, rotating into defensive sectors like utilities (XLU) provides safety and stability per our global macro playbook.",
+        "BUY 7.8869 XLV @ $178.90 ($1410.93, stop $175.00) \u2014 Given the ongoing risk-off/defensive market regime with SPY and QQQ pulling back, rotating into defensive sector ETFs like XLV per playbook instructions provides stability and strong relative performance.",
         "SELL 3.0499 SMH @ $444.39 [STOP_LOSS: $-54.91 (-3.89%)] \u2014 Stop-loss triggered at $444.70 (intrabar low $441.83 <= stop $448.00)",
         "SELL 11.6653 ORCL @ $116.42 [STOP_LOSS: $-53.90 (-3.82%)] \u2014 Stop-loss triggered at $116.50 (intrabar low $116.50 <= stop $116.50)"
       ]
     }
   ],
-  "last_updated": "2026-12-22T17:52:59Z"
+  "last_updated": "2026-12-22T18:03:24Z"
 }

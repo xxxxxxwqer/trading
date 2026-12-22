@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T16:01:19Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Market conditions show extended near-vertical moves and high RSI across the universe, preventing any setup from meeting the strict 2:1 reward-to-risk requirement without chasing."
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:01:19Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:01:19Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The market regime is strongly risk-on with SPY and QQQ making new highs, and our 5 position slots are fully utilized with existing exposure to top macro leaders and sector ETFs (AMZN, META, ORCL, SMH, XLK)."
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:01:19Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
     "timestamp_utc": "2026-12-18T16:29:12Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "The market is currently in a risk-off defensive regime with SPY pulling back and showing weak momentum, presenting no clean A+ setups that meet the strict 2.5:1 reward-to-risk and trend requirements. Maintaining 100% cash to preserve capital until market conditions improve."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:03:08Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is risk-off with SPY and QQQ pulling back sharply, and none of the available setups present a clear 2:1 reward-to-risk ratio meeting our strict CMT technical criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:03:08Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Market conditions are currently RISK-OFF with SPY and QQQ in a pullback/downtrend. Although there are catalyst headlines for AMD and JNJ, current open positions are being maintained and volume ratios across available catalysts do not demonstrate strong immediate momentum confirmation to warrant open"
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:03:08Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "BUY",
+    "ticker": "XLV",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "Given the ongoing risk-off/defensive market regime with SPY and QQQ pulling back, rotating into defensive sector ETFs like XLV per playbook instructions provides stability and strong relative performance."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:03:08Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "The market regime is explicitly RISK-OFF and defensive with SPY in a pullback/downtrend and low RSI, violating my core rule requiring clear technical uptrend support and low volatility before entering trades."
   }
 ]
