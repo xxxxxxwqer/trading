@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9325.24,
-  "equity": 9325.24,
+  "cash": 7552.25,
+  "equity": 9324.0,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -7.01,
-  "current_drawdown_pct": -6.85,
+  "current_drawdown_pct": -6.86,
   "current_trading_date_et": "2026-12-22",
   "day_start_equity": 9388.48,
-  "daily_pnl_pct": -0.67,
-  "positions": {},
+  "daily_pnl_pct": -0.69,
+  "positions": {
+    "AMD": {
+      "ticker": "AMD",
+      "shares": 3.7692,
+      "avg_entry_price": 470.3891,
+      "current_price": 470.06,
+      "stop_loss": 451.2576,
+      "take_profit": 488.8624,
+      "opened_at": "2026-12-22T20:30:01Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.24,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1771.75
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -1467,6 +1481,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_be54089f451c",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "AMD",
+      "shares": 3.7692,
+      "decision_timestamp": "2026-12-22T20:29:45Z",
+      "fill_timestamp": "2026-12-22T20:30:01Z",
+      "reference_price": 470.06,
+      "fill_price": 470.3891,
+      "spread_cost_dollars": 0.3543,
+      "slippage_cost_dollars": 0.8861,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1772.99,
+      "stop_loss": 451.2576,
+      "take_profit": 488.8624,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -7950,6 +7986,15 @@
       "positions_value": 0,
       "drawdown_pct": -6.85,
       "daily_return_pct": -0.67
+    },
+    {
+      "timestamp": "2026-12-22T20:30:01Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9324.0,
+      "cash": 7552.25,
+      "positions_value": 1771.75,
+      "drawdown_pct": -6.86,
+      "daily_return_pct": -0.69
     }
   ],
   "daily_journal": [
@@ -8254,16 +8299,17 @@
       "trading_date_et": "2026-12-22",
       "trading_day_number": 19,
       "start_equity": 9388.48,
-      "end_equity": 9325.24,
-      "daily_pnl": -63.24,
-      "daily_pnl_pct": -0.67,
-      "trades_count": 1,
+      "end_equity": 9324.0,
+      "daily_pnl": -64.48,
+      "daily_pnl_pct": -0.69,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,388.48 to $9,325.24 ($-63.24, -0.67%). Executed 1 trade(s) \u2014 Buys: none; Sells: QCOM (AGENT_SIGNAL, $-48.93).",
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,388.48 to $9,324.00 ($-64.48, -0.69%). Executed 2 trade(s) \u2014 Buys: AMD ($1,773); Sells: QCOM (AGENT_SIGNAL, $-48.93).",
       "highlights": [
+        "BUY 3.7692 AMD @ $470.39 ($1772.99, stop $451.26) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "SELL 10.8808 QCOM @ $159.31 [AGENT_SIGNAL: $-48.93 (-2.74%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
     }
   ],
-  "last_updated": "2026-12-22T20:24:40Z"
+  "last_updated": "2026-12-22T20:30:01Z"
 }
