@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T16:29:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Most assets in the universe exhibit overextended RSI levels (>80) or insufficient reward-to-risk ratios near upper Bollinger bands, prompting patience under strict CMT rules."
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:29:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.7,
-    "is_fallback": false,
-    "reasoning": "Existing open positions in AMD, BA, and MA are performing well and respecting risk parameters, while current news catalysts lack high-conviction breakout volume confirmation across the universe to justify a new fourth position."
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:29:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is at the 5-position limit in leading risk-on growth and tech allocations (XLK, SMH, AMZN, META, ORCL) which align with broad market strength (SPY +0.99%, QQQ +0.93%)."
-  },
-  {
-    "timestamp_utc": "2026-12-18T16:29:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market RSI levels across the board are extremely high (many >80), signaling an overbought market condition with poor risk-reward asymmetry; adhering to capital preservation, remaining in 100% cash."
-  },
-  {
     "timestamp_utc": "2026-12-18T17:00:35Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.95,
     "is_fallback": false,
     "reasoning": "The market regime is explicitly RISK-OFF and defensive with SPY in a pullback/downtrend and low RSI, violating my core rule requiring clear technical uptrend support and low volatility before entering trades."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:34:51Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with SPY and QQQ in a pullback/downtrend and low momentum, requiring strict adherence to >2:1 reward-to-risk setups that are currently lacking clear confluence across our universe."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:34:51Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Open positions are currently at maximum capacity (5) and market conditions are defensive/risk-off with SPY down, so holding existing positions is prudent."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:34:51Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the current risk-off/defensive macro regime with SPY pulling back and QQQ down significantly, we maintain our defensive posture with existing holdings in AMZN, XLK, XLU, and XLV without adding new exposure."
+  },
+  {
+    "timestamp_utc": "2026-12-22T18:34:51Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 1.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is explicitly RISK-OFF and defensive with SPY and QQQ in a pullback/downtrend, violating core trend-alignment rules. Maintaining 100% cash capital preservation until clear A+ setups emerge."
   }
 ]

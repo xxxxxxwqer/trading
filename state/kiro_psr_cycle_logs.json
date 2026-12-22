@@ -10530,5 +10530,59 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-22T18:34:51Z",
+    "trading_date_et": "2026-12-22",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.62,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -1.6933,
+      "P02": 1.1615,
+      "P03": -0.2772,
+      "P04": -0.4542,
+      "P05": 0.2758,
+      "P06": 0.6521,
+      "P07": 0.0451,
+      "P08": 0.5641,
+      "P09": -0.1363,
+      "P10": 1.9029,
+      "P11": -2.0503,
+      "P12": 0.6718
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "lz": -2.0503,
+        "score": 1.350492,
+        "result": "SKIP_ALREADY_HELD"
+      },
+      {
+        "pair_id": "P01",
+        "ticker": "KO",
+        "z_live": -1.6933,
+        "score": 1.1372,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 1.1615,
+        "score": 1.1141,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.62
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
   }
 ]
