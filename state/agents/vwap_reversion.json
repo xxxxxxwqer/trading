@@ -5,27 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8008.38,
-  "equity": 9880.23,
+  "cash": 4250.14,
+  "equity": 9879.56,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.66,
+  "current_drawdown_pct": -1.67,
   "current_trading_date_et": "2026-12-22",
   "day_start_equity": 9888.5,
-  "daily_pnl_pct": -0.08,
+  "daily_pnl_pct": -0.09,
   "positions": {
     "CRM": {
       "ticker": "CRM",
       "shares": 12.2056,
       "avg_entry_price": 154.0378,
-      "current_price": 153.36,
+      "current_price": 153.52,
       "stop_loss": 151.621,
       "take_profit": 154.8595,
       "opened_at": "2026-12-22T16:02:22Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.34\u03c3 below VWAP $154.86",
-      "unrealized_pnl": -8.27,
-      "unrealized_pnl_pct": -0.44,
-      "market_value": 1871.85
+      "unrealized_pnl": -6.32,
+      "unrealized_pnl_pct": -0.34,
+      "market_value": 1873.8
+    },
+    "AAPL": {
+      "ticker": "AAPL",
+      "shares": 5.5062,
+      "avg_entry_price": 341.2738,
+      "current_price": 341.035,
+      "stop_loss": 335.9195,
+      "take_profit": 343.1489,
+      "opened_at": "2026-12-22T16:33:48Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.46\u03c3 below VWAP $343.15",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1877.81
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "shares": 4.1098,
+      "avg_entry_price": 457.2299,
+      "current_price": 456.91,
+      "stop_loss": 450.0564,
+      "take_profit": 459.6313,
+      "opened_at": "2026-12-22T16:33:48Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.22\u03c3 below VWAP $459.63",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1877.81
     }
   },
   "pending_orders": [],
@@ -1986,6 +2012,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.34\u03c3 below VWAP $154.86",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_9abde60df7a0",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "AAPL",
+      "shares": 5.5062,
+      "decision_timestamp": "2026-12-22T16:33:33Z",
+      "fill_timestamp": "2026-12-22T16:33:48Z",
+      "reference_price": 341.035,
+      "fill_price": 341.2738,
+      "spread_cost_dollars": 0.3755,
+      "slippage_cost_dollars": 0.9394,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1879.12,
+      "stop_loss": 335.9195,
+      "take_profit": 343.1489,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.46\u03c3 below VWAP $343.15",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_c322be592a2d",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "MSFT",
+      "shares": 4.1098,
+      "decision_timestamp": "2026-12-22T16:33:33Z",
+      "fill_timestamp": "2026-12-22T16:33:48Z",
+      "reference_price": 456.91,
+      "fill_price": 457.2299,
+      "spread_cost_dollars": 0.3756,
+      "slippage_cost_dollars": 0.9391,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1879.12,
+      "stop_loss": 450.0564,
+      "take_profit": 459.6313,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-2.22\u03c3 below VWAP $459.63",
       "confidence": 0.72
     }
   ],
@@ -8301,13 +8371,22 @@
       "daily_return_pct": -0.06
     },
     {
-      "timestamp": "2026-12-22T16:23:24Z",
+      "timestamp": "2026-12-22T16:28:31Z",
       "trading_date_et": "2026-12-22",
-      "equity": 9880.23,
+      "equity": 9883.28,
       "cash": 8008.38,
-      "positions_value": 1871.85,
-      "drawdown_pct": -1.66,
-      "daily_return_pct": -0.08
+      "positions_value": 1874.9,
+      "drawdown_pct": -1.63,
+      "daily_return_pct": -0.05
+    },
+    {
+      "timestamp": "2026-12-22T16:33:48Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9879.56,
+      "cash": 4250.14,
+      "positions_value": 5629.42,
+      "drawdown_pct": -1.67,
+      "daily_return_pct": -0.09
     }
   ],
   "daily_journal": [
@@ -8630,16 +8709,18 @@
       "trading_date_et": "2026-12-22",
       "trading_day_number": 19,
       "start_equity": 9888.5,
-      "end_equity": 9880.23,
-      "daily_pnl": -8.27,
-      "daily_pnl_pct": -0.08,
-      "trades_count": 1,
+      "end_equity": 9879.56,
+      "daily_pnl": -8.94,
+      "daily_pnl_pct": -0.09,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,888.50 to $9,880.23 ($-8.27, -0.08%). Executed 1 trade(s) \u2014 Buys: CRM ($1,880); Sells: none.",
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,888.50 to $9,879.56 ($-8.94, -0.09%). Executed 3 trade(s) \u2014 Buys: CRM ($1,880), AAPL ($1,879), MSFT ($1,879); Sells: none.",
       "highlights": [
-        "BUY 12.2056 CRM @ $154.04 ($1880.12, stop $151.62) \u2014 ENTRY_VWAP_REV: z=-2.34\u03c3 below VWAP $154.86"
+        "BUY 12.2056 CRM @ $154.04 ($1880.12, stop $151.62) \u2014 ENTRY_VWAP_REV: z=-2.34\u03c3 below VWAP $154.86",
+        "BUY 5.5062 AAPL @ $341.27 ($1879.12, stop $335.92) \u2014 ENTRY_VWAP_REV: z=-2.46\u03c3 below VWAP $343.15",
+        "BUY 4.1098 MSFT @ $457.23 ($1879.12, stop $450.06) \u2014 ENTRY_VWAP_REV: z=-2.22\u03c3 below VWAP $459.63"
       ]
     }
   ],
-  "last_updated": "2026-12-22T16:23:24Z"
+  "last_updated": "2026-12-22T16:33:48Z"
 }

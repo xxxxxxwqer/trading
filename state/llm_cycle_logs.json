@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T14:30:52Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "BUY",
-    "ticker": "MU",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "MU displays a powerful bullish trend with SMA alignment (10>20>30), massive volume surge (volume_ratio 3.38), strong relative strength (+9.43), and record earnings catalyst, offering a favorable reward-to-risk setup above 2:1."
-  },
-  {
-    "timestamp_utc": "2026-12-18T14:30:52Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-18T14:30:52Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "With portfolio capacity fully utilized at 5 open positions and strong momentum across our holdings in a risk-on regime, maintaining current positions is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-18T14:30:52Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market indices are showing overbought conditions with RSI above 87, and no A+ setups currently offer an optimal low-volatility entry with a clear 2.5:1 reward-to-risk ratio. Maintaining 100% cash allocation for capital preservation."
-  },
-  {
     "timestamp_utc": "2026-12-18T15:02:46Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market conditions are mixed with SPY down and rotational, failing to present a high-conviction, low-volatility A+ setup satisfying our 2.5:1 reward-to-risk ratio. Maintaining 100% cash to preserve capital."
+  },
+  {
+    "timestamp_utc": "2026-12-22T16:33:33Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with major indices declining and broad tech weakness, failing to provide high-conviction setups meeting the strict 2:1 reward-to-risk requirement from clear structural support."
+  },
+  {
+    "timestamp_utc": "2026-12-22T16:33:33Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Portfolio already holds the maximum of 5 positions and is experiencing a risk-off defensive regime, so we maintain current holdings without new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-22T16:33:33Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the risk-off defensive macro regime with lower SPY and QQQ and firming yields, current open positions are being maintained while new risk-taking is paused."
+  },
+  {
+    "timestamp_utc": "2026-12-22T16:33:33Z",
+    "trading_date_et": "2026-12-22",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 1.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is RISK-OFF with defensive conditions and broad weakness, offering no low-risk A+ setups that meet the strict 2.5:1 reward-to-risk requirement; capital preservation dictates holding 100% cash."
   }
 ]
