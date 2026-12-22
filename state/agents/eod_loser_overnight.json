@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 7591.84,
-  "equity": 9388.48,
+  "equity": 9332.55,
   "peak_equity": 10011.23,
-  "max_drawdown_pct": -6.6,
-  "current_drawdown_pct": -6.22,
-  "current_trading_date_et": "2026-12-21",
-  "day_start_equity": 9405.46,
-  "daily_pnl_pct": -0.18,
+  "max_drawdown_pct": -6.78,
+  "current_drawdown_pct": -6.78,
+  "current_trading_date_et": "2026-12-22",
+  "day_start_equity": 9388.48,
+  "daily_pnl_pct": -0.6,
   "positions": {
     "QCOM": {
       "ticker": "QCOM",
       "shares": 10.8808,
       "avg_entry_price": 163.8046,
-      "current_price": 165.12,
+      "current_price": 159.98,
       "stop_loss": 157.1424,
       "take_profit": 170.2376,
       "opened_at": "2026-12-21T20:29:31Z",
       "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 14.31,
-      "unrealized_pnl_pct": 0.8,
-      "market_value": 1796.64
+      "unrealized_pnl": -41.62,
+      "unrealized_pnl_pct": -2.33,
+      "market_value": 1740.71
     }
   },
   "pending_orders": [],
@@ -7609,6 +7609,15 @@
       "positions_value": 1796.64,
       "drawdown_pct": -6.22,
       "daily_return_pct": -0.18
+    },
+    {
+      "timestamp": "2026-12-22T14:31:19Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9332.55,
+      "cash": 7591.84,
+      "positions_value": 1740.71,
+      "drawdown_pct": -6.78,
+      "daily_return_pct": -0.6
     }
   ],
   "daily_journal": [
@@ -7908,7 +7917,19 @@
         "SELL 2.2333 MU @ $790.95 [AGENT_SIGNAL: $-24.76 (-1.38%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
         "SELL 55.5972 NKE @ $31.82 [AGENT_SIGNAL: $-21.87 (-1.22%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-22",
+      "trading_day_number": 19,
+      "start_equity": 9388.48,
+      "end_equity": 9332.55,
+      "daily_pnl": -55.93,
+      "daily_pnl_pct": -0.6,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,388.48 to $9,332.55 ($-55.93, -0.60%). No new trades executed; held existing position(s): QCOM (10.88 sh, -2.33%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-21T21:00:39Z"
+  "last_updated": "2026-12-22T14:31:19Z"
 }

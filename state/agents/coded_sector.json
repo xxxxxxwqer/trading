@@ -5,66 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1954.96,
-  "equity": 10021.97,
+  "cash": 5921.13,
+  "equity": 9998.34,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -4.19,
-  "current_drawdown_pct": -1.52,
-  "current_trading_date_et": "2026-12-21",
-  "day_start_equity": 9999.19,
-  "daily_pnl_pct": 0.23,
+  "current_drawdown_pct": -1.75,
+  "current_trading_date_et": "2026-12-22",
+  "day_start_equity": 10021.97,
+  "daily_pnl_pct": -0.24,
   "positions": {
     "XLC": {
       "ticker": "XLC",
       "shares": 17.6203,
       "avg_entry_price": 113.1792,
-      "current_price": 115.235,
+      "current_price": 115.62,
       "stop_loss": 111.4,
       "take_profit": 117.62,
       "opened_at": "2026-12-18T15:34:36Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLC (rank #2 of 11, composite RS score +0.97%, RS vs SPY +0.66%, 5d change +1.43%) trading at $113.10 above 20-SMA ($110.78). Stop at $111.40, target at $117.62.",
-      "unrealized_pnl": 36.23,
-      "unrealized_pnl_pct": 1.82,
-      "market_value": 2030.48
+      "unrealized_pnl": 43.01,
+      "unrealized_pnl_pct": 2.16,
+      "market_value": 2037.26
     },
     "XLE": {
       "ticker": "XLE",
       "shares": 33.308,
       "avg_entry_price": 60.3623,
-      "current_price": 60.55,
+      "current_price": 61.245,
       "stop_loss": 59.42,
       "take_profit": 62.73,
       "opened_at": "2026-12-21T16:04:35Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLE (rank #3 of 11, composite RS score +1.15%, RS vs SPY -0.44%, 5d change +3.54%) trading at $60.32 above 20-SMA ($59.79). Stop at $59.42, target at $62.73.",
-      "unrealized_pnl": 6.25,
-      "unrealized_pnl_pct": 0.31,
-      "market_value": 2016.8
-    },
-    "XLI": {
-      "ticker": "XLI",
-      "shares": 12.046,
-      "avg_entry_price": 166.5665,
-      "current_price": 166.8,
-      "stop_loss": 163.95,
-      "take_profit": 173.11,
-      "opened_at": "2026-12-21T19:00:56Z",
-      "entry_reasoning": "Rotating into top-ranked sector ETF XLI (rank #4 of 11, composite RS score +0.06%, RS vs SPY -1.23%, 5d change +2.00%) trading at $166.45 above 20-SMA ($166.30). Stop at $163.95, target at $173.11.",
-      "unrealized_pnl": 2.81,
-      "unrealized_pnl_pct": 0.14,
-      "market_value": 2009.27
-    },
-    "XLK": {
-      "ticker": "XLK",
-      "shares": 11.9301,
-      "avg_entry_price": 168.1026,
-      "current_price": 168.52,
-      "stop_loss": 165.47,
-      "take_profit": 174.7,
-      "opened_at": "2026-12-21T20:29:31Z",
-      "entry_reasoning": "Rotating into top-ranked sector ETF XLK (rank #1 of 11, composite RS score +5.28%, RS vs SPY +2.35%, 5d change +9.67%) trading at $167.99 above 20-SMA ($167.78). Stop at $165.47, target at $174.70.",
-      "unrealized_pnl": 4.98,
-      "unrealized_pnl_pct": 0.25,
-      "market_value": 2010.46
+      "unrealized_pnl": 29.4,
+      "unrealized_pnl_pct": 1.46,
+      "market_value": 2039.95
     }
   },
   "pending_orders": [],
@@ -2884,6 +2858,50 @@
       "exit_reason": "",
       "reasoning": "Rotating into top-ranked sector ETF XLK (rank #1 of 11, composite RS score +5.28%, RS vs SPY +2.35%, 5d change +9.67%) trading at $167.99 above 20-SMA ($167.78). Stop at $165.47, target at $174.70.",
       "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_7b17b07c4cf6",
+      "agent_id": "coded_sector",
+      "side": "SELL",
+      "ticker": "XLK",
+      "shares": 11.9301,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 164.97,
+      "fill_price": 164.8545,
+      "spread_cost_dollars": 0.3937,
+      "slippage_cost_dollars": 0.9842,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1966.73,
+      "stop_loss": 165.47,
+      "take_profit": 174.7,
+      "realized_pnl": -38.75,
+      "realized_pnl_pct": -1.93,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $164.97 (intrabar low $164.22 <= stop $165.47)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_657017f043b2",
+      "agent_id": "coded_sector",
+      "side": "SELL",
+      "ticker": "XLI",
+      "shares": 12.046,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 166.1,
+      "fill_price": 165.9838,
+      "spread_cost_dollars": 0.3999,
+      "slippage_cost_dollars": 0.9998,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1999.44,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -7.02,
+      "realized_pnl_pct": -0.35,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Rotating out of sector ETF XLI: price ($166.10) broke below 20-SMA ($166.33).",
+      "confidence": 0.83
     }
   ],
   "rejections": [],
@@ -9034,6 +9052,15 @@
       "positions_value": 8067.01,
       "drawdown_pct": -1.52,
       "daily_return_pct": 0.23
+    },
+    {
+      "timestamp": "2026-12-22T14:31:19Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9998.34,
+      "cash": 5921.13,
+      "positions_value": 4077.21,
+      "drawdown_pct": -1.75,
+      "daily_return_pct": -0.24
     }
   ],
   "daily_journal": [
@@ -9398,7 +9425,22 @@
         "SELL 12.0512 XLI @ $166.09 [AGENT_SIGNAL: $-2.20 (-0.11%)] \u2014 Rotating out of sector ETF XLI: price ($166.21) broke below 20-SMA ($166.29).",
         "SELL 11.9469 XLK @ $167.61 [AGENT_SIGNAL: $-6.87 (-0.34%)] \u2014 Rotating out of sector ETF XLK: price ($167.73) broke below 20-SMA ($167.77)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-22",
+      "trading_day_number": 19,
+      "start_equity": 10021.97,
+      "end_equity": 9998.34,
+      "daily_pnl": -23.63,
+      "daily_pnl_pct": -0.24,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $10,021.97 to $9,998.34 ($-23.63, -0.24%). Executed 2 trade(s) \u2014 Buys: none; Sells: XLK (STOP_LOSS, $-38.75), XLI (AGENT_SIGNAL, $-7.02).",
+      "highlights": [
+        "SELL 11.9301 XLK @ $164.85 [STOP_LOSS: $-38.75 (-1.93%)] \u2014 Stop-loss triggered at $164.97 (intrabar low $164.22 <= stop $165.47)",
+        "SELL 12.0460 XLI @ $165.98 [AGENT_SIGNAL: $-7.02 (-0.35%)] \u2014 Rotating out of sector ETF XLI: price ($166.10) broke below 20-SMA ($166.33)."
+      ]
     }
   ],
-  "last_updated": "2026-12-21T21:00:39Z"
+  "last_updated": "2026-12-22T14:31:19Z"
 }

@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1978.23,
-  "equity": 9920.99,
+  "cash": 3871.68,
+  "equity": 9863.36,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.46,
-  "current_trading_date_et": "2026-12-21",
-  "day_start_equity": 9838.59,
-  "daily_pnl_pct": 0.84,
+  "current_drawdown_pct": -2.03,
+  "current_trading_date_et": "2026-12-22",
+  "day_start_equity": 9920.99,
+  "daily_pnl_pct": -0.58,
   "positions": {
     "MA": {
       "ticker": "MA",
       "shares": 3.0233,
       "avg_entry_price": 645.0513,
-      "current_price": 658.92,
+      "current_price": 664.56,
       "stop_loss": 631.35,
       "take_profit": 671.1,
       "opened_at": "2026-12-17T18:31:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (c00733bb) rolled 0.466 to randomly buy MA at $644.60 with a 2.06% stop ($631.35) and 2R target ($671.10).",
-      "unrealized_pnl": 41.93,
-      "unrealized_pnl_pct": 2.15,
-      "market_value": 1992.11
+      "unrealized_pnl": 58.98,
+      "unrealized_pnl_pct": 3.02,
+      "market_value": 2009.16
     },
     "V": {
       "ticker": "V",
       "shares": 4.5695,
       "avg_entry_price": 428.4297,
-      "current_price": 432.81,
+      "current_price": 436.66,
       "stop_loss": 421.49,
       "take_profit": 441.41,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41).",
-      "unrealized_pnl": 20.02,
-      "unrealized_pnl_pct": 1.02,
-      "market_value": 1977.73
+      "unrealized_pnl": 37.61,
+      "unrealized_pnl_pct": 1.92,
+      "market_value": 1995.32
     },
     "HON": {
       "ticker": "HON",
       "shares": 8.6592,
       "avg_entry_price": 228.5799,
-      "current_price": 229.61,
+      "current_price": 229.49,
       "stop_loss": 224.92,
       "take_profit": 235.42,
       "opened_at": "2026-12-21T17:01:29Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (259f6699) rolled 0.593 to randomly buy HON at $228.42 with a 1.53% stop ($224.92) and 2R target ($235.42).",
-      "unrealized_pnl": 8.92,
-      "unrealized_pnl_pct": 0.45,
-      "market_value": 1988.24
-    },
-    "SMH": {
-      "ticker": "SMH",
-      "shares": 4.2608,
-      "avg_entry_price": 461.9732,
-      "current_price": 465.8,
-      "stop_loss": 451.36,
-      "take_profit": 482.23,
-      "opened_at": "2026-12-21T19:00:56Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (41e416b4) rolled 0.645 to randomly buy SMH at $461.65 with a 2.23% stop ($451.36) and 2R target ($482.23).",
-      "unrealized_pnl": 16.3,
-      "unrealized_pnl_pct": 0.83,
-      "market_value": 1984.68
+      "unrealized_pnl": 7.88,
+      "unrealized_pnl_pct": 0.4,
+      "market_value": 1987.2
     }
   },
   "pending_orders": [],
@@ -3016,6 +3003,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (f0c1a28d) rolled 0.121 (< 0.25) to randomly exit held position PG.",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_e836f72b4714",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "SMH",
+      "shares": 4.2608,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 444.7,
+      "fill_price": 444.3888,
+      "spread_cost_dollars": 0.3788,
+      "slippage_cost_dollars": 0.9472,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1893.45,
+      "stop_loss": 451.36,
+      "take_profit": 482.23,
+      "realized_pnl": -74.93,
+      "realized_pnl_pct": -3.81,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $444.70 (intrabar low $441.83 <= stop $451.36)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -9437,6 +9446,15 @@
       "positions_value": 7942.76,
       "drawdown_pct": -1.46,
       "daily_return_pct": 0.84
+    },
+    {
+      "timestamp": "2026-12-22T14:31:19Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9863.36,
+      "cash": 3871.68,
+      "positions_value": 5991.68,
+      "drawdown_pct": -2.03,
+      "daily_return_pct": -0.58
     }
   ],
   "daily_journal": [
@@ -9836,7 +9854,21 @@
         "SELL 11.4194 PG @ $173.23 [AGENT_SIGNAL: $-1.58 (-0.08%)] \u2014 Null-hypothesis random control: deterministic cycle seed (f0c1a28d) rolled 0.121 (< 0.25) to randomly exit held position PG.",
         "REJECTED BUY UNP: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-22",
+      "trading_day_number": 19,
+      "start_equity": 9920.99,
+      "end_equity": 9863.36,
+      "daily_pnl": -57.63,
+      "daily_pnl_pct": -0.58,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,920.99 to $9,863.36 ($-57.63, -0.58%). Executed 1 trade(s) \u2014 Buys: none; Sells: SMH (STOP_LOSS, $-74.93).",
+      "highlights": [
+        "SELL 4.2608 SMH @ $444.39 [STOP_LOSS: $-74.93 (-3.81%)] \u2014 Stop-loss triggered at $444.70 (intrabar low $441.83 <= stop $451.36)"
+      ]
     }
   ],
-  "last_updated": "2026-12-21T21:00:39Z"
+  "last_updated": "2026-12-22T14:31:19Z"
 }

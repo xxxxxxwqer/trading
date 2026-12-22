@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1985.36,
-  "equity": 10085.81,
+  "cash": 3444.77,
+  "equity": 9982.9,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -2.59,
-  "current_trading_date_et": "2026-12-21",
-  "day_start_equity": 10112.48,
-  "daily_pnl_pct": -0.26,
+  "current_drawdown_pct": -3.59,
+  "current_trading_date_et": "2026-12-22",
+  "day_start_equity": 10085.81,
+  "daily_pnl_pct": -1.02,
   "positions": {
     "AMD": {
       "ticker": "AMD",
       "shares": 3.0792,
       "avg_entry_price": 486.3302,
-      "current_price": 504.91,
+      "current_price": 473.97,
       "stop_loss": 465.0,
       "take_profit": 520.0,
       "opened_at": "2026-12-17T14:58:39Z",
       "entry_reasoning": "AMD surges 7.06% with strong volume (2.70 ratio) following positive reports on potential easing of U.S. chip export restrictions to China.",
-      "unrealized_pnl": 57.21,
-      "unrealized_pnl_pct": 3.82,
-      "market_value": 1554.72
+      "unrealized_pnl": -38.06,
+      "unrealized_pnl_pct": -2.54,
+      "market_value": 1459.45
     },
     "MA": {
       "ticker": "MA",
       "shares": 3.0544,
       "avg_entry_price": 655.6582,
-      "current_price": 658.92,
+      "current_price": 664.56,
       "stop_loss": 642.0,
       "take_profit": 674.0,
       "opened_at": "2026-12-18T15:02:49Z",
       "entry_reasoning": "BMO Capital adjusted Mastercard's price target upward to $740, confirming strong momentum and positive fundamental sentiment for our existing position, allowing us to scale in.",
-      "unrealized_pnl": 9.97,
-      "unrealized_pnl_pct": 0.5,
-      "market_value": 2012.61
+      "unrealized_pnl": 27.19,
+      "unrealized_pnl_pct": 1.36,
+      "market_value": 2029.83
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.1294,
       "avg_entry_price": 712.8487,
-      "current_price": 721.87,
+      "current_price": 723.17,
       "stop_loss": 698.0,
       "take_profit": 740.0,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
-      "unrealized_pnl": 19.21,
-      "unrealized_pnl_pct": 1.27,
-      "market_value": 1537.15
-    },
-    "ORCL": {
-      "ticker": "ORCL",
-      "shares": 12.4023,
-      "avg_entry_price": 122.1154,
-      "current_price": 121.01,
-      "stop_loss": 118.5,
-      "take_profit": 128.0,
-      "opened_at": "2026-12-21T15:33:18Z",
-      "entry_reasoning": "ORCL has fresh positive catalysts from Cognizant's AI integration announcement and workforce hub inclusion, backed by strong 5-day momentum (+20.04%) and volume confirmation.",
-      "unrealized_pnl": -13.71,
-      "unrealized_pnl_pct": -0.91,
-      "market_value": 1500.8
+      "unrealized_pnl": 21.98,
+      "unrealized_pnl_pct": 1.45,
+      "market_value": 1539.92
     },
     "META": {
       "ticker": "META",
       "shares": 2.0698,
       "avg_entry_price": 731.782,
-      "current_price": 722.375,
+      "current_price": 729.02,
       "stop_loss": 715.0,
       "take_profit": 765.0,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "Meta has fresh positive catalyst news regarding expanded Instagram and WhatsApp payment initiatives, supported by a strong 1D gain (+2.64%) and high relative strength.",
-      "unrealized_pnl": -19.47,
-      "unrealized_pnl_pct": -1.29,
-      "market_value": 1495.17
+      "unrealized_pnl": -5.71,
+      "unrealized_pnl_pct": -0.38,
+      "market_value": 1508.93
     }
   },
   "pending_orders": [],
@@ -1555,6 +1542,28 @@
       "exit_reason": "",
       "reasoning": "Meta has fresh positive catalyst news regarding expanded Instagram and WhatsApp payment initiatives, supported by a strong 1D gain (+2.64%) and high relative strength.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_e6930c2d6b6a",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "ORCL",
+      "shares": 12.4023,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 117.755,
+      "fill_price": 117.6725,
+      "spread_cost_dollars": 0.2927,
+      "slippage_cost_dollars": 0.7305,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1459.41,
+      "stop_loss": 118.5,
+      "take_profit": 128.0,
+      "realized_pnl": -55.1,
+      "realized_pnl_pct": -3.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $117.75 (intrabar low $117.47 <= stop $118.50)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -7796,6 +7805,15 @@
       "positions_value": 8100.45,
       "drawdown_pct": -2.59,
       "daily_return_pct": -0.26
+    },
+    {
+      "timestamp": "2026-12-22T14:31:19Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9982.9,
+      "cash": 3444.77,
+      "positions_value": 6538.13,
+      "drawdown_pct": -3.59,
+      "daily_return_pct": -1.02
     }
   ],
   "daily_journal": [
@@ -8101,7 +8119,21 @@
         "BUY 12.4023 ORCL @ $122.12 ($1514.51, stop $118.50) \u2014 ORCL has fresh positive catalysts from Cognizant's AI integration announcement and workforce hub inclusion, backed by strong 5-day momentum (+20.04%) and volume confirmation.",
         "BUY 2.0698 META @ $731.78 ($1514.64, stop $715.00) \u2014 Meta has fresh positive catalyst news regarding expanded Instagram and WhatsApp payment initiatives, supported by a strong 1D gain (+2.64%) and high relative strength."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-22",
+      "trading_day_number": 19,
+      "start_equity": 10085.81,
+      "end_equity": 9982.9,
+      "daily_pnl": -102.91,
+      "daily_pnl_pct": -1.02,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $10,085.81 to $9,982.90 ($-102.91, -1.02%). Executed 1 trade(s) \u2014 Buys: none; Sells: ORCL (STOP_LOSS, $-55.10).",
+      "highlights": [
+        "SELL 12.4023 ORCL @ $117.67 [STOP_LOSS: $-55.10 (-3.64%)] \u2014 Stop-loss triggered at $117.75 (intrabar low $117.47 <= stop $118.50)"
+      ]
     }
   ],
-  "last_updated": "2026-12-21T21:00:39Z"
+  "last_updated": "2026-12-22T14:31:19Z"
 }

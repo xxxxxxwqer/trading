@@ -5,66 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2005.38,
-  "equity": 9989.06,
+  "cash": 5941.3,
+  "equity": 9955.07,
   "peak_equity": 10035.71,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.46,
-  "current_trading_date_et": "2026-12-21",
-  "day_start_equity": 9934.09,
-  "daily_pnl_pct": 0.55,
+  "current_drawdown_pct": -0.8,
+  "current_trading_date_et": "2026-12-22",
+  "day_start_equity": 9989.06,
+  "daily_pnl_pct": -0.34,
   "positions": {
-    "SPY": {
-      "ticker": "SPY",
-      "shares": 2.7314,
-      "avg_entry_price": 727.0987,
-      "current_price": 731.55,
-      "stop_loss": 715.69,
-      "take_profit": 748.39,
-      "opened_at": "2026-12-18T20:28:18Z",
-      "entry_reasoning": "Buying SPY on momentum breakout: price $726.59 is at/near 20-bar high ($728.43) with 10-SMA ($726.48) > 30-SMA ($716.51), RSI(14) at 74.0, and volume ratio 1.05x. Stop set at $715.69 and target at $748.39.",
-      "unrealized_pnl": 12.16,
-      "unrealized_pnl_pct": 0.61,
-      "market_value": 1998.16
-    },
     "BRK.B": {
       "ticker": "BRK.B",
       "shares": 3.445,
       "avg_entry_price": 577.1137,
-      "current_price": 577.88,
+      "current_price": 583.06,
       "stop_loss": 568.06,
       "take_profit": 594.01,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Buying BRK.B on momentum breakout: price $576.71 is at/near 20-bar high ($577.72) with 10-SMA ($575.09) > 30-SMA ($566.99), RSI(14) at 74.5, and volume ratio 6.52x. Stop set at $568.06 and target at $594.01.",
-      "unrealized_pnl": 2.64,
-      "unrealized_pnl_pct": 0.13,
-      "market_value": 1990.8
+      "unrealized_pnl": 20.48,
+      "unrealized_pnl_pct": 1.03,
+      "market_value": 2008.64
     },
     "DIS": {
       "ticker": "DIS",
       "shares": 15.2331,
       "avg_entry_price": 131.1017,
-      "current_price": 130.73,
+      "current_price": 131.63,
       "stop_loss": 129.04,
       "take_profit": 134.94,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "Buying DIS on momentum breakout: price $131.01 is at/near 20-bar high ($130.37) with 10-SMA ($129.51) > 30-SMA ($127.97), RSI(14) at 65.7, and volume ratio 1.21x. Stop set at $129.04 and target at $134.94.",
-      "unrealized_pnl": -5.67,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1991.42
-    },
-    "CAT": {
-      "ticker": "CAT",
-      "shares": 3.4452,
-      "avg_entry_price": 579.5596,
-      "current_price": 581.475,
-      "stop_loss": 570.14,
-      "take_profit": 596.19,
-      "opened_at": "2026-12-21T20:29:31Z",
-      "entry_reasoning": "Buying CAT on momentum breakout: price $578.83 is at/near 20-bar high ($580.42) with 10-SMA ($577.97) > 30-SMA ($574.19), RSI(14) at 64.6, and volume ratio 1.10x. Stop set at $570.14 and target at $596.19.",
-      "unrealized_pnl": 6.6,
-      "unrealized_pnl_pct": 0.33,
-      "market_value": 2003.3
+      "unrealized_pnl": 8.04,
+      "unrealized_pnl_pct": 0.4,
+      "market_value": 2005.13
     }
   },
   "pending_orders": [],
@@ -1872,6 +1846,50 @@
       "exit_reason": "",
       "reasoning": "Buying CAT on momentum breakout: price $578.83 is at/near 20-bar high ($580.42) with 10-SMA ($577.97) > 30-SMA ($574.19), RSI(14) at 64.6, and volume ratio 1.10x. Stop set at $570.14 and target at $596.19.",
       "confidence": 0.79
+    },
+    {
+      "trade_id": "trd_54b4af38246d",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "CAT",
+      "shares": 3.4452,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 565.505,
+      "fill_price": 565.1092,
+      "spread_cost_dollars": 0.3897,
+      "slippage_cost_dollars": 0.974,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1946.91,
+      "stop_loss": 570.14,
+      "take_profit": 596.19,
+      "realized_pnl": -49.79,
+      "realized_pnl_pct": -2.49,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $565.50 (intrabar low $565.00 <= stop $570.14)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_0a85ffe61846",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "SPY",
+      "shares": 2.7314,
+      "decision_timestamp": "2026-12-22T14:30:58Z",
+      "fill_timestamp": "2026-12-22T14:31:19Z",
+      "reference_price": 728.71,
+      "fill_price": 728.2,
+      "spread_cost_dollars": 0.398,
+      "slippage_cost_dollars": 0.995,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1989.01,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 3.01,
+      "realized_pnl_pct": 0.15,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting SPY on trend breakdown: last price ($728.71) fell below 20-SMA ($729.29).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -8031,6 +8049,15 @@
       "positions_value": 7983.68,
       "drawdown_pct": -0.46,
       "daily_return_pct": 0.55
+    },
+    {
+      "timestamp": "2026-12-22T14:31:19Z",
+      "trading_date_et": "2026-12-22",
+      "equity": 9955.07,
+      "cash": 5941.3,
+      "positions_value": 4013.77,
+      "drawdown_pct": -0.8,
+      "daily_return_pct": -0.34
     }
   ],
   "daily_journal": [
@@ -8348,7 +8375,22 @@
         "BUY 3.4452 CAT @ $579.56 ($1996.70, stop $570.14) \u2014 Buying CAT on momentum breakout: price $578.83 is at/near 20-bar high ($580.42) with 10-SMA ($577.97) > 30-SMA ($574.19), RSI(14) at 64.6, and volume ratio 1.10x. Stop set at $570.14 and target at $596.19.",
         "SELL 5.0960 AVGO @ $399.09 [TAKE_PROFIT: +$87.37 (+4.49%)] \u2014 Take-profit triggered at $399.37 (intrabar high $402.89 >= target $399.37)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-22",
+      "trading_day_number": 19,
+      "start_equity": 9989.06,
+      "end_equity": 9955.07,
+      "daily_pnl": -33.99,
+      "daily_pnl_pct": -0.34,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 19 (2026-12-22): Equity moved from $9,989.06 to $9,955.07 ($-33.99, -0.34%). Executed 2 trade(s) \u2014 Buys: none; Sells: CAT (STOP_LOSS, $-49.79), SPY (AGENT_SIGNAL, +$3.01).",
+      "highlights": [
+        "SELL 3.4452 CAT @ $565.11 [STOP_LOSS: $-49.79 (-2.49%)] \u2014 Stop-loss triggered at $565.50 (intrabar low $565.00 <= stop $570.14)",
+        "SELL 2.7314 SPY @ $728.20 [AGENT_SIGNAL: +$3.01 (+0.15%)] \u2014 Exiting SPY on trend breakdown: last price ($728.71) fell below 20-SMA ($729.29)."
+      ]
     }
   ],
-  "last_updated": "2026-12-21T21:00:39Z"
+  "last_updated": "2026-12-22T14:31:19Z"
 }
