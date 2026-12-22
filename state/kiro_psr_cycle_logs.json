@@ -10250,5 +10250,69 @@
         "code": "SKIP_NO_CANDIDATE"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-22T16:02:06Z",
+    "trading_date_et": "2026-12-22",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.55,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -1.6975,
+      "P02": 1.2147,
+      "P03": -0.1739,
+      "P04": -0.5191,
+      "P05": 0.3199,
+      "P06": 0.5459,
+      "P07": 0.0324,
+      "P08": 0.5573,
+      "P09": -0.1035,
+      "P10": 1.8697,
+      "P11": -2.1051,
+      "P12": 0.6307
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "lz": -2.1051,
+        "score": 1.386587,
+        "result": "ENTRY_PAIR_LAGGARD"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 1.2147,
+        "score": 1.1651,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P01",
+        "ticker": "KO",
+        "z_live": -1.6975,
+        "score": 1.14,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.55
+      },
+      {
+        "code": "ENTRY_PAIR_LAGGARD",
+        "ticker": "CRM",
+        "pair_id": "P11",
+        "lz": -2.1051,
+        "rho60": 0.6587,
+        "beta": 0.7087,
+        "g_bps": 475.18,
+        "cost_bps": 14.0,
+        "stop_pct": 0.06,
+        "tp_pct": 0.08,
+        "shares": 6.5033
+      }
+    ]
   }
 ]
