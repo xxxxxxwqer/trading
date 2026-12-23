@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-21T15:01:56Z",
-    "trading_date_et": "2026-12-21",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions feature extended short-term momentum and high RSI levels across many candidates, failing to provide optimal risk-reward setups meeting the strict 2:1 threshold with clear support stops."
-  },
-  {
-    "timestamp_utc": "2026-12-21T15:01:56Z",
-    "trading_date_et": "2026-12-21",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": false,
-    "reasoning": "Current open positions like TMO and AMD are performing well with positive news catalysts or relative strength, and no urgent negative catalysts warrant exiting. Remaining patient while monitoring for volume confirmation on fresh catalysts."
-  },
-  {
-    "timestamp_utc": "2026-12-21T15:01:56Z",
-    "trading_date_et": "2026-12-21",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-21T15:01:56Z",
-    "trading_date_et": "2026-12-21",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
     "timestamp_utc": "2026-12-21T15:33:12Z",
     "trading_date_et": "2026-12-21",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Market regime is mixed and rotational with SPY in a pullback, failing to present a clear, low-volatility A+ setup aligned with strict capital preservation rules. Remaining 100% in cash."
+  },
+  {
+    "timestamp_utc": "2026-12-23T17:03:29Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Existing position in LMT is well-managed with a tight stop loss, and no other asset currently meets the strict reward-to-risk criteria greater than 2:1 relative to the nearest support and resistance levels."
+  },
+  {
+    "timestamp_utc": "2026-12-23T17:03:29Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "AVGO",
+    "confidence": 0.82,
+    "is_fallback": false,
+    "reasoning": "AVGO received a fresh upgrade to Buy from Erste Group confirmed by strong 5-day price momentum and relative strength vs SPY."
+  },
+  {
+    "timestamp_utc": "2026-12-23T17:03:29Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime is risk-on with SPY and QQQ trending higher, and our portfolio is already well-allocated across growth and defensive sectors (AMZN, XLK, XLU, XLV). Holding current positions while monitoring risk parameters and drawdowns."
+  },
+  {
+    "timestamp_utc": "2026-12-23T17:03:29Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Capital preservation is the absolute priority, and current market conditions do not present an A+ setup with optimal risk-reward and low volatility aligning with our strict entry criteria. Remaining in cash."
   }
 ]
