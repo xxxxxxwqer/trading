@@ -1,81 +1,5 @@
 [
   {
-    "timestamp": "2026-12-01T19:04:31Z",
-    "trading_date_et": "2026-12-01",
-    "regime_score": 0,
-    "regime_flags": {
-      "C1": false,
-      "C2": false,
-      "C3": false,
-      "C4": false
-    },
-    "breadth_ratio": 0.4906,
-    "slots": 0,
-    "dd_pct": 0.0,
-    "heat_dollars": 0.0,
-    "heat_cap_dollars": 350.0,
-    "spy_intraday_pct": 1.02,
-    "leaders_top10": [
-      {
-        "ticker": "BRK.B",
-        "score": 1.8678,
-        "beta": 0.132
-      },
-      {
-        "ticker": "WMT",
-        "score": 1.8576,
-        "beta": 0.049
-      },
-      {
-        "ticker": "COST",
-        "score": 1.6026,
-        "beta": -0.117
-      },
-      {
-        "ticker": "PG",
-        "score": 1.4411,
-        "beta": -0.048
-      },
-      {
-        "ticker": "TMO",
-        "score": 1.4237,
-        "beta": 0.791
-      },
-      {
-        "ticker": "LLY",
-        "score": 1.4041,
-        "beta": 0.357
-      },
-      {
-        "ticker": "AAPL",
-        "score": 1.3107,
-        "beta": 0.471
-      },
-      {
-        "ticker": "ABBV",
-        "score": 1.2881,
-        "beta": 0.131
-      },
-      {
-        "ticker": "DIS",
-        "score": 1.2436,
-        "beta": 0.421
-      },
-      {
-        "ticker": "V",
-        "score": 1.0557,
-        "beta": 0.452
-      }
-    ],
-    "candidate_checks": [],
-    "actions": [
-      {
-        "code": "SKIP_REGIME_OFF",
-        "spy_intraday_pct": 1.02
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-01T19:30:05Z",
     "trading_date_et": "2026-12-01",
     "regime_score": 0,
@@ -14873,5 +14797,209 @@
         "spy_intraday_pct": 0.0
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-23T15:03:08Z",
+    "trading_date_et": "2026-12-23",
+    "regime_score": 2,
+    "regime_flags": {
+      "C1": false,
+      "C2": true,
+      "C3": false,
+      "C4": true
+    },
+    "breadth_ratio": 0.3774,
+    "slots": 1,
+    "dd_pct": 0.0,
+    "heat_dollars": 0.0,
+    "heat_cap_dollars": 350.0,
+    "spy_intraday_pct": 0.31,
+    "leaders_top10": [
+      {
+        "ticker": "DIS",
+        "score": 2.5551,
+        "beta": 0.355
+      },
+      {
+        "ticker": "V",
+        "score": 1.8958,
+        "beta": 0.454
+      },
+      {
+        "ticker": "MA",
+        "score": 1.6553,
+        "beta": 0.374
+      },
+      {
+        "ticker": "MCD",
+        "score": 1.6093,
+        "beta": 0.062
+      },
+      {
+        "ticker": "BRK.B",
+        "score": 1.6089,
+        "beta": 0.252
+      },
+      {
+        "ticker": "PG",
+        "score": 1.4742,
+        "beta": -0.024
+      },
+      {
+        "ticker": "HON",
+        "score": 1.4188,
+        "beta": 0.945
+      },
+      {
+        "ticker": "GE",
+        "score": 1.1445,
+        "beta": 1.052
+      },
+      {
+        "ticker": "AMZN",
+        "score": 0.952,
+        "beta": 1.078
+      },
+      {
+        "ticker": "LMT",
+        "score": 0.8234,
+        "beta": 0.197
+      }
+    ],
+    "candidate_checks": [
+      {
+        "ticker": "DIS",
+        "score": 2.5551,
+        "price": 134.17,
+        "pullback_atr": -0.36,
+        "rsi2": 95.8,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "V",
+        "score": 1.8958,
+        "price": 441.37,
+        "pullback_atr": -0.21,
+        "rsi2": 97.3,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "MA",
+        "score": 1.6553,
+        "price": 673.26,
+        "pullback_atr": 0.29,
+        "rsi2": 97.2,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "MCD",
+        "score": 1.6093,
+        "price": 285.37,
+        "pullback_atr": 0.46,
+        "rsi2": 87.7,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "BRK.B",
+        "score": 1.6089,
+        "price": 587.99,
+        "pullback_atr": -0.48,
+        "rsi2": 98.4,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "PG",
+        "score": 1.4742,
+        "price": 175.25,
+        "pullback_atr": 0.5,
+        "rsi2": 84.1,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "HON",
+        "score": 1.4188,
+        "price": 229.74,
+        "pullback_atr": 1.12,
+        "rsi2": 83.4,
+        "E1": true,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "GE",
+        "score": 1.1445,
+        "E6_news": false,
+        "result": "SKIP_NEWS"
+      },
+      {
+        "ticker": "AMZN",
+        "score": 0.952,
+        "price": 272.53,
+        "pullback_atr": 0.03,
+        "rsi2": 92.1,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      },
+      {
+        "ticker": "LMT",
+        "score": 0.8234,
+        "price": 621.43,
+        "pullback_atr": 0.03,
+        "rsi2": 95.2,
+        "E1": false,
+        "E2": true,
+        "E3": false,
+        "E4": false,
+        "E5": true,
+        "E6": true,
+        "result": "NO_TRIGGER"
+      }
+    ],
+    "actions": []
   }
 ]

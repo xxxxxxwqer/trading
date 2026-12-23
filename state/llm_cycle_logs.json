@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T19:31:23Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
-  },
-  {
-    "timestamp_utc": "2026-12-18T19:31:23Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Existing positions in AMD and MA are performing well with solid momentum in a bullish regime, and recent news catalysts do not present an urgent high-conviction setup requiring immediate action."
-  },
-  {
-    "timestamp_utc": "2026-12-18T19:31:23Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market regime is RISK-ON with SPY and QQQ pushing higher, and our portfolio is currently fully allocated with 5 open positions (AMZN, META, ORCL, SMH, XLK) capturing solid upside momentum. Holding positions as we operate at max capacity."
-  },
-  {
-    "timestamp_utc": "2026-12-18T19:31:23Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "As a cautious risk-first manager, I preserve capital by remaining in cash when market indices like SPY and QQQ show overbought conditions with high RSI levels above 75, lacking an ideal low-risk entry setup."
-  },
-  {
     "timestamp_utc": "2026-12-18T20:02:29Z",
     "trading_date_et": "2026-12-18",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "Market regime is mixed and rotational with SPY in a pullback/downtrend; maintaining cash preservation priority with no A+ low-volatility trend setups meeting the 2.5:1 reward-to-risk threshold."
+  },
+  {
+    "timestamp_utc": "2026-12-23T15:03:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No assets in the current market universe meet the strict CMT criteria of offering at least a 2:1 reward-to-risk ratio with supportive moving average alignment and volume confirmation without being extended."
+  },
+  {
+    "timestamp_utc": "2026-12-23T15:03:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "Portfolio is already at maximum capacity with 5 open positions. Staying patient and monitoring existing event catalysts as required by arena risk rules."
+  },
+  {
+    "timestamp_utc": "2026-12-23T15:03:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the mixed/rotational market regime and our existing diversified open positions (AMZN, XLK, XLU, XLV) currently managing drawdown, holding current positions is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-23T15:03:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Given the mixed and rotational market regime with SPY in a pullback, capital preservation takes precedence, and no A+ setup currently meets the strict risk-first entry criteria."
   }
 ]
