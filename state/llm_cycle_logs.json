@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-18T20:28:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show many potential assets near overbought RSI levels (>70) or extended relative to moving averages, failing to offer a clear 2:1 risk-reward entry structure with supportive volume confirmation."
-  },
-  {
-    "timestamp_utc": "2026-12-18T20:28:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Market is near close and existing positions in AMD and MA are stable; no immediate fresh catalysts with strong volume confirmation warrant new entries today."
-  },
-  {
-    "timestamp_utc": "2026-12-18T20:28:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The portfolio currently holds the maximum allowed 5 positions in a strong risk-on macro regime with SPY and QQQ rallying, so holding current positions is optimal."
-  },
-  {
-    "timestamp_utc": "2026-12-18T20:28:12Z",
-    "trading_date_et": "2026-12-18",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "As a cautious risk-first trader, capital preservation is paramount and I am currently 100% in cash with no open positions. With market indices exhibiting elevated RSI levels near short-term highs (SPY RSI at 74.0), no A+ setups with ideal low volatility and sufficient reward-to-risk clearance presen"
-  },
-  {
     "timestamp_utc": "2026-12-21T14:30:44Z",
     "trading_date_et": "2026-12-21",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.9,
     "is_fallback": false,
     "reasoning": "Current market regime is mixed and rotational with SPY showing pullback characteristics. Maintaining 100% cash in accordance with strict capital preservation and risk-first rules as no A+ setup with optimal reward-to-risk alignment is present."
+  },
+  {
+    "timestamp_utc": "2026-12-23T16:01:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions show mixed and rotational price action without clear trend confluence across moving averages and RSI to satisfy the strict 2:1 reward-to-risk setup requirements."
+  },
+  {
+    "timestamp_utc": "2026-12-23T16:01:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-23T16:01:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the mixed, rotational market regime and ongoing drawdown recovery (-8.02%), our current defensive and tech positions (AMZN, XLK, XLU, XLV) are adequately diversified, prompting us to hold and manage existing risk."
+  },
+  {
+    "timestamp_utc": "2026-12-23T16:01:08Z",
+    "trading_date_et": "2026-12-23",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market regime is mixed and rotational with SPY showing pullback tendencies, and no asset in the universe currently presents an A+ low-volatility trend alignment meeting the strict 2.5:1 reward-to-risk ratio. Capital preservation remains priority #1, so holding 100% cash is the prudent action"
   }
 ]
