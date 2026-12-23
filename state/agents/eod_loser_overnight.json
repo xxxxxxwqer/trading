@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7552.25,
-  "equity": 9341.75,
+  "cash": 9336.58,
+  "equity": 9336.58,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -7.01,
-  "current_drawdown_pct": -6.69,
+  "current_drawdown_pct": -6.74,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9344.54,
-  "daily_pnl_pct": -0.03,
-  "positions": {
-    "AMD": {
-      "ticker": "AMD",
-      "shares": 3.7692,
-      "avg_entry_price": 470.3891,
-      "current_price": 474.77,
-      "stop_loss": 451.2576,
-      "take_profit": 488.8624,
-      "opened_at": "2026-12-22T20:30:01Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": 16.51,
-      "unrealized_pnl_pct": 0.93,
-      "market_value": 1789.5
-    }
-  },
+  "daily_pnl_pct": -0.09,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1503,6 +1489,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_3cf37cb3d54a",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "AMD",
+      "shares": 3.7692,
+      "decision_timestamp": "2026-12-23T15:34:27Z",
+      "fill_timestamp": "2026-12-23T15:34:32Z",
+      "reference_price": 473.73,
+      "fill_price": 473.3985,
+      "spread_cost_dollars": 0.3569,
+      "slippage_cost_dollars": 0.8925,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1784.33,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 11.34,
+      "realized_pnl_pct": 0.64,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -8078,13 +8086,22 @@
       "daily_return_pct": 0.03
     },
     {
-      "timestamp": "2026-12-23T15:24:18Z",
+      "timestamp": "2026-12-23T15:29:25Z",
       "trading_date_et": "2026-12-23",
-      "equity": 9341.75,
+      "equity": 9342.32,
       "cash": 7552.25,
-      "positions_value": 1789.5,
-      "drawdown_pct": -6.69,
-      "daily_return_pct": -0.03
+      "positions_value": 1790.07,
+      "drawdown_pct": -6.68,
+      "daily_return_pct": -0.02
+    },
+    {
+      "timestamp": "2026-12-23T15:34:32Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9336.58,
+      "cash": 9336.58,
+      "positions_value": 0,
+      "drawdown_pct": -6.74,
+      "daily_return_pct": -0.09
     }
   ],
   "daily_journal": [
@@ -8404,14 +8421,16 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9344.54,
-      "end_equity": 9341.75,
-      "daily_pnl": -2.79,
-      "daily_pnl_pct": -0.03,
-      "trades_count": 0,
+      "end_equity": 9336.58,
+      "daily_pnl": -7.96,
+      "daily_pnl_pct": -0.09,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,344.54 to $9,341.75 ($-2.79, -0.03%). No new trades executed; held existing position(s): AMD (3.77 sh, +0.93%).",
-      "highlights": []
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,344.54 to $9,336.58 ($-7.96, -0.09%). Executed 1 trade(s) \u2014 Buys: none; Sells: AMD (AGENT_SIGNAL, +$11.34).",
+      "highlights": [
+        "SELL 3.7692 AMD @ $473.40 [AGENT_SIGNAL: +$11.34 (+0.64%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-23T15:24:18Z"
+  "last_updated": "2026-12-23T15:34:32Z"
 }
