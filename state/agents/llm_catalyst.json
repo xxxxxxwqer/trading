@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1887.06,
-  "equity": 9970.2,
+  "cash": 3382.88,
+  "equity": 9968.23,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -3.71,
+  "current_drawdown_pct": -3.73,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9961.73,
-  "daily_pnl_pct": 0.09,
+  "daily_pnl_pct": 0.07,
   "positions": {
     "MA": {
       "ticker": "MA",
       "shares": 3.0544,
       "avg_entry_price": 655.6582,
-      "current_price": 672.52,
+      "current_price": 673.22,
       "stop_loss": 642.0,
       "take_profit": 674.0,
       "opened_at": "2026-12-18T15:02:49Z",
       "entry_reasoning": "BMO Capital adjusted Mastercard's price target upward to $740, confirming strong momentum and positive fundamental sentiment for our existing position, allowing us to scale in.",
-      "unrealized_pnl": 51.51,
-      "unrealized_pnl_pct": 2.57,
-      "market_value": 2054.15
+      "unrealized_pnl": 53.64,
+      "unrealized_pnl_pct": 2.68,
+      "market_value": 2056.28
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.1294,
       "avg_entry_price": 712.8487,
-      "current_price": 717.64,
+      "current_price": 717.65,
       "stop_loss": 698.0,
       "take_profit": 740.0,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
-      "unrealized_pnl": 10.2,
+      "unrealized_pnl": 10.22,
       "unrealized_pnl_pct": 0.67,
-      "market_value": 1528.14
-    },
-    "META": {
-      "ticker": "META",
-      "shares": 2.0698,
-      "avg_entry_price": 731.782,
-      "current_price": 723.87,
-      "stop_loss": 715.0,
-      "take_profit": 765.0,
-      "opened_at": "2026-12-21T16:30:22Z",
-      "entry_reasoning": "Meta has fresh positive catalyst news regarding expanded Instagram and WhatsApp payment initiatives, supported by a strong 1D gain (+2.64%) and high relative strength.",
-      "unrealized_pnl": -16.37,
-      "unrealized_pnl_pct": -1.08,
-      "market_value": 1498.27
+      "market_value": 1528.16
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 10.8327,
       "avg_entry_price": 137.9465,
-      "current_price": 137.51,
+      "current_price": 137.47,
       "stop_loss": 136.0,
       "take_profit": 142.0,
       "opened_at": "2026-12-22T15:03:00Z",
       "entry_reasoning": "FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum.",
-      "unrealized_pnl": -4.73,
-      "unrealized_pnl_pct": -0.32,
-      "market_value": 1489.6
+      "unrealized_pnl": -5.16,
+      "unrealized_pnl_pct": -0.35,
+      "market_value": 1489.17
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.1766,
       "avg_entry_price": 470.3791,
-      "current_price": 476.29,
+      "current_price": 475.9,
       "stop_loss": 450.0,
       "take_profit": 520.0,
       "opened_at": "2026-12-22T15:35:19Z",
       "entry_reasoning": "Mizuho adjusted its price target on Advanced Micro Devices to $620 following fresh analyst coverage, presenting a strong event-driven catalyst despite recent pullback.",
-      "unrealized_pnl": 18.77,
-      "unrealized_pnl_pct": 1.26,
-      "market_value": 1512.98
+      "unrealized_pnl": 17.53,
+      "unrealized_pnl_pct": 1.17,
+      "market_value": 1511.74
     }
   },
   "pending_orders": [],
@@ -1643,6 +1630,28 @@
       "exit_reason": "",
       "reasoning": "Mizuho adjusted its price target on Advanced Micro Devices to $620 following fresh analyst coverage, presenting a strong event-driven catalyst despite recent pullback.",
       "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_3db2a270bd48",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "META",
+      "shares": 2.0698,
+      "decision_timestamp": "2026-12-23T16:32:16Z",
+      "fill_timestamp": "2026-12-23T16:32:23Z",
+      "reference_price": 723.945,
+      "fill_price": 722.6885,
+      "spread_cost_dollars": 1.8525,
+      "slippage_cost_dollars": 0.7482,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1495.82,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -18.82,
+      "realized_pnl_pct": -1.24,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Trimming weakening position in META following bearish headlines regarding potential regulatory bans on smart glasses in the Netherlands.",
+      "confidence": 0.85
     }
   ],
   "rejections": [
@@ -8363,13 +8372,22 @@
       "daily_return_pct": 0.06
     },
     {
-      "timestamp": "2026-12-23T16:22:08Z",
+      "timestamp": "2026-12-23T16:27:14Z",
       "trading_date_et": "2026-12-23",
-      "equity": 9970.2,
+      "equity": 9969.74,
       "cash": 1887.06,
-      "positions_value": 8083.14,
+      "positions_value": 8082.68,
       "drawdown_pct": -3.71,
-      "daily_return_pct": 0.09
+      "daily_return_pct": 0.08
+    },
+    {
+      "timestamp": "2026-12-23T16:32:23Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9968.23,
+      "cash": 3382.88,
+      "positions_value": 6585.35,
+      "drawdown_pct": -3.73,
+      "daily_return_pct": 0.07
     }
   ],
   "daily_journal": [
@@ -8697,14 +8715,16 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9961.73,
-      "end_equity": 9970.2,
-      "daily_pnl": 8.47,
-      "daily_pnl_pct": 0.09,
-      "trades_count": 0,
+      "end_equity": 9968.23,
+      "daily_pnl": 6.5,
+      "daily_pnl_pct": 0.07,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,961.73 to $9,970.20 (+$8.47, +0.09%). No new trades executed; held existing position(s): MA (3.05 sh, +2.57%), TMO (2.13 sh, +0.67%), META (2.07 sh, -1.08%), MRK (10.83 sh, -0.32%), AMD (3.18 sh, +1.26%).",
-      "highlights": []
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,961.73 to $9,968.23 (+$6.50, +0.07%). Executed 1 trade(s) \u2014 Buys: none; Sells: META (AGENT_SIGNAL, $-18.82).",
+      "highlights": [
+        "SELL 2.0698 META @ $722.69 [AGENT_SIGNAL: $-18.82 (-1.24%)] \u2014 Trimming weakening position in META following bearish headlines regarding potential regulatory bans on smart glasses in the Netherlands."
+      ]
     }
   ],
-  "last_updated": "2026-12-23T16:22:08Z"
+  "last_updated": "2026-12-23T16:32:23Z"
 }
