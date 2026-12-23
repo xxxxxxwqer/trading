@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7897.74,
-  "equity": 9866.89,
+  "cash": 9866.48,
+  "equity": 9866.48,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.84,
-  "current_drawdown_pct": -1.83,
+  "current_drawdown_pct": -1.84,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9873.86,
   "daily_pnl_pct": -0.07,
-  "positions": {
-    "LMT": {
-      "ticker": "LMT",
-      "shares": 3.1714,
-      "avg_entry_price": 623.1059,
-      "current_price": 620.91,
-      "stop_loss": 615.2,
-      "take_profit": 637.61,
-      "opened_at": "2026-12-23T16:32:23Z",
-      "entry_reasoning": "Buying LMT on 30-min Opening Range Breakout: price $622.67 cleared ORH $622.23 (ORL $620.77) on 1.12x relative volume. Stop placed at 1.2% below entry ($615.20) with 2R intraday target at $637.61.",
-      "unrealized_pnl": -6.97,
-      "unrealized_pnl_pct": -0.35,
-      "market_value": 1969.15
-    }
-  },
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1547,6 +1533,28 @@
       "exit_reason": "",
       "reasoning": "Buying LMT on 30-min Opening Range Breakout: price $622.67 cleared ORH $622.23 (ORL $620.77) on 1.12x relative volume. Stop placed at 1.2% below entry ($615.20) with 2R intraday target at $637.61.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_eaed91b5c21e",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "LMT",
+      "shares": 3.1714,
+      "decision_timestamp": "2026-12-23T17:35:02Z",
+      "fill_timestamp": "2026-12-23T17:35:09Z",
+      "reference_price": 621.215,
+      "fill_price": 620.7803,
+      "spread_cost_dollars": 0.3939,
+      "slippage_cost_dollars": 0.9847,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1968.74,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -7.38,
+      "realized_pnl_pct": -0.37,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting LMT intraday ORB position: price ($621.22) fell back below the opening range midpoint ($621.50; ORH $622.23 / ORL $620.77).",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -8257,12 +8265,21 @@
       "daily_return_pct": -0.07
     },
     {
-      "timestamp": "2026-12-23T17:24:54Z",
+      "timestamp": "2026-12-23T17:30:00Z",
       "trading_date_et": "2026-12-23",
       "equity": 9866.89,
       "cash": 7897.74,
       "positions_value": 1969.15,
       "drawdown_pct": -1.83,
+      "daily_return_pct": -0.07
+    },
+    {
+      "timestamp": "2026-12-23T17:35:09Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9866.48,
+      "cash": 9866.48,
+      "positions_value": 0,
+      "drawdown_pct": -1.84,
       "daily_return_pct": -0.07
     }
   ],
@@ -8582,16 +8599,17 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9873.86,
-      "end_equity": 9866.89,
-      "daily_pnl": -6.97,
+      "end_equity": 9866.48,
+      "daily_pnl": -7.38,
       "daily_pnl_pct": -0.07,
-      "trades_count": 1,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,873.86 to $9,866.89 ($-6.97, -0.07%). Executed 1 trade(s) \u2014 Buys: LMT ($1,976); Sells: none.",
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,873.86 to $9,866.48 ($-7.38, -0.07%). Executed 2 trade(s) \u2014 Buys: LMT ($1,976); Sells: LMT (AGENT_SIGNAL, $-7.38).",
       "highlights": [
-        "BUY 3.1714 LMT @ $623.11 ($1976.12, stop $615.20) \u2014 Buying LMT on 30-min Opening Range Breakout: price $622.67 cleared ORH $622.23 (ORL $620.77) on 1.12x relative volume. Stop placed at 1.2% below entry ($615.20) with 2R intraday target at $637.61."
+        "BUY 3.1714 LMT @ $623.11 ($1976.12, stop $615.20) \u2014 Buying LMT on 30-min Opening Range Breakout: price $622.67 cleared ORH $622.23 (ORL $620.77) on 1.12x relative volume. Stop placed at 1.2% below entry ($615.20) with 2R intraday target at $637.61.",
+        "SELL 3.1714 LMT @ $620.78 [AGENT_SIGNAL: $-7.38 (-0.37%)] \u2014 Exiting LMT intraday ORB position: price ($621.22) fell back below the opening range midpoint ($621.50; ORH $622.23 / ORL $620.77)."
       ]
     }
   ],
-  "last_updated": "2026-12-23T17:24:54Z"
+  "last_updated": "2026-12-23T17:35:09Z"
 }

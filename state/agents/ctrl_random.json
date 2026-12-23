@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.0,
-  "equity": 9931.07,
+  "equity": 9932.0,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.36,
+  "current_drawdown_pct": -1.35,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9874.97,
-  "daily_pnl_pct": 0.57,
+  "daily_pnl_pct": 0.58,
   "positions": {
     "XOM": {
       "ticker": "XOM",
       "shares": 12.4326,
       "avg_entry_price": 158.691,
-      "current_price": 159.435,
+      "current_price": 159.425,
       "stop_loss": 154.8,
       "take_profit": 166.14,
       "opened_at": "2026-12-22T18:03:24Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a1b1710c) rolled 0.366 to randomly buy XOM at $158.58 with a 2.38% stop ($154.80) and 2R target ($166.14).",
-      "unrealized_pnl": 9.25,
-      "unrealized_pnl_pct": 0.47,
-      "market_value": 1982.19
+      "unrealized_pnl": 9.13,
+      "unrealized_pnl_pct": 0.46,
+      "market_value": 1982.07
     },
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 353.18,
+      "current_price": 353.475,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": 32.01,
-      "unrealized_pnl_pct": 1.62,
-      "market_value": 2005.74
+      "unrealized_pnl": 33.69,
+      "unrealized_pnl_pct": 1.71,
+      "market_value": 2007.42
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 45.7142,
       "avg_entry_price": 43.4254,
-      "current_price": 43.315,
+      "current_price": 43.32,
       "stop_loss": 42.19,
       "take_profit": 45.81,
       "opened_at": "2026-12-23T15:34:32Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d595e269) rolled 0.639 to randomly buy XLU at $43.40 with a 2.78% stop ($42.19) and 2R target ($45.81).",
-      "unrealized_pnl": -5.05,
-      "unrealized_pnl_pct": -0.25,
-      "market_value": 1980.11
+      "unrealized_pnl": -4.82,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1980.34
     },
     "MCD": {
       "ticker": "MCD",
       "shares": 6.9776,
       "avg_entry_price": 284.7092,
-      "current_price": 285.07,
+      "current_price": 285.1,
       "stop_loss": 277.6,
       "take_profit": 298.33,
       "opened_at": "2026-12-23T16:32:23Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (fcf68f12) rolled 0.671 to randomly buy MCD at $284.51 with a 2.43% stop ($277.60) and 2R target ($298.33).",
-      "unrealized_pnl": 2.51,
-      "unrealized_pnl_pct": 0.13,
-      "market_value": 1989.1
+      "unrealized_pnl": 2.72,
+      "unrealized_pnl_pct": 0.14,
+      "market_value": 1989.31
     },
     "NFLX": {
       "ticker": "NFLX",
       "shares": 30.5208,
       "avg_entry_price": 64.7102,
-      "current_price": 64.675,
+      "current_price": 64.64,
       "stop_loss": 63.52,
       "take_profit": 66.96,
       "opened_at": "2026-12-23T17:03:37Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (f63641b6) rolled 0.354 to randomly buy NFLX at $64.67 with a 1.77% stop ($63.52) and 2R target ($66.96).",
-      "unrealized_pnl": -1.08,
-      "unrealized_pnl_pct": -0.05,
-      "market_value": 1973.93
+      "unrealized_pnl": -2.15,
+      "unrealized_pnl_pct": -0.11,
+      "market_value": 1972.86
     }
   },
   "pending_orders": [],
@@ -3596,6 +3596,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 337.11,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (b51800c9) rolled 0.280 to randomly buy UNH at $345.62 with a 2.46% stop ($337.11) and 2R target ($362.64)."
+    },
+    {
+      "timestamp": "2026-12-23T17:35:02Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "XLI",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 164.54,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (4c80098b) rolled 0.440 to randomly buy XLI at $167.41 with a 1.71% stop ($164.54) and 2R target ($173.15)."
     }
   ],
   "equity_curve": [
@@ -10278,13 +10287,22 @@
       "daily_return_pct": 0.55
     },
     {
-      "timestamp": "2026-12-23T17:24:54Z",
+      "timestamp": "2026-12-23T17:30:00Z",
       "trading_date_et": "2026-12-23",
-      "equity": 9931.07,
+      "equity": 9933.46,
       "cash": 0.0,
-      "positions_value": 9931.07,
-      "drawdown_pct": -1.36,
-      "daily_return_pct": 0.57
+      "positions_value": 9933.46,
+      "drawdown_pct": -1.33,
+      "daily_return_pct": 0.59
+    },
+    {
+      "timestamp": "2026-12-23T17:35:09Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9932.0,
+      "cash": 0.0,
+      "positions_value": 9932.0,
+      "drawdown_pct": -1.35,
+      "daily_return_pct": 0.58
     }
   ],
   "daily_journal": [
@@ -10710,21 +10728,22 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9874.97,
-      "end_equity": 9931.07,
-      "daily_pnl": 56.1,
-      "daily_pnl_pct": 0.57,
+      "end_equity": 9932.0,
+      "daily_pnl": 57.03,
+      "daily_pnl_pct": 0.58,
       "trades_count": 6,
-      "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,874.97 to $9,931.07 (+$56.10, +0.57%). Executed 6 trade(s) \u2014 Buys: XLU ($1,985), MCD ($1,987), NFLX ($1,975); Sells: V (TAKE_PROFIT, +$57.90), QQQ (AGENT_SIGNAL, +$16.87), CVX (AGENT_SIGNAL, $-6.64).",
+      "rejections_count": 1,
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,874.97 to $9,932.00 (+$57.03, +0.58%). Executed 6 trade(s) \u2014 Buys: XLU ($1,985), MCD ($1,987), NFLX ($1,975); Sells: V (TAKE_PROFIT, +$57.90), QQQ (AGENT_SIGNAL, +$16.87), CVX (AGENT_SIGNAL, $-6.64). Risk Manager blocked 1 order(s) (XLI: Max open positions (5) reached).",
       "highlights": [
         "BUY 45.7142 XLU @ $43.43 ($1985.16, stop $42.19) \u2014 Null-hypothesis random control: deterministic cycle seed (d595e269) rolled 0.639 to randomly buy XLU at $43.40 with a 2.78% stop ($42.19) and 2R target ($45.81).",
         "BUY 6.9776 MCD @ $284.71 ($1986.59, stop $277.60) \u2014 Null-hypothesis random control: deterministic cycle seed (fcf68f12) rolled 0.671 to randomly buy MCD at $284.51 with a 2.43% stop ($277.60) and 2R target ($298.33).",
         "BUY 30.5208 NFLX @ $64.71 ($1975.01, stop $63.52) \u2014 Null-hypothesis random control: deterministic cycle seed (f63641b6) rolled 0.354 to randomly buy NFLX at $64.67 with a 1.77% stop ($63.52) and 2R target ($66.96).",
         "SELL 4.5695 V @ $441.10 [TAKE_PROFIT: +$57.90 (+2.96%)] \u2014 Take-profit triggered at $441.41 (intrabar high $441.51 >= target $441.41)",
         "SELL 2.9638 QQQ @ $672.88 [AGENT_SIGNAL: +$16.87 (+0.85%)] \u2014 Null-hypothesis random control: deterministic cycle seed (1055ccb1) rolled 0.229 (< 0.25) to randomly exit held position QQQ.",
-        "SELL 9.0719 CVX @ $208.07 [AGENT_SIGNAL: $-6.64 (-0.35%)] \u2014 Null-hypothesis random control: deterministic cycle seed (feac1741) rolled 0.211 (< 0.25) to randomly exit held position CVX."
+        "SELL 9.0719 CVX @ $208.07 [AGENT_SIGNAL: $-6.64 (-0.35%)] \u2014 Null-hypothesis random control: deterministic cycle seed (feac1741) rolled 0.211 (< 0.25) to randomly exit held position CVX.",
+        "REJECTED BUY XLI: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-23T17:24:54Z"
+  "last_updated": "2026-12-23T17:35:09Z"
 }
