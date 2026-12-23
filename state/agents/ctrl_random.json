@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 49.24,
-  "equity": 9874.97,
+  "cash": 2064.85,
+  "equity": 9884.6,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.91,
+  "current_drawdown_pct": -1.82,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9874.97,
-  "daily_pnl_pct": 0.0,
+  "daily_pnl_pct": 0.1,
   "positions": {
-    "V": {
-      "ticker": "V",
-      "shares": 4.5695,
-      "avg_entry_price": 428.4297,
-      "current_price": 438.64,
-      "stop_loss": 421.49,
-      "take_profit": 441.41,
-      "opened_at": "2026-12-21T14:30:50Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (98ef70f9) rolled 0.610 to randomly buy V at $428.13 with a 1.55% stop ($421.49) and 2R target ($441.41).",
-      "unrealized_pnl": 46.66,
-      "unrealized_pnl_pct": 2.38,
-      "market_value": 2004.37
-    },
     "QQQ": {
       "ticker": "QQQ",
       "shares": 2.9638,
       "avg_entry_price": 667.1867,
-      "current_price": 669.155,
+      "current_price": 668.42,
       "stop_loss": 647.38,
       "take_profit": 705.4,
       "opened_at": "2026-12-22T15:03:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (74d8eb08) rolled 0.306 to randomly buy QQQ at $666.72 with a 2.90% stop ($647.38) and 2R target ($705.40).",
-      "unrealized_pnl": 5.83,
-      "unrealized_pnl_pct": 0.3,
-      "market_value": 1983.24
+      "unrealized_pnl": 3.65,
+      "unrealized_pnl_pct": 0.18,
+      "market_value": 1981.06
     },
     "CVX": {
       "ticker": "CVX",
       "shares": 9.0719,
       "avg_entry_price": 208.8061,
-      "current_price": 208.305,
+      "current_price": 208.05,
       "stop_loss": 202.52,
       "take_profit": 220.94,
       "opened_at": "2026-12-22T15:35:19Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (76427067) rolled 0.315 to randomly buy CVX at $208.66 with a 2.94% stop ($202.52) and 2R target ($220.94).",
-      "unrealized_pnl": -4.55,
-      "unrealized_pnl_pct": -0.24,
-      "market_value": 1889.72
+      "unrealized_pnl": -6.86,
+      "unrealized_pnl_pct": -0.36,
+      "market_value": 1887.41
     },
     "XOM": {
       "ticker": "XOM",
       "shares": 12.4326,
       "avg_entry_price": 158.691,
-      "current_price": 158.69,
+      "current_price": 158.14,
       "stop_loss": 154.8,
       "take_profit": 166.14,
       "opened_at": "2026-12-22T18:03:24Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a1b1710c) rolled 0.366 to randomly buy XOM at $158.58 with a 2.38% stop ($154.80) and 2R target ($166.14).",
-      "unrealized_pnl": -0.01,
-      "unrealized_pnl_pct": -0.0,
-      "market_value": 1972.93
+      "unrealized_pnl": -6.85,
+      "unrealized_pnl_pct": -0.35,
+      "market_value": 1966.09
     },
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 347.85,
+      "current_price": 349.56,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": 1.74,
-      "unrealized_pnl_pct": 0.09,
-      "market_value": 1975.47
+      "unrealized_pnl": 11.46,
+      "unrealized_pnl_pct": 0.58,
+      "market_value": 1985.19
     }
   },
   "pending_orders": [],
@@ -3183,6 +3170,28 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_3a35cd683ce8",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "V",
+      "shares": 4.5695,
+      "decision_timestamp": "2026-12-23T14:37:43Z",
+      "fill_timestamp": "2026-12-23T14:37:44Z",
+      "reference_price": 441.41,
+      "fill_price": 441.101,
+      "spread_cost_dollars": 0.4035,
+      "slippage_cost_dollars": 1.0085,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2015.61,
+      "stop_loss": 421.49,
+      "take_profit": 441.41,
+      "realized_pnl": 57.9,
+      "realized_pnl_pct": 2.96,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $441.41 (intrabar high $441.51 >= target $441.41)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -9991,6 +10000,15 @@
       "positions_value": 9825.73,
       "drawdown_pct": -1.91,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-23T14:37:44Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9884.6,
+      "cash": 2064.85,
+      "positions_value": 7819.75,
+      "drawdown_pct": -1.82,
+      "daily_return_pct": 0.1
     }
   ],
   "daily_journal": [
@@ -10416,14 +10434,16 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9874.97,
-      "end_equity": 9874.97,
-      "daily_pnl": 0.0,
-      "daily_pnl_pct": 0.0,
-      "trades_count": 0,
+      "end_equity": 9884.6,
+      "daily_pnl": 9.63,
+      "daily_pnl_pct": 0.1,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,874.97 to $9,874.97 (+$0.00, +0.00%). No new trades executed; held existing position(s): V (4.57 sh, +2.38%), QQQ (2.96 sh, +0.30%), CVX (9.07 sh, -0.24%), XOM (12.43 sh, -0.00%), GE (5.68 sh, +0.09%).",
-      "highlights": []
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,874.97 to $9,884.60 (+$9.63, +0.10%). Executed 1 trade(s) \u2014 Buys: none; Sells: V (TAKE_PROFIT, +$57.90).",
+      "highlights": [
+        "SELL 4.5695 V @ $441.10 [TAKE_PROFIT: +$57.90 (+2.96%)] \u2014 Take-profit triggered at $441.41 (intrabar high $441.51 >= target $441.41)"
+      ]
     }
   ],
-  "last_updated": "2026-12-23T14:30:57Z"
+  "last_updated": "2026-12-23T14:37:44Z"
 }
