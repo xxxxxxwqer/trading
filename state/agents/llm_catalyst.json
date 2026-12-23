@@ -5,79 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1887.06,
-  "equity": 9988.76,
+  "cash": 2444.93,
+  "equity": 9987.48,
   "peak_equity": 10354.1,
   "max_drawdown_pct": -6.08,
-  "current_drawdown_pct": -3.53,
+  "current_drawdown_pct": -3.54,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9961.73,
-  "daily_pnl_pct": 0.27,
+  "daily_pnl_pct": 0.26,
   "positions": {
-    "MA": {
-      "ticker": "MA",
-      "shares": 3.0544,
-      "avg_entry_price": 655.6582,
-      "current_price": 673.64,
-      "stop_loss": 642.0,
-      "take_profit": 674.0,
-      "opened_at": "2026-12-18T15:02:49Z",
-      "entry_reasoning": "BMO Capital adjusted Mastercard's price target upward to $740, confirming strong momentum and positive fundamental sentiment for our existing position, allowing us to scale in.",
-      "unrealized_pnl": 54.93,
-      "unrealized_pnl_pct": 2.74,
-      "market_value": 2057.57
-    },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.1294,
       "avg_entry_price": 712.8487,
-      "current_price": 721.64,
+      "current_price": 721.82,
       "stop_loss": 698.0,
       "take_profit": 740.0,
       "opened_at": "2026-12-21T14:30:50Z",
       "entry_reasoning": "Truist initiated coverage on Thermo Fisher Scientific (TMO) with a Buy rating, providing a fresh positive catalyst in a strong market environment.",
-      "unrealized_pnl": 18.72,
-      "unrealized_pnl_pct": 1.23,
-      "market_value": 1536.66
+      "unrealized_pnl": 19.1,
+      "unrealized_pnl_pct": 1.26,
+      "market_value": 1537.04
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 10.8327,
       "avg_entry_price": 137.9465,
-      "current_price": 137.78,
+      "current_price": 137.82,
       "stop_loss": 136.0,
       "take_profit": 142.0,
       "opened_at": "2026-12-22T15:03:00Z",
       "entry_reasoning": "FDA grants priority review for Merck and Moderna's Intismeran Autogene, providing a fresh positive catalyst with strong momentum.",
-      "unrealized_pnl": -1.8,
-      "unrealized_pnl_pct": -0.12,
-      "market_value": 1492.53
+      "unrealized_pnl": -1.37,
+      "unrealized_pnl_pct": -0.09,
+      "market_value": 1492.96
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.1766,
       "avg_entry_price": 470.3791,
-      "current_price": 478.43,
+      "current_price": 478.13,
       "stop_loss": 450.0,
       "take_profit": 520.0,
       "opened_at": "2026-12-22T15:35:19Z",
       "entry_reasoning": "Mizuho adjusted its price target on Advanced Micro Devices to $620 following fresh analyst coverage, presenting a strong event-driven catalyst despite recent pullback.",
-      "unrealized_pnl": 25.57,
-      "unrealized_pnl_pct": 1.71,
-      "market_value": 1519.78
+      "unrealized_pnl": 24.62,
+      "unrealized_pnl_pct": 1.65,
+      "market_value": 1518.83
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 3.7766,
       "avg_entry_price": 396.0771,
-      "current_price": 395.9,
+      "current_price": 395.97,
       "stop_loss": 385.0,
       "take_profit": 420.0,
       "opened_at": "2026-12-23T17:03:37Z",
       "entry_reasoning": "AVGO received a fresh upgrade to Buy from Erste Group confirmed by strong 5-day price momentum and relative strength vs SPY.",
-      "unrealized_pnl": -0.66,
-      "unrealized_pnl_pct": -0.04,
-      "market_value": 1495.16
+      "unrealized_pnl": -0.4,
+      "unrealized_pnl_pct": -0.03,
+      "market_value": 1495.42
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 10.8036,
+      "avg_entry_price": 138.7821,
+      "current_price": 138.685,
+      "stop_loss": 136.0,
+      "take_profit": 145.0,
+      "opened_at": "2026-12-23T18:29:22Z",
+      "entry_reasoning": "NVDA has strong positive catalysts including reports of $70 billion in AI investments and new supply chain control measures, backed by high relative strength and strong volume confirmation.",
+      "unrealized_pnl": -1.05,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1498.3
     }
   },
   "pending_orders": [],
@@ -1687,6 +1687,50 @@
       "exit_reason": "",
       "reasoning": "AVGO received a fresh upgrade to Buy from Erste Group confirmed by strong 5-day price momentum and relative strength vs SPY.",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_4743f948f147",
+      "agent_id": "llm_catalyst",
+      "side": "SELL",
+      "ticker": "MA",
+      "shares": 3.0544,
+      "decision_timestamp": "2026-12-23T18:29:05Z",
+      "fill_timestamp": "2026-12-23T18:29:22Z",
+      "reference_price": 674.0,
+      "fill_price": 673.5283,
+      "spread_cost_dollars": 0.4117,
+      "slippage_cost_dollars": 1.029,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2057.22,
+      "stop_loss": 642.0,
+      "take_profit": 674.0,
+      "realized_pnl": 54.58,
+      "realized_pnl_pct": 2.73,
+      "exit_reason": "TAKE_PROFIT",
+      "reasoning": "Take-profit triggered at $674.00 (intrabar high $674.26 >= target $674.00)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_d70c6cb7752b",
+      "agent_id": "llm_catalyst",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 10.8036,
+      "decision_timestamp": "2026-12-23T18:29:05Z",
+      "fill_timestamp": "2026-12-23T18:29:22Z",
+      "reference_price": 138.685,
+      "fill_price": 138.7821,
+      "spread_cost_dollars": 0.2993,
+      "slippage_cost_dollars": 0.7498,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1499.35,
+      "stop_loss": 136.0,
+      "take_profit": 145.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "NVDA has strong positive catalysts including reports of $70 billion in AI investments and new supply chain control measures, backed by high relative strength and strong volume confirmation.",
+      "confidence": 0.85
     }
   ],
   "rejections": [
@@ -8522,6 +8566,15 @@
       "positions_value": 8101.7,
       "drawdown_pct": -3.53,
       "daily_return_pct": 0.27
+    },
+    {
+      "timestamp": "2026-12-23T18:29:22Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9987.48,
+      "cash": 2444.93,
+      "positions_value": 7542.55,
+      "drawdown_pct": -3.54,
+      "daily_return_pct": 0.26
     }
   ],
   "daily_journal": [
@@ -8849,17 +8902,19 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9961.73,
-      "end_equity": 9988.76,
-      "daily_pnl": 27.03,
-      "daily_pnl_pct": 0.27,
-      "trades_count": 2,
+      "end_equity": 9987.48,
+      "daily_pnl": 25.75,
+      "daily_pnl_pct": 0.26,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,961.73 to $9,988.76 (+$27.03, +0.27%). Executed 2 trade(s) \u2014 Buys: AVGO ($1,496); Sells: META (AGENT_SIGNAL, $-18.82).",
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,961.73 to $9,987.48 (+$25.75, +0.26%). Executed 4 trade(s) \u2014 Buys: AVGO ($1,496), NVDA ($1,499); Sells: META (AGENT_SIGNAL, $-18.82), MA (TAKE_PROFIT, +$54.58).",
       "highlights": [
         "BUY 3.7766 AVGO @ $396.08 ($1495.82, stop $385.00) \u2014 AVGO received a fresh upgrade to Buy from Erste Group confirmed by strong 5-day price momentum and relative strength vs SPY.",
-        "SELL 2.0698 META @ $722.69 [AGENT_SIGNAL: $-18.82 (-1.24%)] \u2014 Trimming weakening position in META following bearish headlines regarding potential regulatory bans on smart glasses in the Netherlands."
+        "BUY 10.8036 NVDA @ $138.78 ($1499.35, stop $136.00) \u2014 NVDA has strong positive catalysts including reports of $70 billion in AI investments and new supply chain control measures, backed by high relative strength and strong volume confirmation.",
+        "SELL 2.0698 META @ $722.69 [AGENT_SIGNAL: $-18.82 (-1.24%)] \u2014 Trimming weakening position in META following bearish headlines regarding potential regulatory bans on smart glasses in the Netherlands.",
+        "SELL 3.0544 MA @ $673.53 [TAKE_PROFIT: +$54.58 (+2.73%)] \u2014 Take-profit triggered at $674.00 (intrabar high $674.26 >= target $674.00)"
       ]
     }
   ],
-  "last_updated": "2026-12-23T18:24:00Z"
+  "last_updated": "2026-12-23T18:29:22Z"
 }
