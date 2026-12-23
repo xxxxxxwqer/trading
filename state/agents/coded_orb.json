@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 5916.65,
-  "equity": 9872.98,
+  "cash": 9870.99,
+  "equity": 9870.99,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.85,
-  "current_drawdown_pct": -1.77,
+  "current_drawdown_pct": -1.79,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9873.86,
-  "daily_pnl_pct": -0.01,
-  "positions": {
-    "CAT": {
-      "ticker": "CAT",
-      "shares": 3.3904,
-      "avg_entry_price": 582.4275,
-      "current_price": 584.9,
-      "stop_loss": 573.35,
-      "take_profit": 599.36,
-      "opened_at": "2026-12-23T18:29:22Z",
-      "entry_reasoning": "Buying CAT on 30-min Opening Range Breakout: price $582.02 cleared ORH $576.09 (ORL $570.61) on 1.30x relative volume. Stop placed at opening range midpoint ($573.35) with 2R intraday target at $599.36.",
-      "unrealized_pnl": 8.38,
-      "unrealized_pnl_pct": 0.42,
-      "market_value": 1983.04
-    },
-    "GE": {
-      "ticker": "GE",
-      "shares": 5.5534,
-      "avg_entry_price": 355.6688,
-      "current_price": 355.33,
-      "stop_loss": 350.62,
-      "take_profit": 365.02,
-      "opened_at": "2026-12-23T19:01:02Z",
-      "entry_reasoning": "Buying GE on 30-min Opening Range Breakout: price $355.42 cleared ORH $351.79 (ORL $349.46) on 1.24x relative volume. Stop placed at opening range midpoint ($350.62) with 2R intraday target at $365.02.",
-      "unrealized_pnl": -1.88,
-      "unrealized_pnl_pct": -0.1,
-      "market_value": 1973.29
-    }
-  },
+  "daily_pnl_pct": -0.03,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1626,6 +1599,50 @@
       "exit_reason": "",
       "reasoning": "Buying GE on 30-min Opening Range Breakout: price $355.42 cleared ORH $351.79 (ORL $349.46) on 1.24x relative volume. Stop placed at opening range midpoint ($350.62) with 2R intraday target at $365.02.",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_9d8d65344a0c",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "CAT",
+      "shares": 3.3904,
+      "decision_timestamp": "2026-12-23T20:29:32Z",
+      "fill_timestamp": "2026-12-23T20:29:47Z",
+      "reference_price": 585.425,
+      "fill_price": 584.5576,
+      "spread_cost_dollars": 1.9495,
+      "slippage_cost_dollars": 0.9914,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1981.88,
+      "stop_loss": 573.35,
+      "take_profit": 599.36,
+      "realized_pnl": 7.22,
+      "realized_pnl_pct": 0.37,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for CAT (3.3904 shares)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_6b4466cd1d07",
+      "agent_id": "coded_orb",
+      "side": "SELL",
+      "ticker": "GE",
+      "shares": 5.5534,
+      "decision_timestamp": "2026-12-23T20:29:32Z",
+      "fill_timestamp": "2026-12-23T20:29:47Z",
+      "reference_price": 355.43,
+      "fill_price": 355.1812,
+      "spread_cost_dollars": 0.3948,
+      "slippage_cost_dollars": 0.9868,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1972.46,
+      "stop_loss": 350.62,
+      "take_profit": 365.02,
+      "realized_pnl": -2.71,
+      "realized_pnl_pct": -0.14,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for GE (5.5534 shares)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -8505,6 +8522,15 @@
       "positions_value": 3956.33,
       "drawdown_pct": -1.77,
       "daily_return_pct": -0.01
+    },
+    {
+      "timestamp": "2026-12-23T20:29:47Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9870.99,
+      "cash": 9870.99,
+      "positions_value": 0,
+      "drawdown_pct": -1.79,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -8823,19 +8849,21 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9873.86,
-      "end_equity": 9872.98,
-      "daily_pnl": -0.88,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 4,
+      "end_equity": 9870.99,
+      "daily_pnl": -2.87,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,873.86 to $9,872.98 ($-0.88, -0.01%). Executed 4 trade(s) \u2014 Buys: LMT ($1,976), CAT ($1,975), GE ($1,975); Sells: LMT (AGENT_SIGNAL, $-7.38).",
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,873.86 to $9,870.99 ($-2.87, -0.03%). Executed 6 trade(s) \u2014 Buys: LMT ($1,976), CAT ($1,975), GE ($1,975); Sells: LMT (AGENT_SIGNAL, $-7.38), CAT (EOD_FLAT, +$7.22), GE (EOD_FLAT, $-2.71).",
       "highlights": [
         "BUY 3.1714 LMT @ $623.11 ($1976.12, stop $615.20) \u2014 Buying LMT on 30-min Opening Range Breakout: price $622.67 cleared ORH $622.23 (ORL $620.77) on 1.12x relative volume. Stop placed at 1.2% below entry ($615.20) with 2R intraday target at $637.61.",
         "BUY 3.3904 CAT @ $582.43 ($1974.66, stop $573.35) \u2014 Buying CAT on 30-min Opening Range Breakout: price $582.02 cleared ORH $576.09 (ORL $570.61) on 1.30x relative volume. Stop placed at opening range midpoint ($573.35) with 2R intraday target at $599.36.",
         "BUY 5.5534 GE @ $355.67 ($1975.17, stop $350.62) \u2014 Buying GE on 30-min Opening Range Breakout: price $355.42 cleared ORH $351.79 (ORL $349.46) on 1.24x relative volume. Stop placed at opening range midpoint ($350.62) with 2R intraday target at $365.02.",
-        "SELL 3.1714 LMT @ $620.78 [AGENT_SIGNAL: $-7.38 (-0.37%)] \u2014 Exiting LMT intraday ORB position: price ($621.22) fell back below the opening range midpoint ($621.50; ORH $622.23 / ORL $620.77)."
+        "SELL 3.1714 LMT @ $620.78 [AGENT_SIGNAL: $-7.38 (-0.37%)] \u2014 Exiting LMT intraday ORB position: price ($621.22) fell back below the opening range midpoint ($621.50; ORH $622.23 / ORL $620.77).",
+        "SELL 3.3904 CAT @ $584.56 [EOD_FLAT: +$7.22 (+0.37%)] \u2014 End-of-day mandatory flatten for CAT (3.3904 shares)",
+        "SELL 5.5534 GE @ $355.18 [EOD_FLAT: $-2.71 (-0.14%)] \u2014 End-of-day mandatory flatten for GE (5.5534 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-23T20:24:27Z"
+  "last_updated": "2026-12-23T20:29:47Z"
 }

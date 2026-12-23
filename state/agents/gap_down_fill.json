@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7936.59,
-  "equity": 9811.93,
+  "cash": 9806.75,
+  "equity": 9806.75,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.6,
-  "current_drawdown_pct": -2.96,
+  "current_drawdown_pct": -3.01,
   "current_trading_date_et": "2026-12-23",
   "day_start_equity": 9787.49,
-  "daily_pnl_pct": 0.25,
-  "positions": {
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.4331,
-      "avg_entry_price": 763.4241,
-      "current_price": 770.76,
-      "stop_loss": 751.4466,
-      "take_profit": 773.9,
-      "opened_at": "2026-12-23T15:34:32Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.54%, target prev_close=$773.90",
-      "unrealized_pnl": 17.85,
-      "unrealized_pnl_pct": 0.96,
-      "market_value": 1875.34
-    }
-  },
+  "daily_pnl_pct": 0.2,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -974,6 +960,28 @@
       "realized_pnl_pct": 0.35,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $56.87 (intrabar high $56.88 >= target $56.87)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_81ddbc297588",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.4331,
+      "decision_timestamp": "2026-12-23T20:29:32Z",
+      "fill_timestamp": "2026-12-23T20:29:47Z",
+      "reference_price": 769.17,
+      "fill_price": 768.6317,
+      "spread_cost_dollars": 0.3742,
+      "slippage_cost_dollars": 0.9355,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1870.16,
+      "stop_loss": 751.4466,
+      "take_profit": 773.9,
+      "realized_pnl": 12.67,
+      "realized_pnl_pct": 0.68,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for MU (2.4331 shares)",
       "confidence": 1.0
     }
   ],
@@ -7854,6 +7862,15 @@
       "positions_value": 1875.34,
       "drawdown_pct": -2.96,
       "daily_return_pct": 0.25
+    },
+    {
+      "timestamp": "2026-12-23T20:29:47Z",
+      "trading_date_et": "2026-12-23",
+      "equity": 9806.75,
+      "cash": 9806.75,
+      "positions_value": 0,
+      "drawdown_pct": -3.01,
+      "daily_return_pct": 0.2
     }
   ],
   "daily_journal": [
@@ -8138,18 +8155,19 @@
       "trading_date_et": "2026-12-23",
       "trading_day_number": 20,
       "start_equity": 9787.49,
-      "end_equity": 9811.93,
-      "daily_pnl": 24.44,
-      "daily_pnl_pct": 0.25,
-      "trades_count": 3,
+      "end_equity": 9806.75,
+      "daily_pnl": 19.26,
+      "daily_pnl_pct": 0.2,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,787.49 to $9,811.93 (+$24.44, +0.25%). Executed 3 trade(s) \u2014 Buys: INTC ($1,861), MU ($1,857); Sells: INTC (TAKE_PROFIT, +$6.59).",
+      "summary_text": "Day 20 (2026-12-23): Equity moved from $9,787.49 to $9,806.75 (+$19.26, +0.20%). Executed 4 trade(s) \u2014 Buys: INTC ($1,861), MU ($1,857); Sells: INTC (TAKE_PROFIT, +$6.59), MU (EOD_FLAT, +$12.67).",
       "highlights": [
         "BUY 32.8613 INTC @ $56.63 ($1860.92, stop $55.09) \u2014 ENTRY_GAP_FILL: gap bounce=0.80%, target prev_close=$56.87",
         "BUY 2.4331 MU @ $763.42 ($1857.49, stop $751.45) \u2014 ENTRY_GAP_FILL: gap bounce=1.54%, target prev_close=$773.90",
-        "SELL 32.8613 INTC @ $56.83 [TAKE_PROFIT: +$6.59 (+0.35%)] \u2014 Take-profit triggered at $56.87 (intrabar high $56.88 >= target $56.87)"
+        "SELL 32.8613 INTC @ $56.83 [TAKE_PROFIT: +$6.59 (+0.35%)] \u2014 Take-profit triggered at $56.87 (intrabar high $56.88 >= target $56.87)",
+        "SELL 2.4331 MU @ $768.63 [EOD_FLAT: +$12.67 (+0.68%)] \u2014 End-of-day mandatory flatten for MU (2.4331 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-23T20:24:27Z"
+  "last_updated": "2026-12-23T20:29:47Z"
 }
