@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6402.53,
-  "equity": 10003.19,
+  "cash": 6020.11,
+  "equity": 10002.92,
   "peak_equity": 10072.66,
   "max_drawdown_pct": -0.89,
   "current_drawdown_pct": -0.69,
-  "current_trading_date_et": "2026-12-23",
-  "day_start_equity": 9992.33,
-  "daily_pnl_pct": 0.11,
+  "current_trading_date_et": "2026-12-24",
+  "day_start_equity": 10003.19,
+  "daily_pnl_pct": -0.0,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -29,16 +29,16 @@
     },
     "SPY": {
       "ticker": "SPY",
-      "shares": 1.2134,
-      "avg_entry_price": 703.4572,
+      "shares": 1.7337,
+      "avg_entry_price": 712.9218,
       "current_price": 734.48,
-      "stop_loss": 671.3316,
+      "stop_loss": 701.4284,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_RISK_PARITY: target_weight=8.5%, stop=-4.5%",
-      "unrealized_pnl": 37.65,
-      "unrealized_pnl_pct": 4.41,
-      "market_value": 891.22
+      "entry_reasoning": "ENTRY_RISK_PARITY: target_weight=12.7%, stop=-4.5%",
+      "unrealized_pnl": 37.38,
+      "unrealized_pnl_pct": 3.02,
+      "market_value": 1273.37
     },
     "GLD": {
       "ticker": "GLD",
@@ -120,6 +120,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_RISK_PARITY: target_weight=7.9%, stop=-4.5%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_857e615ea902",
+      "agent_id": "risk_parity_3",
+      "side": "BUY",
+      "ticker": "SPY",
+      "shares": 0.5203,
+      "decision_timestamp": "2026-12-24T14:30:51Z",
+      "fill_timestamp": "2026-12-24T14:30:57Z",
+      "reference_price": 734.48,
+      "fill_price": 734.9942,
+      "spread_cost_dollars": 0.0764,
+      "slippage_cost_dollars": 0.1911,
+      "commission_dollars": 0.0,
+      "notional_dollars": 382.42,
+      "stop_loss": 701.4284,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_RISK_PARITY: target_weight=12.7%, stop=-4.5%",
       "confidence": 0.75
     }
   ],
@@ -7009,6 +7031,15 @@
       "positions_value": 3600.66,
       "drawdown_pct": -0.69,
       "daily_return_pct": 0.11
+    },
+    {
+      "timestamp": "2026-12-24T14:30:57Z",
+      "trading_date_et": "2026-12-24",
+      "equity": 10002.92,
+      "cash": 6020.11,
+      "positions_value": 3982.81,
+      "drawdown_pct": -0.69,
+      "daily_return_pct": -0.0
     }
   ],
   "daily_journal": [
@@ -7255,7 +7286,21 @@
       "rejections_count": 0,
       "summary_text": "Day 20 (2026-12-23): Equity moved from $9,992.33 to $10,003.19 (+$10.86, +0.11%). No new trades executed; held existing position(s): TLT (23.59 sh, -3.42%), SPY (1.21 sh, +4.41%), GLD (2.49 sh, +4.07%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-24",
+      "trading_day_number": 21,
+      "start_equity": 10003.19,
+      "end_equity": 10002.92,
+      "daily_pnl": -0.27,
+      "daily_pnl_pct": -0.0,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 21 (2026-12-24): Equity moved from $10,003.19 to $10,002.92 ($-0.27, -0.00%). Executed 1 trade(s) \u2014 Buys: SPY ($382); Sells: none.",
+      "highlights": [
+        "BUY 0.5203 SPY @ $734.99 ($382.42, stop $701.43) \u2014 ENTRY_RISK_PARITY: target_weight=12.7%, stop=-4.5%"
+      ]
     }
   ],
-  "last_updated": "2026-12-23T21:01:06Z"
+  "last_updated": "2026-12-24T14:30:57Z"
 }

@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2871.27,
-  "equity": 10073.27,
+  "cash": 2937.88,
+  "equity": 10072.24,
   "peak_equity": 10162.8,
   "max_drawdown_pct": -3.3,
-  "current_drawdown_pct": -0.88,
-  "current_trading_date_et": "2026-12-23",
-  "day_start_equity": 10056.39,
-  "daily_pnl_pct": 0.17,
+  "current_drawdown_pct": -0.89,
+  "current_trading_date_et": "2026-12-24",
+  "day_start_equity": 10073.27,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "TLT": {
       "ticker": "TLT",
@@ -66,18 +66,18 @@
       "unrealized_pnl_pct": 6.4,
       "market_value": 1979.84
     },
-    "XLP": {
-      "ticker": "XLP",
-      "shares": 8.7447,
-      "avg_entry_price": 87.281,
-      "current_price": 88.37,
-      "stop_loss": 83.2951,
+    "GLD": {
+      "ticker": "GLD",
+      "shares": 2.1283,
+      "avg_entry_price": 331.542,
+      "current_price": 331.31,
+      "stop_loss": 316.401,
       "take_profit": null,
-      "opened_at": "2026-12-17T14:31:11Z",
-      "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.7%, stop=-4.5%",
-      "unrealized_pnl": 9.52,
-      "unrealized_pnl_pct": 1.25,
-      "market_value": 772.77
+      "opened_at": "2026-12-24T14:30:57Z",
+      "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.0%, stop=-4.5%",
+      "unrealized_pnl": -0.49,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 705.13
     }
   },
   "pending_orders": [],
@@ -278,6 +278,50 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.7%, stop=-4.5%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_dda5874e7e84",
+      "agent_id": "min_variance_etf",
+      "side": "SELL",
+      "ticker": "XLP",
+      "shares": 8.7447,
+      "decision_timestamp": "2026-12-24T14:30:51Z",
+      "fill_timestamp": "2026-12-24T14:30:57Z",
+      "reference_price": 88.37,
+      "fill_price": 88.3081,
+      "spread_cost_dollars": 0.1548,
+      "slippage_cost_dollars": 0.3865,
+      "commission_dollars": 0.0,
+      "notional_dollars": 772.23,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 8.98,
+      "realized_pnl_pct": 1.18,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MIN_VAR_ETF: rotated out of target portfolio",
+      "confidence": 0.8
+    },
+    {
+      "trade_id": "trd_86caca5995f8",
+      "agent_id": "min_variance_etf",
+      "side": "BUY",
+      "ticker": "GLD",
+      "shares": 2.1283,
+      "decision_timestamp": "2026-12-24T14:30:51Z",
+      "fill_timestamp": "2026-12-24T14:30:57Z",
+      "reference_price": 331.31,
+      "fill_price": 331.542,
+      "spread_cost_dollars": 0.1411,
+      "slippage_cost_dollars": 0.3527,
+      "commission_dollars": 0.0,
+      "notional_dollars": 705.62,
+      "stop_loss": 316.401,
+      "take_profit": null,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.0%, stop=-4.5%",
       "confidence": 0.75
     }
   ],
@@ -7167,6 +7211,15 @@
       "positions_value": 7202.0,
       "drawdown_pct": -0.88,
       "daily_return_pct": 0.17
+    },
+    {
+      "timestamp": "2026-12-24T14:30:57Z",
+      "trading_date_et": "2026-12-24",
+      "equity": 10072.24,
+      "cash": 2937.88,
+      "positions_value": 7134.36,
+      "drawdown_pct": -0.89,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -7421,7 +7474,22 @@
       "rejections_count": 0,
       "summary_text": "Day 20 (2026-12-23): Equity moved from $10,056.39 to $10,073.27 (+$16.88, +0.17%). No new trades executed; held existing position(s): TLT (23.59 sh, -3.42%), XLC (12.35 sh, +12.39%), XLU (25.96 sh, -0.32%), XLE (32.18 sh, +6.40%), XLP (8.74 sh, +1.25%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-24",
+      "trading_day_number": 21,
+      "start_equity": 10073.27,
+      "end_equity": 10072.24,
+      "daily_pnl": -1.03,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 21 (2026-12-24): Equity moved from $10,073.27 to $10,072.24 ($-1.03, -0.01%). Executed 2 trade(s) \u2014 Buys: GLD ($706); Sells: XLP (AGENT_SIGNAL, +$8.98).",
+      "highlights": [
+        "BUY 2.1283 GLD @ $331.54 ($705.62, stop $316.40) \u2014 ENTRY_MIN_VAR_ETF: target_weight=7.0%, stop=-4.5%",
+        "SELL 8.7447 XLP @ $88.31 [AGENT_SIGNAL: +$8.98 (+1.18%)] \u2014 EXIT_MIN_VAR_ETF: rotated out of target portfolio"
+      ]
     }
   ],
-  "last_updated": "2026-12-23T21:01:06Z"
+  "last_updated": "2026-12-24T14:30:57Z"
 }

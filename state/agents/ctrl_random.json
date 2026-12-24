@@ -5,28 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3961.4,
-  "equity": 9938.89,
+  "cash": 5939.66,
+  "equity": 9937.51,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.28,
-  "current_trading_date_et": "2026-12-23",
-  "day_start_equity": 9874.97,
-  "daily_pnl_pct": 0.65,
+  "current_drawdown_pct": -1.29,
+  "current_trading_date_et": "2026-12-24",
+  "day_start_equity": 9938.89,
+  "daily_pnl_pct": -0.01,
   "positions": {
-    "XOM": {
-      "ticker": "XOM",
-      "shares": 12.4326,
-      "avg_entry_price": 158.691,
-      "current_price": 159.23,
-      "stop_loss": 154.8,
-      "take_profit": 166.14,
-      "opened_at": "2026-12-22T18:03:24Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a1b1710c) rolled 0.366 to randomly buy XOM at $158.58 with a 2.38% stop ($154.80) and 2R target ($166.14).",
-      "unrealized_pnl": 6.7,
-      "unrealized_pnl_pct": 0.34,
-      "market_value": 1979.64
-    },
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
@@ -3332,6 +3319,28 @@
       "realized_pnl_pct": -0.21,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (18c6ba75) rolled 0.138 (< 0.25) to randomly exit held position MCD.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_f7712c2b8b8a",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "XOM",
+      "shares": 12.4326,
+      "decision_timestamp": "2026-12-24T14:30:51Z",
+      "fill_timestamp": "2026-12-24T14:30:57Z",
+      "reference_price": 159.23,
+      "fill_price": 159.1186,
+      "spread_cost_dollars": 0.3954,
+      "slippage_cost_dollars": 0.9896,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1978.26,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 5.32,
+      "realized_pnl_pct": 0.27,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (2e942ada) rolled 0.164 (< 0.25) to randomly exit held position XOM.",
       "confidence": 0.5
     }
   ],
@@ -10528,6 +10537,15 @@
       "positions_value": 5977.49,
       "drawdown_pct": -1.28,
       "daily_return_pct": 0.65
+    },
+    {
+      "timestamp": "2026-12-24T14:30:57Z",
+      "trading_date_et": "2026-12-24",
+      "equity": 9937.51,
+      "cash": 5939.66,
+      "positions_value": 3997.85,
+      "drawdown_pct": -1.29,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -10972,7 +10990,21 @@
         "REJECTED BUY UNH: Max open positions (5) reached",
         "REJECTED BUY AXP: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-24",
+      "trading_day_number": 21,
+      "start_equity": 9938.89,
+      "end_equity": 9937.51,
+      "daily_pnl": -1.38,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 21 (2026-12-24): Equity moved from $9,938.89 to $9,937.51 ($-1.38, -0.01%). Executed 1 trade(s) \u2014 Buys: none; Sells: XOM (AGENT_SIGNAL, +$5.32).",
+      "highlights": [
+        "SELL 12.4326 XOM @ $159.12 [AGENT_SIGNAL: +$5.32 (+0.27%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2e942ada) rolled 0.164 (< 0.25) to randomly exit held position XOM."
+      ]
     }
   ],
-  "last_updated": "2026-12-23T21:01:06Z"
+  "last_updated": "2026-12-24T14:30:57Z"
 }
