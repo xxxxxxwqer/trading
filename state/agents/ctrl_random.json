@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 5932.21,
-  "equity": 9980.85,
+  "equity": 9983.56,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -0.86,
+  "current_drawdown_pct": -0.84,
   "current_trading_date_et": "2026-12-24",
   "day_start_equity": 9938.89,
-  "daily_pnl_pct": 0.42,
+  "daily_pnl_pct": 0.45,
   "positions": {
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 361.055,
+      "current_price": 361.37,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": 76.74,
-      "unrealized_pnl_pct": 3.89,
-      "market_value": 2050.47
+      "unrealized_pnl": 78.53,
+      "unrealized_pnl_pct": 3.98,
+      "market_value": 2052.26
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 344.88,
+      "current_price": 345.04,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": 0.17,
-      "unrealized_pnl_pct": 0.01,
-      "market_value": 1998.17
+      "unrealized_pnl": 1.09,
+      "unrealized_pnl_pct": 0.05,
+      "market_value": 1999.09
     }
   },
   "pending_orders": [],
@@ -10682,13 +10682,22 @@
       "daily_return_pct": 0.39
     },
     {
-      "timestamp": "2026-12-24T16:16:12Z",
+      "timestamp": "2026-12-24T16:21:18Z",
       "trading_date_et": "2026-12-24",
-      "equity": 9980.85,
+      "equity": 9980.56,
       "cash": 5932.21,
-      "positions_value": 4048.64,
-      "drawdown_pct": -0.86,
+      "positions_value": 4048.35,
+      "drawdown_pct": -0.87,
       "daily_return_pct": 0.42
+    },
+    {
+      "timestamp": "2026-12-24T16:26:21Z",
+      "trading_date_et": "2026-12-24",
+      "equity": 9983.56,
+      "cash": 5932.21,
+      "positions_value": 4051.35,
+      "drawdown_pct": -0.84,
+      "daily_return_pct": 0.45
     }
   ],
   "daily_journal": [
@@ -11138,12 +11147,12 @@
       "trading_date_et": "2026-12-24",
       "trading_day_number": 21,
       "start_equity": 9938.89,
-      "end_equity": 9980.85,
-      "daily_pnl": 41.96,
-      "daily_pnl_pct": 0.42,
+      "end_equity": 9983.56,
+      "daily_pnl": 44.67,
+      "daily_pnl_pct": 0.45,
       "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 21 (2026-12-24): Equity moved from $9,938.89 to $9,980.85 (+$41.96, +0.42%). Executed 3 trade(s) \u2014 Buys: AAPL ($1,998); Sells: XOM (AGENT_SIGNAL, +$5.32), NFLX (AGENT_SIGNAL, +$15.54).",
+      "summary_text": "Day 21 (2026-12-24): Equity moved from $9,938.89 to $9,983.56 (+$44.67, +0.45%). Executed 3 trade(s) \u2014 Buys: AAPL ($1,998); Sells: XOM (AGENT_SIGNAL, +$5.32), NFLX (AGENT_SIGNAL, +$15.54).",
       "highlights": [
         "BUY 5.7938 AAPL @ $344.85 ($1998.00, stop $335.61) \u2014 Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
         "SELL 12.4326 XOM @ $159.12 [AGENT_SIGNAL: +$5.32 (+0.27%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2e942ada) rolled 0.164 (< 0.25) to randomly exit held position XOM.",
@@ -11151,5 +11160,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-24T16:16:12Z"
+  "last_updated": "2026-12-24T16:26:21Z"
 }
