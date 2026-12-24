@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2143.45,
-  "equity": 9901.44,
+  "cash": 161.78,
+  "equity": 9896.63,
   "peak_equity": 10344.77,
   "max_drawdown_pct": -9.82,
-  "current_drawdown_pct": -4.29,
+  "current_drawdown_pct": -4.33,
   "current_trading_date_et": "2026-12-24",
   "day_start_equity": 9818.94,
-  "daily_pnl_pct": 0.84,
+  "daily_pnl_pct": 0.79,
   "positions": {
     "TSLA": {
       "ticker": "TSLA",
       "shares": 4.9696,
       "avg_entry_price": 388.5719,
-      "current_price": 395.405,
+      "current_price": 394.98,
       "stop_loss": 380.53,
       "take_profit": 413.54,
       "opened_at": "2026-12-18T15:02:49Z",
       "entry_reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1534.9B >= $50.0B floor; 30-day price move +0.5% within learned [-8.0%, +9.6%]. Stop at $380.53, target $413.54 (typical hold ~59d).",
-      "unrealized_pnl": 33.95,
-      "unrealized_pnl_pct": 1.76,
-      "market_value": 1965.0
+      "unrealized_pnl": 31.84,
+      "unrealized_pnl_pct": 1.65,
+      "market_value": 1962.89
     },
     "TMO": {
       "ticker": "TMO",
       "shares": 2.7057,
       "avg_entry_price": 717.7922,
-      "current_price": 725.45,
+      "current_price": 725.91,
       "stop_loss": 702.94,
       "take_profit": 763.91,
       "opened_at": "2026-12-18T16:01:22Z",
       "entry_reasoning": "Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $265.8B >= $50.0B floor; 30-day price move +3.4% within learned [-8.0%, +9.6%]. Stop at $702.94, target $763.91 (typical hold ~59d).",
-      "unrealized_pnl": 20.72,
-      "unrealized_pnl_pct": 1.07,
-      "market_value": 1962.85
+      "unrealized_pnl": 21.96,
+      "unrealized_pnl_pct": 1.13,
+      "market_value": 1964.09
     },
     "PLTR": {
       "ticker": "PLTR",
       "shares": 8.8535,
       "avg_entry_price": 205.5738,
-      "current_price": 208.21,
+      "current_price": 208.16,
       "stop_loss": 201.32,
       "take_profit": 218.78,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "Congress Style buy on PLTR (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $473.9B >= $50.0B floor; 30-day price move +1.8% within learned [-8.0%, +9.6%]. Stop at $201.32, target $218.78 (typical hold ~59d).",
-      "unrealized_pnl": 23.34,
-      "unrealized_pnl_pct": 1.28,
-      "market_value": 1843.39
+      "unrealized_pnl": 22.89,
+      "unrealized_pnl_pct": 1.26,
+      "market_value": 1842.94
     },
     "QCOM": {
       "ticker": "QCOM",
       "shares": 11.9893,
       "avg_entry_price": 165.1105,
-      "current_price": 165.71,
+      "current_price": 165.535,
       "stop_loss": 161.7,
       "take_profit": 175.72,
       "opened_at": "2026-12-24T15:02:25Z",
       "entry_reasoning": "Congress Style buy on QCOM (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $176.5B >= $50.0B floor; 30-day price move -7.3% within learned [-8.0%, +9.6%]. Stop at $161.70, target $175.72 (typical hold ~59d).",
-      "unrealized_pnl": 7.19,
-      "unrealized_pnl_pct": 0.36,
-      "market_value": 1986.75
+      "unrealized_pnl": 5.09,
+      "unrealized_pnl_pct": 0.26,
+      "market_value": 1984.65
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "shares": 16.5534,
+      "avg_entry_price": 119.7137,
+      "current_price": 119.63,
+      "stop_loss": 117.24,
+      "take_profit": 127.41,
+      "opened_at": "2026-12-24T15:33:42Z",
+      "entry_reasoning": "Congress Style buy on ORCL (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $373.0B >= $50.0B floor; 30-day price move -7.4% within learned [-8.0%, +9.6%]. Stop at $117.24, target $127.41 (typical hold ~59d).",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1980.28
     }
   },
   "pending_orders": [],
@@ -1080,6 +1093,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $446.23 (intrabar high $446.87 >= target $446.23)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_c0d61fb725a3",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "ORCL",
+      "shares": 16.5534,
+      "decision_timestamp": "2026-12-24T15:33:36Z",
+      "fill_timestamp": "2026-12-24T15:33:42Z",
+      "reference_price": 119.63,
+      "fill_price": 119.7137,
+      "spread_cost_dollars": 0.3956,
+      "slippage_cost_dollars": 0.9899,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1981.67,
+      "stop_loss": 117.24,
+      "take_profit": 127.41,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on ORCL (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $373.0B >= $50.0B floor; 30-day price move -7.4% within learned [-8.0%, +9.6%]. Stop at $117.24, target $127.41 (typical hold ~59d).",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -8049,6 +8084,15 @@
       "positions_value": 7757.99,
       "drawdown_pct": -4.29,
       "daily_return_pct": 0.84
+    },
+    {
+      "timestamp": "2026-12-24T15:33:42Z",
+      "trading_date_et": "2026-12-24",
+      "equity": 9896.63,
+      "cash": 161.78,
+      "positions_value": 9734.85,
+      "drawdown_pct": -4.33,
+      "daily_return_pct": 0.79
     }
   ],
   "daily_journal": [
@@ -8354,18 +8398,19 @@
       "trading_date_et": "2026-12-24",
       "trading_day_number": 21,
       "start_equity": 9818.94,
-      "end_equity": 9901.44,
-      "daily_pnl": 82.5,
-      "daily_pnl_pct": 0.84,
-      "trades_count": 3,
+      "end_equity": 9896.63,
+      "daily_pnl": 77.69,
+      "daily_pnl_pct": 0.79,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 21 (2026-12-24): Equity moved from $9,818.94 to $9,901.44 (+$82.50, +0.84%). Executed 3 trade(s) \u2014 Buys: QCOM ($1,980); Sells: MA (TAKE_PROFIT, +$120.77), V (TAKE_PROFIT, +$127.08).",
+      "summary_text": "Day 21 (2026-12-24): Equity moved from $9,818.94 to $9,896.63 (+$77.69, +0.79%). Executed 4 trade(s) \u2014 Buys: QCOM ($1,980), ORCL ($1,982); Sells: MA (TAKE_PROFIT, +$120.77), V (TAKE_PROFIT, +$127.08).",
       "highlights": [
         "BUY 11.9893 QCOM @ $165.11 ($1979.56, stop $161.70) \u2014 Congress Style buy on QCOM (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $176.5B >= $50.0B floor; 30-day price move -7.3% within learned [-8.0%, +9.6%]. Stop at $161.70, target $175.72 (typical hold ~59d).",
+        "BUY 16.5534 ORCL @ $119.71 ($1981.67, stop $117.24) \u2014 Congress Style buy on ORCL (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $373.0B >= $50.0B floor; 30-day price move -7.4% within learned [-8.0%, +9.6%]. Stop at $117.24, target $127.41 (typical hold ~59d).",
         "SELL 2.9286 MA @ $681.06 [TAKE_PROFIT: +$120.77 (+6.44%)] \u2014 Take-profit triggered at $681.53 (intrabar high $681.53 >= target $680.93)",
         "SELL 4.7732 V @ $445.92 [TAKE_PROFIT: +$127.08 (+6.35%)] \u2014 Take-profit triggered at $446.23 (intrabar high $446.87 >= target $446.23)"
       ]
     }
   ],
-  "last_updated": "2026-12-24T15:28:31Z"
+  "last_updated": "2026-12-24T15:33:42Z"
 }
