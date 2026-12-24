@@ -4,44 +4,44 @@
   "mode": "VIRTUAL_PAPER_ONLY",
   "inception_capital_usd": 100000.0,
   "inception_date": "2026-12-04",
-  "last_processed_date": "2026-12-21",
-  "last_updated_utc": "2026-12-23T02:28:13Z",
-  "trading_days_completed": 12,
-  "equity_usd": 99843.62,
+  "last_processed_date": "2026-12-23",
+  "last_updated_utc": "2026-12-24T02:41:55Z",
+  "trading_days_completed": 14,
+  "equity_usd": 99897.17,
   "peak_equity_usd": 100612.38,
   "max_drawdown_pct": -1.29,
-  "current_drawdown_pct": -0.76,
-  "spy_equity_usd": 99966.61,
-  "spy_peak_equity_usd": 100000.0,
+  "current_drawdown_pct": -0.71,
+  "spy_equity_usd": 100371.14,
+  "spy_peak_equity_usd": 100371.14,
   "spy_max_drawdown_pct": -6.2,
-  "last_regime": "HIGH_STRESS",
+  "last_regime": "MID_NEUTRAL",
   "risk_state": "NORMAL",
   "dd_scale": 1.0,
-  "last_rebalance_day_idx": 10,
+  "last_rebalance_day_idx": 13,
   "current_weights": {
-    "GLD": 0.16115,
-    "QQQ": 0.05115,
-    "SPY": 0.12114,
-    "TLT": 0.31133,
-    "XLK": 0.04013,
-    "BIL": 0.30509
+    "GLD": 0.16104,
+    "QQQ": 0.08154,
+    "SPY": 0.18668,
+    "TLT": 0.31076,
+    "XLK": 0.03968,
+    "BIL": 0.21035
   },
   "latest_pod_targets": {
     "pod_etf_vol_parity": {
-      "SPY": 0.12246,
-      "QQQ": 0.08069,
+      "SPY": 0.2047,
+      "QQQ": 0.13468,
       "TLT": 0.35,
-      "GLD": 0.20349,
-      "XLK": 0.06235
+      "GLD": 0.15307,
+      "XLK": 0.10375
     },
     "pod_risk_parity_3": {
-      "SPY": 0.11111,
-      "TLT": 0.26702,
-      "GLD": 0.10514
+      "SPY": 0.15811,
+      "TLT": 0.29002,
+      "GLD": 0.12565
     }
   },
-  "cumulative_cost_usd": 49.5,
-  "cumulative_turnover": 0.99,
+  "cumulative_cost_usd": 64.63,
+  "cumulative_turnover": 1.1802,
   "cumulative_netting_saved_weight": 0.0,
   "strategy_hashes": {
     "config.json": "6b1de0ff68290f72",
@@ -238,6 +238,34 @@
       "regime": "HIGH_STRESS",
       "risk_state": "NORMAL",
       "rebalanced": false
+    },
+    {
+      "date": "2026-12-22",
+      "equity_usd": 99529.15,
+      "spy_equity_usd": 99586.69,
+      "daily_ret_pct": -0.315,
+      "spy_daily_ret_pct": -0.38,
+      "dd_pct": -1.08,
+      "risky_exp_pct": 68.4,
+      "cash_sweep_pct": 30.6,
+      "gross_exp_pct": 99.0,
+      "regime": "HIGH_STRESS",
+      "risk_state": "NORMAL",
+      "rebalanced": false
+    },
+    {
+      "date": "2026-12-23",
+      "equity_usd": 99897.17,
+      "spy_equity_usd": 100371.14,
+      "daily_ret_pct": 0.37,
+      "spy_daily_ret_pct": 0.788,
+      "dd_pct": -0.71,
+      "risky_exp_pct": 78.0,
+      "cash_sweep_pct": 21.0,
+      "gross_exp_pct": 99.0,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "rebalanced": true
     }
   ],
   "trade_log": [
@@ -324,6 +352,48 @@
       "regime": "HIGH_STRESS",
       "risk_state": "NORMAL",
       "reason": "INCEPTION"
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "BIL",
+      "action": "TRIM",
+      "prev_w_pct": 30.64,
+      "new_w_pct": 21.14,
+      "delta_w_pct": -9.51,
+      "notional_usd": 9451.97,
+      "cost_usd": 7.56,
+      "price": 91.28,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "reason": "TBILL_SWEEP"
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "QQQ",
+      "action": "ADD",
+      "prev_w_pct": 5.06,
+      "new_w_pct": 8.08,
+      "delta_w_pct": 3.02,
+      "notional_usd": 3003.03,
+      "cost_usd": 2.4,
+      "price": 677.26,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "reason": "REGIME_FLIP"
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "SPY",
+      "action": "ADD",
+      "prev_w_pct": 12.11,
+      "new_w_pct": 18.61,
+      "delta_w_pct": 6.49,
+      "notional_usd": 6454.73,
+      "cost_usd": 5.16,
+      "price": 734.44,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "reason": "REGIME_FLIP"
     }
   ]
 }
