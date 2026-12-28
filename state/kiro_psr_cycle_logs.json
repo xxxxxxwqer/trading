@@ -1,59 +1,5 @@
 [
   {
-    "timestamp": "2026-11-27T15:33:25Z",
-    "trading_date_et": "2026-11-27",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": 0.86,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -0.3795,
-      "P02": 0.2624,
-      "P03": -2.2912,
-      "P04": -1.2807,
-      "P05": 0.0027,
-      "P06": -0.7827,
-      "P07": 1.2472,
-      "P08": -0.638,
-      "P09": 0.4291,
-      "P10": -1.6791,
-      "P11": -1.3787,
-      "P12": 0.9516
-    },
-    "top_candidates": [
-      {
-        "pair_id": "P03",
-        "ticker": "XOM",
-        "lz": -2.2912,
-        "score": 2.136805,
-        "result": "SKIP_NO_BAR_CONFIRM"
-      },
-      {
-        "pair_id": "P11",
-        "ticker": "CRM",
-        "z_live": -1.3787,
-        "score": 0.9409,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P04",
-        "ticker": "JPM",
-        "z_live": -1.2807,
-        "score": 0.9305,
-        "result": "SKIP_Z_WEAK"
-      }
-    ],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": 0.86
-      },
-      {
-        "code": "SKIP_NO_CANDIDATE"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-27T16:04:25Z",
     "trading_date_et": "2026-11-27",
     "regime": "RISK_OFF",
@@ -11731,6 +11677,60 @@
       {
         "code": "REGIME_NORMAL",
         "spy_intraday_pct": -0.55
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-28T16:31:42Z",
+    "trading_date_et": "2026-12-28",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.52,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.7356,
+      "P02": 0.7558,
+      "P03": -0.5256,
+      "P04": -0.1018,
+      "P05": 0.1243,
+      "P06": -0.1432,
+      "P07": -0.0569,
+      "P08": 0.5736,
+      "P09": 0.27,
+      "P10": 0.962,
+      "P11": -1.0287,
+      "P12": 0.3437
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.7558,
+        "score": 0.7245,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -1.0287,
+        "score": 0.6721,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P03",
+        "ticker": "XOM",
+        "z_live": -0.5256,
+        "score": 0.4979,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.52
       },
       {
         "code": "SKIP_NO_CANDIDATE"

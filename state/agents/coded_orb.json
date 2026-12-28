@@ -5,27 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7895.41,
-  "equity": 9869.93,
+  "cash": 5919.86,
+  "equity": 9868.1,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.85,
-  "current_drawdown_pct": -1.8,
+  "current_drawdown_pct": -1.82,
   "current_trading_date_et": "2026-12-28",
   "day_start_equity": 9870.99,
-  "daily_pnl_pct": -0.01,
+  "daily_pnl_pct": -0.03,
   "positions": {
     "AXP": {
       "ticker": "AXP",
       "shares": 6.4306,
       "avg_entry_price": 307.2149,
-      "current_price": 307.05,
+      "current_price": 306.98,
       "stop_loss": 305.32,
       "take_profit": 310.36,
       "opened_at": "2026-12-28T16:00:30Z",
       "entry_reasoning": "Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36.",
-      "unrealized_pnl": -1.06,
-      "unrealized_pnl_pct": -0.05,
-      "market_value": 1974.52
+      "unrealized_pnl": -1.51,
+      "unrealized_pnl_pct": -0.08,
+      "market_value": 1974.07
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "shares": 7.6073,
+      "avg_entry_price": 259.6917,
+      "current_price": 259.51,
+      "stop_loss": 258.37,
+      "take_profit": 261.79,
+      "opened_at": "2026-12-28T16:31:49Z",
+      "entry_reasoning": "Buying JNJ on 30-min Opening Range Breakout: price $259.51 cleared ORH $258.81 (ORL $257.93) on 1.25x relative volume. Stop placed at opening range midpoint ($258.37) with 2R intraday target at $261.79.",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1974.17
     }
   },
   "pending_orders": [],
@@ -1679,6 +1692,28 @@
       "exit_reason": "",
       "reasoning": "Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36.",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_403d803d1cd5",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "JNJ",
+      "shares": 7.6073,
+      "decision_timestamp": "2026-12-28T16:31:42Z",
+      "fill_timestamp": "2026-12-28T16:31:49Z",
+      "reference_price": 259.51,
+      "fill_price": 259.6917,
+      "spread_cost_dollars": 0.3948,
+      "slippage_cost_dollars": 0.9874,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1975.55,
+      "stop_loss": 258.37,
+      "take_profit": 261.79,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying JNJ on 30-min Opening Range Breakout: price $259.51 cleared ORH $258.81 (ORL $257.93) on 1.25x relative volume. Stop placed at opening range midpoint ($258.37) with 2R intraday target at $261.79.",
+      "confidence": 0.77
     }
   ],
   "rejections": [],
@@ -8911,13 +8946,22 @@
       "daily_return_pct": -0.03
     },
     {
-      "timestamp": "2026-12-28T16:21:34Z",
+      "timestamp": "2026-12-28T16:26:40Z",
       "trading_date_et": "2026-12-28",
-      "equity": 9869.93,
+      "equity": 9870.89,
       "cash": 7895.41,
-      "positions_value": 1974.52,
-      "drawdown_pct": -1.8,
-      "daily_return_pct": -0.01
+      "positions_value": 1975.48,
+      "drawdown_pct": -1.79,
+      "daily_return_pct": -0.0
+    },
+    {
+      "timestamp": "2026-12-28T16:31:49Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9868.1,
+      "cash": 5919.86,
+      "positions_value": 3948.24,
+      "drawdown_pct": -1.82,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -9267,16 +9311,17 @@
       "trading_date_et": "2026-12-28",
       "trading_day_number": 22,
       "start_equity": 9870.99,
-      "end_equity": 9869.93,
-      "daily_pnl": -1.06,
-      "daily_pnl_pct": -0.01,
-      "trades_count": 1,
+      "end_equity": 9868.1,
+      "daily_pnl": -2.89,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,870.99 to $9,869.93 ($-1.06, -0.01%). Executed 1 trade(s) \u2014 Buys: AXP ($1,976); Sells: none.",
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,870.99 to $9,868.10 ($-2.89, -0.03%). Executed 2 trade(s) \u2014 Buys: AXP ($1,976), JNJ ($1,976); Sells: none.",
       "highlights": [
-        "BUY 6.4306 AXP @ $307.21 ($1975.58, stop $305.32) \u2014 Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36."
+        "BUY 6.4306 AXP @ $307.21 ($1975.58, stop $305.32) \u2014 Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36.",
+        "BUY 7.6073 JNJ @ $259.69 ($1975.55, stop $258.37) \u2014 Buying JNJ on 30-min Opening Range Breakout: price $259.51 cleared ORH $258.81 (ORL $257.93) on 1.25x relative volume. Stop placed at opening range midpoint ($258.37) with 2R intraday target at $261.79."
       ]
     }
   ],
-  "last_updated": "2026-12-28T16:21:34Z"
+  "last_updated": "2026-12-28T16:31:49Z"
 }
