@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7990.48,
-  "equity": 9853.28,
+  "cash": 9851.87,
+  "equity": 9851.87,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.6,
-  "current_drawdown_pct": -2.55,
+  "current_drawdown_pct": -2.57,
   "current_trading_date_et": "2026-12-28",
   "day_start_equity": 9806.75,
-  "daily_pnl_pct": 0.47,
-  "positions": {
-    "META": {
-      "ticker": "META",
-      "shares": 2.5547,
-      "avg_entry_price": 730.295,
-      "current_price": 729.165,
-      "stop_loss": 718.4098,
-      "take_profit": 737.59,
-      "opened_at": "2026-12-28T15:02:04Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=0.60%, target prev_close=$737.59",
-      "unrealized_pnl": -2.88,
-      "unrealized_pnl_pct": -0.15,
-      "market_value": 1862.8
-    }
-  },
+  "daily_pnl_pct": 0.46,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1150,6 +1136,28 @@
       "realized_pnl_pct": 1.54,
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $141.85 (intrabar high $141.95 >= target $141.85)",
+      "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_72884a21a0fa",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "META",
+      "shares": 2.5547,
+      "decision_timestamp": "2026-12-28T20:31:47Z",
+      "fill_timestamp": "2026-12-28T20:31:50Z",
+      "reference_price": 729.125,
+      "fill_price": 728.6147,
+      "spread_cost_dollars": 0.3725,
+      "slippage_cost_dollars": 0.9312,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1861.39,
+      "stop_loss": 718.4098,
+      "take_profit": 737.59,
+      "realized_pnl": -4.29,
+      "realized_pnl_pct": -0.23,
+      "exit_reason": "EOD_FLAT",
+      "reasoning": "End-of-day mandatory flatten for META (2.5547 shares)",
       "confidence": 1.0
     }
   ],
@@ -8617,13 +8625,22 @@
       "daily_return_pct": 0.47
     },
     {
-      "timestamp": "2026-12-28T20:21:40Z",
+      "timestamp": "2026-12-28T20:26:45Z",
       "trading_date_et": "2026-12-28",
-      "equity": 9853.28,
+      "equity": 9852.09,
       "cash": 7990.48,
-      "positions_value": 1862.8,
-      "drawdown_pct": -2.55,
-      "daily_return_pct": 0.47
+      "positions_value": 1861.61,
+      "drawdown_pct": -2.56,
+      "daily_return_pct": 0.46
+    },
+    {
+      "timestamp": "2026-12-28T20:31:50Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9851.87,
+      "cash": 9851.87,
+      "positions_value": 0,
+      "drawdown_pct": -2.57,
+      "daily_return_pct": 0.46
     }
   ],
   "daily_journal": [
@@ -8937,12 +8954,12 @@
       "trading_date_et": "2026-12-28",
       "trading_day_number": 22,
       "start_equity": 9806.75,
-      "end_equity": 9853.28,
-      "daily_pnl": 46.53,
-      "daily_pnl_pct": 0.47,
-      "trades_count": 7,
+      "end_equity": 9851.87,
+      "daily_pnl": 45.12,
+      "daily_pnl_pct": 0.46,
+      "trades_count": 8,
       "rejections_count": 0,
-      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,806.75 to $9,853.28 (+$46.53, +0.47%). Executed 7 trade(s) \u2014 Buys: INTC ($1,868), META ($1,866), NVDA ($1,866), INTC ($1,866); Sells: INTC (TAKE_PROFIT, +$11.88), INTC (TAKE_PROFIT, +$8.88), NVDA (TAKE_PROFIT, +$28.65).",
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,806.75 to $9,851.87 (+$45.12, +0.46%). Executed 8 trade(s) \u2014 Buys: INTC ($1,868), META ($1,866), NVDA ($1,866), INTC ($1,866); Sells: INTC (TAKE_PROFIT, +$11.88), INTC (TAKE_PROFIT, +$8.88), NVDA (TAKE_PROFIT, +$28.65), META (EOD_FLAT, $-4.29).",
       "highlights": [
         "BUY 32.9580 INTC @ $56.68 ($1868.05, stop $55.68) \u2014 ENTRY_GAP_FILL: gap bounce=0.80%, target prev_close=$57.08",
         "BUY 2.5547 META @ $730.29 ($1865.68, stop $718.41) \u2014 ENTRY_GAP_FILL: gap bounce=0.60%, target prev_close=$737.59",
@@ -8950,9 +8967,10 @@
         "BUY 32.8631 INTC @ $56.77 ($1865.63, stop $55.68) \u2014 ENTRY_GAP_FILL: gap bounce=0.80%, target prev_close=$57.08",
         "SELL 32.9580 INTC @ $57.04 [TAKE_PROFIT: +$11.88 (+0.64%)] \u2014 Take-profit triggered at $57.08 (intrabar high $57.37 >= target $57.08)",
         "SELL 32.8631 INTC @ $57.04 [TAKE_PROFIT: +$8.88 (+0.48%)] \u2014 Take-profit triggered at $57.08 (intrabar high $57.10 >= target $57.08)",
-        "SELL 13.3674 NVDA @ $141.75 [TAKE_PROFIT: +$28.65 (+1.54%)] \u2014 Take-profit triggered at $141.85 (intrabar high $141.95 >= target $141.85)"
+        "SELL 13.3674 NVDA @ $141.75 [TAKE_PROFIT: +$28.65 (+1.54%)] \u2014 Take-profit triggered at $141.85 (intrabar high $141.95 >= target $141.85)",
+        "SELL 2.5547 META @ $728.61 [EOD_FLAT: $-4.29 (-0.23%)] \u2014 End-of-day mandatory flatten for META (2.5547 shares)"
       ]
     }
   ],
-  "last_updated": "2026-12-28T20:21:40Z"
+  "last_updated": "2026-12-28T20:31:50Z"
 }

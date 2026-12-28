@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-23T15:34:27Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show mixed rotational price action with insufficient reward-to-risk setups matching strict CMT criteria across the universe."
-  },
-  {
-    "timestamp_utc": "2026-12-23T15:34:27Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": true,
-    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
-  },
-  {
-    "timestamp_utc": "2026-12-23T15:34:27Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the mixed/rotational market regime and active positions in defensive and sector ETFs (AMZN, XLK, XLU, XLV) with solid unrealized gains, holding current positions is optimal while managing drawdown."
-  },
-  {
-    "timestamp_utc": "2026-12-23T15:34:27Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Current market regime is mixed and rotational with SPY showing pullback characteristics. Maintaining 100% cash in accordance with strict capital preservation and risk-first rules as no A+ setup with optimal reward-to-risk alignment is present."
-  },
-  {
     "timestamp_utc": "2026-12-23T16:01:08Z",
     "trading_date_et": "2026-12-23",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "Current market conditions show mixed rotational action with SPY consolidating near its highs and select tech under regulatory headline pressure, offering no clean A+ low-volatility trend setups with the required 2.5:1 reward-to-risk ratio. Maintaining 100% cash preservation per risk-first mandate."
+  },
+  {
+    "timestamp_utc": "2026-12-28T20:31:47Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions lack high-conviction technical setups meeting the strict 2:1 reward-to-risk ratio criteria from support to resistance, with most candidates either overextended or lacking necessary momentum confluence."
+  },
+  {
+    "timestamp_utc": "2026-12-28T20:31:47Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Existing positions in NVDA, AVGO, MRK, and TMO are performing well with positive unrealized gains, and current market catalysts show mixed news with no explosive confirmation to warrant immediate new entries near the close."
+  },
+  {
+    "timestamp_utc": "2026-12-28T20:31:47Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "The market regime remains mixed and rotational with SPY showing a slight 1D pullback while trading above its rising 30-day SMA, while safe havens like gold pull back and yields firm. With 4 existing positions holding up well and near our maximum position count, we maintain our current holdings and c"
+  },
+  {
+    "timestamp_utc": "2026-12-28T20:31:47Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Market conditions are mixed and rotational under SPY, and no single asset in the universe currently meets the strict A+ setup criteria of low volatility, clear uptrend support, and a high reward-to-risk ratio. Preserving capital in cash is the optimal risk-first strategy."
   }
 ]
