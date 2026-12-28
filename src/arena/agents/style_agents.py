@@ -49,6 +49,78 @@ def _days_held(opened_at: str, decision_timestamp: str) -> int:
         return 0
 
 
+def _compute_daily_atr_14(snapshot: MarketSnapshot, ticker: str, fallback_atr: float) -> float:
+    """Compute Wilder ATR(14) on completed prior daily bars (strictly < trading_date_et).
+
+    Falls back to `fallback_atr` only when fewer than 15 valid completed daily bars are
+    available (e.g., synthetic unit tests that omit `daily_bars_by_ticker`).
+    """
+    raw_bars = (snapshot.daily_bars_by_ticker or {}).get(ticker) or []
+    trading_date = str(snapshot.trading_date_et or "")[:10]
+
+    by_date: Dict[str, Any] = {}
+    for bar in raw_bars:
+        bar_date = str(getattr(bar, "timestamp", "") or "")[:10]
+        if not bar_date:
+            continue
+        if trading_date and bar_date >= trading_date:
+            continue
+        hi = float(getattr(bar, "high", 0.0) or 0.0)
+        lo = float(getattr(bar, "low", 0.0) or 0.0)
+        cl = float(getattr(bar, "close", 0.0) or 0.0)
+        if hi <= 0.0 or lo <= 0.0 or cl <= 0.0 or hi < lo:
+            continue
+        by_date[bar_date] = (hi, lo, cl)
+
+    if len(by_date) < 15:
+        return fallback_atr
+
+    ordered = [by_date[d] for d in sorted(by_date.keys())]
+    trs: List[float] = []
+    for i in range(1, len(ordered)):
+        hi, lo, _ = ordered[i]
+        prev_c = ordered[i - 1][2]
+        trs.append(max(hi - lo, abs(hi - prev_c), abs(lo - prev_c)))
+
+    period = 14
+    if len(trs) < period:
+        return fallback_atr
+
+    atr = sum(trs[:period]) / float(period)
+    for tr in trs[period:]:
+        atr = (atr * (period - 1) + tr) / float(period)
+    return atr if atr > 0.0 else fallback_atr
+
+
+def _stopped_out_within_days(
+    state: AgentLedgerState,
+    ticker: str,
+    decision_timestamp: str,
+    cooldown_days: int,
+) -> bool:
+    """Return True if `ticker` was closed via STOP_LOSS within `cooldown_days` calendar days.
+
+    Prevents the same-cycle / same-day stop-out -> instant re-buy churn loop while reusing
+    the existing learned `low_turnover_min_hold_days` cadence (zero new parameters).
+    """
+    if cooldown_days <= 0:
+        return False
+    try:
+        dec_date = date.fromisoformat(str(decision_timestamp)[:10])
+    except Exception:
+        return False
+
+    for trade in reversed(state.trades or []):
+        if trade.ticker == ticker and trade.side == "SELL" and trade.exit_reason == "STOP_LOSS":
+            exit_ts = trade.fill_timestamp or trade.decision_timestamp
+            try:
+                exit_date = date.fromisoformat(str(exit_ts)[:10])
+            except Exception:
+                return False
+            return (dec_date - exit_date).days < cooldown_days
+    return False
+
+
 class _BaseStyleAgent(BaseAgent):
     """Shared base for pattern-learned style agents reading cached rules and universe features."""
 
@@ -206,9 +278,12 @@ class BerkshireStyleAgent(_BaseStyleAgent):
             )
 
         # 2. Screen liquid stocks in UNIVERSE against explicit learned Berkshire rules (NEVER copying filings)
+        stop_cooldown_days = max(1, min_hold_days)
         candidates: List[Tuple[float, str, TickerIndicators, List[str]]] = []
         for ticker in LIQUID_LARGE_CAP_STOCKS:
             if ticker in state.positions:
+                continue
+            if _stopped_out_within_days(state, ticker, snapshot.decision_timestamp, stop_cooldown_days):
                 continue
             ind = snapshot.indicators.get(ticker)
             if not ind or ind.last_price <= 0:
@@ -226,7 +301,7 @@ class BerkshireStyleAgent(_BaseStyleAgent):
                 snapshot,
                 reasoning=(
                     "No unheld large-cap stock in our universe currently satisfies all explicit Berkshire Style "
-                    "rules (sector, size, P/E valuation ceiling, 52w-high window, 3m trend, dividend). Staying patient in cash."
+                    "rules (sector, size, P/E valuation ceiling, 52w-high window, 3m trend, dividend, or post-stop cooldown). Staying patient in cash."
                 ),
                 confidence=0.70,
             )
@@ -237,7 +312,8 @@ class BerkshireStyleAgent(_BaseStyleAgent):
         atr_mult = float(rules.get("stop_loss_atr_mult", 2.5))
         tp_pct = float(rules.get("take_profit_pct", 8.0)) / 100.0
 
-        stop_dist = max(atr_mult * ind.atr_14, last_price * 0.025)
+        daily_atr = _compute_daily_atr_14(snapshot, best_ticker, ind.atr_14)
+        stop_dist = max(atr_mult * daily_atr, last_price * 0.025)
         stop_loss = round(max(0.01, last_price - stop_dist), 2)
         take_profit = round(last_price * (1.0 + tp_pct), 2)
         confidence = round(min(0.92, max(0.62, best_score / 100.0)), 2)

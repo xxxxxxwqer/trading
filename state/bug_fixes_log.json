@@ -18,5 +18,25 @@
     "old_sha256": "INFRA",
     "new_sha256": "INFRA",
     "summary": "Added strict US Regular Trading Hours [09:30, session_close) ET filter (`is_rth_bar_timestamp`) to `fetch_bars_up_to()` and `get_clock()` ahead of Nasdaq/NYSE Arca 23/5 overnight launch (2026-12-06 21:00 ET) so pre-market, after-hours, and overnight bars can never pollute ORB, VWAP, or prior-close indicators. All 18 locked strategy hashes unchanged."
+  },
+  {
+    "id": "2026-12-28-style-berkshire-daily-atr-stop-cooldown",
+    "timestamp_utc": "2026-12-28T06:35:00Z",
+    "category": "Agent Implementation Bug Fix",
+    "strategy_logic_changed": false,
+    "file": "src/arena/agents/style_agents.py",
+    "old_sha256": "984c01bf15de67c965308704ce4cf6c6e42d505a8db55ce442cc7649dbcc2192",
+    "new_sha256": "d1e8dfbe0873dacbca25584139a8277638b9bfc46a52c57be3755a096b0b7122",
+    "affected_agents": [
+      "style_berkshire"
+    ],
+    "unaffected_agents_in_same_file": [
+      "style_congress"
+    ],
+    "measurement_restart_trading_day": 22,
+    "measurement_restart_date_et": "2026-12-28",
+    "measurement_restart_baseline_equity_usd": 9829.94,
+    "historical_ledger_preserved": true,
+    "summary": "Fixed two implementation bugs isolated to BerkshireStyleAgent (`style_berkshire`) without changing any learned strategy rules or parameters (`stop_loss_atr_mult=2.5`, `take_profit_pct=8.0`, `low_turnover_min_hold_days=5`, `floor=2.5%`): (1) replaced 30-minute `ind.atr_14` (7.7-9.3x smaller than daily ATR, causing 14/15 entries to clamp at -2.5%) with Wilder Daily ATR(14) computed strictly from completed prior daily bars (`date < trading_date_et`, zero look-ahead); (2) prevented same-cycle/same-day STOP_LOSS -> instant re-buy churn loops (9/10 Day 1-21 stop-outs re-bought within 0-26 min) by skipping tickers stopped out via STOP_LOSS within the existing learned `low_turnover_min_hold_days` (5 calendar days). CongressStyleAgent (`style_congress`) is completely untouched. Live Day 1-21 ledger history is preserved intact without retroactive edits; post-fix performance for `style_berkshire` is measured cleanly from Day 22 (2026-12-28, baseline equity $9,829.94)."
   }
 ]

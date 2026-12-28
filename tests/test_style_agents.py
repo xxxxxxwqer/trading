@@ -10,12 +10,16 @@ from pathlib import Path
 from unittest.mock import patch
 
 from arena.agents.style_agents import BerkshireStyleAgent, CongressStyleAgent
+from arena.cli import compute_all_strategy_hashes
+from arena.config import STATE_DIR
 from arena.engine.risk_manager import RiskManager
 from arena.models import (
     AgentLedgerState,
+    Bar,
     MarketSnapshot,
     Quote,
     TickerIndicators,
+    TradeRecord,
 )
 from arena.research.berkshire_learner import evaluate_berkshire_rules
 from arena.research.congress_learner import evaluate_congress_rules
@@ -239,6 +243,203 @@ class TestStyleAgents(unittest.TestCase):
                 self.assertIn("out_of_sample_test", data)
                 self.assertIn("beat_spy", data["out_of_sample_test"])
                 self.assertTrue(len(data.get("plain_language_rules") or []) >= 4)
+
+    def test_berkshire_uses_completed_daily_atr_and_blocks_lookahead(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            b_pat = tmp_path / "berkshire_style.json"
+            u_fund = tmp_path / "universe_fundamentals.json"
+            b_pat.write_text(json.dumps({"learned_rules": BerkshireStyleAgent.DEFAULT_RULES}), encoding="utf-8")
+            u_fund.write_text(
+                json.dumps(
+                    {
+                        "JPM": {
+                            "ticker": "JPM",
+                            "sector": "Financials",
+                            "market_cap": 650_000_000_000.0,
+                            "pe_ratio": 14.0,
+                            "dividend_yield_pct": 2.2,
+                            "dist_from_52w_high_pct": -9.0,
+                            "trend_3m_pct": 3.5,
+                            "move_30d_pct": 1.8,
+                            "high_52w": 265.0,
+                            "close": 240.0,
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # 20 completed prior daily bars with exact true range = $5.00 -> Daily Wilder ATR(14) = $5.00
+            # Plus poisoned same-day (2026-11-23) and future (2026-11-24) bars with $50 range that MUST be ignored
+            daily_bars = []
+            for idx in range(20):
+                day_num = idx + 1
+                daily_bars.append(
+                    Bar(
+                        ticker="JPM",
+                        timestamp=f"2026-11-{day_num:02d}T21:00:00Z",
+                        open=240.0,
+                        high=242.5,
+                        low=237.5,
+                        close=240.0,
+                        volume=1_000_000.0,
+                    )
+                )
+            daily_bars.append(
+                Bar(
+                    ticker="JPM",
+                    timestamp="2026-11-23T21:00:00Z",
+                    open=240.0,
+                    high=290.0,
+                    low=190.0,
+                    close=240.0,
+                    volume=1_000_000.0,
+                )
+            )
+            daily_bars.append(
+                Bar(
+                    ticker="JPM",
+                    timestamp="2026-11-24T21:00:00Z",
+                    open=240.0,
+                    high=300.0,
+                    low=180.0,
+                    close=240.0,
+                    volume=1_000_000.0,
+                )
+            )
+
+            # Tiny 30-min ATR ($0.50) would previously have clamped to 2.5% floor ($6.00 -> stop $234.00)
+            ind_jpm = _make_indicator("JPM", 240.0)
+            ind_jpm.atr_14 = 0.50
+
+            snap = MarketSnapshot(
+                decision_timestamp="2026-11-23T15:00:00Z",
+                trading_date_et="2026-11-23",
+                trading_day_number=1,
+                is_near_market_close=False,
+                session_open_et="09:30",
+                session_close_et="16:00",
+                bars_by_ticker={},
+                quotes_by_ticker={"JPM": Quote("JPM", "2026-11-23T15:00:00Z", 239.95, 240.05, 240.0, 4.17)},
+                indicators={"JPM": ind_jpm},
+                daily_bars_by_ticker={"JPM": daily_bars},
+            )
+
+            b_agent = BerkshireStyleAgent(pattern_path=b_pat, universe_fundamentals_path=u_fund)
+            b_state = AgentLedgerState(agent_id="style_berkshire", name=b_agent.name, category=b_agent.category)
+            sig = b_agent.decide(snap, b_state)
+            self.assertEqual(sig.action, "BUY")
+            self.assertEqual(sig.ticker, "JPM")
+            # 2.5 * $5.00 daily ATR = $12.50 -> $240.00 - $12.50 = $227.50 (strictly ignoring same-day/future bars)
+            self.assertAlmostEqual(sig.stop_loss, 227.50, places=2)
+
+    def test_berkshire_blocks_post_stop_loss_rebuy_within_cooldown_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            b_pat = tmp_path / "berkshire_style.json"
+            u_fund = tmp_path / "universe_fundamentals.json"
+            b_pat.write_text(json.dumps({"learned_rules": BerkshireStyleAgent.DEFAULT_RULES}), encoding="utf-8")
+            u_fund.write_text(
+                json.dumps(
+                    {
+                        "JPM": {
+                            "ticker": "JPM",
+                            "sector": "Financials",
+                            "market_cap": 650_000_000_000.0,
+                            "pe_ratio": 14.0,
+                            "dividend_yield_pct": 2.2,
+                            "dist_from_52w_high_pct": -9.0,
+                            "trend_3m_pct": 3.5,
+                            "move_30d_pct": 1.8,
+                            "high_52w": 265.0,
+                            "close": 240.0,
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            b_agent = BerkshireStyleAgent(pattern_path=b_pat, universe_fundamentals_path=u_fund)
+
+            def _snap(ts: str, d_et: str) -> MarketSnapshot:
+                return MarketSnapshot(
+                    decision_timestamp=ts,
+                    trading_date_et=d_et,
+                    trading_day_number=10,
+                    is_near_market_close=False,
+                    session_open_et="09:30",
+                    session_close_et="16:00",
+                    bars_by_ticker={},
+                    quotes_by_ticker={"JPM": Quote("JPM", ts, 239.95, 240.05, 240.0, 4.17)},
+                    indicators={"JPM": _make_indicator("JPM", 240.0)},
+                )
+
+            stop_trade = TradeRecord(
+                trade_id="trd_stop_1",
+                agent_id="style_berkshire",
+                side="SELL",
+                ticker="JPM",
+                shares=8.0,
+                decision_timestamp="2026-12-10T16:31:23Z",
+                fill_timestamp="2026-12-10T16:31:25Z",
+                reference_price=235.0,
+                fill_price=234.9,
+                spread_cost_dollars=0.3,
+                slippage_cost_dollars=0.9,
+                commission_dollars=0.0,
+                notional_dollars=1879.2,
+                stop_loss=235.0,
+                take_profit=260.0,
+                realized_pnl=-50.0,
+                realized_pnl_pct=-2.5,
+                exit_reason="STOP_LOSS",
+            )
+            state_stopped = AgentLedgerState(
+                agent_id="style_berkshire",
+                name=b_agent.name,
+                category=b_agent.category,
+                trades=[stop_trade],
+            )
+
+            # Same-cycle (0 min) stop-out MUST be blocked
+            sig_same = b_agent.decide(_snap("2026-12-10T16:31:23Z", "2026-12-10"), state_stopped)
+            self.assertEqual(sig_same.action, "HOLD")
+
+            # 4 calendar days later (< 5d low_turnover_min_hold_days) MUST still be blocked
+            sig_4d = b_agent.decide(_snap("2026-12-14T15:00:00Z", "2026-12-14"), state_stopped)
+            self.assertEqual(sig_4d.action, "HOLD")
+
+            # 5 calendar days later (>= 5d) MUST be eligible again
+            sig_5d = b_agent.decide(_snap("2026-12-15T15:00:00Z", "2026-12-15"), state_stopped)
+            self.assertEqual(sig_5d.action, "BUY")
+            self.assertEqual(sig_5d.ticker, "JPM")
+
+            # TAKE_PROFIT exit should NOT trigger stop-loss cooldown
+            tp_trade = TradeRecord(**{**stop_trade.to_dict(), "trade_id": "trd_tp_1", "exit_reason": "TAKE_PROFIT", "realized_pnl": 150.0})
+            state_tp = AgentLedgerState(
+                agent_id="style_berkshire",
+                name=b_agent.name,
+                category=b_agent.category,
+                trades=[tp_trade],
+            )
+            sig_tp = b_agent.decide(_snap("2026-12-10T17:00:00Z", "2026-12-10"), state_tp)
+            self.assertEqual(sig_tp.action, "BUY")
+
+    def test_style_agents_hash_matches_audited_bug_fixes_log(self) -> None:
+        cur_hash = compute_all_strategy_hashes()["style_agents.py"]
+        log_path = STATE_DIR / "bug_fixes_log.json"
+        entries = json.loads(log_path.read_text(encoding="utf-8"))
+        matched = [
+            e for e in entries
+            if isinstance(e, dict)
+            and e.get("strategy_logic_changed") is False
+            and str(e.get("file", "")).endswith("/style_agents.py")
+            and e.get("new_sha256") == cur_hash
+        ]
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(matched[0].get("affected_agents"), ["style_berkshire"])
+        self.assertEqual(matched[0].get("measurement_restart_trading_day"), 22)
 
 
 if __name__ == "__main__":
