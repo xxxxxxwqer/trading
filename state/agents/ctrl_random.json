@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1938.26,
-  "equity": 9964.93,
+  "cash": 0.04,
+  "equity": 9963.58,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.02,
-  "current_trading_date_et": "2026-12-24",
-  "day_start_equity": 9938.89,
-  "daily_pnl_pct": 0.26,
+  "current_drawdown_pct": -1.03,
+  "current_trading_date_et": "2026-12-28",
+  "day_start_equity": 9964.93,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "GE": {
       "ticker": "GE",
@@ -65,6 +65,19 @@
       "unrealized_pnl": -6.06,
       "unrealized_pnl_pct": -0.3,
       "market_value": 1989.97
+    },
+    "COST": {
+      "ticker": "COST",
+      "shares": 1.8409,
+      "avg_entry_price": 1052.8666,
+      "current_price": 1052.13,
+      "stop_loss": 1024.81,
+      "take_profit": 1106.77,
+      "opened_at": "2026-12-28T14:30:49Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1936.87
     }
   },
   "pending_orders": [],
@@ -3455,6 +3468,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_6f23735be2fa",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 1.8409,
+      "decision_timestamp": "2026-12-28T14:30:41Z",
+      "fill_timestamp": "2026-12-28T14:30:49Z",
+      "reference_price": 1052.13,
+      "fill_price": 1052.8666,
+      "spread_cost_dollars": 0.3873,
+      "slippage_cost_dollars": 0.9687,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1938.22,
+      "stop_loss": 1024.81,
+      "take_profit": 1106.77,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
       "confidence": 0.5
     }
   ],
@@ -10858,6 +10893,15 @@
       "positions_value": 8026.67,
       "drawdown_pct": -1.02,
       "daily_return_pct": 0.26
+    },
+    {
+      "timestamp": "2026-12-28T14:30:49Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9963.58,
+      "cash": 0.04,
+      "positions_value": 9963.54,
+      "drawdown_pct": -1.03,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -11320,7 +11364,21 @@
         "SELL 12.4326 XOM @ $159.12 [AGENT_SIGNAL: +$5.32 (+0.27%)] \u2014 Null-hypothesis random control: deterministic cycle seed (2e942ada) rolled 0.164 (< 0.25) to randomly exit held position XOM.",
         "SELL 30.5208 NFLX @ $65.22 [AGENT_SIGNAL: +$15.54 (+0.79%)] \u2014 Null-hypothesis random control: deterministic cycle seed (7f90258c) rolled 0.222 (< 0.25) to randomly exit held position NFLX."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-28",
+      "trading_day_number": 22,
+      "start_equity": 9964.93,
+      "end_equity": 9963.58,
+      "daily_pnl": -1.35,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,964.93 to $9,963.58 ($-1.35, -0.01%). Executed 1 trade(s) \u2014 Buys: COST ($1,938); Sells: none.",
+      "highlights": [
+        "BUY 1.8409 COST @ $1052.87 ($1938.22, stop $1024.81) \u2014 Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77)."
+      ]
     }
   ],
-  "last_updated": "2026-12-24T18:00:25Z"
+  "last_updated": "2026-12-28T14:30:49Z"
 }

@@ -5,42 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6060.74,
-  "equity": 9932.34,
+  "cash": 9929.62,
+  "equity": 9929.62,
   "peak_equity": 10036.57,
   "max_drawdown_pct": -1.45,
-  "current_drawdown_pct": -1.04,
-  "current_trading_date_et": "2026-12-24",
-  "day_start_equity": 9942.69,
-  "daily_pnl_pct": -0.1,
-  "positions": {
-    "QQQ": {
-      "ticker": "QQQ",
-      "shares": 2.8411,
-      "avg_entry_price": 682.6876,
-      "current_price": 680.77,
-      "stop_loss": 661.7437,
-      "take_profit": null,
-      "opened_at": "2026-12-24T17:29:00Z",
-      "entry_reasoning": "ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
-      "unrealized_pnl": -5.44,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1934.14
-    },
-    "SPY": {
-      "ticker": "SPY",
-      "shares": 2.6179,
-      "avg_entry_price": 740.9184,
-      "current_price": 740.08,
-      "stop_loss": 718.188,
-      "take_profit": null,
-      "opened_at": "2026-12-24T17:29:00Z",
-      "entry_reasoning": "ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
-      "unrealized_pnl": -2.19,
-      "unrealized_pnl_pct": -0.11,
-      "market_value": 1937.46
-    }
-  },
+  "current_drawdown_pct": -1.07,
+  "current_trading_date_et": "2026-12-28",
+  "day_start_equity": 9932.34,
+  "daily_pnl_pct": -0.03,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1758,6 +1731,50 @@
       "exit_reason": "",
       "reasoning": "ENTRY_OVERNIGHT_DRIFT: target_weight=19.5%, stop=-3.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_66bbb845d715",
+      "agent_id": "overnight_drift",
+      "side": "SELL",
+      "ticker": "QQQ",
+      "shares": 2.8411,
+      "decision_timestamp": "2026-12-28T14:30:41Z",
+      "fill_timestamp": "2026-12-28T14:30:49Z",
+      "reference_price": 680.77,
+      "fill_price": 680.2935,
+      "spread_cost_dollars": 0.387,
+      "slippage_cost_dollars": 0.9668,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1932.78,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -6.8,
+      "realized_pnl_pct": -0.35,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open",
+      "confidence": 0.9
+    },
+    {
+      "trade_id": "trd_882881d4f5cd",
+      "agent_id": "overnight_drift",
+      "side": "SELL",
+      "ticker": "SPY",
+      "shares": 2.6179,
+      "decision_timestamp": "2026-12-28T14:30:41Z",
+      "fill_timestamp": "2026-12-28T14:30:49Z",
+      "reference_price": 740.08,
+      "fill_price": 739.562,
+      "spread_cost_dollars": 0.3874,
+      "slippage_cost_dollars": 0.9686,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1936.1,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -3.55,
+      "realized_pnl_pct": -0.18,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -8853,6 +8870,15 @@
       "positions_value": 3871.6,
       "drawdown_pct": -1.04,
       "daily_return_pct": -0.1
+    },
+    {
+      "timestamp": "2026-12-28T14:30:49Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9929.62,
+      "cash": 9929.62,
+      "positions_value": 0,
+      "drawdown_pct": -1.07,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -9205,7 +9231,22 @@
         "SELL 2.8681 QQQ @ $676.74 [AGENT_SIGNAL: +$1.80 (+0.09%)] \u2014 EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open",
         "SELL 2.6429 SPY @ $733.97 [AGENT_SIGNAL: +$0.70 (+0.04%)] \u2014 EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-28",
+      "trading_day_number": 22,
+      "start_equity": 9932.34,
+      "end_equity": 9929.62,
+      "daily_pnl": -2.72,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 2,
+      "rejections_count": 0,
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,932.34 to $9,929.62 ($-2.72, -0.03%). Executed 2 trade(s) \u2014 Buys: none; Sells: QQQ (AGENT_SIGNAL, $-6.80), SPY (AGENT_SIGNAL, $-3.55).",
+      "highlights": [
+        "SELL 2.8411 QQQ @ $680.29 [AGENT_SIGNAL: $-6.80 (-0.35%)] \u2014 EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open",
+        "SELL 2.6179 SPY @ $739.56 [AGENT_SIGNAL: $-3.55 (-0.18%)] \u2014 EXIT_OPEN_UNWIND: closing overnight SPY/QQQ drift position at market open"
+      ]
     }
   ],
-  "last_updated": "2026-12-24T18:00:25Z"
+  "last_updated": "2026-12-28T14:30:49Z"
 }
