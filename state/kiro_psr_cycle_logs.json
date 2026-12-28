@@ -1,37 +1,5 @@
 [
   {
-    "timestamp": "2026-11-27T14:30:30Z",
-    "trading_date_et": "2026-11-27",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": 1.33,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -0.5729,
-      "P02": -0.3654,
-      "P03": -2.3245,
-      "P04": -1.0897,
-      "P05": -0.0546,
-      "P06": -0.4266,
-      "P07": 1.4312,
-      "P08": -0.7542,
-      "P09": 0.5656,
-      "P10": -1.3747,
-      "P11": -1.4122,
-      "P12": 1.2088
-    },
-    "top_candidates": [],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": 1.33
-      },
-      {
-        "code": "SKIP_OUT_OF_WINDOW"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-27T15:01:54Z",
     "trading_date_et": "2026-11-27",
     "regime": "RISK_OFF",
@@ -11690,6 +11658,60 @@
       },
       {
         "code": "SKIP_OUT_OF_WINDOW"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-28T15:33:25Z",
+    "trading_date_et": "2026-12-28",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.41,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.8547,
+      "P02": 0.7581,
+      "P03": -0.5694,
+      "P04": -0.0904,
+      "P05": 0.1364,
+      "P06": -0.1861,
+      "P07": -0.0219,
+      "P08": 0.4782,
+      "P09": 0.2291,
+      "P10": 0.8979,
+      "P11": -1.0061,
+      "P12": 0.3763
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.7581,
+        "score": 0.7267,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -1.0061,
+        "score": 0.6574,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P01",
+        "ticker": "KO",
+        "z_live": -0.8547,
+        "score": 0.5719,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.41
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
       }
     ]
   }

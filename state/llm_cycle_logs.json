@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-22T17:00:14Z",
-    "trading_date_et": "2026-12-22",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Current market regime is RISK-OFF with a defensive posture and ongoing drawdown; no setups offering a favorable 2:1 reward-to-risk ratio relative to key technical support and resistance levels are present."
-  },
-  {
-    "timestamp_utc": "2026-12-22T17:00:14Z",
-    "trading_date_et": "2026-12-22",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.5,
-    "is_fallback": false,
-    "reasoning": "Existing positions are performing adequately within risk limits and current market regime is defensive/risk-off, so no new catalysts demand an immediate trade entry."
-  },
-  {
-    "timestamp_utc": "2026-12-22T17:00:14Z",
-    "trading_date_et": "2026-12-22",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the risk-off/defensive market regime with SPY down and QQQ showing weakness (-1.78%), we hold our existing positions (AMZN, XLK) and maintain cash discipline without adding new risk."
-  },
-  {
-    "timestamp_utc": "2026-12-22T17:00:14Z",
-    "trading_date_et": "2026-12-22",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "Current market regime is defensive and risk-off with broad weakness in indices (SPY, QQQ) and semiconductor/growth sectors. Maintaining strict capital preservation as no A+ setups with clear uptrend support and required reward-to-risk align with our criteria today."
-  },
-  {
     "timestamp_utc": "2026-12-22T17:31:27Z",
     "trading_date_et": "2026-12-22",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "Current market regime is RISK-OFF / DEFENSIVE with a -0.61% decline in SPY and broad tech weakness, failing to meet our strict low-volatility uptrend alignment criteria for new capital deployment."
+  },
+  {
+    "timestamp_utc": "2026-12-28T15:33:25Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "No asset currently offers a clean technical setup with the required 2:1 reward-to-risk ratio while avoiding extended moves or adverse momentum."
+  },
+  {
+    "timestamp_utc": "2026-12-28T15:33:25Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Existing positions like NVDA and TMO are stable, and recent news regarding AI chip export restrictions introduces mixed sentiment without a clear momentum breakout to warrant new entries."
+  },
+  {
+    "timestamp_utc": "2026-12-28T15:33:25Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash TimeoutError: The read operation timed out | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-2.5-flash HTTP 404 ({ \"error\":"
+  },
+  {
+    "timestamp_utc": "2026-12-28T15:33:25Z",
+    "trading_date_et": "2026-12-28",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Capital preservation is the absolute priority with cash fully intact; current market conditions show mixed rotational action and lack pristine low-volatility A+ setups exceeding a 2.5:1 reward-to-risk ratio."
   }
 ]

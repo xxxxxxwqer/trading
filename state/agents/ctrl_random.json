@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.04,
-  "equity": 9959.19,
+  "equity": 9963.55,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.08,
+  "current_drawdown_pct": -1.03,
   "current_trading_date_et": "2026-12-28",
   "day_start_equity": 9964.93,
-  "daily_pnl_pct": -0.06,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 359.795,
+      "current_price": 359.92,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": 69.58,
-      "unrealized_pnl_pct": 3.53,
-      "market_value": 2043.31
+      "unrealized_pnl": 70.29,
+      "unrealized_pnl_pct": 3.56,
+      "market_value": 2044.02
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 343.82,
+      "current_price": 343.8,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": -5.98,
+      "unrealized_pnl": -6.09,
       "unrealized_pnl_pct": -0.3,
-      "market_value": 1992.02
+      "market_value": 1991.91
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 352.245,
+      "current_price": 352.51,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": 0.05,
-      "unrealized_pnl_pct": 0.0,
-      "market_value": 1997.97
+      "unrealized_pnl": 1.55,
+      "unrealized_pnl_pct": 0.08,
+      "market_value": 1999.47
     },
     "BLK": {
       "ticker": "BLK",
       "shares": 1.7423,
       "avg_entry_price": 1145.6315,
-      "current_price": 1139.43,
+      "current_price": 1140.215,
       "stop_loss": 1120.57,
       "take_profit": 1193.35,
       "opened_at": "2026-12-24T17:29:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -10.8,
-      "unrealized_pnl_pct": -0.54,
-      "market_value": 1985.23
+      "unrealized_pnl": -9.43,
+      "unrealized_pnl_pct": -0.47,
+      "market_value": 1986.6
     },
     "COST": {
       "ticker": "COST",
       "shares": 1.8409,
       "avg_entry_price": 1052.8666,
-      "current_price": 1054.17,
+      "current_price": 1054.655,
       "stop_loss": 1024.81,
       "take_profit": 1106.77,
       "opened_at": "2026-12-28T14:30:49Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
-      "unrealized_pnl": 2.4,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 1940.62
+      "unrealized_pnl": 3.29,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 1941.51
     }
   },
   "pending_orders": [],
@@ -3808,6 +3808,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 162.5,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (89dfeb50) rolled 0.471 to randomly buy MS at $167.21 with a 2.81% stop ($162.50) and 2R target ($176.63)."
+    },
+    {
+      "timestamp": "2026-12-28T15:33:25Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "ABBV",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 288.63,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (efda1c4a) rolled 0.597 to randomly buy ABBV at $294.17 with a 1.88% stop ($288.63) and 2R target ($305.25)."
     }
   ],
   "equity_curve": [
@@ -10965,6 +10974,15 @@
       "positions_value": 9959.15,
       "drawdown_pct": -1.08,
       "daily_return_pct": -0.06
+    },
+    {
+      "timestamp": "2026-12-28T15:33:32Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9963.55,
+      "cash": 0.04,
+      "positions_value": 9963.51,
+      "drawdown_pct": -1.03,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -11432,17 +11450,18 @@
       "trading_date_et": "2026-12-28",
       "trading_day_number": 22,
       "start_equity": 9964.93,
-      "end_equity": 9959.19,
-      "daily_pnl": -5.74,
-      "daily_pnl_pct": -0.06,
+      "end_equity": 9963.55,
+      "daily_pnl": -1.38,
+      "daily_pnl_pct": -0.01,
       "trades_count": 1,
-      "rejections_count": 1,
-      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,964.93 to $9,959.19 ($-5.74, -0.06%). Executed 1 trade(s) \u2014 Buys: COST ($1,938); Sells: none. Risk Manager blocked 1 order(s) (MS: Max open positions (5) reached).",
+      "rejections_count": 2,
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,964.93 to $9,963.55 ($-1.38, -0.01%). Executed 1 trade(s) \u2014 Buys: COST ($1,938); Sells: none. Risk Manager blocked 2 order(s) (MS: Max open positions (5) reached; ABBV: Max open positions (5) reached).",
       "highlights": [
         "BUY 1.8409 COST @ $1052.87 ($1938.22, stop $1024.81) \u2014 Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
-        "REJECTED BUY MS: Max open positions (5) reached"
+        "REJECTED BUY MS: Max open positions (5) reached",
+        "REJECTED BUY ABBV: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-28T15:28:09Z"
+  "last_updated": "2026-12-28T15:33:32Z"
 }
