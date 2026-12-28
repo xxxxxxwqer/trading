@@ -5,53 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1966.54,
-  "equity": 9871.97,
+  "cash": 0.0,
+  "equity": 9868.35,
   "peak_equity": 10051.26,
   "max_drawdown_pct": -1.92,
-  "current_drawdown_pct": -1.78,
+  "current_drawdown_pct": -1.82,
   "current_trading_date_et": "2026-12-28",
   "day_start_equity": 9870.99,
-  "daily_pnl_pct": 0.01,
+  "daily_pnl_pct": -0.03,
   "positions": {
     "AXP": {
       "ticker": "AXP",
       "shares": 6.4306,
       "avg_entry_price": 307.2149,
-      "current_price": 306.71,
+      "current_price": 306.95,
       "stop_loss": 305.32,
       "take_profit": 310.36,
       "opened_at": "2026-12-28T16:00:30Z",
       "entry_reasoning": "Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36.",
-      "unrealized_pnl": -3.25,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 1972.33
+      "unrealized_pnl": -1.71,
+      "unrealized_pnl_pct": -0.09,
+      "market_value": 1973.87
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.6073,
       "avg_entry_price": 259.6917,
-      "current_price": 260.815,
+      "current_price": 260.575,
       "stop_loss": 258.37,
       "take_profit": 261.79,
       "opened_at": "2026-12-28T16:31:49Z",
       "entry_reasoning": "Buying JNJ on 30-min Opening Range Breakout: price $259.51 cleared ORH $258.81 (ORL $257.93) on 1.25x relative volume. Stop placed at opening range midpoint ($258.37) with 2R intraday target at $261.79.",
-      "unrealized_pnl": 8.55,
-      "unrealized_pnl_pct": 0.43,
-      "market_value": 1984.1
+      "unrealized_pnl": 6.72,
+      "unrealized_pnl_pct": 0.34,
+      "market_value": 1982.27
     },
     "LLY": {
       "ticker": "LLY",
       "shares": 1.4597,
       "avg_entry_price": 1353.8472,
-      "current_price": 1351.625,
+      "current_price": 1350.29,
       "stop_loss": 1346.38,
       "take_profit": 1366.49,
       "opened_at": "2026-12-28T18:01:02Z",
       "entry_reasoning": "Buying LLY on 30-min Opening Range Breakout: price $1353.09 cleared ORH $1352.29 (ORL $1340.48) on 1.10x relative volume. Stop placed at opening range midpoint ($1346.38) with 2R intraday target at $1366.49.",
-      "unrealized_pnl": -3.24,
-      "unrealized_pnl_pct": -0.16,
-      "market_value": 1972.97
+      "unrealized_pnl": -5.19,
+      "unrealized_pnl_pct": -0.26,
+      "market_value": 1971.02
     },
     "HON": {
       "ticker": "HON",
@@ -65,6 +65,19 @@
       "unrealized_pnl": -1.08,
       "unrealized_pnl_pct": -0.05,
       "market_value": 1976.03
+    },
+    "INTC": {
+      "ticker": "INTC",
+      "shares": 33.9553,
+      "avg_entry_price": 57.9155,
+      "current_price": 57.875,
+      "stop_loss": 56.52,
+      "take_profit": 60.58,
+      "opened_at": "2026-12-28T19:30:08Z",
+      "entry_reasoning": "Buying INTC on 30-min Opening Range Breakout: price $57.88 cleared ORH $57.08 (ORL $55.95) on 1.31x relative volume. Stop placed at opening range midpoint ($56.52) with 2R intraday target at $60.58.",
+      "unrealized_pnl": -1.38,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1965.16
     }
   },
   "pending_orders": [],
@@ -1783,6 +1796,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "Buying HON on 30-min Opening Range Breakout: price $235.39 cleared ORH $234.39 (ORL $234.30) on 1.26x relative volume. Stop placed at opening range midpoint ($234.34) with 2R intraday target at $237.49.",
+      "confidence": 0.77
+    },
+    {
+      "trade_id": "trd_30751bd561c2",
+      "agent_id": "coded_orb",
+      "side": "BUY",
+      "ticker": "INTC",
+      "shares": 33.9553,
+      "decision_timestamp": "2026-12-28T19:30:04Z",
+      "fill_timestamp": "2026-12-28T19:30:08Z",
+      "reference_price": 57.875,
+      "fill_price": 57.9155,
+      "spread_cost_dollars": 0.3939,
+      "slippage_cost_dollars": 0.9813,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1966.54,
+      "stop_loss": 56.52,
+      "take_profit": 60.58,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying INTC on 30-min Opening Range Breakout: price $57.88 cleared ORH $57.08 (ORL $55.95) on 1.31x relative volume. Stop placed at opening range midpoint ($56.52) with 2R intraday target at $60.58.",
       "confidence": 0.77
     }
   ],
@@ -9185,6 +9220,15 @@
       "positions_value": 7905.43,
       "drawdown_pct": -1.78,
       "daily_return_pct": 0.01
+    },
+    {
+      "timestamp": "2026-12-28T19:30:08Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9868.35,
+      "cash": 0.0,
+      "positions_value": 9868.35,
+      "drawdown_pct": -1.82,
+      "daily_return_pct": -0.03
     }
   ],
   "daily_journal": [
@@ -9534,19 +9578,20 @@
       "trading_date_et": "2026-12-28",
       "trading_day_number": 22,
       "start_equity": 9870.99,
-      "end_equity": 9871.97,
-      "daily_pnl": 0.98,
-      "daily_pnl_pct": 0.01,
-      "trades_count": 4,
+      "end_equity": 9868.35,
+      "daily_pnl": -2.64,
+      "daily_pnl_pct": -0.03,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,870.99 to $9,871.97 (+$0.98, +0.01%). Executed 4 trade(s) \u2014 Buys: AXP ($1,976), JNJ ($1,976), LLY ($1,976), HON ($1,977); Sells: none.",
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,870.99 to $9,868.35 ($-2.64, -0.03%). Executed 5 trade(s) \u2014 Buys: AXP ($1,976), JNJ ($1,976), LLY ($1,976), HON ($1,977), INTC ($1,967); Sells: none.",
       "highlights": [
         "BUY 6.4306 AXP @ $307.21 ($1975.58, stop $305.32) \u2014 Buying AXP on 30-min Opening Range Breakout: price $307.00 cleared ORH $305.90 (ORL $304.74) on 1.24x relative volume. Stop placed at opening range midpoint ($305.32) with 2R intraday target at $310.36.",
         "BUY 7.6073 JNJ @ $259.69 ($1975.55, stop $258.37) \u2014 Buying JNJ on 30-min Opening Range Breakout: price $259.51 cleared ORH $258.81 (ORL $257.93) on 1.25x relative volume. Stop placed at opening range midpoint ($258.37) with 2R intraday target at $261.79.",
         "BUY 1.4597 LLY @ $1353.85 ($1976.21, stop $1346.38) \u2014 Buying LLY on 30-min Opening Range Breakout: price $1353.09 cleared ORH $1352.29 (ORL $1340.48) on 1.10x relative volume. Stop placed at opening range midpoint ($1346.38) with 2R intraday target at $1366.49.",
-        "BUY 8.3876 HON @ $235.72 ($1977.11, stop $234.34) \u2014 Buying HON on 30-min Opening Range Breakout: price $235.39 cleared ORH $234.39 (ORL $234.30) on 1.26x relative volume. Stop placed at opening range midpoint ($234.34) with 2R intraday target at $237.49."
+        "BUY 8.3876 HON @ $235.72 ($1977.11, stop $234.34) \u2014 Buying HON on 30-min Opening Range Breakout: price $235.39 cleared ORH $234.39 (ORL $234.30) on 1.26x relative volume. Stop placed at opening range midpoint ($234.34) with 2R intraday target at $237.49.",
+        "BUY 33.9553 INTC @ $57.92 ($1966.54, stop $56.52) \u2014 Buying INTC on 30-min Opening Range Breakout: price $57.88 cleared ORH $57.08 (ORL $55.95) on 1.31x relative volume. Stop placed at opening range midpoint ($56.52) with 2R intraday target at $60.58."
       ]
     }
   ],
-  "last_updated": "2026-12-28T19:24:59Z"
+  "last_updated": "2026-12-28T19:30:08Z"
 }
