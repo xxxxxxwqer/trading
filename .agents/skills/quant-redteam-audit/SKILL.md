@@ -28,7 +28,7 @@ Act as an **Adversarial Institutional Quantitative Risk Auditor**. Default verdi
    - Execute:
      - `python -m hedge_fund audit --check-only` (verifies Core v1.2 `fund-lock-v1.2`, ledger reconciliation, guardrails, static scan, and Core unit tests).
      - `python -m hedge_fund verify` (Core v1.2 lock + NAV compounding check).
-     - `python -m hedge_fund lev-verify` (Track #2 `fund-lev-lock-v1.0` + 6-sleeve NAV compounding check).
+     - `python -m hedge_fund lev-verify` (Track #2 `fund-lev-lock-v1.1` @ `c9a93b19` + 6-sleeve NAV compounding check).
      - `python -m hedge_fund lev-audit` (Track #2 gate: lock tag, ledger, static scan, Track #2 unit tests).
      - On a trusted network only: add `--remote origin` to confirm the lock tags are identical on GitHub.
    - Confirm ZERO unintentional edits to AI Trading Arena's 18 locked files or `state/`.

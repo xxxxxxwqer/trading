@@ -12,7 +12,7 @@ description: >-
 ## Hard Isolation Boundaries
 1. **AI Trading Arena (`src/arena/`, `state/`)**: NEVER modify `state/` or any of the 18 SHA-256 locked files.
 2. **Core v1.2 (`fund-lock-v1.2`)**: Locked files are `hedge-fund/config.json`, `src/hedge_fund/engine.py`, `src/hedge_fund/pods/cio_risk_allocator.py`, `src/hedge_fund/pods/etf_vol_parity_pod.py`. Preserve real live Day 1+ ledger in `hedge-fund/state/fund_state.json`.
-3. **Track #2 Leveraged Suite (`fund-lev-lock-v1.0`)**: Locked files are `hedge-fund/leveraged_config.json`, `src/hedge_fund/leveraged_engine.py`, `src/hedge_fund/pods/etf_vol_parity_pod.py`. State lives in `hedge-fund/state/leveraged_state.json`.
+3. **Track #2 Leveraged Suite (`fund-lev-lock-v1.1` @ `c9a93b19`)**: Locked files are `hedge-fund/leveraged_config.json`, `src/hedge_fund/leveraged_engine.py`, `src/hedge_fund/pods/etf_vol_parity_pod.py`. State lives in `hedge-fund/state/leveraged_state.json`.
 4. **Virtual Paper Only**: Zero live brokerage endpoints or real-money API keys.
 
 ## Engineering Rules
