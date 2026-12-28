@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.04,
-  "equity": 9949.94,
+  "equity": 9939.49,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.17,
+  "current_drawdown_pct": -1.27,
   "current_trading_date_et": "2026-12-28",
   "day_start_equity": 9964.93,
-  "daily_pnl_pct": -0.15,
+  "daily_pnl_pct": -0.26,
   "positions": {
     "GE": {
       "ticker": "GE",
       "shares": 5.6791,
       "avg_entry_price": 347.5432,
-      "current_price": 360.115,
+      "current_price": 359.76,
       "stop_loss": 339.18,
       "take_profit": 363.54,
       "opened_at": "2026-12-22T19:32:33Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (27dfc198) rolled 0.572 to randomly buy GE at $347.30 with a 2.34% stop ($339.18) and 2R target ($363.54).",
-      "unrealized_pnl": 71.4,
-      "unrealized_pnl_pct": 3.62,
-      "market_value": 2045.13
+      "unrealized_pnl": 69.38,
+      "unrealized_pnl_pct": 3.52,
+      "market_value": 2043.11
     },
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 343.71,
+      "current_price": 343.1,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": -6.61,
-      "unrealized_pnl_pct": -0.33,
-      "market_value": 1991.39
+      "unrealized_pnl": -10.15,
+      "unrealized_pnl_pct": -0.51,
+      "market_value": 1987.85
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 350.35,
+      "current_price": 350.205,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": -10.7,
-      "unrealized_pnl_pct": -0.54,
-      "market_value": 1987.22
+      "unrealized_pnl": -11.52,
+      "unrealized_pnl_pct": -0.58,
+      "market_value": 1986.4
     },
     "BLK": {
       "ticker": "BLK",
       "shares": 1.7423,
       "avg_entry_price": 1145.6315,
-      "current_price": 1137.59,
+      "current_price": 1136.81,
       "stop_loss": 1120.57,
       "take_profit": 1193.35,
       "opened_at": "2026-12-24T17:29:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -14.01,
-      "unrealized_pnl_pct": -0.7,
-      "market_value": 1982.02
+      "unrealized_pnl": -15.37,
+      "unrealized_pnl_pct": -0.77,
+      "market_value": 1980.66
     },
     "COST": {
       "ticker": "COST",
       "shares": 1.8409,
       "avg_entry_price": 1052.8666,
-      "current_price": 1056.08,
+      "current_price": 1054.61,
       "stop_loss": 1024.81,
       "take_profit": 1106.77,
       "opened_at": "2026-12-28T14:30:49Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
-      "unrealized_pnl": 5.92,
-      "unrealized_pnl_pct": 0.31,
-      "market_value": 1944.14
+      "unrealized_pnl": 3.21,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 1941.43
     }
   },
   "pending_orders": [],
@@ -3799,6 +3799,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 296.64,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (5f3a6129) rolled 0.561 to randomly buy AXP at $301.69 with a 1.67% stop ($296.64) and 2R target ($311.79)."
+    },
+    {
+      "timestamp": "2026-12-28T15:01:57Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "MS",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 162.5,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (89dfeb50) rolled 0.471 to randomly buy MS at $167.21 with a 2.81% stop ($162.50) and 2R target ($176.63)."
     }
   ],
   "equity_curve": [
@@ -10929,6 +10938,15 @@
       "positions_value": 9949.9,
       "drawdown_pct": -1.17,
       "daily_return_pct": -0.15
+    },
+    {
+      "timestamp": "2026-12-28T15:02:04Z",
+      "trading_date_et": "2026-12-28",
+      "equity": 9939.49,
+      "cash": 0.04,
+      "positions_value": 9939.45,
+      "drawdown_pct": -1.27,
+      "daily_return_pct": -0.26
     }
   ],
   "daily_journal": [
@@ -11396,16 +11414,17 @@
       "trading_date_et": "2026-12-28",
       "trading_day_number": 22,
       "start_equity": 9964.93,
-      "end_equity": 9949.94,
-      "daily_pnl": -14.99,
-      "daily_pnl_pct": -0.15,
+      "end_equity": 9939.49,
+      "daily_pnl": -25.44,
+      "daily_pnl_pct": -0.26,
       "trades_count": 1,
-      "rejections_count": 0,
-      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,964.93 to $9,949.94 ($-14.99, -0.15%). Executed 1 trade(s) \u2014 Buys: COST ($1,938); Sells: none.",
+      "rejections_count": 1,
+      "summary_text": "Day 22 (2026-12-28): Equity moved from $9,964.93 to $9,939.49 ($-25.44, -0.26%). Executed 1 trade(s) \u2014 Buys: COST ($1,938); Sells: none. Risk Manager blocked 1 order(s) (MS: Max open positions (5) reached).",
       "highlights": [
-        "BUY 1.8409 COST @ $1052.87 ($1938.22, stop $1024.81) \u2014 Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77)."
+        "BUY 1.8409 COST @ $1052.87 ($1938.22, stop $1024.81) \u2014 Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
+        "REJECTED BUY MS: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-28T14:56:53Z"
+  "last_updated": "2026-12-28T15:02:04Z"
 }
