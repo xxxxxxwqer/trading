@@ -1,59 +1,5 @@
 [
   {
-    "timestamp": "2026-11-30T16:33:41Z",
-    "trading_date_et": "2026-11-30",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": 0.3,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -0.692,
-      "P02": 0.2923,
-      "P03": -0.9106,
-      "P04": -1.242,
-      "P05": -0.2396,
-      "P06": -0.163,
-      "P07": 0.7215,
-      "P08": -0.5,
-      "P09": 0.1743,
-      "P10": -0.724,
-      "P11": -1.0774,
-      "P12": 1.3838
-    },
-    "top_candidates": [
-      {
-        "pair_id": "P12",
-        "ticker": "PG",
-        "z_live": 1.3838,
-        "score": 0.9855,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P04",
-        "ticker": "JPM",
-        "z_live": -1.242,
-        "score": 0.9099,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P03",
-        "ticker": "XOM",
-        "z_live": -0.9106,
-        "score": 0.8493,
-        "result": "SKIP_Z_WEAK"
-      }
-    ],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": 0.3
-      },
-      {
-        "code": "SKIP_NO_CANDIDATE"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-30T17:04:16Z",
     "trading_date_et": "2026-11-30",
     "regime": "RISK_OFF",
@@ -11759,6 +11705,44 @@
       {
         "code": "REGIME_NORMAL",
         "spy_intraday_pct": -0.19
+      },
+      {
+        "code": "SKIP_OUT_OF_WINDOW"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-29T14:30:43Z",
+    "trading_date_et": "2026-12-29",
+    "regime": "NORMAL",
+    "spy_intraday_pct": 0.0,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": 0.2198,
+      "P02": 0.414,
+      "P03": -0.7183,
+      "P04": 0.2583,
+      "P05": 0.4154,
+      "P06": 0.1303,
+      "P07": 0.045,
+      "P08": 0.7193,
+      "P09": 0.3757,
+      "P10": 0.8104,
+      "P11": -1.0466,
+      "P12": 0.1067
+    },
+    "top_candidates": [],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": 0.0
+      },
+      {
+        "code": "EXIT_NEWS_VETO",
+        "ticker": "CRM",
+        "pair_id": "P11",
+        "detail": "24h veto keyword headline hit on CRM/ADBE"
       },
       {
         "code": "SKIP_OUT_OF_WINDOW"

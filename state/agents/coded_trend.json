@@ -5,14 +5,14 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 3.3,
-  "equity": 10094.3,
+  "cash": 2005.48,
+  "equity": 10092.9,
   "peak_equity": 10105.08,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.11,
-  "current_trading_date_et": "2026-12-28",
-  "day_start_equity": 10063.5,
-  "daily_pnl_pct": 0.31,
+  "current_drawdown_pct": -0.12,
+  "current_trading_date_et": "2026-12-29",
+  "day_start_equity": 10094.3,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "JPM": {
       "ticker": "JPM",
@@ -39,19 +39,6 @@
       "unrealized_pnl": 33.2,
       "unrealized_pnl_pct": 1.66,
       "market_value": 2037.99
-    },
-    "LMT": {
-      "ticker": "LMT",
-      "shares": 3.2122,
-      "avg_entry_price": 623.1059,
-      "current_price": 623.74,
-      "stop_loss": 613.33,
-      "take_profit": 641.35,
-      "opened_at": "2026-12-23T16:32:23Z",
-      "entry_reasoning": "Buying LMT on momentum breakout: price $622.67 is at/near 20-bar high ($622.35) with 10-SMA ($617.72) > 30-SMA ($613.00), RSI(14) at 69.5, and volume ratio 1.12x. Stop set at $613.33 and target at $641.35.",
-      "unrealized_pnl": 2.04,
-      "unrealized_pnl_pct": 0.1,
-      "market_value": 2003.58
     },
     "XOM": {
       "ticker": "XOM",
@@ -2127,6 +2114,28 @@
       "exit_reason": "",
       "reasoning": "Buying TMO on momentum breakout: price $725.93 is at/near 20-bar high ($726.77) with 10-SMA ($722.00) > 30-SMA ($719.83), RSI(14) at 71.2, and volume ratio 1.07x. Stop set at $715.05 and target at $747.71.",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_609ca4ecc767",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "LMT",
+      "shares": 3.2122,
+      "decision_timestamp": "2026-12-29T14:30:43Z",
+      "fill_timestamp": "2026-12-29T14:30:53Z",
+      "reference_price": 623.74,
+      "fill_price": 623.3035,
+      "spread_cost_dollars": 0.4006,
+      "slippage_cost_dollars": 1.0016,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2002.18,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 0.64,
+      "realized_pnl_pct": 0.03,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting LMT on trend breakdown: last price ($623.74) fell below 20-SMA ($625.00).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -9600,6 +9609,15 @@
       "positions_value": 10091.0,
       "drawdown_pct": -0.11,
       "daily_return_pct": 0.31
+    },
+    {
+      "timestamp": "2026-12-29T14:30:53Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 10092.9,
+      "cash": 2005.48,
+      "positions_value": 8087.42,
+      "drawdown_pct": -0.12,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -9979,7 +9997,21 @@
       "rejections_count": 0,
       "summary_text": "Day 22 (2026-12-28): Equity moved from $10,063.50 to $10,094.30 (+$30.80, +0.31%). No new trades executed; held existing position(s): JPM (6.48 sh, +1.20%), UNP (6.96 sh, +1.66%), LMT (3.21 sh, +0.10%), XOM (12.50 sh, +1.43%), TMO (2.77 sh, +0.09%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-29",
+      "trading_day_number": 23,
+      "start_equity": 10094.3,
+      "end_equity": 10092.9,
+      "daily_pnl": -1.4,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $10,094.30 to $10,092.90 ($-1.40, -0.01%). Executed 1 trade(s) \u2014 Buys: none; Sells: LMT (AGENT_SIGNAL, +$0.64).",
+      "highlights": [
+        "SELL 3.2122 LMT @ $623.30 [AGENT_SIGNAL: +$0.64 (+0.03%)] \u2014 Exiting LMT on trend breakdown: last price ($623.74) fell below 20-SMA ($625.00)."
+      ]
     }
   ],
-  "last_updated": "2026-12-28T21:02:35Z"
+  "last_updated": "2026-12-29T14:30:53Z"
 }
