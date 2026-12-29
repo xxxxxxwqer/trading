@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1977.78,
-  "equity": 9938.19,
+  "cash": 0.01,
+  "equity": 9936.43,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.29,
+  "current_drawdown_pct": -1.3,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 9973.75,
-  "daily_pnl_pct": -0.36,
+  "daily_pnl_pct": -0.37,
   "positions": {
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 343.13,
+      "current_price": 343.18,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": -9.97,
-      "unrealized_pnl_pct": -0.5,
-      "market_value": 1988.03
+      "unrealized_pnl": -9.68,
+      "unrealized_pnl_pct": -0.48,
+      "market_value": 1988.32
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 354.81,
+      "current_price": 354.74,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": 14.6,
-      "unrealized_pnl_pct": 0.73,
-      "market_value": 2012.52
+      "unrealized_pnl": 14.2,
+      "unrealized_pnl_pct": 0.71,
+      "market_value": 2012.12
     },
     "BLK": {
       "ticker": "BLK",
       "shares": 1.7423,
       "avg_entry_price": 1145.6315,
-      "current_price": 1138.375,
+      "current_price": 1138.08,
       "stop_loss": 1120.57,
       "take_profit": 1193.35,
       "opened_at": "2026-12-24T17:29:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -12.64,
-      "unrealized_pnl_pct": -0.63,
-      "market_value": 1983.39
+      "unrealized_pnl": -13.15,
+      "unrealized_pnl_pct": -0.66,
+      "market_value": 1982.88
     },
     "WFC": {
       "ticker": "WFC",
       "shares": 24.8176,
       "avg_entry_price": 79.6807,
-      "current_price": 79.64,
+      "current_price": 79.65,
       "stop_loss": 77.37,
       "take_profit": 84.13,
       "opened_at": "2026-12-29T19:03:28Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (ea348745) rolled 0.400 to randomly buy WFC at $79.62 with a 2.83% stop ($77.37) and 2R target ($84.13).",
-      "unrealized_pnl": -1.01,
-      "unrealized_pnl_pct": -0.05,
-      "market_value": 1976.47
+      "unrealized_pnl": -0.76,
+      "unrealized_pnl_pct": -0.04,
+      "market_value": 1976.72
+    },
+    "MRK": {
+      "ticker": "MRK",
+      "shares": 14.2823,
+      "avg_entry_price": 138.4769,
+      "current_price": 138.38,
+      "stop_loss": 135.66,
+      "take_profit": 143.82,
+      "opened_at": "2026-12-29T20:31:11Z",
+      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
+      "unrealized_pnl": -1.39,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1976.38
     }
   },
   "pending_orders": [],
@@ -3631,6 +3644,28 @@
       "realized_pnl_pct": -0.58,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (9cfea278) rolled 0.243 (< 0.25) to randomly exit held position SMH.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_589448f4165f",
+      "agent_id": "ctrl_random",
+      "side": "BUY",
+      "ticker": "MRK",
+      "shares": 14.2823,
+      "decision_timestamp": "2026-12-29T20:31:03Z",
+      "fill_timestamp": "2026-12-29T20:31:11Z",
+      "reference_price": 138.38,
+      "fill_price": 138.4769,
+      "spread_cost_dollars": 0.3956,
+      "slippage_cost_dollars": 0.9883,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1977.77,
+      "stop_loss": 135.66,
+      "take_profit": 143.82,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
       "confidence": 0.5
     }
   ],
@@ -11835,6 +11870,15 @@
       "positions_value": 7960.41,
       "drawdown_pct": -1.29,
       "daily_return_pct": -0.36
+    },
+    {
+      "timestamp": "2026-12-29T20:31:11Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 9936.43,
+      "cash": 0.01,
+      "positions_value": 9936.42,
+      "drawdown_pct": -1.3,
+      "daily_return_pct": -0.37
     }
   ],
   "daily_journal": [
@@ -12325,16 +12369,17 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 9973.75,
-      "end_equity": 9938.19,
-      "daily_pnl": -35.56,
-      "daily_pnl_pct": -0.36,
-      "trades_count": 6,
+      "end_equity": 9936.43,
+      "daily_pnl": -37.32,
+      "daily_pnl_pct": -0.37,
+      "trades_count": 7,
       "rejections_count": 3,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,938.19 ($-35.56, -0.36%). Executed 6 trade(s) \u2014 Buys: KO ($1,994), SMH ($1,989), WFC ($1,977); Sells: KO (AGENT_SIGNAL, $-12.48), COST (AGENT_SIGNAL, +$0.68), SMH (AGENT_SIGNAL, $-11.49). Risk Manager blocked 3 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,936.43 ($-37.32, -0.37%). Executed 7 trade(s) \u2014 Buys: KO ($1,994), SMH ($1,989), WFC ($1,977), MRK ($1,978); Sells: KO (AGENT_SIGNAL, $-12.48), COST (AGENT_SIGNAL, +$0.68), SMH (AGENT_SIGNAL, $-11.49). Risk Manager blocked 3 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
       "highlights": [
         "BUY 21.0350 KO @ $94.80 ($1994.06, stop $92.88) \u2014 Null-hypothesis random control: deterministic cycle seed (df80c828) rolled 0.585 to randomly buy KO at $94.83 with a 2.06% stop ($92.88) and 2R target ($98.73).",
         "BUY 4.4628 SMH @ $445.74 ($1989.26, stop $435.71) \u2014 Null-hypothesis random control: deterministic cycle seed (7d2ff78c) rolled 0.499 to randomly buy SMH at $445.43 with a 2.18% stop ($435.71) and 2R target ($464.87).",
         "BUY 24.8176 WFC @ $79.68 ($1977.48, stop $77.37) \u2014 Null-hypothesis random control: deterministic cycle seed (ea348745) rolled 0.400 to randomly buy WFC at $79.62 with a 2.83% stop ($77.37) and 2R target ($84.13).",
+        "BUY 14.2823 MRK @ $138.48 ($1977.77, stop $135.66) \u2014 Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
         "SELL 21.0350 KO @ $94.20 [AGENT_SIGNAL: $-12.48 (-0.63%)] \u2014 Null-hypothesis random control: deterministic cycle seed (b53d2c45) rolled 0.177 (< 0.25) to randomly exit held position KO.",
         "SELL 1.8409 COST @ $1053.23 [AGENT_SIGNAL: +$0.68 (+0.03%)] \u2014 Null-hypothesis random control: deterministic cycle seed (ea5305a4) rolled 0.070 (< 0.25) to randomly exit held position COST.",
         "SELL 4.4628 SMH @ $443.17 [AGENT_SIGNAL: $-11.49 (-0.58%)] \u2014 Null-hypothesis random control: deterministic cycle seed (9cfea278) rolled 0.243 (< 0.25) to randomly exit held position SMH.",
@@ -12344,5 +12389,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-29T20:25:58Z"
+  "last_updated": "2026-12-29T20:31:11Z"
 }
