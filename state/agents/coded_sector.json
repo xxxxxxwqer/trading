@@ -5,40 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6020.82,
-  "equity": 10079.23,
+  "cash": 8032.14,
+  "equity": 10077.38,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -4.19,
-  "current_drawdown_pct": -0.96,
+  "current_drawdown_pct": -0.98,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 10073.87,
-  "daily_pnl_pct": 0.05,
+  "daily_pnl_pct": 0.03,
   "positions": {
     "XLE": {
       "ticker": "XLE",
       "shares": 32.5494,
       "avg_entry_price": 62.0434,
-      "current_price": 62.83,
+      "current_price": 62.835,
       "stop_loss": 61.07,
       "take_profit": 64.48,
       "opened_at": "2026-12-24T15:02:25Z",
       "entry_reasoning": "Rotating into top-ranked sector ETF XLE (rank #2 of 11, composite RS score +3.23%, RS vs SPY +1.36%, 5d change +6.04%) trading at $62.00 above 20-SMA ($61.57). Stop at $61.07, target at $64.48.",
-      "unrealized_pnl": 25.6,
-      "unrealized_pnl_pct": 1.27,
-      "market_value": 2045.08
-    },
-    "XLB": {
-      "ticker": "XLB",
-      "shares": 40.4284,
-      "avg_entry_price": 49.8749,
-      "current_price": 49.8,
-      "stop_loss": 49.09,
-      "take_profit": 51.83,
-      "opened_at": "2026-12-29T16:04:57Z",
-      "entry_reasoning": "Rotating into top-ranked sector ETF XLB (rank #5 of 11, composite RS score +0.73%, RS vs SPY +0.19%, 5d change +1.54%) trading at $49.84 above 20-SMA ($49.82). Stop at $49.09, target at $51.83.",
-      "unrealized_pnl": -3.03,
-      "unrealized_pnl_pct": -0.15,
-      "market_value": 2013.33
+      "unrealized_pnl": 25.76,
+      "unrealized_pnl_pct": 1.28,
+      "market_value": 2045.24
     }
   },
   "pending_orders": [],
@@ -3430,6 +3417,28 @@
       "exit_reason": "",
       "reasoning": "Rotating into top-ranked sector ETF XLB (rank #5 of 11, composite RS score +0.73%, RS vs SPY +0.19%, 5d change +1.54%) trading at $49.84 above 20-SMA ($49.82). Stop at $49.09, target at $51.83.",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_7c8cc4e04cf4",
+      "agent_id": "coded_sector",
+      "side": "SELL",
+      "ticker": "XLB",
+      "shares": 40.4284,
+      "decision_timestamp": "2026-12-29T16:31:29Z",
+      "fill_timestamp": "2026-12-29T16:31:38Z",
+      "reference_price": 49.785,
+      "fill_price": 49.7501,
+      "spread_cost_dollars": 0.4043,
+      "slippage_cost_dollars": 1.0067,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2011.32,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -5.04,
+      "realized_pnl_pct": -0.25,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Rotating out of sector ETF XLB: relative-strength rank slipped to #6 of 11 (composite score +0.80%) and price ($49.78) broke below 20-SMA ($49.82).",
+      "confidence": 0.83
     }
   ],
   "rejections": [],
@@ -11011,6 +11020,15 @@
       "positions_value": 4058.41,
       "drawdown_pct": -0.96,
       "daily_return_pct": 0.05
+    },
+    {
+      "timestamp": "2026-12-29T16:31:38Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 10077.38,
+      "cash": 8032.14,
+      "positions_value": 2045.24,
+      "drawdown_pct": -0.98,
+      "daily_return_pct": 0.03
     }
   ],
   "daily_journal": [
@@ -11454,19 +11472,20 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 10073.87,
-      "end_equity": 10079.23,
-      "daily_pnl": 5.36,
-      "daily_pnl_pct": 0.05,
-      "trades_count": 4,
+      "end_equity": 10077.38,
+      "daily_pnl": 3.51,
+      "daily_pnl_pct": 0.03,
+      "trades_count": 5,
       "rejections_count": 0,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $10,073.87 to $10,079.23 (+$5.36, +0.05%). Executed 4 trade(s) \u2014 Buys: XLB ($2,016); Sells: XLV (AGENT_SIGNAL, $-5.43), XLI (AGENT_SIGNAL, +$35.17), XLF (AGENT_SIGNAL, $-7.67).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $10,073.87 to $10,077.38 (+$3.51, +0.03%). Executed 5 trade(s) \u2014 Buys: XLB ($2,016); Sells: XLV (AGENT_SIGNAL, $-5.43), XLI (AGENT_SIGNAL, +$35.17), XLF (AGENT_SIGNAL, $-7.67), XLB (AGENT_SIGNAL, $-5.04).",
       "highlights": [
         "BUY 40.4284 XLB @ $49.87 ($2016.36, stop $49.09) \u2014 Rotating into top-ranked sector ETF XLB (rank #5 of 11, composite RS score +0.73%, RS vs SPY +0.19%, 5d change +1.54%) trading at $49.84 above 20-SMA ($49.82). Stop at $49.09, target at $51.83.",
         "SELL 11.1024 XLV @ $181.21 [AGENT_SIGNAL: $-5.43 (-0.27%)] \u2014 Rotating out of sector ETF XLV: price ($181.34) broke below 20-SMA ($181.41).",
         "SELL 12.0241 XLI @ $169.49 [AGENT_SIGNAL: +$35.17 (+1.76%)] \u2014 Rotating out of sector ETF XLI: price ($169.61) broke below 20-SMA ($169.63).",
-        "SELL 35.9578 XLF @ $55.87 [AGENT_SIGNAL: $-7.67 (-0.38%)] \u2014 Rotating out of sector ETF XLF: price ($55.91) broke below 20-SMA ($56.02)."
+        "SELL 35.9578 XLF @ $55.87 [AGENT_SIGNAL: $-7.67 (-0.38%)] \u2014 Rotating out of sector ETF XLF: price ($55.91) broke below 20-SMA ($56.02).",
+        "SELL 40.4284 XLB @ $49.75 [AGENT_SIGNAL: $-5.04 (-0.25%)] \u2014 Rotating out of sector ETF XLB: relative-strength rank slipped to #6 of 11 (composite score +0.80%) and price ($49.78) broke below 20-SMA ($49.82)."
       ]
     }
   ],
-  "last_updated": "2026-12-29T16:26:24Z"
+  "last_updated": "2026-12-29T16:31:38Z"
 }

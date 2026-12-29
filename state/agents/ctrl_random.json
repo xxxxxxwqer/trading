@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2027.85,
-  "equity": 9942.2,
+  "cash": 3966.75,
+  "equity": 9940.67,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.25,
+  "current_drawdown_pct": -1.26,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 9973.75,
-  "daily_pnl_pct": -0.32,
+  "daily_pnl_pct": -0.33,
   "positions": {
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 343.89,
+      "current_price": 344.12,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": -5.57,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 1992.43
+      "unrealized_pnl": -4.24,
+      "unrealized_pnl_pct": -0.21,
+      "market_value": 1993.76
     },
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 353.87,
+      "current_price": 353.915,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": 9.27,
-      "unrealized_pnl_pct": 0.46,
-      "market_value": 2007.19
+      "unrealized_pnl": 9.52,
+      "unrealized_pnl_pct": 0.48,
+      "market_value": 2007.44
     },
     "BLK": {
       "ticker": "BLK",
       "shares": 1.7423,
       "avg_entry_price": 1145.6315,
-      "current_price": 1132.52,
+      "current_price": 1132.25,
       "stop_loss": 1120.57,
       "take_profit": 1193.35,
       "opened_at": "2026-12-24T17:29:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -22.84,
-      "unrealized_pnl_pct": -1.14,
-      "market_value": 1973.19
-    },
-    "COST": {
-      "ticker": "COST",
-      "shares": 1.8409,
-      "avg_entry_price": 1052.8666,
-      "current_price": 1054.67,
-      "stop_loss": 1024.81,
-      "take_profit": 1106.77,
-      "opened_at": "2026-12-28T14:30:49Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (b8c7bbcf) rolled 0.316 to randomly buy COST at $1052.13 with a 2.60% stop ($1024.81) and 2R target ($1106.77).",
-      "unrealized_pnl": 3.32,
-      "unrealized_pnl_pct": 0.17,
-      "market_value": 1941.54
+      "unrealized_pnl": -23.31,
+      "unrealized_pnl_pct": -1.17,
+      "market_value": 1972.72
     }
   },
   "pending_orders": [],
@@ -3543,6 +3530,28 @@
       "realized_pnl_pct": -0.63,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (b53d2c45) rolled 0.177 (< 0.25) to randomly exit held position KO.",
+      "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_547f44b1d829",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "COST",
+      "shares": 1.8409,
+      "decision_timestamp": "2026-12-29T16:31:29Z",
+      "fill_timestamp": "2026-12-29T16:31:38Z",
+      "reference_price": 1053.97,
+      "fill_price": 1053.2323,
+      "spread_cost_dollars": 0.3881,
+      "slippage_cost_dollars": 0.97,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1938.9,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 0.68,
+      "realized_pnl_pct": 0.03,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Null-hypothesis random control: deterministic cycle seed (ea5305a4) rolled 0.070 (< 0.25) to randomly exit held position COST.",
       "confidence": 0.5
     }
   ],
@@ -11522,6 +11531,15 @@
       "positions_value": 7914.35,
       "drawdown_pct": -1.25,
       "daily_return_pct": -0.32
+    },
+    {
+      "timestamp": "2026-12-29T16:31:38Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 9940.67,
+      "cash": 3966.75,
+      "positions_value": 5973.92,
+      "drawdown_pct": -1.26,
+      "daily_return_pct": -0.33
     }
   ],
   "daily_journal": [
@@ -12012,19 +12030,20 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 9973.75,
-      "end_equity": 9942.2,
-      "daily_pnl": -31.55,
-      "daily_pnl_pct": -0.32,
-      "trades_count": 2,
+      "end_equity": 9940.67,
+      "daily_pnl": -33.08,
+      "daily_pnl_pct": -0.33,
+      "trades_count": 3,
       "rejections_count": 2,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,942.20 ($-31.55, -0.32%). Executed 2 trade(s) \u2014 Buys: KO ($1,994); Sells: KO (AGENT_SIGNAL, $-12.48). Risk Manager blocked 2 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,940.67 ($-33.08, -0.33%). Executed 3 trade(s) \u2014 Buys: KO ($1,994); Sells: KO (AGENT_SIGNAL, $-12.48), COST (AGENT_SIGNAL, +$0.68). Risk Manager blocked 2 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
       "highlights": [
         "BUY 21.0350 KO @ $94.80 ($1994.06, stop $92.88) \u2014 Null-hypothesis random control: deterministic cycle seed (df80c828) rolled 0.585 to randomly buy KO at $94.83 with a 2.06% stop ($92.88) and 2R target ($98.73).",
         "SELL 21.0350 KO @ $94.20 [AGENT_SIGNAL: $-12.48 (-0.63%)] \u2014 Null-hypothesis random control: deterministic cycle seed (b53d2c45) rolled 0.177 (< 0.25) to randomly exit held position KO.",
+        "SELL 1.8409 COST @ $1053.23 [AGENT_SIGNAL: +$0.68 (+0.03%)] \u2014 Null-hypothesis random control: deterministic cycle seed (ea5305a4) rolled 0.070 (< 0.25) to randomly exit held position COST.",
         "REJECTED BUY WFC: Max open positions (5) reached",
         "REJECTED BUY ISRG: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-29T16:26:24Z"
+  "last_updated": "2026-12-29T16:31:38Z"
 }
