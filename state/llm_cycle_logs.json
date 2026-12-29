@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-23T16:32:16Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_technical",
-    "action": "BUY",
-    "ticker": "LMT",
-    "confidence": 0.82,
-    "is_fallback": false,
-    "reasoning": "LMT demonstrates strong trend alignment with SMAs (10>20>30), healthy RSI at 69.5, high relative strength vs SPY (2.44), and a significant volume surge (volume_ratio 1.12) near 20-bar highs, offering a clear >2:1 reward-to-risk setup."
-  },
-  {
-    "timestamp_utc": "2026-12-23T16:32:16Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_catalyst",
-    "action": "SELL",
-    "ticker": "META",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Trimming weakening position in META following bearish headlines regarding potential regulatory bans on smart glasses in the Netherlands."
-  },
-  {
-    "timestamp_utc": "2026-12-23T16:32:16Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Given the mixed/rotational market regime and our current allocation across tech, utilities, healthcare, and discretionary with a drawdown in recovery, maintaining our positions and holding cash is the optimal strategy."
-  },
-  {
-    "timestamp_utc": "2026-12-23T16:32:16Z",
-    "trading_date_et": "2026-12-23",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Market regime is mixed and rotational with SPY in a pullback, failing to present a clear, low-volatility A+ setup aligned with strict capital preservation rules. Remaining 100% in cash."
-  },
-  {
     "timestamp_utc": "2026-12-23T17:03:29Z",
     "trading_date_et": "2026-12-23",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 0.0,
     "is_fallback": false,
     "reasoning": "Capital preservation is the absolute priority with cash fully intact; current market conditions lack an A+ low-volatility setup meeting the strict 2.5:1 reward-to-risk threshold."
+  },
+  {
+    "timestamp_utc": "2026-12-29T15:02:27Z",
+    "trading_date_et": "2026-12-29",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.0,
+    "is_fallback": false,
+    "reasoning": "Current market conditions lack optimal 2:1 reward-to-risk setups near defined support levels across the universe while maintaining strict CMT discipline."
+  },
+  {
+    "timestamp_utc": "2026-12-29T15:02:27Z",
+    "trading_date_et": "2026-12-29",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Holding current positions including NVDA and AVGO which have fresh positive catalyst news, while market conditions remain stable and portfolio is well-managed."
+  },
+  {
+    "timestamp_utc": "2026-12-29T15:02:27Z",
+    "trading_date_et": "2026-12-29",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-29T15:02:27Z",
+    "trading_date_et": "2026-12-29",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Maintaining 100% cash as no current setups meet strict risk-first criteria requiring a clear pullback to major support with an optimal 2.5:1 reward-to-risk ratio."
   }
 ]
