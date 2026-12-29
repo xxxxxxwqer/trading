@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 1977.49,
-  "equity": 9935.39,
+  "equity": 9933.01,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -1.31,
+  "current_drawdown_pct": -1.34,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 9973.75,
-  "daily_pnl_pct": -0.38,
+  "daily_pnl_pct": -0.41,
   "positions": {
     "AAPL": {
       "ticker": "AAPL",
       "shares": 5.7938,
       "avg_entry_price": 344.8512,
-      "current_price": 343.335,
+      "current_price": 343.305,
       "stop_loss": 335.61,
       "take_profit": 362.16,
       "opened_at": "2026-12-24T16:05:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (04ee32b6) rolled 0.623 to randomly buy AAPL at $344.46 with a 2.57% stop ($335.61) and 2R target ($362.16).",
-      "unrealized_pnl": -8.79,
-      "unrealized_pnl_pct": -0.44,
-      "market_value": 1989.21
+      "unrealized_pnl": -8.96,
+      "unrealized_pnl_pct": -0.45,
+      "market_value": 1989.04
     },
     "UNH": {
       "ticker": "UNH",
@@ -44,27 +44,27 @@
       "ticker": "BLK",
       "shares": 1.7423,
       "avg_entry_price": 1145.6315,
-      "current_price": 1134.2,
+      "current_price": 1134.37,
       "stop_loss": 1120.57,
       "take_profit": 1193.35,
       "opened_at": "2026-12-24T17:29:00Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -19.91,
-      "unrealized_pnl_pct": -1.0,
-      "market_value": 1976.12
+      "unrealized_pnl": -19.62,
+      "unrealized_pnl_pct": -0.98,
+      "market_value": 1976.41
     },
     "SMH": {
       "ticker": "SMH",
       "shares": 4.4628,
       "avg_entry_price": 445.7419,
-      "current_price": 444.71,
+      "current_price": 444.15,
       "stop_loss": 435.71,
       "take_profit": 464.87,
       "opened_at": "2026-12-29T17:03:11Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (7d2ff78c) rolled 0.499 to randomly buy SMH at $445.43 with a 2.18% stop ($435.71) and 2R target ($464.87).",
-      "unrealized_pnl": -4.61,
-      "unrealized_pnl_pct": -0.23,
-      "market_value": 1984.65
+      "unrealized_pnl": -7.11,
+      "unrealized_pnl_pct": -0.36,
+      "market_value": 1982.15
     }
   },
   "pending_orders": [],
@@ -11674,6 +11674,15 @@
       "positions_value": 7957.9,
       "drawdown_pct": -1.31,
       "daily_return_pct": -0.38
+    },
+    {
+      "timestamp": "2026-12-29T18:32:00Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 9933.01,
+      "cash": 1977.49,
+      "positions_value": 7955.52,
+      "drawdown_pct": -1.34,
+      "daily_return_pct": -0.41
     }
   ],
   "daily_journal": [
@@ -12164,12 +12173,12 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 9973.75,
-      "end_equity": 9935.39,
-      "daily_pnl": -38.36,
-      "daily_pnl_pct": -0.38,
+      "end_equity": 9933.01,
+      "daily_pnl": -40.74,
+      "daily_pnl_pct": -0.41,
       "trades_count": 4,
       "rejections_count": 2,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,935.39 ($-38.36, -0.38%). Executed 4 trade(s) \u2014 Buys: KO ($1,994), SMH ($1,989); Sells: KO (AGENT_SIGNAL, $-12.48), COST (AGENT_SIGNAL, +$0.68). Risk Manager blocked 2 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,973.75 to $9,933.01 ($-40.74, -0.41%). Executed 4 trade(s) \u2014 Buys: KO ($1,994), SMH ($1,989); Sells: KO (AGENT_SIGNAL, $-12.48), COST (AGENT_SIGNAL, +$0.68). Risk Manager blocked 2 order(s) (WFC: Max open positions (5) reached; ISRG: Max open positions (5) reached).",
       "highlights": [
         "BUY 21.0350 KO @ $94.80 ($1994.06, stop $92.88) \u2014 Null-hypothesis random control: deterministic cycle seed (df80c828) rolled 0.585 to randomly buy KO at $94.83 with a 2.06% stop ($92.88) and 2R target ($98.73).",
         "BUY 4.4628 SMH @ $445.74 ($1989.26, stop $435.71) \u2014 Null-hypothesis random control: deterministic cycle seed (7d2ff78c) rolled 0.499 to randomly buy SMH at $445.43 with a 2.18% stop ($435.71) and 2R target ($464.87).",
@@ -12180,5 +12189,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-29T18:26:47Z"
+  "last_updated": "2026-12-29T18:32:00Z"
 }
