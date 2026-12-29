@@ -6,26 +6,26 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 8061.37,
-  "equity": 10101.7,
+  "equity": 10099.45,
   "peak_equity": 10117.8,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.16,
+  "current_drawdown_pct": -0.18,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 10094.3,
-  "daily_pnl_pct": 0.07,
+  "daily_pnl_pct": 0.05,
   "positions": {
     "XOM": {
       "ticker": "XOM",
       "shares": 12.502,
       "avg_entry_price": 159.1213,
-      "current_price": 163.2,
+      "current_price": 163.02,
       "stop_loss": 156.62,
       "take_profit": 163.78,
       "opened_at": "2026-12-23T20:29:47Z",
       "entry_reasoning": "Buying XOM on momentum breakout: price $159.01 is at/near 20-bar high ($159.61) with 10-SMA ($159.28) > 30-SMA ($158.49), RSI(14) at 52.6, and volume ratio 1.22x. Stop set at $156.62 and target at $163.78.",
-      "unrealized_pnl": 51.0,
-      "unrealized_pnl_pct": 2.56,
-      "market_value": 2040.33
+      "unrealized_pnl": 48.75,
+      "unrealized_pnl_pct": 2.45,
+      "market_value": 2038.08
     }
   },
   "pending_orders": [],
@@ -9944,13 +9944,22 @@
       "daily_return_pct": 0.08
     },
     {
-      "timestamp": "2026-12-29T20:05:07Z",
+      "timestamp": "2026-12-29T20:10:44Z",
       "trading_date_et": "2026-12-29",
-      "equity": 10101.7,
+      "equity": 10101.82,
       "cash": 8061.37,
-      "positions_value": 2040.33,
+      "positions_value": 2040.45,
       "drawdown_pct": -0.16,
       "daily_return_pct": 0.07
+    },
+    {
+      "timestamp": "2026-12-29T20:15:48Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 10099.45,
+      "cash": 8061.37,
+      "positions_value": 2038.08,
+      "drawdown_pct": -0.18,
+      "daily_return_pct": 0.05
     }
   ],
   "daily_journal": [
@@ -10335,12 +10344,12 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 10094.3,
-      "end_equity": 10101.7,
-      "daily_pnl": 7.4,
-      "daily_pnl_pct": 0.07,
+      "end_equity": 10099.45,
+      "daily_pnl": 5.15,
+      "daily_pnl_pct": 0.05,
       "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $10,094.30 to $10,101.70 (+$7.40, +0.07%). Executed 4 trade(s) \u2014 Buys: none; Sells: LMT (AGENT_SIGNAL, +$0.64), TMO (AGENT_SIGNAL, $-5.18), JPM (AGENT_SIGNAL, +$20.85), UNP (AGENT_SIGNAL, +$29.45).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $10,094.30 to $10,099.45 (+$5.15, +0.05%). Executed 4 trade(s) \u2014 Buys: none; Sells: LMT (AGENT_SIGNAL, +$0.64), TMO (AGENT_SIGNAL, $-5.18), JPM (AGENT_SIGNAL, +$20.85), UNP (AGENT_SIGNAL, +$29.45).",
       "highlights": [
         "SELL 3.2122 LMT @ $623.30 [AGENT_SIGNAL: +$0.64 (+0.03%)] \u2014 Exiting LMT on trend breakdown: last price ($623.74) fell below 20-SMA ($625.00).",
         "SELL 2.7692 TMO @ $724.57 [AGENT_SIGNAL: $-5.18 (-0.26%)] \u2014 Exiting TMO on trend breakdown: last price ($725.08) fell below 20-SMA ($726.80).",
@@ -10349,5 +10358,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-29T20:05:07Z"
+  "last_updated": "2026-12-29T20:15:48Z"
 }
