@@ -5,40 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 6136.86,
-  "equity": 9907.2,
+  "cash": 4253.61,
+  "equity": 9901.82,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -1.39,
+  "current_drawdown_pct": -1.45,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 9902.38,
-  "daily_pnl_pct": 0.05,
+  "daily_pnl_pct": -0.01,
   "positions": {
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 6.5953,
       "avg_entry_price": 285.4698,
-      "current_price": 286.455,
+      "current_price": 286.4,
       "stop_loss": 280.9909,
       "take_profit": 287.8021,
       "opened_at": "2026-12-29T16:04:57Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $287.80",
-      "unrealized_pnl": 6.5,
-      "unrealized_pnl_pct": 0.35,
-      "market_value": 1889.26
+      "unrealized_pnl": 6.13,
+      "unrealized_pnl_pct": 0.33,
+      "market_value": 1888.89
     },
     "CRM": {
       "ticker": "CRM",
       "shares": 12.1176,
       "avg_entry_price": 155.3737,
-      "current_price": 155.235,
+      "current_price": 154.93,
       "stop_loss": 152.936,
       "take_profit": 156.0576,
       "opened_at": "2026-12-29T16:04:57Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.03\u03c3 below VWAP $156.06",
-      "unrealized_pnl": -1.68,
-      "unrealized_pnl_pct": -0.09,
-      "market_value": 1881.08
+      "unrealized_pnl": -5.38,
+      "unrealized_pnl_pct": -0.29,
+      "market_value": 1877.38
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 13.417,
+      "avg_entry_price": 140.3632,
+      "current_price": 140.265,
+      "stop_loss": 138.161,
+      "take_profit": 141.572,
+      "opened_at": "2026-12-29T17:03:11Z",
+      "entry_reasoning": "ENTRY_VWAP_REV: z=-3.08\u03c3 below VWAP $141.57",
+      "unrealized_pnl": -1.31,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1881.94
     }
   },
   "pending_orders": [],
@@ -2197,6 +2210,28 @@
       "realized_pnl_pct": null,
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-2.03\u03c3 below VWAP $156.06",
+      "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_c9a32d59df28",
+      "agent_id": "vwap_reversion",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 13.417,
+      "decision_timestamp": "2026-12-29T17:03:02Z",
+      "fill_timestamp": "2026-12-29T17:03:11Z",
+      "reference_price": 140.265,
+      "fill_price": 140.3632,
+      "spread_cost_dollars": 0.377,
+      "slippage_cost_dollars": 0.9405,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1883.25,
+      "stop_loss": 138.161,
+      "take_profit": 141.572,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_VWAP_REV: z=-3.08\u03c3 below VWAP $141.57",
       "confidence": 0.72
     }
   ],
@@ -9853,13 +9888,22 @@
       "daily_return_pct": 0.01
     },
     {
-      "timestamp": "2026-12-29T16:52:51Z",
+      "timestamp": "2026-12-29T16:58:00Z",
       "trading_date_et": "2026-12-29",
-      "equity": 9907.2,
+      "equity": 9904.98,
       "cash": 6136.86,
-      "positions_value": 3770.34,
-      "drawdown_pct": -1.39,
-      "daily_return_pct": 0.05
+      "positions_value": 3768.12,
+      "drawdown_pct": -1.41,
+      "daily_return_pct": 0.03
+    },
+    {
+      "timestamp": "2026-12-29T17:03:11Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 9901.82,
+      "cash": 4253.61,
+      "positions_value": 5648.21,
+      "drawdown_pct": -1.45,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -10240,17 +10284,18 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 9902.38,
-      "end_equity": 9907.2,
-      "daily_pnl": 4.82,
-      "daily_pnl_pct": 0.05,
-      "trades_count": 2,
+      "end_equity": 9901.82,
+      "daily_pnl": -0.56,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,902.38 to $9,907.20 (+$4.82, +0.05%). Executed 2 trade(s) \u2014 Buys: GOOGL ($1,883), CRM ($1,883); Sells: none.",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,902.38 to $9,901.82 ($-0.56, -0.01%). Executed 3 trade(s) \u2014 Buys: GOOGL ($1,883), CRM ($1,883), NVDA ($1,883); Sells: none.",
       "highlights": [
         "BUY 6.5953 GOOGL @ $285.47 ($1882.76, stop $280.99) \u2014 ENTRY_VWAP_REV: z=-2.06\u03c3 below VWAP $287.80",
-        "BUY 12.1176 CRM @ $155.37 ($1882.76, stop $152.94) \u2014 ENTRY_VWAP_REV: z=-2.03\u03c3 below VWAP $156.06"
+        "BUY 12.1176 CRM @ $155.37 ($1882.76, stop $152.94) \u2014 ENTRY_VWAP_REV: z=-2.03\u03c3 below VWAP $156.06",
+        "BUY 13.4170 NVDA @ $140.36 ($1883.25, stop $138.16) \u2014 ENTRY_VWAP_REV: z=-3.08\u03c3 below VWAP $141.57"
       ]
     }
   ],
-  "last_updated": "2026-12-29T16:52:51Z"
+  "last_updated": "2026-12-29T17:03:11Z"
 }
