@@ -5,27 +5,27 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 1971.75,
-  "equity": 9809.12,
+  "cash": 110.71,
+  "equity": 9806.84,
   "peak_equity": 10191.1,
   "max_drawdown_pct": -7.5,
-  "current_drawdown_pct": -3.75,
+  "current_drawdown_pct": -3.77,
   "current_trading_date_et": "2026-12-29",
   "day_start_equity": 9822.45,
-  "daily_pnl_pct": -0.14,
+  "daily_pnl_pct": -0.16,
   "positions": {
     "PG": {
       "ticker": "PG",
       "shares": 11.7168,
       "avg_entry_price": 172.951,
-      "current_price": 174.495,
+      "current_price": 174.51,
       "stop_loss": 168.33,
       "take_profit": 186.46,
       "opened_at": "2026-11-27T15:02:10Z",
       "entry_reasoning": "Berkshire Style buy on PG (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Consumer Staples' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $400.2B >= $10.0B floor; Valuation P/E 23.6x is within [4.0x, 33.6x]; Distance from 52w high -0.5% within [-38.6%, +0.0%]. Risk-managed stop at $168.33, target $186.46.",
-      "unrealized_pnl": 18.09,
-      "unrealized_pnl_pct": 0.89,
-      "market_value": 2044.52
+      "unrealized_pnl": 18.27,
+      "unrealized_pnl_pct": 0.9,
+      "market_value": 2044.7
     },
     "MCD": {
       "ticker": "MCD",
@@ -44,27 +44,40 @@
       "ticker": "PEP",
       "shares": 14.0357,
       "avg_entry_price": 133.6085,
-      "current_price": 141.27,
+      "current_price": 141.22,
       "stop_loss": 130.18,
       "take_profit": 144.2,
       "opened_at": "2026-12-10T17:02:56Z",
       "entry_reasoning": "Berkshire Style buy on PEP (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Consumer Staples' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $181.9B >= $10.0B floor; Valuation P/E 16.7x is within [4.0x, 33.6x]; Distance from 52w high -22.1% within [-38.6%, +0.0%]. Risk-managed stop at $130.18, target $144.20.",
-      "unrealized_pnl": 107.53,
-      "unrealized_pnl_pct": 5.73,
-      "market_value": 1982.82
+      "unrealized_pnl": 106.83,
+      "unrealized_pnl_pct": 5.7,
+      "market_value": 1982.12
     },
     "KO": {
       "ticker": "KO",
       "shares": 19.4111,
       "avg_entry_price": 92.2745,
-      "current_price": 94.135,
+      "current_price": 94.11,
       "stop_loss": 89.9,
       "take_profit": 99.59,
       "opened_at": "2026-12-16T15:26:39Z",
       "entry_reasoning": "Berkshire Style buy on KO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Consumer Staples' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $396.7B >= $10.0B floor; Valuation P/E 24.7x is within [4.0x, 33.6x]; Distance from 52w high -8.3% within [-38.6%, +0.0%]. Risk-managed stop at $89.90, target $99.59.",
-      "unrealized_pnl": 36.11,
-      "unrealized_pnl_pct": 2.02,
-      "market_value": 1827.26
+      "unrealized_pnl": 35.63,
+      "unrealized_pnl_pct": 1.99,
+      "market_value": 1826.78
+    },
+    "WFC": {
+      "ticker": "WFC",
+      "shares": 23.3272,
+      "avg_entry_price": 79.7799,
+      "current_price": 79.725,
+      "stop_loss": 75.52,
+      "take_profit": 86.1,
+      "opened_at": "2026-12-29T15:33:57Z",
+      "entry_reasoning": "Berkshire Style buy on WFC (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Financials' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $239.3B >= $10.0B floor; Valuation P/E 11.2x is within [4.0x, 33.6x]; Distance from 52w high -18.4% within [-38.6%, +0.0%]. Risk-managed stop at $75.52, target $86.10.",
+      "unrealized_pnl": -1.28,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1859.76
     }
   },
   "pending_orders": [],
@@ -640,6 +653,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $79.92 (intrabar high $80.03 >= target $79.92)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_6139eb859d55",
+      "agent_id": "style_berkshire",
+      "side": "BUY",
+      "ticker": "WFC",
+      "shares": 23.3272,
+      "decision_timestamp": "2026-12-29T15:33:48Z",
+      "fill_timestamp": "2026-12-29T15:33:57Z",
+      "reference_price": 79.725,
+      "fill_price": 79.7799,
+      "spread_cost_dollars": 0.3499,
+      "slippage_cost_dollars": 0.9308,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1861.04,
+      "stop_loss": 75.52,
+      "take_profit": 86.1,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Berkshire Style buy on WFC (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Financials' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $239.3B >= $10.0B floor; Valuation P/E 11.2x is within [4.0x, 33.6x]; Distance from 52w high -18.4% within [-38.6%, +0.0%]. Risk-managed stop at $75.52, target $86.10.",
+      "confidence": 0.92
     }
   ],
   "rejections": [],
@@ -8203,6 +8238,15 @@
       "positions_value": 7837.37,
       "drawdown_pct": -3.75,
       "daily_return_pct": -0.14
+    },
+    {
+      "timestamp": "2026-12-29T15:33:57Z",
+      "trading_date_et": "2026-12-29",
+      "equity": 9806.84,
+      "cash": 110.71,
+      "positions_value": 9696.13,
+      "drawdown_pct": -3.77,
+      "daily_return_pct": -0.16
     }
   ],
   "daily_journal": [
@@ -8508,16 +8552,17 @@
       "trading_date_et": "2026-12-29",
       "trading_day_number": 23,
       "start_equity": 9822.45,
-      "end_equity": 9809.12,
-      "daily_pnl": -13.33,
-      "daily_pnl_pct": -0.14,
-      "trades_count": 1,
+      "end_equity": 9806.84,
+      "daily_pnl": -15.61,
+      "daily_pnl_pct": -0.16,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,822.45 to $9,809.12 ($-13.33, -0.14%). Executed 1 trade(s) \u2014 Buys: none; Sells: WFC (TAKE_PROFIT, +$143.15).",
+      "summary_text": "Day 23 (2026-12-29): Equity moved from $9,822.45 to $9,806.84 ($-15.61, -0.16%). Executed 2 trade(s) \u2014 Buys: WFC ($1,861); Sells: WFC (TAKE_PROFIT, +$143.15).",
       "highlights": [
+        "BUY 23.3272 WFC @ $79.78 ($1861.04, stop $75.52) \u2014 Berkshire Style buy on WFC (pattern score 100.0/100, selected strictly from normal market data, NOT copied from filings): Sector 'Financials' is in learned Berkshire sectors (Financials, Technology, Communication Services, Consumer Discretionary, Consumer Staples); Market cap $239.3B >= $10.0B floor; Valuation P/E 11.2x is within [4.0x, 33.6x]; Distance from 52w high -18.4% within [-38.6%, +0.0%]. Risk-managed stop at $75.52, target $86.10.",
         "SELL 24.6885 WFC @ $79.86 [TAKE_PROFIT: +$143.15 (+7.83%)] \u2014 Take-profit triggered at $79.92 (intrabar high $80.03 >= target $79.92)"
       ]
     }
   ],
-  "last_updated": "2026-12-29T15:28:43Z"
+  "last_updated": "2026-12-29T15:33:57Z"
 }
