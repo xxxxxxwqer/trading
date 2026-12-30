@@ -5,15 +5,42 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9323.95,
-  "equity": 9323.95,
+  "cash": 5778.44,
+  "equity": 9321.47,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -7.01,
-  "current_drawdown_pct": -6.87,
+  "current_drawdown_pct": -6.89,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 9335.57,
-  "daily_pnl_pct": -0.12,
-  "positions": {},
+  "daily_pnl_pct": -0.15,
+  "positions": {
+    "META": {
+      "ticker": "META",
+      "shares": 2.5213,
+      "avg_entry_price": 703.1019,
+      "current_price": 702.61,
+      "stop_loss": 674.5056,
+      "take_profit": 730.7144,
+      "opened_at": "2026-12-30T20:32:55Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.24,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1771.49
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "shares": 12.9945,
+      "avg_entry_price": 136.4255,
+      "current_price": 136.33,
+      "stop_loss": 130.8768,
+      "take_profit": 141.7832,
+      "opened_at": "2026-12-30T20:32:55Z",
+      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "unrealized_pnl": -1.24,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1771.54
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -1555,6 +1582,50 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
       "confidence": 0.85
+    },
+    {
+      "trade_id": "trd_fa12ba54f200",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "META",
+      "shares": 2.5213,
+      "decision_timestamp": "2026-12-30T20:32:51Z",
+      "fill_timestamp": "2026-12-30T20:32:55Z",
+      "reference_price": 702.61,
+      "fill_price": 703.1019,
+      "spread_cost_dollars": 0.3542,
+      "slippage_cost_dollars": 0.886,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1772.73,
+      "stop_loss": 674.5056,
+      "take_profit": 730.7144,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_12e19273340c",
+      "agent_id": "eod_loser_overnight",
+      "side": "BUY",
+      "ticker": "NVDA",
+      "shares": 12.9945,
+      "decision_timestamp": "2026-12-30T20:32:51Z",
+      "fill_timestamp": "2026-12-30T20:32:55Z",
+      "reference_price": 136.33,
+      "fill_price": 136.4255,
+      "spread_cost_dollars": 0.3547,
+      "slippage_cost_dollars": 0.8862,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1772.78,
+      "stop_loss": 130.8768,
+      "take_profit": 141.7832,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -9714,13 +9785,22 @@
       "daily_return_pct": -0.12
     },
     {
-      "timestamp": "2026-12-30T20:22:43Z",
+      "timestamp": "2026-12-30T20:27:49Z",
       "trading_date_et": "2026-12-30",
       "equity": 9323.95,
       "cash": 9323.95,
       "positions_value": 0,
       "drawdown_pct": -6.87,
       "daily_return_pct": -0.12
+    },
+    {
+      "timestamp": "2026-12-30T20:32:55Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 9321.47,
+      "cash": 5778.44,
+      "positions_value": 3543.03,
+      "drawdown_pct": -6.89,
+      "daily_return_pct": -0.15
     }
   ],
   "daily_journal": [
@@ -10092,16 +10172,18 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 9335.57,
-      "end_equity": 9323.95,
-      "daily_pnl": -11.62,
-      "daily_pnl_pct": -0.12,
-      "trades_count": 1,
+      "end_equity": 9321.47,
+      "daily_pnl": -14.1,
+      "daily_pnl_pct": -0.15,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,335.57 to $9,323.95 ($-11.62, -0.12%). Executed 1 trade(s) \u2014 Buys: none; Sells: MU (AGENT_SIGNAL, $-12.63).",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,335.57 to $9,321.47 ($-14.10, -0.15%). Executed 3 trade(s) \u2014 Buys: META ($1,773), NVDA ($1,773); Sells: MU (AGENT_SIGNAL, $-12.63).",
       "highlights": [
+        "BUY 2.5213 META @ $703.10 ($1772.73, stop $674.51) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
+        "BUY 12.9945 NVDA @ $136.43 ($1772.78, stop $130.88) \u2014 ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
         "SELL 2.4909 MU @ $707.55 [AGENT_SIGNAL: $-12.63 (-0.71%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
       ]
     }
   ],
-  "last_updated": "2026-12-30T20:22:43Z"
+  "last_updated": "2026-12-30T20:32:55Z"
 }
