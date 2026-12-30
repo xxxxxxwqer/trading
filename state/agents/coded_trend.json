@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4019.18,
-  "equity": 10072.84,
+  "cash": 6044.46,
+  "equity": 10069.99,
   "peak_equity": 10117.8,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.44,
+  "current_drawdown_pct": -0.47,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 10096.82,
-  "daily_pnl_pct": -0.24,
+  "daily_pnl_pct": -0.27,
   "positions": {
-    "XOM": {
-      "ticker": "XOM",
-      "shares": 12.502,
-      "avg_entry_price": 159.1213,
-      "current_price": 161.65,
-      "stop_loss": 156.62,
-      "take_profit": 163.78,
-      "opened_at": "2026-12-23T20:29:47Z",
-      "entry_reasoning": "Buying XOM on momentum breakout: price $159.01 is at/near 20-bar high ($159.61) with 10-SMA ($159.28) > 30-SMA ($158.49), RSI(14) at 52.6, and volume ratio 1.22x. Stop set at $156.62 and target at $163.78.",
-      "unrealized_pnl": 31.62,
-      "unrealized_pnl_pct": 1.59,
-      "market_value": 2020.95
-    },
     "HON": {
       "ticker": "HON",
       "shares": 8.5576,
       "avg_entry_price": 236.2152,
-      "current_price": 235.81,
+      "current_price": 234.93,
       "stop_loss": 232.51,
       "take_profit": 243.13,
       "opened_at": "2026-12-29T20:31:11Z",
       "entry_reasoning": "Buying HON on momentum breakout: price $236.05 is at/near 20-bar high ($235.91) with 10-SMA ($235.52) > 30-SMA ($235.17), RSI(14) at 57.1, and volume ratio 1.62x. Stop set at $232.51 and target at $243.13.",
-      "unrealized_pnl": -3.47,
-      "unrealized_pnl_pct": -0.17,
-      "market_value": 2017.97
+      "unrealized_pnl": -11.0,
+      "unrealized_pnl_pct": -0.54,
+      "market_value": 2010.44
     },
     "MCD": {
       "ticker": "MCD",
       "shares": 6.963,
       "avg_entry_price": 290.213,
-      "current_price": 289.35,
+      "current_price": 289.4,
       "stop_loss": 285.66,
       "take_profit": 298.71,
       "opened_at": "2026-12-30T14:31:11Z",
       "entry_reasoning": "Buying MCD on momentum breakout: price $290.01 is at/near 20-bar high ($289.64) with 10-SMA ($289.14) > 30-SMA ($288.65), RSI(14) at 59.7, and volume ratio 5.37x. Stop set at $285.66 and target at $298.71.",
-      "unrealized_pnl": -6.01,
-      "unrealized_pnl_pct": -0.3,
-      "market_value": 2014.74
+      "unrealized_pnl": -5.66,
+      "unrealized_pnl_pct": -0.28,
+      "market_value": 2015.09
     }
   },
   "pending_orders": [],
@@ -2233,6 +2220,28 @@
       "exit_reason": "",
       "reasoning": "Buying MCD on momentum breakout: price $290.01 is at/near 20-bar high ($289.64) with 10-SMA ($289.14) > 30-SMA ($288.65), RSI(14) at 59.7, and volume ratio 5.37x. Stop set at $285.66 and target at $298.71.",
       "confidence": 0.92
+    },
+    {
+      "trade_id": "trd_7eaa251e0b65",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "XOM",
+      "shares": 12.502,
+      "decision_timestamp": "2026-12-30T15:02:53Z",
+      "fill_timestamp": "2026-12-30T15:03:05Z",
+      "reference_price": 162.11,
+      "fill_price": 161.9966,
+      "spread_cost_dollars": 0.4051,
+      "slippage_cost_dollars": 1.0127,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2025.28,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": 35.95,
+      "realized_pnl_pct": 1.81,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting XOM on trend breakdown: last price ($161.99) fell below 20-SMA ($162.42).",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -10102,6 +10111,24 @@
       "positions_value": 6053.66,
       "drawdown_pct": -0.44,
       "daily_return_pct": -0.24
+    },
+    {
+      "timestamp": "2026-12-30T14:57:50Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 10075.99,
+      "cash": 4019.18,
+      "positions_value": 6056.81,
+      "drawdown_pct": -0.41,
+      "daily_return_pct": -0.21
+    },
+    {
+      "timestamp": "2026-12-30T15:03:05Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 10069.99,
+      "cash": 6044.46,
+      "positions_value": 4025.53,
+      "drawdown_pct": -0.47,
+      "daily_return_pct": -0.27
     }
   ],
   "daily_journal": [
@@ -10504,16 +10531,17 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 10096.82,
-      "end_equity": 10072.84,
-      "daily_pnl": -23.98,
-      "daily_pnl_pct": -0.24,
-      "trades_count": 1,
+      "end_equity": 10069.99,
+      "daily_pnl": -26.83,
+      "daily_pnl_pct": -0.27,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $10,096.82 to $10,072.84 ($-23.98, -0.24%). Executed 1 trade(s) \u2014 Buys: MCD ($2,021); Sells: none.",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $10,096.82 to $10,069.99 ($-26.83, -0.27%). Executed 2 trade(s) \u2014 Buys: MCD ($2,021); Sells: XOM (AGENT_SIGNAL, +$35.95).",
       "highlights": [
-        "BUY 6.9630 MCD @ $290.21 ($2020.75, stop $285.66) \u2014 Buying MCD on momentum breakout: price $290.01 is at/near 20-bar high ($289.64) with 10-SMA ($289.14) > 30-SMA ($288.65), RSI(14) at 59.7, and volume ratio 5.37x. Stop set at $285.66 and target at $298.71."
+        "BUY 6.9630 MCD @ $290.21 ($2020.75, stop $285.66) \u2014 Buying MCD on momentum breakout: price $290.01 is at/near 20-bar high ($289.64) with 10-SMA ($289.14) > 30-SMA ($288.65), RSI(14) at 59.7, and volume ratio 5.37x. Stop set at $285.66 and target at $298.71.",
+        "SELL 12.5020 XOM @ $162.00 [AGENT_SIGNAL: +$35.95 (+1.81%)] \u2014 Exiting XOM on trend breakdown: last price ($161.99) fell below 20-SMA ($162.42)."
       ]
     }
   ],
-  "last_updated": "2026-12-30T14:52:41Z"
+  "last_updated": "2026-12-30T15:03:05Z"
 }
