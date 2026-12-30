@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2017.27,
-  "equity": 9720.4,
+  "cash": 72.12,
+  "equity": 9715.15,
   "peak_equity": 10344.77,
   "max_drawdown_pct": -9.82,
-  "current_drawdown_pct": -6.04,
+  "current_drawdown_pct": -6.09,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 9757.38,
-  "daily_pnl_pct": -0.38,
+  "daily_pnl_pct": -0.43,
   "positions": {
     "TMO": {
       "ticker": "TMO",
       "shares": 2.7057,
       "avg_entry_price": 717.7922,
-      "current_price": 723.58,
+      "current_price": 723.22,
       "stop_loss": 702.94,
       "take_profit": 763.91,
       "opened_at": "2026-12-18T16:01:22Z",
       "entry_reasoning": "Congress Style buy on TMO (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $265.8B >= $50.0B floor; 30-day price move +3.4% within learned [-8.0%, +9.6%]. Stop at $702.94, target $763.91 (typical hold ~59d).",
-      "unrealized_pnl": 15.66,
-      "unrealized_pnl_pct": 0.81,
-      "market_value": 1957.79
+      "unrealized_pnl": 14.69,
+      "unrealized_pnl_pct": 0.76,
+      "market_value": 1956.82
     },
     "PLTR": {
       "ticker": "PLTR",
       "shares": 8.8535,
       "avg_entry_price": 205.5738,
-      "current_price": 209.82,
+      "current_price": 209.975,
       "stop_loss": 201.32,
       "take_profit": 218.78,
       "opened_at": "2026-12-21T16:30:22Z",
       "entry_reasoning": "Congress Style buy on PLTR (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Technology' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $473.9B >= $50.0B floor; 30-day price move +1.8% within learned [-8.0%, +9.6%]. Stop at $201.32, target $218.78 (typical hold ~59d).",
-      "unrealized_pnl": 37.59,
-      "unrealized_pnl_pct": 2.07,
-      "market_value": 1857.64
+      "unrealized_pnl": 38.96,
+      "unrealized_pnl_pct": 2.14,
+      "market_value": 1859.01
     },
     "LLY": {
       "ticker": "LLY",
       "shares": 1.4485,
       "avg_entry_price": 1344.6007,
-      "current_price": 1341.365,
+      "current_price": 1339.94,
       "stop_loss": 1317.19,
       "take_profit": 1431.43,
       "opened_at": "2026-12-28T15:02:04Z",
       "entry_reasoning": "Congress Style buy on LLY (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1197.2B >= $50.0B floor; 30-day price move +5.9% within learned [-8.0%, +9.6%]. Stop at $1317.19, target $1431.43 (typical hold ~59d).",
-      "unrealized_pnl": -4.68,
-      "unrealized_pnl_pct": -0.24,
-      "market_value": 1942.97
+      "unrealized_pnl": -6.75,
+      "unrealized_pnl_pct": -0.35,
+      "market_value": 1940.9
     },
     "JNJ": {
       "ticker": "JNJ",
       "shares": 7.5288,
       "avg_entry_price": 259.1863,
-      "current_price": 258.305,
+      "current_price": 258.01,
       "stop_loss": 253.82,
       "take_profit": 275.84,
       "opened_at": "2026-12-28T15:33:32Z",
       "entry_reasoning": "Congress Style buy on JNJ (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Health Care' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $623.5B >= $50.0B floor; 30-day price move +0.5% within learned [-8.0%, +9.6%]. Stop at $253.82, target $275.84 (typical hold ~59d).",
-      "unrealized_pnl": -6.63,
-      "unrealized_pnl_pct": -0.34,
-      "market_value": 1944.73
+      "unrealized_pnl": -8.85,
+      "unrealized_pnl_pct": -0.45,
+      "market_value": 1942.51
+    },
+    "TSLA": {
+      "ticker": "TSLA",
+      "shares": 5.0526,
+      "avg_entry_price": 384.9793,
+      "current_price": 384.71,
+      "stop_loss": 377.02,
+      "take_profit": 409.72,
+      "opened_at": "2026-12-30T20:02:13Z",
+      "entry_reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1520.7B >= $50.0B floor; 30-day price move -0.5% within learned [-8.0%, +9.6%]. Stop at $377.02, target $409.72 (typical hold ~59d).",
+      "unrealized_pnl": -1.36,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1943.79
     }
   },
   "pending_orders": [],
@@ -1256,6 +1269,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Congress Style exit on MRK: 30-day return (-8.1%) fell below learned pre-trade band with price $137.69 < SMA30 $138.04 (RSI 38.5).",
       "confidence": 0.7
+    },
+    {
+      "trade_id": "trd_21048eb9d550",
+      "agent_id": "style_congress",
+      "side": "BUY",
+      "ticker": "TSLA",
+      "shares": 5.0526,
+      "decision_timestamp": "2026-12-30T20:02:10Z",
+      "fill_timestamp": "2026-12-30T20:02:13Z",
+      "reference_price": 384.71,
+      "fill_price": 384.9793,
+      "spread_cost_dollars": 0.3885,
+      "slippage_cost_dollars": 0.9721,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1945.15,
+      "stop_loss": 377.02,
+      "take_profit": 409.72,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1520.7B >= $50.0B floor; 30-day price move -0.5% within learned [-8.0%, +9.6%]. Stop at $377.02, target $409.72 (typical hold ~59d).",
+      "confidence": 0.9
     }
   ],
   "rejections": [],
@@ -9406,13 +9441,22 @@
       "daily_return_pct": -0.43
     },
     {
-      "timestamp": "2026-12-30T19:52:02Z",
+      "timestamp": "2026-12-30T19:57:08Z",
       "trading_date_et": "2026-12-30",
-      "equity": 9720.4,
+      "equity": 9718.96,
       "cash": 2017.27,
-      "positions_value": 7703.13,
-      "drawdown_pct": -6.04,
-      "daily_return_pct": -0.38
+      "positions_value": 7701.69,
+      "drawdown_pct": -6.05,
+      "daily_return_pct": -0.39
+    },
+    {
+      "timestamp": "2026-12-30T20:02:13Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 9715.15,
+      "cash": 72.12,
+      "positions_value": 9643.03,
+      "drawdown_pct": -6.09,
+      "daily_return_pct": -0.43
     }
   ],
   "daily_journal": [
@@ -9766,16 +9810,17 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 9757.38,
-      "end_equity": 9720.4,
-      "daily_pnl": -36.98,
-      "daily_pnl_pct": -0.38,
-      "trades_count": 1,
+      "end_equity": 9715.15,
+      "daily_pnl": -42.23,
+      "daily_pnl_pct": -0.43,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,757.38 to $9,720.40 ($-36.98, -0.38%). Executed 1 trade(s) \u2014 Buys: none; Sells: MRK (AGENT_SIGNAL, $-8.91).",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,757.38 to $9,715.15 ($-42.23, -0.43%). Executed 2 trade(s) \u2014 Buys: TSLA ($1,945); Sells: MRK (AGENT_SIGNAL, $-8.91).",
       "highlights": [
+        "BUY 5.0526 TSLA @ $384.98 ($1945.15, stop $377.02) \u2014 Congress Style buy on TSLA (pattern score 100.0/100, selected strictly from normal market data, NOT copied from PTR trades): Sector 'Consumer Discretionary' matches learned Congress sectors (Technology, Health Care, Consumer Discretionary, Financials, Industrials); Market cap $1520.7B >= $50.0B floor; 30-day price move -0.5% within learned [-8.0%, +9.6%]. Stop at $377.02, target $409.72 (typical hold ~59d).",
         "SELL 14.0769 MRK @ $137.59 [AGENT_SIGNAL: $-8.91 (-0.46%)] \u2014 Congress Style exit on MRK: 30-day return (-8.1%) fell below learned pre-trade band with price $137.69 < SMA30 $138.04 (RSI 38.5)."
       ]
     }
   ],
-  "last_updated": "2026-12-30T19:52:02Z"
+  "last_updated": "2026-12-30T20:02:13Z"
 }
