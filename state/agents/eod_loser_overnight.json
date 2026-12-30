@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7561.5,
-  "equity": 9327.27,
+  "cash": 9323.95,
+  "equity": 9323.95,
   "peak_equity": 10011.23,
   "max_drawdown_pct": -7.01,
-  "current_drawdown_pct": -6.83,
+  "current_drawdown_pct": -6.87,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 9335.57,
-  "daily_pnl_pct": -0.09,
-  "positions": {
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.4909,
-      "avg_entry_price": 712.6261,
-      "current_price": 708.89,
-      "stop_loss": 683.6688,
-      "take_profit": 740.6412,
-      "opened_at": "2026-12-29T20:31:11Z",
-      "entry_reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
-      "unrealized_pnl": -9.31,
-      "unrealized_pnl_pct": -0.52,
-      "market_value": 1765.77
-    }
-  },
+  "daily_pnl_pct": -0.12,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1547,6 +1533,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_EOD_LOSER: target_weight=19.0%, stop=-4.0%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_a2ab5f396859",
+      "agent_id": "eod_loser_overnight",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.4909,
+      "decision_timestamp": "2026-12-30T15:34:37Z",
+      "fill_timestamp": "2026-12-30T15:34:49Z",
+      "reference_price": 708.05,
+      "fill_price": 707.5544,
+      "spread_cost_dollars": 0.3527,
+      "slippage_cost_dollars": 0.8818,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1762.45,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -12.63,
+      "realized_pnl_pct": -0.71,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position",
+      "confidence": 0.85
     }
   ],
   "rejections": [],
@@ -9436,13 +9444,22 @@
       "daily_return_pct": -0.1
     },
     {
-      "timestamp": "2026-12-30T15:24:27Z",
+      "timestamp": "2026-12-30T15:29:35Z",
       "trading_date_et": "2026-12-30",
-      "equity": 9327.27,
+      "equity": 9328.07,
       "cash": 7561.5,
-      "positions_value": 1765.77,
-      "drawdown_pct": -6.83,
-      "daily_return_pct": -0.09
+      "positions_value": 1766.57,
+      "drawdown_pct": -6.82,
+      "daily_return_pct": -0.08
+    },
+    {
+      "timestamp": "2026-12-30T15:34:49Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 9323.95,
+      "cash": 9323.95,
+      "positions_value": 0,
+      "drawdown_pct": -6.87,
+      "daily_return_pct": -0.12
     }
   ],
   "daily_journal": [
@@ -9814,14 +9831,16 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 9335.57,
-      "end_equity": 9327.27,
-      "daily_pnl": -8.3,
-      "daily_pnl_pct": -0.09,
-      "trades_count": 0,
+      "end_equity": 9323.95,
+      "daily_pnl": -11.62,
+      "daily_pnl_pct": -0.12,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,335.57 to $9,327.27 ($-8.30, -0.09%). No new trades executed; held existing position(s): MU (2.49 sh, -0.52%).",
-      "highlights": []
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,335.57 to $9,323.95 ($-11.62, -0.12%). Executed 1 trade(s) \u2014 Buys: none; Sells: MU (AGENT_SIGNAL, $-12.63).",
+      "highlights": [
+        "SELL 2.4909 MU @ $707.55 [AGENT_SIGNAL: $-12.63 (-0.71%)] \u2014 EXIT_MORNING_UNWIND: closing prior-day EOD loser reversal position"
+      ]
     }
   ],
-  "last_updated": "2026-12-30T15:24:27Z"
+  "last_updated": "2026-12-30T15:34:49Z"
 }
