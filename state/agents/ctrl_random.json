@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 0.0,
-  "equity": 9834.14,
+  "cash": 1951.0,
+  "equity": 9821.42,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.32,
+  "current_drawdown_pct": -2.45,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 9922.13,
-  "daily_pnl_pct": -0.89,
+  "daily_pnl_pct": -1.01,
   "positions": {
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 350.565,
+      "current_price": 350.28,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": -9.48,
-      "unrealized_pnl_pct": -0.47,
-      "market_value": 1988.44
-    },
-    "BLK": {
-      "ticker": "BLK",
-      "shares": 1.7423,
-      "avg_entry_price": 1145.6315,
-      "current_price": 1122.13,
-      "stop_loss": 1120.57,
-      "take_profit": 1193.35,
-      "opened_at": "2026-12-24T17:29:00Z",
-      "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (4796dbff) rolled 0.608 to randomly buy BLK at $1144.83 with a 2.12% stop ($1120.57) and 2R target ($1193.35).",
-      "unrealized_pnl": -40.94,
-      "unrealized_pnl_pct": -2.05,
-      "market_value": 1955.09
+      "unrealized_pnl": -11.1,
+      "unrealized_pnl_pct": -0.56,
+      "market_value": 1986.82
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 14.2823,
       "avg_entry_price": 138.4769,
-      "current_price": 137.935,
+      "current_price": 137.725,
       "stop_loss": 135.66,
       "take_profit": 143.82,
       "opened_at": "2026-12-29T20:31:11Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
-      "unrealized_pnl": -7.74,
-      "unrealized_pnl_pct": -0.39,
-      "market_value": 1970.03
+      "unrealized_pnl": -10.74,
+      "unrealized_pnl_pct": -0.54,
+      "market_value": 1967.03
     },
     "AXP": {
       "ticker": "AXP",
       "shares": 6.4992,
       "avg_entry_price": 303.4924,
-      "current_price": 302.77,
+      "current_price": 302.45,
       "stop_loss": 295.94,
       "take_profit": 317.96,
       "opened_at": "2026-12-30T16:33:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d6445b15) rolled 0.344 to randomly buy AXP at $303.28 with a 2.42% stop ($295.94) and 2R target ($317.96).",
-      "unrealized_pnl": -4.7,
-      "unrealized_pnl_pct": -0.24,
-      "market_value": 1967.76
+      "unrealized_pnl": -6.78,
+      "unrealized_pnl_pct": -0.34,
+      "market_value": 1965.68
     },
     "XLF": {
       "ticker": "XLF",
       "shares": 35.148,
       "avg_entry_price": 55.6389,
-      "current_price": 55.56,
+      "current_price": 55.505,
       "stop_loss": 54.66,
       "take_profit": 57.48,
       "opened_at": "2026-12-30T17:04:10Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
-      "unrealized_pnl": -2.78,
-      "unrealized_pnl_pct": -0.14,
-      "market_value": 1952.82
+      "unrealized_pnl": -4.71,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1950.89
     }
   },
   "pending_orders": [],
@@ -3755,6 +3742,28 @@
       "exit_reason": "",
       "reasoning": "Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
       "confidence": 0.5
+    },
+    {
+      "trade_id": "trd_47629a861557",
+      "agent_id": "ctrl_random",
+      "side": "SELL",
+      "ticker": "BLK",
+      "shares": 1.7423,
+      "decision_timestamp": "2026-12-30T18:54:31Z",
+      "fill_timestamp": "2026-12-30T18:54:32Z",
+      "reference_price": 1120.57,
+      "fill_price": 1119.7857,
+      "spread_cost_dollars": 0.3904,
+      "slippage_cost_dollars": 0.976,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1951.0,
+      "stop_loss": 1120.57,
+      "take_profit": 1193.35,
+      "realized_pnl": -45.03,
+      "realized_pnl_pct": -2.26,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $1120.57 (intrabar low $1120.49 <= stop $1120.57)",
+      "confidence": 1.0
     }
   ],
   "rejections": [
@@ -12248,13 +12257,22 @@
       "daily_return_pct": -0.89
     },
     {
-      "timestamp": "2026-12-30T18:44:23Z",
+      "timestamp": "2026-12-30T18:49:29Z",
       "trading_date_et": "2026-12-30",
-      "equity": 9834.14,
+      "equity": 9828.39,
       "cash": 0.0,
-      "positions_value": 9834.14,
-      "drawdown_pct": -2.32,
-      "daily_return_pct": -0.89
+      "positions_value": 9828.39,
+      "drawdown_pct": -2.38,
+      "daily_return_pct": -0.94
+    },
+    {
+      "timestamp": "2026-12-30T18:54:32Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 9821.42,
+      "cash": 1951.0,
+      "positions_value": 7870.42,
+      "drawdown_pct": -2.45,
+      "daily_return_pct": -1.01
     }
   ],
   "daily_journal": [
@@ -12768,21 +12786,22 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 9922.13,
-      "end_equity": 9834.14,
-      "daily_pnl": -87.99,
-      "daily_pnl_pct": -0.89,
-      "trades_count": 4,
+      "end_equity": 9821.42,
+      "daily_pnl": -100.71,
+      "daily_pnl_pct": -1.02,
+      "trades_count": 5,
       "rejections_count": 2,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,922.13 to $9,834.14 ($-87.99, -0.89%). Executed 4 trade(s) \u2014 Buys: AXP ($1,972), XLF ($1,956); Sells: WFC (AGENT_SIGNAL, $-17.77), AAPL (AGENT_SIGNAL, $-29.66). Risk Manager blocked 2 order(s) (XLE: Max open positions (5) reached; HON: Max open positions (5) reached).",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,922.13 to $9,821.42 ($-100.71, -1.02%). Executed 5 trade(s) \u2014 Buys: AXP ($1,972), XLF ($1,956); Sells: WFC (AGENT_SIGNAL, $-17.77), AAPL (AGENT_SIGNAL, $-29.66), BLK (STOP_LOSS, $-45.03). Risk Manager blocked 2 order(s) (XLE: Max open positions (5) reached; HON: Max open positions (5) reached).",
       "highlights": [
         "BUY 6.4992 AXP @ $303.49 ($1972.46, stop $295.94) \u2014 Null-hypothesis random control: deterministic cycle seed (d6445b15) rolled 0.344 to randomly buy AXP at $303.28 with a 2.42% stop ($295.94) and 2R target ($317.96).",
         "BUY 35.1480 XLF @ $55.64 ($1955.60, stop $54.66) \u2014 Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
         "SELL 24.8176 WFC @ $78.96 [AGENT_SIGNAL: $-17.77 (-0.90%)] \u2014 Null-hypothesis random control: deterministic cycle seed (e624c477) rolled 0.013 (< 0.25) to randomly exit held position WFC.",
         "SELL 5.7938 AAPL @ $339.73 [AGENT_SIGNAL: $-29.66 (-1.48%)] \u2014 Null-hypothesis random control: deterministic cycle seed (3a79150c) rolled 0.190 (< 0.25) to randomly exit held position AAPL.",
+        "SELL 1.7423 BLK @ $1119.79 [STOP_LOSS: $-45.03 (-2.26%)] \u2014 Stop-loss triggered at $1120.57 (intrabar low $1120.49 <= stop $1120.57)",
         "REJECTED BUY XLE: Max open positions (5) reached",
         "REJECTED BUY HON: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-30T18:44:23Z"
+  "last_updated": "2026-12-30T18:54:32Z"
 }
