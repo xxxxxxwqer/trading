@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 8053.51,
-  "equity": 10060.37,
+  "cash": 10060.02,
+  "equity": 10060.02,
   "peak_equity": 10117.8,
   "max_drawdown_pct": -4.72,
   "current_drawdown_pct": -0.57,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 10096.82,
   "daily_pnl_pct": -0.36,
-  "positions": {
-    "TMO": {
-      "ticker": "TMO",
-      "shares": 2.7626,
-      "avg_entry_price": 728.4697,
-      "current_price": 726.44,
-      "stop_loss": 718.0,
-      "take_profit": 750.8,
-      "opened_at": "2026-12-30T16:01:01Z",
-      "entry_reasoning": "Buying TMO on momentum breakout: price $728.93 is at/near 20-bar high ($732.11) with 10-SMA ($727.69) > 30-SMA ($727.20), RSI(14) at 64.7, and volume ratio 1.38x. Stop set at $718.00 and target at $750.80.",
-      "unrealized_pnl": -5.61,
-      "unrealized_pnl_pct": -0.28,
-      "market_value": 2006.86
-    }
-  },
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -2294,6 +2280,28 @@
       "realized_pnl_pct": -0.45,
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting MCD on trend breakdown: last price ($289.11) fell below 20-SMA ($289.13).",
+      "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_7474ada155f0",
+      "agent_id": "coded_trend",
+      "side": "SELL",
+      "ticker": "TMO",
+      "shares": 2.7626,
+      "decision_timestamp": "2026-12-30T18:01:25Z",
+      "fill_timestamp": "2026-12-30T18:01:38Z",
+      "reference_price": 726.82,
+      "fill_price": 726.3113,
+      "spread_cost_dollars": 0.4017,
+      "slippage_cost_dollars": 1.0037,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2006.51,
+      "stop_loss": null,
+      "take_profit": null,
+      "realized_pnl": -5.96,
+      "realized_pnl_pct": -0.3,
+      "exit_reason": "AGENT_SIGNAL",
+      "reasoning": "Exiting TMO on trend breakdown: last price ($726.82) fell below 20-SMA ($727.29).",
       "confidence": 0.82
     }
   ],
@@ -10335,6 +10343,15 @@
       "positions_value": 2006.86,
       "drawdown_pct": -0.57,
       "daily_return_pct": -0.36
+    },
+    {
+      "timestamp": "2026-12-30T18:01:38Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 10060.02,
+      "cash": 10060.02,
+      "positions_value": 0,
+      "drawdown_pct": -0.57,
+      "daily_return_pct": -0.36
     }
   ],
   "daily_journal": [
@@ -10737,20 +10754,21 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 10096.82,
-      "end_equity": 10060.37,
-      "daily_pnl": -36.45,
+      "end_equity": 10060.02,
+      "daily_pnl": -36.8,
       "daily_pnl_pct": -0.36,
-      "trades_count": 5,
+      "trades_count": 6,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $10,096.82 to $10,060.37 ($-36.45, -0.36%). Executed 5 trade(s) \u2014 Buys: MCD ($2,021), TMO ($2,012); Sells: XOM (AGENT_SIGNAL, +$35.95), HON (AGENT_SIGNAL, $-11.55), MCD (AGENT_SIGNAL, $-9.12).",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $10,096.82 to $10,060.02 ($-36.80, -0.36%). Executed 6 trade(s) \u2014 Buys: MCD ($2,021), TMO ($2,012); Sells: XOM (AGENT_SIGNAL, +$35.95), HON (AGENT_SIGNAL, $-11.55), MCD (AGENT_SIGNAL, $-9.12), TMO (AGENT_SIGNAL, $-5.96).",
       "highlights": [
         "BUY 6.9630 MCD @ $290.21 ($2020.75, stop $285.66) \u2014 Buying MCD on momentum breakout: price $290.01 is at/near 20-bar high ($289.64) with 10-SMA ($289.14) > 30-SMA ($288.65), RSI(14) at 59.7, and volume ratio 5.37x. Stop set at $285.66 and target at $298.71.",
         "BUY 2.7626 TMO @ $728.47 ($2012.47, stop $718.00) \u2014 Buying TMO on momentum breakout: price $728.93 is at/near 20-bar high ($732.11) with 10-SMA ($727.69) > 30-SMA ($727.20), RSI(14) at 64.7, and volume ratio 1.38x. Stop set at $718.00 and target at $750.80.",
         "SELL 12.5020 XOM @ $162.00 [AGENT_SIGNAL: +$35.95 (+1.81%)] \u2014 Exiting XOM on trend breakdown: last price ($161.99) fell below 20-SMA ($162.42).",
         "SELL 8.5576 HON @ $234.87 [AGENT_SIGNAL: $-11.55 (-0.57%)] \u2014 Exiting HON on trend breakdown: last price ($235.03) fell below 20-SMA ($235.45).",
-        "SELL 6.9630 MCD @ $288.90 [AGENT_SIGNAL: $-9.12 (-0.45%)] \u2014 Exiting MCD on trend breakdown: last price ($289.11) fell below 20-SMA ($289.13)."
+        "SELL 6.9630 MCD @ $288.90 [AGENT_SIGNAL: $-9.12 (-0.45%)] \u2014 Exiting MCD on trend breakdown: last price ($289.11) fell below 20-SMA ($289.13).",
+        "SELL 2.7626 TMO @ $726.31 [AGENT_SIGNAL: $-5.96 (-0.30%)] \u2014 Exiting TMO on trend breakdown: last price ($726.82) fell below 20-SMA ($727.29)."
       ]
     }
   ],
-  "last_updated": "2026-12-30T17:56:19Z"
+  "last_updated": "2026-12-30T18:01:38Z"
 }
