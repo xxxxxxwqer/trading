@@ -5,53 +5,40 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 4256.03,
-  "equity": 9838.54,
+  "cash": 6107.45,
+  "equity": 9836.88,
   "peak_equity": 10047.03,
   "max_drawdown_pct": -2.3,
-  "current_drawdown_pct": -2.08,
+  "current_drawdown_pct": -2.09,
   "current_trading_date_et": "2026-12-30",
   "day_start_equity": 9899.86,
-  "daily_pnl_pct": -0.62,
+  "daily_pnl_pct": -0.64,
   "positions": {
     "NKE": {
       "ticker": "NKE",
       "shares": 57.2769,
       "avg_entry_price": 32.863,
-      "current_price": 32.695,
+      "current_price": 32.68,
       "stop_loss": 32.3474,
       "take_profit": 33.0424,
       "opened_at": "2026-12-30T15:34:49Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $33.04",
-      "unrealized_pnl": -9.62,
-      "unrealized_pnl_pct": -0.51,
-      "market_value": 1872.67
-    },
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.6565,
-      "avg_entry_price": 708.5457,
-      "current_price": 697.62,
-      "stop_loss": 697.4292,
-      "take_profit": 713.068,
-      "opened_at": "2026-12-30T15:34:49Z",
-      "entry_reasoning": "ENTRY_VWAP_REV: z=-2.08\u03c3 below VWAP $713.07",
-      "unrealized_pnl": -29.02,
-      "unrealized_pnl_pct": -1.54,
-      "market_value": 1853.23
+      "unrealized_pnl": -10.48,
+      "unrealized_pnl_pct": -0.56,
+      "market_value": 1871.81
     },
     "AMD": {
       "ticker": "AMD",
       "shares": 3.9266,
       "avg_entry_price": 478.6049,
-      "current_price": 472.83,
+      "current_price": 473.085,
       "stop_loss": 471.0959,
       "take_profit": 483.3117,
       "opened_at": "2026-12-30T16:01:01Z",
       "entry_reasoning": "ENTRY_VWAP_REV: z=-3.29\u03c3 below VWAP $483.31",
-      "unrealized_pnl": -22.68,
-      "unrealized_pnl_pct": -1.21,
-      "market_value": 1856.61
+      "unrealized_pnl": -21.67,
+      "unrealized_pnl_pct": -1.15,
+      "market_value": 1857.62
     }
   },
   "pending_orders": [],
@@ -2365,6 +2352,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_VWAP_REV: z=-3.29\u03c3 below VWAP $483.31",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_3c5dc0010b33",
+      "agent_id": "vwap_reversion",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.6565,
+      "decision_timestamp": "2026-12-30T17:56:17Z",
+      "fill_timestamp": "2026-12-30T17:56:19Z",
+      "reference_price": 697.4292,
+      "fill_price": 696.9411,
+      "spread_cost_dollars": 0.3706,
+      "slippage_cost_dollars": 0.9261,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1851.42,
+      "stop_loss": 697.4292,
+      "take_profit": 713.068,
+      "realized_pnl": -30.83,
+      "realized_pnl_pct": -1.64,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $697.43 (intrabar low $696.37 <= stop $697.43)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -10450,6 +10459,15 @@
       "positions_value": 5582.51,
       "drawdown_pct": -2.08,
       "daily_return_pct": -0.62
+    },
+    {
+      "timestamp": "2026-12-30T17:56:19Z",
+      "trading_date_et": "2026-12-30",
+      "equity": 9836.88,
+      "cash": 6107.45,
+      "positions_value": 3729.43,
+      "drawdown_pct": -2.09,
+      "daily_return_pct": -0.64
     }
   ],
   "daily_journal": [
@@ -10849,18 +10867,19 @@
       "trading_date_et": "2026-12-30",
       "trading_day_number": 24,
       "start_equity": 9899.86,
-      "end_equity": 9838.54,
-      "daily_pnl": -61.32,
-      "daily_pnl_pct": -0.62,
-      "trades_count": 3,
+      "end_equity": 9836.88,
+      "daily_pnl": -62.98,
+      "daily_pnl_pct": -0.64,
+      "trades_count": 4,
       "rejections_count": 0,
-      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,899.86 to $9,838.54 ($-61.32, -0.62%). Executed 3 trade(s) \u2014 Buys: NKE ($1,882), MU ($1,882), AMD ($1,879); Sells: none.",
+      "summary_text": "Day 24 (2026-12-30): Equity moved from $9,899.86 to $9,836.88 ($-62.98, -0.64%). Executed 4 trade(s) \u2014 Buys: NKE ($1,882), MU ($1,882), AMD ($1,879); Sells: MU (STOP_LOSS, $-30.83).",
       "highlights": [
         "BUY 57.2769 NKE @ $32.86 ($1882.29, stop $32.35) \u2014 ENTRY_VWAP_REV: z=-2.20\u03c3 below VWAP $33.04",
         "BUY 2.6565 MU @ $708.55 ($1882.25, stop $697.43) \u2014 ENTRY_VWAP_REV: z=-2.08\u03c3 below VWAP $713.07",
-        "BUY 3.9266 AMD @ $478.60 ($1879.29, stop $471.10) \u2014 ENTRY_VWAP_REV: z=-3.29\u03c3 below VWAP $483.31"
+        "BUY 3.9266 AMD @ $478.60 ($1879.29, stop $471.10) \u2014 ENTRY_VWAP_REV: z=-3.29\u03c3 below VWAP $483.31",
+        "SELL 2.6565 MU @ $696.94 [STOP_LOSS: $-30.83 (-1.64%)] \u2014 Stop-loss triggered at $697.43 (intrabar low $696.37 <= stop $697.43)"
       ]
     }
   ],
-  "last_updated": "2026-12-30T17:51:11Z"
+  "last_updated": "2026-12-30T17:56:19Z"
 }
