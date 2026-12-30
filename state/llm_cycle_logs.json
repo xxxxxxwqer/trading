@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-24T17:28:55Z",
-    "trading_date_et": "2026-12-24",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.9,
-    "is_fallback": false,
-    "reasoning": "Current market conditions show extremely overextended RSI levels across major indices (SPY RSI at 93.7) and candidates, preventing any high-conviction entries meeting the strict 2:1 reward-to-risk rule without chasing vertical moves. Maintaining existing position in LMT while holding cash."
-  },
-  {
-    "timestamp_utc": "2026-12-24T17:28:55Z",
-    "trading_date_et": "2026-12-24",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio is already at maximum capacity with 5 open positions, and current positive news catalysts like NVDA joining the Frontier Model Forum are already well represented in existing holdings."
-  },
-  {
-    "timestamp_utc": "2026-12-24T17:28:55Z",
-    "trading_date_et": "2026-12-24",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "The market remains in a strong RISK-ON regime with SPY up 0.81%, but portfolio already holds 4 diverse positions across tech, defensives, and semiconductors, remaining comfortably within limits."
-  },
-  {
-    "timestamp_utc": "2026-12-24T17:28:55Z",
-    "trading_date_et": "2026-12-24",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.95,
-    "is_fallback": false,
-    "reasoning": "As a cautious risk-first trader, current market conditions show extreme short-term overbought levels with SPY RSI at 93.7 and general market RSI values elevated across the board. Maintaining cash preservation is priority #1, and no assets currently present a low-volatility, high reward-to-risk pullb"
-  },
-  {
     "timestamp_utc": "2026-12-28T14:30:41Z",
     "trading_date_et": "2026-12-28",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "Given the mixed/rotational market regime and SPY in a pullback/downtrend with low RSI, capital preservation is the absolute priority, keeping all capital in cash as no A+ setups with clear uptrend support and 2.5:1 reward-to-risk are present."
+  },
+  {
+    "timestamp_utc": "2026-12-30T16:00:48Z",
+    "trading_date_et": "2026-12-30",
+    "agent_id": "llm_technical",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": true,
+    "reasoning": "HOLD fallback: gemini-3.8-flash HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later) | gemini-3.5-flash-lite HTTP 503 ({ \"error\": { \"code\": 503, \"message\": \"This model is currently experienci"
+  },
+  {
+    "timestamp_utc": "2026-12-30T16:00:48Z",
+    "trading_date_et": "2026-12-30",
+    "agent_id": "llm_catalyst",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.5,
+    "is_fallback": false,
+    "reasoning": "Open positions are currently maxed out at 5 and current news catalysts lack sufficient broad positive momentum confirmation to force rotation under current risk constraints."
+  },
+  {
+    "timestamp_utc": "2026-12-30T16:00:48Z",
+    "trading_date_et": "2026-12-30",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Given the mixed and rotational market regime with a weak SPY RSI of 24.0 and ongoing drawdown, holding the existing defensive and tech positions is prudent."
+  },
+  {
+    "timestamp_utc": "2026-12-30T16:00:48Z",
+    "trading_date_et": "2026-12-30",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.95,
+    "is_fallback": false,
+    "reasoning": "The market regime is in a weak, pullback/downtrend state with SPY and QQQ RSI levels depressed, lacking an A+ setup meeting the strict 2.5:1 reward-to-risk and low-volatility criteria. Preserving capital in cash is the priority."
   }
 ]
