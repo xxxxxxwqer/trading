@@ -1,59 +1,5 @@
 [
   {
-    "timestamp": "2026-12-03T16:00:27Z",
-    "trading_date_et": "2026-12-03",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": -0.28,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -1.1173,
-      "P02": 0.4208,
-      "P03": -1.3877,
-      "P04": 0.237,
-      "P05": -0.7432,
-      "P06": 0.3335,
-      "P07": -0.3835,
-      "P08": 0.5442,
-      "P09": 0.3512,
-      "P10": -0.5631,
-      "P11": -1.027,
-      "P12": 1.6682
-    },
-    "top_candidates": [
-      {
-        "pair_id": "P03",
-        "ticker": "XOM",
-        "z_live": -1.3877,
-        "score": 1.2919,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P12",
-        "ticker": "PG",
-        "z_live": 1.6682,
-        "score": 1.1818,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P01",
-        "ticker": "KO",
-        "z_live": -1.1173,
-        "score": 0.8164,
-        "result": "SKIP_Z_WEAK"
-      }
-    ],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": -0.28
-      },
-      {
-        "code": "SKIP_NO_CANDIDATE"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-03T16:32:09Z",
     "trading_date_et": "2026-12-03",
     "regime": "RISK_OFF",
@@ -11765,6 +11711,38 @@
       {
         "code": "REGIME_NORMAL",
         "spy_intraday_pct": -1.0
+      },
+      {
+        "code": "SKIP_OUT_OF_WINDOW"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-31T20:28:46Z",
+    "trading_date_et": "2026-12-31",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -0.87,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.3292,
+      "P02": 0.4135,
+      "P03": -0.1622,
+      "P04": 0.5594,
+      "P05": 0.1025,
+      "P06": -0.2593,
+      "P07": 0.0652,
+      "P08": -0.1449,
+      "P09": 0.5899,
+      "P10": 0.7256,
+      "P11": -0.5472,
+      "P12": -0.1507
+    },
+    "top_candidates": [],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -0.87
       },
       {
         "code": "SKIP_OUT_OF_WINDOW"

@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10039.67,
-  "equity": 10039.67,
+  "cash": 8030.37,
+  "equity": 10038.27,
   "peak_equity": 10117.8,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.77,
+  "current_drawdown_pct": -0.79,
   "current_trading_date_et": "2026-12-31",
   "day_start_equity": 10060.02,
-  "daily_pnl_pct": -0.2,
-  "positions": {},
+  "daily_pnl_pct": -0.22,
+  "positions": {
+    "TSLA": {
+      "ticker": "TSLA",
+      "shares": 5.1387,
+      "avg_entry_price": 391.0135,
+      "current_price": 390.74,
+      "stop_loss": 384.88,
+      "take_profit": 402.46,
+      "opened_at": "2026-12-31T20:28:59Z",
+      "entry_reasoning": "Buying TSLA on momentum breakout: price $390.74 is at/near 20-bar high ($391.60) with 10-SMA ($386.97) > 30-SMA ($385.61), RSI(14) at 64.3, and volume ratio 1.60x. Stop set at $384.88 and target at $402.46.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2007.9
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -2347,6 +2361,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting LMT on trend breakdown: last price ($628.88) fell below 20-SMA ($631.08).",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_0cfa9e8c23cf",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "TSLA",
+      "shares": 5.1387,
+      "decision_timestamp": "2026-12-31T20:28:46Z",
+      "fill_timestamp": "2026-12-31T20:28:59Z",
+      "reference_price": 390.74,
+      "fill_price": 391.0135,
+      "spread_cost_dollars": 0.4013,
+      "slippage_cost_dollars": 1.0041,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2009.3,
+      "stop_loss": 384.88,
+      "take_profit": 402.46,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying TSLA on momentum breakout: price $390.74 is at/near 20-bar high ($391.60) with 10-SMA ($386.97) > 30-SMA ($385.61), RSI(14) at 64.3, and volume ratio 1.60x. Stop set at $384.88 and target at $402.46.",
+      "confidence": 0.81
     }
   ],
   "rejections": [],
@@ -10891,6 +10927,15 @@
       "positions_value": 0,
       "drawdown_pct": -0.77,
       "daily_return_pct": -0.2
+    },
+    {
+      "timestamp": "2026-12-31T20:28:59Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 10038.27,
+      "cash": 8030.37,
+      "positions_value": 2007.9,
+      "drawdown_pct": -0.79,
+      "daily_return_pct": -0.22
     }
   ],
   "daily_journal": [
@@ -11312,17 +11357,18 @@
       "trading_date_et": "2026-12-31",
       "trading_day_number": 25,
       "start_equity": 10060.02,
-      "end_equity": 10039.67,
-      "daily_pnl": -20.35,
-      "daily_pnl_pct": -0.2,
-      "trades_count": 2,
+      "end_equity": 10038.27,
+      "daily_pnl": -21.75,
+      "daily_pnl_pct": -0.22,
+      "trades_count": 3,
       "rejections_count": 0,
-      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,060.02 to $10,039.67 ($-20.35, -0.20%). Executed 2 trade(s) \u2014 Buys: LMT ($2,013); Sells: LMT (AGENT_SIGNAL, $-20.35).",
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,060.02 to $10,038.27 ($-21.75, -0.22%). Executed 3 trade(s) \u2014 Buys: LMT ($2,013), TSLA ($2,009); Sells: LMT (AGENT_SIGNAL, $-20.35).",
       "highlights": [
         "BUY 3.1714 LMT @ $634.85 ($2013.38, stop $624.89) \u2014 Buying LMT on momentum breakout: price $634.41 is at/near 20-bar high ($635.55) with 10-SMA ($632.37) > 30-SMA ($629.15), RSI(14) at 74.2, and volume ratio 13.31x. Stop set at $624.89 and target at $653.44.",
+        "BUY 5.1387 TSLA @ $391.01 ($2009.30, stop $384.88) \u2014 Buying TSLA on momentum breakout: price $390.74 is at/near 20-bar high ($391.60) with 10-SMA ($386.97) > 30-SMA ($385.61), RSI(14) at 64.3, and volume ratio 1.60x. Stop set at $384.88 and target at $402.46.",
         "SELL 3.1714 LMT @ $628.44 [AGENT_SIGNAL: $-20.35 (-1.01%)] \u2014 Exiting LMT on trend breakdown: last price ($628.88) fell below 20-SMA ($631.08)."
       ]
     }
   ],
-  "last_updated": "2026-12-31T20:23:41Z"
+  "last_updated": "2026-12-31T20:28:59Z"
 }
