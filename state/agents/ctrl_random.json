@@ -6,78 +6,78 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.01,
-  "equity": 9729.36,
+  "equity": 9735.87,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.36,
+  "current_drawdown_pct": -3.3,
   "current_trading_date_et": "2026-12-31",
   "day_start_equity": 9805.09,
-  "daily_pnl_pct": -0.77,
+  "daily_pnl_pct": -0.71,
   "positions": {
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 348.84,
+      "current_price": 348.935,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": -19.26,
-      "unrealized_pnl_pct": -0.96,
-      "market_value": 1978.66
+      "unrealized_pnl": -18.73,
+      "unrealized_pnl_pct": -0.94,
+      "market_value": 1979.19
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 14.2823,
       "avg_entry_price": 138.4769,
-      "current_price": 136.71,
+      "current_price": 136.79,
       "stop_loss": 135.66,
       "take_profit": 143.82,
       "opened_at": "2026-12-29T20:31:11Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
-      "unrealized_pnl": -25.24,
-      "unrealized_pnl_pct": -1.28,
-      "market_value": 1952.53
+      "unrealized_pnl": -24.09,
+      "unrealized_pnl_pct": -1.22,
+      "market_value": 1953.68
     },
     "AXP": {
       "ticker": "AXP",
       "shares": 6.4992,
       "avg_entry_price": 303.4924,
-      "current_price": 298.23,
+      "current_price": 298.49,
       "stop_loss": 295.94,
       "take_profit": 317.96,
       "opened_at": "2026-12-30T16:33:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d6445b15) rolled 0.344 to randomly buy AXP at $303.28 with a 2.42% stop ($295.94) and 2R target ($317.96).",
-      "unrealized_pnl": -34.2,
-      "unrealized_pnl_pct": -1.73,
-      "market_value": 1938.26
+      "unrealized_pnl": -32.51,
+      "unrealized_pnl_pct": -1.65,
+      "market_value": 1939.95
     },
     "XLF": {
       "ticker": "XLF",
       "shares": 35.148,
       "avg_entry_price": 55.6389,
-      "current_price": 54.875,
+      "current_price": 54.895,
       "stop_loss": 54.66,
       "take_profit": 57.48,
       "opened_at": "2026-12-30T17:04:10Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
-      "unrealized_pnl": -26.85,
-      "unrealized_pnl_pct": -1.37,
-      "market_value": 1928.75
+      "unrealized_pnl": -26.15,
+      "unrealized_pnl_pct": -1.34,
+      "market_value": 1929.45
     },
     "SPY": {
       "ticker": "SPY",
       "shares": 2.6771,
       "avg_entry_price": 721.0344,
-      "current_price": 721.36,
+      "current_price": 722.27,
       "stop_loss": 701.89,
       "take_profit": 757.81,
       "opened_at": "2026-12-31T19:00:44Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (a57b58a2) rolled 0.627 to randomly buy SPY at $720.53 with a 2.59% stop ($701.89) and 2R target ($757.81).",
-      "unrealized_pnl": 0.87,
-      "unrealized_pnl_pct": 0.05,
-      "market_value": 1931.15
+      "unrealized_pnl": 3.31,
+      "unrealized_pnl_pct": 0.17,
+      "market_value": 1933.59
     }
   },
   "pending_orders": [],
@@ -4331,6 +4331,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 168.49,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (3f8a1098) rolled 0.540 to randomly buy PG at $172.32 with a 2.22% stop ($168.49) and 2R target ($179.98)."
+    },
+    {
+      "timestamp": "2026-12-31T20:02:46Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "WFC",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 75.59,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (f387b668) rolled 0.354 to randomly buy WFC at $77.83 with a 2.87% stop ($75.59) and 2R target ($82.30)."
     }
   ],
   "equity_curve": [
@@ -12831,13 +12840,22 @@
       "daily_return_pct": -0.8
     },
     {
-      "timestamp": "2026-12-31T19:52:36Z",
+      "timestamp": "2026-12-31T19:57:44Z",
       "trading_date_et": "2026-12-31",
-      "equity": 9729.36,
+      "equity": 9735.38,
       "cash": 0.01,
-      "positions_value": 9729.35,
-      "drawdown_pct": -3.36,
-      "daily_return_pct": -0.77
+      "positions_value": 9735.37,
+      "drawdown_pct": -3.3,
+      "daily_return_pct": -0.71
+    },
+    {
+      "timestamp": "2026-12-31T20:02:59Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9735.87,
+      "cash": 0.01,
+      "positions_value": 9735.86,
+      "drawdown_pct": -3.3,
+      "daily_return_pct": -0.71
     }
   ],
   "daily_journal": [
@@ -13373,12 +13391,12 @@
       "trading_date_et": "2026-12-31",
       "trading_day_number": 25,
       "start_equity": 9805.09,
-      "end_equity": 9729.36,
-      "daily_pnl": -75.73,
-      "daily_pnl_pct": -0.77,
+      "end_equity": 9735.87,
+      "daily_pnl": -69.22,
+      "daily_pnl_pct": -0.71,
       "trades_count": 2,
-      "rejections_count": 6,
-      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,805.09 to $9,729.36 ($-75.73, -0.77%). Executed 2 trade(s) \u2014 Buys: SPY ($1,930); Sells: XLC (AGENT_SIGNAL, $-20.71). Risk Manager blocked 6 order(s) (ADBE: Max open positions (5) reached; NFLX: Max open positions (5) reached).",
+      "rejections_count": 7,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,805.09 to $9,735.87 ($-69.22, -0.71%). Executed 2 trade(s) \u2014 Buys: SPY ($1,930); Sells: XLC (AGENT_SIGNAL, $-20.71). Risk Manager blocked 7 order(s) (ADBE: Max open positions (5) reached; NFLX: Max open positions (5) reached).",
       "highlights": [
         "BUY 2.6771 SPY @ $721.03 ($1930.28, stop $701.89) \u2014 Null-hypothesis random control: deterministic cycle seed (a57b58a2) rolled 0.627 to randomly buy SPY at $720.53 with a 2.59% stop ($701.89) and 2R target ($757.81).",
         "SELL 17.0564 XLC @ $113.17 [AGENT_SIGNAL: $-20.71 (-1.06%)] \u2014 Null-hypothesis random control: deterministic cycle seed (a67683f5) rolled 0.074 (< 0.25) to randomly exit held position XLC.",
@@ -13387,9 +13405,10 @@
         "REJECTED BUY SMH: Max open positions (5) reached",
         "REJECTED BUY MSFT: Max open positions (5) reached",
         "REJECTED BUY XLE: Max open positions (5) reached",
-        "REJECTED BUY PG: Max open positions (5) reached"
+        "REJECTED BUY PG: Max open positions (5) reached",
+        "REJECTED BUY WFC: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-31T19:52:36Z"
+  "last_updated": "2026-12-31T20:02:59Z"
 }

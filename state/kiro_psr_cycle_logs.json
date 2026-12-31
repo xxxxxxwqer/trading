@@ -1,59 +1,5 @@
 [
   {
-    "timestamp": "2026-12-03T15:33:46Z",
-    "trading_date_et": "2026-12-03",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": -0.26,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -1.0007,
-      "P02": 0.441,
-      "P03": -1.4781,
-      "P04": 0.1851,
-      "P05": -0.7109,
-      "P06": 0.2985,
-      "P07": -0.4233,
-      "P08": 0.4568,
-      "P09": 0.311,
-      "P10": -0.6081,
-      "P11": -1.1793,
-      "P12": 1.6164
-    },
-    "top_candidates": [
-      {
-        "pair_id": "P03",
-        "ticker": "XOM",
-        "z_live": -1.4781,
-        "score": 1.3761,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P12",
-        "ticker": "PG",
-        "z_live": 1.6164,
-        "score": 1.1451,
-        "result": "SKIP_Z_WEAK"
-      },
-      {
-        "pair_id": "P11",
-        "ticker": "CRM",
-        "z_live": -1.1793,
-        "score": 0.8087,
-        "result": "SKIP_Z_WEAK"
-      }
-    ],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": -0.26
-      },
-      {
-        "code": "SKIP_NO_CANDIDATE"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-03T16:00:27Z",
     "trading_date_et": "2026-12-03",
     "regime": "RISK_OFF",
@@ -11790,6 +11736,38 @@
       },
       {
         "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-31T20:02:46Z",
+    "trading_date_et": "2026-12-31",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -1.0,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.2907,
+      "P02": 0.3439,
+      "P03": -0.1151,
+      "P04": 0.5828,
+      "P05": 0.1117,
+      "P06": -0.275,
+      "P07": 0.0801,
+      "P08": -0.1586,
+      "P09": 0.5858,
+      "P10": 0.7417,
+      "P11": -0.545,
+      "P12": -0.1708
+    },
+    "top_candidates": [],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -1.0
+      },
+      {
+        "code": "SKIP_OUT_OF_WINDOW"
       }
     ]
   }
