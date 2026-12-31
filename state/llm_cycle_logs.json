@@ -1,45 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-12-29T14:30:43Z",
-    "trading_date_et": "2026-12-29",
-    "agent_id": "llm_technical",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "No assets in the current market universe meet the strict CMT criteria of offering an unextended vertical setup with a confirmed 2:1 reward-to-risk ratio relative to immediate support and resistance."
-  },
-  {
-    "timestamp_utc": "2026-12-29T14:30:43Z",
-    "trading_date_et": "2026-12-29",
-    "agent_id": "llm_catalyst",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.65,
-    "is_fallback": false,
-    "reasoning": "Current open positions are performing well with positive unrealized gains, and fresh news catalysts today lack strong immediate momentum confirmation to warrant new entries."
-  },
-  {
-    "timestamp_utc": "2026-12-29T14:30:43Z",
-    "trading_date_et": "2026-12-29",
-    "agent_id": "llm_macro",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.85,
-    "is_fallback": false,
-    "reasoning": "Portfolio currently holds 4 open positions near the maximum limit of 5 under a risk-on regime, and existing allocations in technology and defensives are performing well. Maintaining current positions to manage drawdown without forcing suboptimal entries."
-  },
-  {
-    "timestamp_utc": "2026-12-29T14:30:43Z",
-    "trading_date_et": "2026-12-29",
-    "agent_id": "llm_cautious",
-    "action": "HOLD",
-    "ticker": "",
-    "confidence": 0.0,
-    "is_fallback": false,
-    "reasoning": "Capital preservation is the absolute priority with cash fully intact; current market conditions lack an A+ low-volatility setup meeting the strict 2.5:1 reward-to-risk threshold."
-  },
-  {
     "timestamp_utc": "2026-12-29T15:02:27Z",
     "trading_date_et": "2026-12-29",
     "agent_id": "llm_technical",
@@ -1198,5 +1158,45 @@
     "confidence": 1.0,
     "is_fallback": false,
     "reasoning": "The broader market is in a strict RISK-OFF / DEFENSIVE regime with SPY in a pullback and low RSI, offering no valid A+ setups that meet the strict 2.5:1 reward-to-risk and capital preservation criteria."
+  },
+  {
+    "timestamp_utc": "2026-12-31T16:33:05Z",
+    "trading_date_et": "2026-12-31",
+    "agent_id": "llm_technical",
+    "action": "BUY",
+    "ticker": "LLY",
+    "confidence": 0.76,
+    "is_fallback": false,
+    "reasoning": "Extreme RSI(14) oversold reading of 11.5 testing 20-bar support (1323.14) and lower Bollinger Band (1325.43) on elevated volume ratio (0.42). Offers a 3.3:1 reward-to-risk mean-reversion target toward the 20-period SMA (1340.98) with stop strictly below support."
+  },
+  {
+    "timestamp_utc": "2026-12-31T16:33:05Z",
+    "trading_date_et": "2026-12-31",
+    "agent_id": "llm_catalyst",
+    "action": "BUY",
+    "ticker": "XOM",
+    "confidence": 0.75,
+    "is_fallback": false,
+    "reasoning": "Entering XOM on geopolitical catalyst reports of potential U.S. strikes against Iran, confirmed by green price action (+0.33%) and superior relative strength (+2.42 vs SPY) amid risk-off market conditions."
+  },
+  {
+    "timestamp_utc": "2026-12-31T16:33:05Z",
+    "trading_date_et": "2026-12-31",
+    "agent_id": "llm_macro",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.85,
+    "is_fallback": false,
+    "reasoning": "Regime is firmly RISK-OFF / DEFENSIVE with SPY pulling back and RSI deeply oversold at 17.6. We already hold the max 5 positions across defensive and safe-haven assets (GLD, XLU, XLV) along with tech hedges, and cash is preserved; holding current positions is optimal."
+  },
+  {
+    "timestamp_utc": "2026-12-31T16:33:05Z",
+    "trading_date_et": "2026-12-31",
+    "agent_id": "llm_cautious",
+    "action": "HOLD",
+    "ticker": "",
+    "confidence": 0.9,
+    "is_fallback": false,
+    "reasoning": "Broad market is in a severe defensive risk-off pullback with SPY RSI at 17.6 and QQQ down 1.42%. Preserving capital in 100% cash until market stability and clear A+ uptrend setups emerge."
   }
 ]
