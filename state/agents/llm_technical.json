@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 9664.84,
-  "equity": 9664.84,
+  "cash": 7730.53,
+  "equity": 9663.49,
   "peak_equity": 10099.54,
-  "max_drawdown_pct": -4.3,
-  "current_drawdown_pct": -4.3,
-  "current_trading_date_et": "2026-12-30",
+  "max_drawdown_pct": -4.32,
+  "current_drawdown_pct": -4.32,
+  "current_trading_date_et": "2026-12-31",
   "day_start_equity": 9664.84,
-  "daily_pnl_pct": 0.0,
-  "positions": {},
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "AXP": {
+      "ticker": "AXP",
+      "shares": 6.4089,
+      "avg_entry_price": 301.8161,
+      "current_price": 301.605,
+      "stop_loss": 299.85,
+      "take_profit": 305.5,
+      "opened_at": "2026-12-31T14:31:07Z",
+      "entry_reasoning": "AXP displays extreme oversold confluence with RSI(14) at 10.3 tested against lower Bollinger Band support (300.45) on a 5.39x volume surge indicating capitulation absorption. The trade offers a 2.2:1 reward-to-risk targeting 305.50 resistance below the 20-bar high with a stop strictly below support at 299.85.",
+      "unrealized_pnl": -1.35,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1932.96
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -191,6 +205,28 @@
       "exit_reason": "STOP_LOSS",
       "reasoning": "Stop-loss triggered at $614.25 (intrabar low $614.13 <= stop $617.50)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_5e1e4424872a",
+      "agent_id": "llm_technical",
+      "side": "BUY",
+      "ticker": "AXP",
+      "shares": 6.4089,
+      "decision_timestamp": "2026-12-31T14:31:01Z",
+      "fill_timestamp": "2026-12-31T14:31:07Z",
+      "reference_price": 301.605,
+      "fill_price": 301.8161,
+      "spread_cost_dollars": 0.3865,
+      "slippage_cost_dollars": 0.9665,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1934.31,
+      "stop_loss": 299.85,
+      "take_profit": 305.5,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "AXP displays extreme oversold confluence with RSI(14) at 10.3 tested against lower Bollinger Band support (300.45) on a 5.39x volume surge indicating capitulation absorption. The trade offers a 2.2:1 reward-to-risk targeting 305.50 resistance below the 20-bar high with a stop strictly below support at 299.85.",
+      "confidence": 0.78
     }
   ],
   "rejections": [],
@@ -8393,6 +8429,15 @@
       "positions_value": 0,
       "drawdown_pct": -4.3,
       "daily_return_pct": 0.0
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9663.49,
+      "cash": 7730.53,
+      "positions_value": 1932.96,
+      "drawdown_pct": -4.32,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -8698,7 +8743,21 @@
       "rejections_count": 0,
       "summary_text": "Day 24 (2026-12-30): Equity moved from $9,664.84 to $9,664.84 (+$0.00, +0.00%). Stayed in 100% cash with no trades executed.",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 9664.84,
+      "end_equity": 9663.49,
+      "daily_pnl": -1.35,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,664.84 to $9,663.49 ($-1.35, -0.01%). Executed 1 trade(s) \u2014 Buys: AXP ($1,934); Sells: none.",
+      "highlights": [
+        "BUY 6.4089 AXP @ $301.82 ($1934.31, stop $299.85) \u2014 AXP displays extreme oversold confluence with RSI(14) at 10.3 tested against lower Bollinger Band support (300.45) on a 5.39x volume surge indicating capitulation absorption. The trade offers a 2.2:1 reward-to-risk targeting 305.50 resistance below the 20-bar high with a stop strictly below support at 299.85."
+      ]
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

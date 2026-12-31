@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10060.02,
-  "equity": 10060.02,
+  "cash": 8046.64,
+  "equity": 10058.61,
   "peak_equity": 10117.8,
   "max_drawdown_pct": -4.72,
-  "current_drawdown_pct": -0.57,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 10096.82,
-  "daily_pnl_pct": -0.36,
-  "positions": {},
+  "current_drawdown_pct": -0.58,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 10060.02,
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "LMT": {
+      "ticker": "LMT",
+      "shares": 3.1714,
+      "avg_entry_price": 634.8542,
+      "current_price": 634.41,
+      "stop_loss": 624.89,
+      "take_profit": 653.44,
+      "opened_at": "2026-12-31T14:31:07Z",
+      "entry_reasoning": "Buying LMT on momentum breakout: price $634.41 is at/near 20-bar high ($635.55) with 10-SMA ($632.37) > 30-SMA ($629.15), RSI(14) at 74.2, and volume ratio 13.31x. Stop set at $624.89 and target at $653.44.",
+      "unrealized_pnl": -1.41,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2011.97
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -2303,6 +2317,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Exiting TMO on trend breakdown: last price ($726.82) fell below 20-SMA ($727.29).",
       "confidence": 0.82
+    },
+    {
+      "trade_id": "trd_37a058c91a89",
+      "agent_id": "coded_trend",
+      "side": "BUY",
+      "ticker": "LMT",
+      "shares": 3.1714,
+      "decision_timestamp": "2026-12-31T14:31:01Z",
+      "fill_timestamp": "2026-12-31T14:31:07Z",
+      "reference_price": 634.41,
+      "fill_price": 634.8542,
+      "spread_cost_dollars": 0.4025,
+      "slippage_cost_dollars": 1.0063,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2013.38,
+      "stop_loss": 624.89,
+      "take_profit": 653.44,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Buying LMT on momentum breakout: price $634.41 is at/near 20-bar high ($635.55) with 10-SMA ($632.37) > 30-SMA ($629.15), RSI(14) at 74.2, and volume ratio 13.31x. Stop set at $624.89 and target at $653.44.",
+      "confidence": 0.92
     }
   ],
   "rejections": [],
@@ -10514,6 +10550,15 @@
       "positions_value": 0,
       "drawdown_pct": -0.57,
       "daily_return_pct": -0.36
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 10058.61,
+      "cash": 8046.64,
+      "positions_value": 2011.97,
+      "drawdown_pct": -0.58,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -10930,7 +10975,21 @@
         "SELL 6.9630 MCD @ $288.90 [AGENT_SIGNAL: $-9.12 (-0.45%)] \u2014 Exiting MCD on trend breakdown: last price ($289.11) fell below 20-SMA ($289.13).",
         "SELL 2.7626 TMO @ $726.31 [AGENT_SIGNAL: $-5.96 (-0.30%)] \u2014 Exiting TMO on trend breakdown: last price ($726.82) fell below 20-SMA ($727.29)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 10060.02,
+      "end_equity": 10058.61,
+      "daily_pnl": -1.41,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,060.02 to $10,058.61 ($-1.41, -0.01%). Executed 1 trade(s) \u2014 Buys: LMT ($2,013); Sells: none.",
+      "highlights": [
+        "BUY 3.1714 LMT @ $634.85 ($2013.38, stop $624.89) \u2014 Buying LMT on momentum breakout: price $634.41 is at/near 20-bar high ($635.55) with 10-SMA ($632.37) > 30-SMA ($629.15), RSI(14) at 74.2, and volume ratio 13.31x. Stop set at $624.89 and target at $653.44."
+      ]
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

@@ -5,79 +5,66 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2937.88,
-  "equity": 10039.11,
+  "cash": 4782.77,
+  "equity": 10038.08,
   "peak_equity": 10162.8,
   "max_drawdown_pct": -3.3,
-  "current_drawdown_pct": -1.22,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 10098.05,
-  "daily_pnl_pct": -0.58,
+  "current_drawdown_pct": -1.23,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 10039.11,
+  "daily_pnl_pct": -0.01,
   "positions": {
-    "TLT": {
-      "ticker": "TLT",
-      "shares": 23.5934,
-      "avg_entry_price": 82.7078,
-      "current_price": 79.17,
-      "stop_loss": 78.9308,
-      "take_profit": null,
-      "opened_at": "2026-11-25T17:03:17Z",
-      "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=19.5%, stop=-4.5%",
-      "unrealized_pnl": -83.47,
-      "unrealized_pnl_pct": -4.28,
-      "market_value": 1867.89
-    },
     "XLC": {
       "ticker": "XLC",
       "shares": 12.3492,
       "avg_entry_price": 103.7225,
-      "current_price": 114.52,
+      "current_price": 114.105,
       "stop_loss": 98.9857,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=12.8%, stop=-4.5%",
-      "unrealized_pnl": 133.34,
-      "unrealized_pnl_pct": 10.41,
-      "market_value": 1414.23
+      "unrealized_pnl": 128.22,
+      "unrealized_pnl_pct": 10.01,
+      "market_value": 1409.11
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 25.9608,
       "avg_entry_price": 43.4804,
-      "current_price": 43.02,
+      "current_price": 42.91,
       "stop_loss": 41.4948,
       "take_profit": null,
       "opened_at": "2026-11-25T17:03:17Z",
       "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=11.3%, stop=-4.5%",
-      "unrealized_pnl": -11.96,
-      "unrealized_pnl_pct": -1.06,
-      "market_value": 1116.83
+      "unrealized_pnl": -14.81,
+      "unrealized_pnl_pct": -1.31,
+      "market_value": 1113.98
     },
     "XLE": {
       "ticker": "XLE",
       "shares": 32.1768,
       "avg_entry_price": 57.8305,
-      "current_price": 62.67,
+      "current_price": 63.24,
       "stop_loss": 55.1894,
       "take_profit": null,
       "opened_at": "2026-12-17T14:31:11Z",
       "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=18.9%, stop=-4.5%",
-      "unrealized_pnl": 155.72,
-      "unrealized_pnl_pct": 8.37,
-      "market_value": 2016.52
+      "unrealized_pnl": 174.06,
+      "unrealized_pnl_pct": 9.35,
+      "market_value": 2034.86
     },
     "GLD": {
       "ticker": "GLD",
       "shares": 2.1283,
       "avg_entry_price": 331.542,
-      "current_price": 322.21,
+      "current_price": 327.66,
       "stop_loss": 316.401,
       "take_profit": null,
       "opened_at": "2026-12-24T14:30:57Z",
       "entry_reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.0%, stop=-4.5%",
-      "unrealized_pnl": -19.86,
-      "unrealized_pnl_pct": -2.81,
-      "market_value": 685.76
+      "unrealized_pnl": -8.26,
+      "unrealized_pnl_pct": -1.17,
+      "market_value": 697.36
     }
   },
   "pending_orders": [],
@@ -323,6 +310,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_MIN_VAR_ETF: target_weight=7.0%, stop=-4.5%",
       "confidence": 0.75
+    },
+    {
+      "trade_id": "trd_e20d8161a7d9",
+      "agent_id": "min_variance_etf",
+      "side": "SELL",
+      "ticker": "TLT",
+      "shares": 23.5934,
+      "decision_timestamp": "2026-12-31T14:31:01Z",
+      "fill_timestamp": "2026-12-31T14:31:07Z",
+      "reference_price": 78.25,
+      "fill_price": 78.1953,
+      "spread_cost_dollars": 0.3681,
+      "slippage_cost_dollars": 0.9225,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1844.89,
+      "stop_loss": 78.9308,
+      "take_profit": null,
+      "realized_pnl": -106.47,
+      "realized_pnl_pct": -5.46,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $78.25 (intrabar low $78.22 <= stop $78.93)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -8525,6 +8534,15 @@
       "positions_value": 7101.23,
       "drawdown_pct": -1.22,
       "daily_return_pct": -0.58
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 10038.08,
+      "cash": 4782.77,
+      "positions_value": 5255.31,
+      "drawdown_pct": -1.23,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -8830,7 +8848,21 @@
       "rejections_count": 0,
       "summary_text": "Day 24 (2026-12-30): Equity moved from $10,098.05 to $10,039.11 ($-58.94, -0.58%). No new trades executed; held existing position(s): TLT (23.59 sh, -4.28%), XLC (12.35 sh, +10.41%), XLU (25.96 sh, -1.06%), XLE (32.18 sh, +8.37%), GLD (2.13 sh, -2.81%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 10039.11,
+      "end_equity": 10038.08,
+      "daily_pnl": -1.03,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,039.11 to $10,038.08 ($-1.03, -0.01%). Executed 1 trade(s) \u2014 Buys: none; Sells: TLT (STOP_LOSS, $-106.47).",
+      "highlights": [
+        "SELL 23.5934 TLT @ $78.20 [STOP_LOSS: $-106.47 (-5.46%)] \u2014 Stop-loss triggered at $78.25 (intrabar low $78.22 <= stop $78.93)"
+      ]
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

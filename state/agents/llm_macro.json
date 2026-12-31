@@ -5,66 +5,79 @@
   "status": "ACTIVE",
   "status_reason": "Trading active (new trading day reset)",
   "initial_cash": 10000.0,
-  "cash": 3754.75,
-  "equity": 9441.07,
+  "cash": 2337.61,
+  "equity": 9417.78,
   "peak_equity": 10236.49,
   "max_drawdown_pct": -8.53,
-  "current_drawdown_pct": -7.77,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 9491.43,
-  "daily_pnl_pct": -0.53,
+  "current_drawdown_pct": -8.0,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 9441.07,
+  "daily_pnl_pct": -0.25,
   "positions": {
     "XLK": {
       "ticker": "XLK",
       "shares": 8.7235,
       "avg_entry_price": 161.1227,
-      "current_price": 165.35,
+      "current_price": 164.9,
       "stop_loss": 155.0,
       "take_profit": 175.0,
       "opened_at": "2026-12-17T14:31:11Z",
       "entry_reasoning": "Regime is RISK-ON with SPY showing bullish momentum and tech leading; XLK exhibits high relative strength vs SPY (+4.17) and strong RSI momentum.",
-      "unrealized_pnl": 36.88,
-      "unrealized_pnl_pct": 2.62,
-      "market_value": 1442.43
+      "unrealized_pnl": 32.96,
+      "unrealized_pnl_pct": 2.34,
+      "market_value": 1438.51
     },
     "XLU": {
       "ticker": "XLU",
       "shares": 32.7492,
       "avg_entry_price": 43.0551,
-      "current_price": 43.02,
+      "current_price": 42.91,
       "stop_loss": 42.2,
       "take_profit": 44.5,
       "opened_at": "2026-12-22T17:31:43Z",
       "entry_reasoning": "Given the risk-off market regime with SPY and QQQ in pullbacks, rotating into defensive sectors like utilities (XLU) provides safety and stability per our global macro playbook.",
-      "unrealized_pnl": -1.15,
-      "unrealized_pnl_pct": -0.08,
-      "market_value": 1408.87
+      "unrealized_pnl": -4.75,
+      "unrealized_pnl_pct": -0.34,
+      "market_value": 1405.27
     },
     "XLV": {
       "ticker": "XLV",
       "shares": 7.8869,
       "avg_entry_price": 178.8952,
-      "current_price": 180.63,
+      "current_price": 180.435,
       "stop_loss": 175.0,
       "take_profit": 185.0,
       "opened_at": "2026-12-22T18:03:24Z",
       "entry_reasoning": "Given the ongoing risk-off/defensive market regime with SPY and QQQ pulling back, rotating into defensive sector ETFs like XLV per playbook instructions provides stability and strong relative performance.",
-      "unrealized_pnl": 13.68,
-      "unrealized_pnl_pct": 0.97,
-      "market_value": 1424.61
+      "unrealized_pnl": 12.14,
+      "unrealized_pnl_pct": 0.86,
+      "market_value": 1423.07
     },
     "AVGO": {
       "ticker": "AVGO",
       "shares": 3.579,
       "avg_entry_price": 395.992,
-      "current_price": 394.08,
+      "current_price": 390.38,
       "stop_loss": 385.0,
       "take_profit": 415.0,
       "opened_at": "2026-12-23T19:01:02Z",
       "entry_reasoning": "In a robust RISK-ON market regime (SPY up +0.60%, QQQ higher), we allocate to top relative strength mega-cap and tech leaders like AVGO, which boasts strong 5-day momentum (+9.18%) and an analyst upgrade.",
-      "unrealized_pnl": -6.85,
-      "unrealized_pnl_pct": -0.48,
-      "market_value": 1410.41
+      "unrealized_pnl": -20.09,
+      "unrealized_pnl_pct": -1.42,
+      "market_value": 1397.17
+    },
+    "GLD": {
+      "ticker": "GLD",
+      "shares": 4.322,
+      "avg_entry_price": 327.8894,
+      "current_price": 327.66,
+      "stop_loss": 322.5,
+      "take_profit": 336.0,
+      "opened_at": "2026-12-31T14:31:07Z",
+      "entry_reasoning": "Diagnosing a risk-off regime with falling equities and rising yields (TLT -1.17%); allocating to GLD (+1.69% 1D) as the playbook's primary defensive macro asset.",
+      "unrealized_pnl": -0.99,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 1416.15
     }
   },
   "pending_orders": [],
@@ -860,6 +873,28 @@
       "exit_reason": "TAKE_PROFIT",
       "reasoning": "Take-profit triggered at $275.00 (intrabar high $275.55 >= target $275.00)",
       "confidence": 1.0
+    },
+    {
+      "trade_id": "trd_f601b8b0be91",
+      "agent_id": "llm_macro",
+      "side": "BUY",
+      "ticker": "GLD",
+      "shares": 4.322,
+      "decision_timestamp": "2026-12-31T14:31:01Z",
+      "fill_timestamp": "2026-12-31T14:31:07Z",
+      "reference_price": 327.66,
+      "fill_price": 327.8894,
+      "spread_cost_dollars": 0.2831,
+      "slippage_cost_dollars": 0.7084,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1417.14,
+      "stop_loss": 322.5,
+      "take_profit": 336.0,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Diagnosing a risk-off regime with falling equities and rising yields (TLT -1.17%); allocating to GLD (+1.69% 1D) as the playbook's primary defensive macro asset.",
+      "confidence": 0.75
     }
   ],
   "rejections": [],
@@ -9080,6 +9115,15 @@
       "positions_value": 5686.32,
       "drawdown_pct": -7.77,
       "daily_return_pct": -0.53
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9417.78,
+      "cash": 2337.61,
+      "positions_value": 7080.17,
+      "drawdown_pct": -8.0,
+      "daily_return_pct": -0.25
     }
   ],
   "daily_journal": [
@@ -9422,7 +9466,21 @@
       "rejections_count": 0,
       "summary_text": "Day 24 (2026-12-30): Equity moved from $9,491.43 to $9,441.07 ($-50.36, -0.53%). No new trades executed; held existing position(s): XLK (8.72 sh, +2.62%), XLU (32.75 sh, -0.08%), XLV (7.89 sh, +0.97%), AVGO (3.58 sh, -0.48%).",
       "highlights": []
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 9441.07,
+      "end_equity": 9417.78,
+      "daily_pnl": -23.29,
+      "daily_pnl_pct": -0.25,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,441.07 to $9,417.78 ($-23.29, -0.25%). Executed 1 trade(s) \u2014 Buys: GLD ($1,417); Sells: none.",
+      "highlights": [
+        "BUY 4.3220 GLD @ $327.89 ($1417.14, stop $322.50) \u2014 Diagnosing a risk-off regime with falling equities and rising yields (TLT -1.17%); allocating to GLD (+1.69% 1D) as the playbook's primary defensive macro asset."
+      ]
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

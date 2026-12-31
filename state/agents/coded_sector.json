@@ -5,15 +5,29 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 10039.48,
-  "equity": 10039.48,
+  "cash": 8030.18,
+  "equity": 10038.08,
   "peak_equity": 10176.85,
   "max_drawdown_pct": -4.19,
-  "current_drawdown_pct": -1.35,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 10080.1,
-  "daily_pnl_pct": -0.4,
-  "positions": {},
+  "current_drawdown_pct": -1.36,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 10039.48,
+  "daily_pnl_pct": -0.01,
+  "positions": {
+    "XLE": {
+      "ticker": "XLE",
+      "shares": 31.7504,
+      "avg_entry_price": 63.2842,
+      "current_price": 63.24,
+      "stop_loss": 62.29,
+      "take_profit": 65.77,
+      "opened_at": "2026-12-31T14:31:07Z",
+      "entry_reasoning": "Rotating into top-ranked sector ETF XLE (rank #1 of 11, composite RS score +2.39%, RS vs SPY +2.05%, 5d change +2.91%) trading at $63.24 above 20-SMA ($62.83). Stop at $62.29, target at $65.77.",
+      "unrealized_pnl": -1.4,
+      "unrealized_pnl_pct": -0.07,
+      "market_value": 2007.9
+    }
+  },
   "pending_orders": [],
   "trades": [
     {
@@ -3667,6 +3681,28 @@
       "exit_reason": "AGENT_SIGNAL",
       "reasoning": "Rotating out of sector ETF XLV: price ($181.08) broke below 20-SMA ($181.41).",
       "confidence": 0.83
+    },
+    {
+      "trade_id": "trd_041414629456",
+      "agent_id": "coded_sector",
+      "side": "BUY",
+      "ticker": "XLE",
+      "shares": 31.7504,
+      "decision_timestamp": "2026-12-31T14:31:01Z",
+      "fill_timestamp": "2026-12-31T14:31:07Z",
+      "reference_price": 63.24,
+      "fill_price": 63.2842,
+      "spread_cost_dollars": 0.4001,
+      "slippage_cost_dollars": 1.0033,
+      "commission_dollars": 0.0,
+      "notional_dollars": 2009.3,
+      "stop_loss": 62.29,
+      "take_profit": 65.77,
+      "realized_pnl": null,
+      "realized_pnl_pct": null,
+      "exit_reason": "",
+      "reasoning": "Rotating into top-ranked sector ETF XLE (rank #1 of 11, composite RS score +2.39%, RS vs SPY +2.05%, 5d change +2.91%) trading at $63.24 above 20-SMA ($62.83). Stop at $62.29, target at $65.77.",
+      "confidence": 0.82
     }
   ],
   "rejections": [],
@@ -11869,6 +11905,15 @@
       "positions_value": 0,
       "drawdown_pct": -1.35,
       "daily_return_pct": -0.4
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 10038.08,
+      "cash": 8030.18,
+      "positions_value": 2007.9,
+      "drawdown_pct": -1.36,
+      "daily_return_pct": -0.01
     }
   ],
   "daily_journal": [
@@ -12349,7 +12394,21 @@
         "SELL 32.5494 XLE @ $62.67 [AGENT_SIGNAL: +$20.27 (+1.00%)] \u2014 Rotating out of sector ETF XLE: price ($62.71) broke below 20-SMA ($62.84).",
         "SELL 11.0886 XLV @ $180.95 [AGENT_SIGNAL: $-11.19 (-0.55%)] \u2014 Rotating out of sector ETF XLV: price ($181.08) broke below 20-SMA ($181.41)."
       ]
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 10039.48,
+      "end_equity": 10038.08,
+      "daily_pnl": -1.4,
+      "daily_pnl_pct": -0.01,
+      "trades_count": 1,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,039.48 to $10,038.08 ($-1.40, -0.01%). Executed 1 trade(s) \u2014 Buys: XLE ($2,009); Sells: none.",
+      "highlights": [
+        "BUY 31.7504 XLE @ $63.28 ($2009.30, stop $62.29) \u2014 Rotating into top-ranked sector ETF XLE (rank #1 of 11, composite RS score +2.39%, RS vs SPY +2.05%, 5d change +2.91%) trading at $63.24 above 20-SMA ($62.83). Stop at $62.29, target at $65.77."
+      ]
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

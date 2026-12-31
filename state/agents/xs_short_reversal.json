@@ -6,65 +6,65 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 2525.24,
-  "equity": 10592.11,
+  "equity": 10585.32,
   "peak_equity": 10870.24,
   "max_drawdown_pct": -5.84,
-  "current_drawdown_pct": -2.56,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 10672.44,
-  "daily_pnl_pct": -0.75,
+  "current_drawdown_pct": -2.62,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 10592.11,
+  "daily_pnl_pct": -0.06,
   "positions": {
     "MS": {
       "ticker": "MS",
       "shares": 12.1738,
       "avg_entry_price": 168.0576,
-      "current_price": 164.37,
+      "current_price": 163.925,
       "stop_loss": 159.543,
       "take_profit": null,
       "opened_at": "2026-12-28T15:33:32Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -44.89,
-      "unrealized_pnl_pct": -2.19,
-      "market_value": 2001.01
+      "unrealized_pnl": -50.31,
+      "unrealized_pnl_pct": -2.46,
+      "market_value": 1995.59
     },
     "BA": {
       "ticker": "BA",
       "shares": 12.5879,
       "avg_entry_price": 160.6674,
-      "current_price": 160.605,
+      "current_price": 159.79,
       "stop_loss": 152.5273,
       "take_profit": null,
       "opened_at": "2026-12-30T15:34:49Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -0.79,
-      "unrealized_pnl_pct": -0.04,
-      "market_value": 2021.68
+      "unrealized_pnl": -11.05,
+      "unrealized_pnl_pct": -0.55,
+      "market_value": 2011.42
     },
     "GOOGL": {
       "ticker": "GOOGL",
       "shares": 7.139,
       "avg_entry_price": 283.2982,
-      "current_price": 281.78,
+      "current_price": 281.23,
       "stop_loss": 268.945,
       "take_profit": null,
       "opened_at": "2026-12-30T15:34:49Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": -10.84,
-      "unrealized_pnl_pct": -0.54,
-      "market_value": 2011.63
+      "unrealized_pnl": -14.77,
+      "unrealized_pnl_pct": -0.73,
+      "market_value": 2007.7
     },
     "TSLA": {
       "ticker": "TSLA",
       "shares": 5.2467,
       "avg_entry_price": 385.4746,
-      "current_price": 387.395,
+      "current_price": 389.84,
       "stop_loss": 365.9447,
       "take_profit": null,
       "opened_at": "2026-12-30T15:34:49Z",
       "entry_reasoning": "ENTRY_XS_REVERSAL: target_weight=19.0%, stop=-5.0%",
-      "unrealized_pnl": 10.08,
-      "unrealized_pnl_pct": 0.5,
-      "market_value": 2032.55
+      "unrealized_pnl": 22.9,
+      "unrealized_pnl_pct": 1.13,
+      "market_value": 2045.37
     }
   },
   "pending_orders": [],
@@ -11042,6 +11042,15 @@
       "positions_value": 8066.87,
       "drawdown_pct": -2.56,
       "daily_return_pct": -0.75
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 10585.32,
+      "cash": 2525.24,
+      "positions_value": 8060.08,
+      "drawdown_pct": -2.62,
+      "daily_return_pct": -0.06
     }
   ],
   "daily_journal": [
@@ -11481,7 +11490,19 @@
         "SELL 11.6669 PG @ $174.72 [AGENT_SIGNAL: +$1.05 (+0.05%)] \u2014 EXIT_XS_REVERSAL: rotated out of target portfolio",
         "SELL 2.7498 MU @ $705.79 [STOP_LOSS: $-105.01 (-5.13%)] \u2014 Stop-loss triggered at $706.29 (intrabar low $702.32 <= stop $706.29)"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 10592.11,
+      "end_equity": 10585.32,
+      "daily_pnl": -6.79,
+      "daily_pnl_pct": -0.06,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $10,592.11 to $10,585.32 ($-6.79, -0.06%). No new trades executed; held existing position(s): MS (12.17 sh, -2.46%), BA (12.59 sh, -0.55%), GOOGL (7.14 sh, -0.73%), TSLA (5.25 sh, +1.13%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }

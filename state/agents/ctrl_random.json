@@ -6,39 +6,39 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.0,
-  "equity": 9805.09,
+  "equity": 9787.16,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -2.61,
-  "current_trading_date_et": "2026-12-30",
-  "day_start_equity": 9922.13,
-  "daily_pnl_pct": -1.18,
+  "current_drawdown_pct": -2.79,
+  "current_trading_date_et": "2026-12-31",
+  "day_start_equity": 9805.09,
+  "daily_pnl_pct": -0.18,
   "positions": {
     "UNH": {
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 349.7,
+      "current_price": 348.52,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": -14.39,
-      "unrealized_pnl_pct": -0.72,
-      "market_value": 1983.53
+      "unrealized_pnl": -21.08,
+      "unrealized_pnl_pct": -1.05,
+      "market_value": 1976.84
     },
     "MRK": {
       "ticker": "MRK",
       "shares": 14.2823,
       "avg_entry_price": 138.4769,
-      "current_price": 137.22,
+      "current_price": 137.15,
       "stop_loss": 135.66,
       "take_profit": 143.82,
       "opened_at": "2026-12-29T20:31:11Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (15bba378) rolled 0.631 to randomly buy MRK at $138.38 with a 1.96% stop ($135.66) and 2R target ($143.82).",
-      "unrealized_pnl": -17.95,
-      "unrealized_pnl_pct": -0.91,
-      "market_value": 1959.82
+      "unrealized_pnl": -18.95,
+      "unrealized_pnl_pct": -0.96,
+      "market_value": 1958.82
     },
     "AXP": {
       "ticker": "AXP",
@@ -57,27 +57,27 @@
       "ticker": "XLF",
       "shares": 35.148,
       "avg_entry_price": 55.6389,
-      "current_price": 55.43,
+      "current_price": 55.34,
       "stop_loss": 54.66,
       "take_profit": 57.48,
       "opened_at": "2026-12-30T17:04:10Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
-      "unrealized_pnl": -7.35,
-      "unrealized_pnl_pct": -0.38,
-      "market_value": 1948.25
+      "unrealized_pnl": -10.51,
+      "unrealized_pnl_pct": -0.54,
+      "market_value": 1945.09
     },
     "XLC": {
       "ticker": "XLC",
       "shares": 17.0564,
       "avg_entry_price": 114.3851,
-      "current_price": 114.52,
+      "current_price": 114.105,
       "stop_loss": 111.23,
       "take_profit": 120.46,
       "opened_at": "2026-12-30T19:04:44Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (68946453) rolled 0.660 to randomly buy XLC at $114.31 with a 2.69% stop ($111.23) and 2R target ($120.46).",
-      "unrealized_pnl": 2.3,
-      "unrealized_pnl_pct": 0.12,
-      "market_value": 1953.3
+      "unrealized_pnl": -4.78,
+      "unrealized_pnl_pct": -0.24,
+      "market_value": 1946.22
     }
   },
   "pending_orders": [],
@@ -12434,6 +12434,15 @@
       "positions_value": 9805.09,
       "drawdown_pct": -2.61,
       "daily_return_pct": -1.18
+    },
+    {
+      "timestamp": "2026-12-31T14:31:07Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9787.16,
+      "cash": 0.0,
+      "positions_value": 9787.16,
+      "drawdown_pct": -2.79,
+      "daily_return_pct": -0.18
     }
   ],
   "daily_journal": [
@@ -12964,7 +12973,19 @@
         "REJECTED BUY HON: Max open positions (5) reached",
         "REJECTED BUY PG: Max open positions (5) reached"
       ]
+    },
+    {
+      "trading_date_et": "2026-12-31",
+      "trading_day_number": 25,
+      "start_equity": 9805.09,
+      "end_equity": 9787.16,
+      "daily_pnl": -17.93,
+      "daily_pnl_pct": -0.18,
+      "trades_count": 0,
+      "rejections_count": 0,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,805.09 to $9,787.16 ($-17.93, -0.18%). No new trades executed; held existing position(s): UNH (5.67 sh, -1.05%), MRK (14.28 sh, -0.96%), AXP (6.50 sh, -0.62%), XLF (35.15 sh, -0.54%), XLC (17.06 sh, -0.24%).",
+      "highlights": []
     }
   ],
-  "last_updated": "2026-12-30T21:03:49Z"
+  "last_updated": "2026-12-31T14:31:07Z"
 }
