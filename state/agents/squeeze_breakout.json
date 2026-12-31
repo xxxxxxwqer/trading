@@ -5,66 +5,53 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 2411.47,
-  "equity": 9872.47,
+  "cash": 4219.54,
+  "equity": 9873.22,
   "peak_equity": 10134.48,
   "max_drawdown_pct": -2.6,
-  "current_drawdown_pct": -2.59,
+  "current_drawdown_pct": -2.58,
   "current_trading_date_et": "2026-12-31",
   "day_start_equity": 9979.15,
-  "daily_pnl_pct": -1.07,
+  "daily_pnl_pct": -1.06,
   "positions": {
-    "INTC": {
-      "ticker": "INTC",
-      "shares": 32.8656,
-      "avg_entry_price": 57.9906,
-      "current_price": 55.07,
-      "stop_loss": 55.0525,
-      "take_profit": 61.427,
-      "opened_at": "2026-12-24T14:30:57Z",
-      "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.68%, vol_ratio=3.63x",
-      "unrealized_pnl": -95.99,
-      "unrealized_pnl_pct": -5.04,
-      "market_value": 1809.91
-    },
     "LMT": {
       "ticker": "LMT",
       "shares": 3.04,
       "avg_entry_price": 625.0573,
-      "current_price": 625.72,
+      "current_price": 626.9,
       "stop_loss": 605.6595,
       "take_profit": 662.0972,
       "opened_at": "2026-12-28T14:30:49Z",
       "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.02%, vol_ratio=3.10x",
-      "unrealized_pnl": 2.02,
-      "unrealized_pnl_pct": 0.11,
-      "market_value": 1902.19
+      "unrealized_pnl": 5.61,
+      "unrealized_pnl_pct": 0.29,
+      "market_value": 1905.78
     },
     "PG": {
       "ticker": "PG",
       "shares": 10.7664,
       "avg_entry_price": 177.0585,
-      "current_price": 172.24,
+      "current_price": 172.15,
       "stop_loss": 171.9607,
       "take_profit": 186.9522,
       "opened_at": "2026-12-28T14:30:49Z",
       "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.16%, vol_ratio=2.30x",
-      "unrealized_pnl": -51.88,
-      "unrealized_pnl_pct": -2.72,
-      "market_value": 1854.4
+      "unrealized_pnl": -52.84,
+      "unrealized_pnl_pct": -2.77,
+      "market_value": 1853.44
     },
     "MCD": {
       "ticker": "MCD",
       "shares": 6.6129,
       "avg_entry_price": 287.346,
-      "current_price": 286.485,
+      "current_price": 286.48,
       "stop_loss": 279.9664,
       "take_profit": 304.3737,
       "opened_at": "2026-12-28T14:30:49Z",
       "entry_reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.06%, vol_ratio=1.77x",
-      "unrealized_pnl": -5.69,
+      "unrealized_pnl": -5.73,
       "unrealized_pnl_pct": -0.3,
-      "market_value": 1894.5
+      "market_value": 1894.46
     }
   },
   "pending_orders": [],
@@ -376,6 +363,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_SQUEEZE_BO: BB squeeze breakout +0.06%, vol_ratio=1.77x",
       "confidence": 0.76
+    },
+    {
+      "trade_id": "trd_ff4131543b0e",
+      "agent_id": "squeeze_breakout",
+      "side": "SELL",
+      "ticker": "INTC",
+      "shares": 32.8656,
+      "decision_timestamp": "2026-12-31T18:18:38Z",
+      "fill_timestamp": "2026-12-31T18:18:40Z",
+      "reference_price": 55.0525,
+      "fill_price": 55.014,
+      "spread_cost_dollars": 0.3615,
+      "slippage_cost_dollars": 0.9038,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1808.07,
+      "stop_loss": 55.0525,
+      "take_profit": 61.427,
+      "realized_pnl": -97.83,
+      "realized_pnl_pct": -5.13,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $55.05 (intrabar low $55.00 <= stop $55.05)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -8803,6 +8812,15 @@
       "positions_value": 7461.0,
       "drawdown_pct": -2.59,
       "daily_return_pct": -1.07
+    },
+    {
+      "timestamp": "2026-12-31T18:18:40Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9873.22,
+      "cash": 4219.54,
+      "positions_value": 5653.68,
+      "drawdown_pct": -2.58,
+      "daily_return_pct": -1.06
     }
   ],
   "daily_journal": [
@@ -9121,14 +9139,16 @@
       "trading_date_et": "2026-12-31",
       "trading_day_number": 25,
       "start_equity": 9979.15,
-      "end_equity": 9872.47,
-      "daily_pnl": -106.68,
-      "daily_pnl_pct": -1.07,
-      "trades_count": 0,
+      "end_equity": 9873.22,
+      "daily_pnl": -105.93,
+      "daily_pnl_pct": -1.06,
+      "trades_count": 1,
       "rejections_count": 0,
-      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,979.15 to $9,872.47 ($-106.68, -1.07%). No new trades executed; held existing position(s): INTC (32.87 sh, -5.04%), LMT (3.04 sh, +0.11%), PG (10.77 sh, -2.72%), MCD (6.61 sh, -0.30%).",
-      "highlights": []
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,979.15 to $9,873.22 ($-105.93, -1.06%). Executed 1 trade(s) \u2014 Buys: none; Sells: INTC (STOP_LOSS, $-97.83).",
+      "highlights": [
+        "SELL 32.8656 INTC @ $55.01 [STOP_LOSS: $-97.83 (-5.13%)] \u2014 Stop-loss triggered at $55.05 (intrabar low $55.00 <= stop $55.05)"
+      ]
     }
   ],
-  "last_updated": "2026-12-31T18:13:31Z"
+  "last_updated": "2026-12-31T18:18:40Z"
 }
