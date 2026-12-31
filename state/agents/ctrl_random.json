@@ -6,10 +6,10 @@
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
   "cash": 0.0,
-  "equity": 9724.7,
+  "equity": 9724.97,
   "peak_equity": 10067.74,
   "max_drawdown_pct": -7.02,
-  "current_drawdown_pct": -3.41,
+  "current_drawdown_pct": -3.4,
   "current_trading_date_et": "2026-12-31",
   "day_start_equity": 9805.09,
   "daily_pnl_pct": -0.82,
@@ -18,14 +18,14 @@
       "ticker": "UNH",
       "shares": 5.6721,
       "avg_entry_price": 352.236,
-      "current_price": 348.925,
+      "current_price": 349.04,
       "stop_loss": 345.97,
       "take_profit": 363.91,
       "opened_at": "2026-12-24T17:03:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (58277028) rolled 0.552 to randomly buy UNH at $351.95 with a 1.70% stop ($345.97) and 2R target ($363.91).",
-      "unrealized_pnl": -18.78,
-      "unrealized_pnl_pct": -0.94,
-      "market_value": 1979.14
+      "unrealized_pnl": -18.13,
+      "unrealized_pnl_pct": -0.91,
+      "market_value": 1979.79
     },
     "MRK": {
       "ticker": "MRK",
@@ -44,40 +44,40 @@
       "ticker": "AXP",
       "shares": 6.4992,
       "avg_entry_price": 303.4924,
-      "current_price": 297.75,
+      "current_price": 297.84,
       "stop_loss": 295.94,
       "take_profit": 317.96,
       "opened_at": "2026-12-30T16:33:04Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (d6445b15) rolled 0.344 to randomly buy AXP at $303.28 with a 2.42% stop ($295.94) and 2R target ($317.96).",
-      "unrealized_pnl": -37.32,
-      "unrealized_pnl_pct": -1.89,
-      "market_value": 1935.14
+      "unrealized_pnl": -36.74,
+      "unrealized_pnl_pct": -1.86,
+      "market_value": 1935.72
     },
     "XLF": {
       "ticker": "XLF",
       "shares": 35.148,
       "avg_entry_price": 55.6389,
-      "current_price": 54.85,
+      "current_price": 54.835,
       "stop_loss": 54.66,
       "take_profit": 57.48,
       "opened_at": "2026-12-30T17:04:10Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (1876b4af) rolled 0.491 to randomly buy XLF at $55.60 with a 1.70% stop ($54.66) and 2R target ($57.48).",
-      "unrealized_pnl": -27.73,
-      "unrealized_pnl_pct": -1.42,
-      "market_value": 1927.87
+      "unrealized_pnl": -28.26,
+      "unrealized_pnl_pct": -1.44,
+      "market_value": 1927.34
     },
     "XLC": {
       "ticker": "XLC",
       "shares": 17.0564,
       "avg_entry_price": 114.3851,
-      "current_price": 113.23,
+      "current_price": 113.205,
       "stop_loss": 111.23,
       "take_profit": 120.46,
       "opened_at": "2026-12-30T19:04:44Z",
       "entry_reasoning": "Null-hypothesis random control: deterministic cycle seed (68946453) rolled 0.660 to randomly buy XLC at $114.31 with a 2.69% stop ($111.23) and 2R target ($120.46).",
-      "unrealized_pnl": -19.7,
-      "unrealized_pnl_pct": -1.01,
-      "market_value": 1931.3
+      "unrealized_pnl": -20.13,
+      "unrealized_pnl_pct": -1.03,
+      "market_value": 1930.87
     }
   },
   "pending_orders": [],
@@ -4260,6 +4260,15 @@
       "reason": "Max open positions (5) reached",
       "requested_stop_loss": 419.69,
       "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (94e25a48) rolled 0.343 to randomly buy SMH at $432.36 with a 2.93% stop ($419.69) and 2R target ($457.70)."
+    },
+    {
+      "timestamp": "2026-12-31T17:30:52Z",
+      "agent_id": "ctrl_random",
+      "action": "BUY",
+      "ticker": "MSFT",
+      "reason": "Max open positions (5) reached",
+      "requested_stop_loss": 446.25,
+      "agent_reasoning": "Null-hypothesis random control: deterministic cycle seed (911410bd) rolled 0.462 to randomly buy MSFT at $454.49 with a 1.81% stop ($446.25) and 2R target ($470.97)."
     }
   ],
   "equity_curve": [
@@ -12632,6 +12641,15 @@
       "positions_value": 9724.7,
       "drawdown_pct": -3.41,
       "daily_return_pct": -0.82
+    },
+    {
+      "timestamp": "2026-12-31T17:30:57Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9724.97,
+      "cash": 0.0,
+      "positions_value": 9724.97,
+      "drawdown_pct": -3.4,
+      "daily_return_pct": -0.82
     }
   ],
   "daily_journal": [
@@ -13167,18 +13185,19 @@
       "trading_date_et": "2026-12-31",
       "trading_day_number": 25,
       "start_equity": 9805.09,
-      "end_equity": 9724.7,
-      "daily_pnl": -80.39,
+      "end_equity": 9724.97,
+      "daily_pnl": -80.12,
       "daily_pnl_pct": -0.82,
       "trades_count": 0,
-      "rejections_count": 3,
-      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,805.09 to $9,724.70 ($-80.39, -0.82%). No new trades executed; held existing position(s): UNH (5.67 sh, -0.94%), MRK (14.28 sh, -1.34%), AXP (6.50 sh, -1.89%), XLF (35.15 sh, -1.42%), XLC (17.06 sh, -1.01%). Risk Manager blocked 3 order(s) (ADBE: Max open positions (5) reached; NFLX: Max open positions (5) reached).",
+      "rejections_count": 4,
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,805.09 to $9,724.97 ($-80.12, -0.82%). No new trades executed; held existing position(s): UNH (5.67 sh, -0.91%), MRK (14.28 sh, -1.34%), AXP (6.50 sh, -1.86%), XLF (35.15 sh, -1.44%), XLC (17.06 sh, -1.03%). Risk Manager blocked 4 order(s) (ADBE: Max open positions (5) reached; NFLX: Max open positions (5) reached).",
       "highlights": [
         "REJECTED BUY ADBE: Max open positions (5) reached",
         "REJECTED BUY NFLX: Max open positions (5) reached",
-        "REJECTED BUY SMH: Max open positions (5) reached"
+        "REJECTED BUY SMH: Max open positions (5) reached",
+        "REJECTED BUY MSFT: Max open positions (5) reached"
       ]
     }
   ],
-  "last_updated": "2026-12-31T17:25:47Z"
+  "last_updated": "2026-12-31T17:30:57Z"
 }
