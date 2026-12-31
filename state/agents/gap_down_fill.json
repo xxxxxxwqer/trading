@@ -5,29 +5,15 @@
   "status": "ACTIVE",
   "status_reason": "Trading active",
   "initial_cash": 10000.0,
-  "cash": 7978.73,
-  "equity": 9819.03,
+  "cash": 9814.36,
+  "equity": 9814.36,
   "peak_equity": 10111.39,
   "max_drawdown_pct": -3.6,
-  "current_drawdown_pct": -2.89,
+  "current_drawdown_pct": -2.94,
   "current_trading_date_et": "2026-12-31",
   "day_start_equity": 9851.87,
-  "daily_pnl_pct": -0.33,
-  "positions": {
-    "MU": {
-      "ticker": "MU",
-      "shares": 2.6951,
-      "avg_entry_price": 695.0162,
-      "current_price": 682.83,
-      "stop_loss": 681.575,
-      "take_profit": 698.15,
-      "opened_at": "2026-12-31T15:02:46Z",
-      "entry_reasoning": "ENTRY_GAP_FILL: gap bounce=1.46%, target prev_close=$698.15",
-      "unrealized_pnl": -32.84,
-      "unrealized_pnl_pct": -1.75,
-      "market_value": 1840.3
-    }
-  },
+  "daily_pnl_pct": -0.38,
+  "positions": {},
   "pending_orders": [],
   "trades": [
     {
@@ -1195,6 +1181,28 @@
       "exit_reason": "",
       "reasoning": "ENTRY_GAP_FILL: gap bounce=1.46%, target prev_close=$698.15",
       "confidence": 0.72
+    },
+    {
+      "trade_id": "trd_14253d3f1049",
+      "agent_id": "gap_down_fill",
+      "side": "SELL",
+      "ticker": "MU",
+      "shares": 2.6951,
+      "decision_timestamp": "2026-12-31T16:59:35Z",
+      "fill_timestamp": "2026-12-31T16:59:36Z",
+      "reference_price": 681.575,
+      "fill_price": 681.098,
+      "spread_cost_dollars": 0.3673,
+      "slippage_cost_dollars": 0.9182,
+      "commission_dollars": 0.0,
+      "notional_dollars": 1835.63,
+      "stop_loss": 681.575,
+      "take_profit": 698.15,
+      "realized_pnl": -37.51,
+      "realized_pnl_pct": -2.0,
+      "exit_reason": "STOP_LOSS",
+      "reasoning": "Stop-loss triggered at $681.58 (intrabar low $681.28 <= stop $681.58)",
+      "confidence": 1.0
     }
   ],
   "rejections": [],
@@ -9586,6 +9594,15 @@
       "positions_value": 1840.3,
       "drawdown_pct": -2.89,
       "daily_return_pct": -0.33
+    },
+    {
+      "timestamp": "2026-12-31T16:59:36Z",
+      "trading_date_et": "2026-12-31",
+      "equity": 9814.36,
+      "cash": 9814.36,
+      "positions_value": 0,
+      "drawdown_pct": -2.94,
+      "daily_return_pct": -0.38
     }
   ],
   "daily_journal": [
@@ -9944,16 +9961,17 @@
       "trading_date_et": "2026-12-31",
       "trading_day_number": 25,
       "start_equity": 9851.87,
-      "end_equity": 9819.03,
-      "daily_pnl": -32.84,
-      "daily_pnl_pct": -0.33,
-      "trades_count": 1,
+      "end_equity": 9814.36,
+      "daily_pnl": -37.51,
+      "daily_pnl_pct": -0.38,
+      "trades_count": 2,
       "rejections_count": 0,
-      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,851.87 to $9,819.03 ($-32.84, -0.33%). Executed 1 trade(s) \u2014 Buys: MU ($1,873); Sells: none.",
+      "summary_text": "Day 25 (2026-12-31): Equity moved from $9,851.87 to $9,814.36 ($-37.51, -0.38%). Executed 2 trade(s) \u2014 Buys: MU ($1,873); Sells: MU (STOP_LOSS, $-37.51).",
       "highlights": [
-        "BUY 2.6951 MU @ $695.02 ($1873.14, stop $681.58) \u2014 ENTRY_GAP_FILL: gap bounce=1.46%, target prev_close=$698.15"
+        "BUY 2.6951 MU @ $695.02 ($1873.14, stop $681.58) \u2014 ENTRY_GAP_FILL: gap bounce=1.46%, target prev_close=$698.15",
+        "SELL 2.6951 MU @ $681.10 [STOP_LOSS: $-37.51 (-2.00%)] \u2014 Stop-loss triggered at $681.58 (intrabar low $681.28 <= stop $681.58)"
       ]
     }
   ],
-  "last_updated": "2026-12-31T16:54:29Z"
+  "last_updated": "2026-12-31T16:59:36Z"
 }
