@@ -1,37 +1,5 @@
 [
   {
-    "timestamp": "2026-12-02T20:03:47Z",
-    "trading_date_et": "2026-12-02",
-    "regime": "RISK_OFF",
-    "spy_intraday_pct": 0.16,
-    "m_dd": 1.0,
-    "active_pairs_count": 12,
-    "pair_z_live": {
-      "P01": -1.5509,
-      "P02": -0.3634,
-      "P03": -1.0456,
-      "P04": -0.1357,
-      "P05": -0.2321,
-      "P06": 0.6116,
-      "P07": 0.3191,
-      "P08": -0.2357,
-      "P09": 0.1695,
-      "P10": -0.0216,
-      "P11": 0.5025,
-      "P12": 1.4829
-    },
-    "top_candidates": [],
-    "actions": [
-      {
-        "code": "REGIME_RISK_OFF",
-        "spy_intraday_pct": 0.16
-      },
-      {
-        "code": "SKIP_OUT_OF_WINDOW"
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-02T20:29:23Z",
     "trading_date_et": "2026-12-02",
     "regime": "RISK_OFF",
@@ -11699,6 +11667,60 @@
       {
         "code": "REGIME_NORMAL",
         "spy_intraday_pct": -1.2
+      },
+      {
+        "code": "SKIP_NO_CANDIDATE"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-31T18:02:04Z",
+    "trading_date_et": "2026-12-31",
+    "regime": "NORMAL",
+    "spy_intraday_pct": -1.29,
+    "m_dd": 1.0,
+    "active_pairs_count": 12,
+    "pair_z_live": {
+      "P01": -0.2871,
+      "P02": 0.4504,
+      "P03": -0.1127,
+      "P04": 0.5733,
+      "P05": 0.0668,
+      "P06": -0.3221,
+      "P07": 0.0807,
+      "P08": -0.1773,
+      "P09": 0.5869,
+      "P10": 0.6943,
+      "P11": -0.6031,
+      "P12": -0.1527
+    },
+    "top_candidates": [
+      {
+        "pair_id": "P04",
+        "ticker": "JPM",
+        "z_live": 0.5733,
+        "score": 0.4414,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P02",
+        "ticker": "V",
+        "z_live": 0.4504,
+        "score": 0.4316,
+        "result": "SKIP_Z_WEAK"
+      },
+      {
+        "pair_id": "P11",
+        "ticker": "CRM",
+        "z_live": -0.6031,
+        "score": 0.3988,
+        "result": "SKIP_Z_WEAK"
+      }
+    ],
+    "actions": [
+      {
+        "code": "REGIME_NORMAL",
+        "spy_intraday_pct": -1.29
       },
       {
         "code": "SKIP_NO_CANDIDATE"
