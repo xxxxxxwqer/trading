@@ -5,11 +5,11 @@
   "mode": "VIRTUAL_PAPER_ONLY",
   "inception_capital_usd": 100000.0,
   "inception_date": "2026-12-04",
-  "last_processed_date": "2026-12-30",
-  "last_updated_utc": "2026-12-31T02:48:26Z",
-  "trading_days_completed": 18,
+  "last_processed_date": "2026-12-31",
+  "last_updated_utc": "2027-01-01T02:47:58Z",
+  "trading_days_completed": 19,
   "last_regime": "MID_NEUTRAL",
-  "spy_equity_usd": 99711.06,
+  "spy_equity_usd": 98863.74,
   "spy_peak_equity_usd": 101162.42,
   "spy_max_drawdown_pct": -6.2,
   "spy_history": [
@@ -102,6 +102,11 @@
       "date": "2026-12-30",
       "equity_usd": 99711.06,
       "daily_ret_pct": -0.905
+    },
+    {
+      "date": "2026-12-31",
+      "equity_usd": 98863.74,
+      "daily_ret_pct": -0.85
     }
   ],
   "strategy_hashes": {
@@ -118,25 +123,25 @@
       "track": "cash_etf",
       "target_vol": 0.1,
       "max_leverage": 1.5,
-      "equity_usd": 99116.85,
+      "equity_usd": 98603.54,
       "peak_equity_usd": 100482.99,
-      "max_drawdown_pct": -1.36,
-      "current_drawdown_pct": -1.36,
+      "max_drawdown_pct": -1.87,
+      "current_drawdown_pct": -1.87,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.13291,
-        "QQQ": 0.0428,
-        "SPY": 0.16637,
-        "TLT": 0.26127,
-        "XLK": 0.03335,
-        "BIL": 0.35336
+        "GLD": 0.13553,
+        "QQQ": 0.04257,
+        "SPY": 0.16581,
+        "TLT": 0.30556,
+        "XLK": 0.03307,
+        "BIL": 0.30749
       },
-      "effective_leverage": 0.64,
-      "cumulative_cost_usd": 89.32,
+      "effective_leverage": 0.68,
+      "cumulative_cost_usd": 96.87,
       "cumulative_margin_interest_usd": 0.0,
-      "cumulative_turnover": 1.1171,
+      "cumulative_turnover": 1.2124,
       "min_margin_equity_ratio": 1.0,
       "backtest_reference_16_5y": {
         "start_date": "2010-06-01",
@@ -323,6 +328,15 @@
           "eff_lev": 0.64,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 98603.54,
+          "daily_ret_pct": -0.518,
+          "dd_pct": -1.87,
+          "eff_lev": 0.68,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -413,6 +427,28 @@
           "notional_usd": 6327.72,
           "cost_usd": 5.06,
           "reason": "REGIME_FLIP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "BIL",
+          "action": "TRIM",
+          "prev_w_pct": 35.38,
+          "new_w_pct": 30.62,
+          "delta_w_pct": -4.77,
+          "notional_usd": 4719.18,
+          "cost_usd": 3.78,
+          "reason": "TBILL_SWEEP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "TLT",
+          "action": "ADD",
+          "prev_w_pct": 25.86,
+          "new_w_pct": 30.61,
+          "delta_w_pct": 4.76,
+          "notional_usd": 4713.39,
+          "cost_usd": 3.77,
+          "reason": "WEEKLY_CADENCE"
         }
       ],
       "worst_intraday_eq_ratio": 1.0,
@@ -430,25 +466,25 @@
       "track": "ibkr_margin",
       "target_vol": 0.1,
       "max_leverage": 1.5,
-      "equity_usd": 99116.85,
+      "equity_usd": 98603.54,
       "peak_equity_usd": 100482.99,
-      "max_drawdown_pct": -1.36,
-      "current_drawdown_pct": -1.36,
+      "max_drawdown_pct": -1.87,
+      "current_drawdown_pct": -1.87,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.13291,
-        "QQQ": 0.0428,
-        "SPY": 0.16637,
-        "TLT": 0.26127,
-        "XLK": 0.03335,
-        "BIL": 0.35336
+        "GLD": 0.13553,
+        "QQQ": 0.04257,
+        "SPY": 0.16581,
+        "TLT": 0.30556,
+        "XLK": 0.03307,
+        "BIL": 0.30749
       },
-      "effective_leverage": 0.64,
-      "cumulative_cost_usd": 89.32,
+      "effective_leverage": 0.68,
+      "cumulative_cost_usd": 96.87,
       "cumulative_margin_interest_usd": 0.0,
-      "cumulative_turnover": 1.1171,
+      "cumulative_turnover": 1.2124,
       "min_margin_equity_ratio": 1.0,
       "backtest_reference_16_5y": {
         "start_date": "2010-06-01",
@@ -635,6 +671,15 @@
           "eff_lev": 0.64,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 98603.54,
+          "daily_ret_pct": -0.518,
+          "dd_pct": -1.87,
+          "eff_lev": 0.68,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -725,12 +770,34 @@
           "notional_usd": 6327.72,
           "cost_usd": 5.06,
           "reason": "REGIME_FLIP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "BIL",
+          "action": "TRIM",
+          "prev_w_pct": 35.38,
+          "new_w_pct": 30.62,
+          "delta_w_pct": -4.77,
+          "notional_usd": 4719.18,
+          "cost_usd": 3.78,
+          "reason": "TBILL_SWEEP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "TLT",
+          "action": "ADD",
+          "prev_w_pct": 25.86,
+          "new_w_pct": 30.61,
+          "delta_w_pct": 4.76,
+          "notional_usd": 4713.39,
+          "cost_usd": 3.77,
+          "reason": "WEEKLY_CADENCE"
         }
       ],
       "worst_intraday_eq_ratio": 1.0,
       "forced_liquidations": 0,
       "regt_rebalance_breaches": 0,
-      "max_rebalance_gross_leverage": 0.6383,
+      "max_rebalance_gross_leverage": 0.6838,
       "max_observed_close_gross_leverage": 0.9902,
       "insolvent": false,
       "margin_deficit_usd": 0.0
@@ -742,25 +809,25 @@
       "track": "cash_etf",
       "target_vol": 0.13,
       "max_leverage": 2.0,
-      "equity_usd": 98794.93,
+      "equity_usd": 98115.99,
       "peak_equity_usd": 100641.93,
-      "max_drawdown_pct": -1.84,
-      "current_drawdown_pct": -1.84,
+      "max_drawdown_pct": -2.51,
+      "current_drawdown_pct": -2.51,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.17331,
-        "QQQ": 0.05585,
-        "SPY": 0.21659,
-        "TLT": 0.34074,
-        "XLK": 0.04351,
-        "BIL": 0.16008
+        "GLD": 0.17703,
+        "QQQ": 0.05564,
+        "SPY": 0.21624,
+        "TLT": 0.39775,
+        "XLK": 0.04321,
+        "BIL": 0.10016
       },
-      "effective_leverage": 0.83,
-      "cumulative_cost_usd": 92.3,
+      "effective_leverage": 0.89,
+      "cumulative_cost_usd": 101.88,
       "cumulative_margin_interest_usd": 0.0,
-      "cumulative_turnover": 1.1548,
+      "cumulative_turnover": 1.2762,
       "min_margin_equity_ratio": 1.0,
       "backtest_reference_16_5y": {
         "start_date": "2010-06-01",
@@ -947,6 +1014,15 @@
           "eff_lev": 0.83,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 98115.99,
+          "daily_ret_pct": -0.687,
+          "dd_pct": -2.51,
+          "eff_lev": 0.89,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -1037,6 +1113,28 @@
           "notional_usd": 8187.77,
           "cost_usd": 6.55,
           "reason": "REGIME_FLIP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "BIL",
+          "action": "TRIM",
+          "prev_w_pct": 16.04,
+          "new_w_pct": 9.96,
+          "delta_w_pct": -6.08,
+          "notional_usd": 5993.7,
+          "cost_usd": 4.79,
+          "reason": "TBILL_SWEEP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "TLT",
+          "action": "ADD",
+          "prev_w_pct": 33.73,
+          "new_w_pct": 39.8,
+          "delta_w_pct": 6.07,
+          "notional_usd": 5986.18,
+          "cost_usd": 4.79,
+          "reason": "WEEKLY_CADENCE"
         }
       ],
       "worst_intraday_eq_ratio": 1.0,
@@ -1054,25 +1152,25 @@
       "track": "ibkr_margin",
       "target_vol": 0.13,
       "max_leverage": 1.9,
-      "equity_usd": 98794.93,
+      "equity_usd": 98115.99,
       "peak_equity_usd": 100641.93,
-      "max_drawdown_pct": -1.84,
-      "current_drawdown_pct": -1.84,
+      "max_drawdown_pct": -2.51,
+      "current_drawdown_pct": -2.51,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.17331,
-        "QQQ": 0.05585,
-        "SPY": 0.21659,
-        "TLT": 0.34074,
-        "XLK": 0.04351,
-        "BIL": 0.16008
+        "GLD": 0.17703,
+        "QQQ": 0.05564,
+        "SPY": 0.21624,
+        "TLT": 0.39775,
+        "XLK": 0.04321,
+        "BIL": 0.10016
       },
-      "effective_leverage": 0.83,
-      "cumulative_cost_usd": 92.3,
+      "effective_leverage": 0.89,
+      "cumulative_cost_usd": 101.88,
       "cumulative_margin_interest_usd": 0.0,
-      "cumulative_turnover": 1.1548,
+      "cumulative_turnover": 1.2762,
       "min_margin_equity_ratio": 1.0,
       "backtest_reference_16_5y": {
         "start_date": "2010-06-01",
@@ -1259,6 +1357,15 @@
           "eff_lev": 0.83,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 98115.99,
+          "daily_ret_pct": -0.687,
+          "dd_pct": -2.51,
+          "eff_lev": 0.89,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -1349,12 +1456,34 @@
           "notional_usd": 8187.77,
           "cost_usd": 6.55,
           "reason": "REGIME_FLIP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "BIL",
+          "action": "TRIM",
+          "prev_w_pct": 16.04,
+          "new_w_pct": 9.96,
+          "delta_w_pct": -6.08,
+          "notional_usd": 5993.7,
+          "cost_usd": 4.79,
+          "reason": "TBILL_SWEEP"
+        },
+        {
+          "date": "2026-12-31",
+          "symbol": "TLT",
+          "action": "ADD",
+          "prev_w_pct": 33.73,
+          "new_w_pct": 39.8,
+          "delta_w_pct": 6.07,
+          "notional_usd": 5986.18,
+          "cost_usd": 4.79,
+          "reason": "WEEKLY_CADENCE"
         }
       ],
       "worst_intraday_eq_ratio": 1.0,
       "forced_liquidations": 0,
       "regt_rebalance_breaches": 0,
-      "max_rebalance_gross_leverage": 0.8309,
+      "max_rebalance_gross_leverage": 0.8904,
       "max_observed_close_gross_leverage": 0.9902,
       "insolvent": false,
       "margin_deficit_usd": 0.0
@@ -1366,23 +1495,23 @@
       "track": "cash_etf",
       "target_vol": 0.18,
       "max_leverage": 3.0,
-      "equity_usd": 98275.21,
+      "equity_usd": 97299.54,
       "peak_equity_usd": 100866.13,
-      "max_drawdown_pct": -2.57,
-      "current_drawdown_pct": -2.57,
+      "max_drawdown_pct": -3.54,
+      "current_drawdown_pct": -3.54,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.128,
-        "QQQ": 0.07445,
-        "SPY": 0.17806,
-        "SSO": 0.06508,
-        "TLT": 0.29547,
-        "UBT": 0.11159,
-        "UGL": 0.04801,
-        "XLK": 0.05797,
-        "BIL": 0.03171
+        "GLD": 0.13115,
+        "QQQ": 0.0744,
+        "SPY": 0.17832,
+        "SSO": 0.06451,
+        "TLT": 0.29323,
+        "UBT": 0.10896,
+        "UGL": 0.04988,
+        "XLK": 0.05775,
+        "BIL": 0.03205
       },
       "effective_leverage": 1.18,
       "cumulative_cost_usd": 120.88,
@@ -1574,6 +1703,15 @@
           "eff_lev": 1.18,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 97299.54,
+          "daily_ret_pct": -0.993,
+          "dd_pct": -3.54,
+          "eff_lev": 1.18,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -1714,25 +1852,25 @@
       "track": "ibkr_margin",
       "target_vol": 0.18,
       "max_leverage": 1.95,
-      "equity_usd": 98258.96,
+      "equity_usd": 97285.74,
       "peak_equity_usd": 100870.51,
-      "max_drawdown_pct": -2.59,
-      "current_drawdown_pct": -2.59,
+      "max_drawdown_pct": -3.55,
+      "current_drawdown_pct": -3.55,
       "risk_state": "NORMAL",
       "dd_scale": 1.0,
-      "last_rebalance_day_idx": 13,
+      "last_rebalance_day_idx": 18,
       "current_weights": {
-        "GLD": 0.23221,
-        "QQQ": 0.07487,
-        "SPY": 0.30078,
-        "TLT": 0.52084,
-        "XLK": 0.05825
+        "GLD": 0.23792,
+        "QQQ": 0.07481,
+        "SPY": 0.30121,
+        "TLT": 0.51688,
+        "XLK": 0.05803
       },
       "effective_leverage": 1.19,
       "cumulative_cost_usd": 94.67,
-      "cumulative_margin_interest_usd": 22.96,
+      "cumulative_margin_interest_usd": 25.84,
       "cumulative_turnover": 1.185,
-      "min_margin_equity_ratio": 0.842,
+      "min_margin_equity_ratio": 0.841,
       "backtest_reference_16_5y": {
         "start_date": "2010-06-01",
         "end_date": "2026-12-04",
@@ -1918,6 +2056,15 @@
           "eff_lev": 1.19,
           "risk_state": "NORMAL",
           "rebalanced": false
+        },
+        {
+          "date": "2026-12-31",
+          "equity_usd": 97285.74,
+          "daily_ret_pct": -0.99,
+          "dd_pct": -3.55,
+          "eff_lev": 1.19,
+          "risk_state": "NORMAL",
+          "rebalanced": true
         }
       ],
       "trade_log": [
@@ -1999,11 +2146,11 @@
           "reason": "REGIME_FLIP"
         }
       ],
-      "worst_intraday_eq_ratio": 0.842,
+      "worst_intraday_eq_ratio": 0.841,
       "forced_liquidations": 0,
       "regt_rebalance_breaches": 0,
-      "max_rebalance_gross_leverage": 1.185,
-      "max_observed_close_gross_leverage": 1.1869,
+      "max_rebalance_gross_leverage": 1.1874,
+      "max_observed_close_gross_leverage": 1.1888,
       "insolvent": false,
       "margin_deficit_usd": 0.0
     }
