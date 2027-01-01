@@ -4,45 +4,45 @@
   "mode": "VIRTUAL_PAPER_ONLY",
   "inception_capital_usd": 100000.0,
   "inception_date": "2026-12-04",
-  "last_processed_date": "2026-12-30",
-  "last_updated_utc": "2026-12-31T02:47:43Z",
-  "trading_days_completed": 18,
-  "equity_usd": 98945.73,
+  "last_processed_date": "2026-12-31",
+  "last_updated_utc": "2027-01-01T02:46:58Z",
+  "trading_days_completed": 19,
+  "equity_usd": 98315.13,
   "peak_equity_usd": 100612.38,
-  "max_drawdown_pct": -1.66,
-  "current_drawdown_pct": -1.66,
-  "spy_equity_usd": 99711.06,
+  "max_drawdown_pct": -2.28,
+  "current_drawdown_pct": -2.28,
+  "spy_equity_usd": 98863.74,
   "spy_peak_equity_usd": 101162.42,
   "spy_max_drawdown_pct": -6.2,
   "last_regime": "MID_NEUTRAL",
   "risk_state": "NORMAL",
   "dd_scale": 1.0,
-  "last_rebalance_day_idx": 13,
+  "last_rebalance_day_idx": 18,
   "current_weights": {
-    "GLD": 0.15814,
-    "QQQ": 0.0814,
-    "SPY": 0.18723,
-    "TLT": 0.31093,
-    "XLK": 0.03968,
-    "BIL": 0.21258
+    "GLD": 0.16144,
+    "QQQ": 0.08104,
+    "SPY": 0.18682,
+    "TLT": 0.34962,
+    "XLK": 0.03938,
+    "BIL": 0.17165
   },
   "latest_pod_targets": {
     "pod_etf_vol_parity": {
-      "SPY": 0.20425,
-      "QQQ": 0.1347,
+      "SPY": 0.20381,
+      "QQQ": 0.13482,
       "TLT": 0.35,
-      "GLD": 0.15238,
-      "XLK": 0.10396
+      "GLD": 0.15255,
+      "XLK": 0.10414
     },
     "pod_risk_parity_3": {
-      "SPY": 0.16275,
-      "TLT": 0.33055,
-      "GLD": 0.13516
+      "SPY": 0.16245,
+      "TLT": 0.39727,
+      "GLD": 0.13496
     }
   },
-  "cumulative_cost_usd": 64.63,
-  "cumulative_turnover": 1.1802,
-  "cumulative_netting_saved_weight": 0.0,
+  "cumulative_cost_usd": 71.3,
+  "cumulative_turnover": 1.2646,
+  "cumulative_netting_saved_weight": 0.01891,
   "strategy_hashes": {
     "config.json": "6b1de0ff68290f72",
     "src/hedge_fund/engine.py": "abc584e2274cd33e",
@@ -322,6 +322,20 @@
       "regime": "MID_NEUTRAL",
       "risk_state": "NORMAL",
       "rebalanced": false
+    },
+    {
+      "date": "2026-12-31",
+      "equity_usd": 98315.13,
+      "spy_equity_usd": 98863.74,
+      "daily_ret_pct": -0.637,
+      "spy_daily_ret_pct": -0.85,
+      "dd_pct": -2.28,
+      "risky_exp_pct": 81.8,
+      "cash_sweep_pct": 17.2,
+      "gross_exp_pct": 99.0,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "rebalanced": true
     }
   ],
   "trade_log": [
@@ -450,6 +464,34 @@
       "regime": "MID_NEUTRAL",
       "risk_state": "NORMAL",
       "reason": "REGIME_FLIP"
+    },
+    {
+      "date": "2026-12-31",
+      "symbol": "BIL",
+      "action": "TRIM",
+      "prev_w_pct": 21.29,
+      "new_w_pct": 17.08,
+      "delta_w_pct": -4.22,
+      "notional_usd": 4166.12,
+      "cost_usd": 3.33,
+      "price": 91.41,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "reason": "TBILL_SWEEP"
+    },
+    {
+      "date": "2026-12-31",
+      "symbol": "TLT",
+      "action": "ADD",
+      "prev_w_pct": 30.78,
+      "new_w_pct": 35.0,
+      "delta_w_pct": 4.22,
+      "notional_usd": 4171.89,
+      "cost_usd": 3.34,
+      "price": 77.79,
+      "regime": "MID_NEUTRAL",
+      "risk_state": "NORMAL",
+      "reason": "WEEKLY_CADENCE"
     }
   ]
 }
